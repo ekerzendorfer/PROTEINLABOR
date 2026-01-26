@@ -910,7 +910,7 @@ function applyPocketView(rad) {
   // Alles aus
   vWT.setStyle({}, {});
 
-  // Ligand AZM (Elementfarben, aber dominant)
+  // Ligand AZM (Elementfarben, dominant)
   vWT.setStyle(
     { resn: "AZM" },
     { stick: { radius: 0.34, colorscheme: "Jmol" }, sphere: { scale: 0.30, colorscheme: "Jmol" } }
@@ -929,52 +929,59 @@ function applyPocketView(rad) {
     within: { distance: r, sel: { resn: "AZM" } }
   };
 
- // Darstellung je nach Modus
-if (pocketMode === "cartoon") {
+  // Darstellung je nach Modus
+  if (pocketMode === "cartoon") {
 
-  vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
 
-} else if (pocketMode === "stick") {
+  } else if (pocketMode === "stick") {
 
-  // Protein als Sticks in Elementfarben, dünner als Ligand
-  vWT.setStyle(pocketSel, { stick: { radius: 0.16, colorscheme: "Jmol" } });
+    vWT.setStyle(pocketSel, { stick: { radius: 0.16, colorscheme: "Jmol" } });
 
-  // Heteroatome (O/N/S) zusätzlich als Kugeln, ohne Sticks zu verlieren
-  vWT.setStyle(
-    { ...pocketSel, elem: ["O", "N", "S"] },
-    {
-      stick: { radius: 0.16, colorscheme: "Jmol" },
-      sphere: { scale: 0.22, colorscheme: "Jmol" }
-    }
-  );
+    // Heteroatome (O/N/S) zusätzlich als Kugeln, ohne Sticks zu verlieren
+    vWT.setStyle(
+      { ...pocketSel, elem: ["O", "N", "S"] },
+      {
+        stick: { radius: 0.16, colorscheme: "Jmol" },
+        sphere: { scale: 0.22, colorscheme: "Jmol" }
+      }
+    );
 
-} else { // both
+  } else { // both
 
-  // Cartoon: gesamter Pocket-Radius
-  vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+    // Cartoon: gesamter Pocket-Radius
+    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
 
-  // Engere Chemie-Zone: Radius - 2 Å (min. 3 Å)
-  const stickRadius = Math.max(3, r - 2);
+    // Engere Chemie-Zone: Radius - 2 Å (min. 3 Å)
+    const stickRadius = Math.max(3, r - 2);
 
-  const stickSel = {
-    hetflag: false,
-    byres: true,
-    within: { distance: stickRadius, sel: { resn: "AZM" } }
-  };
+    const stickSel = {
+      hetflag: false,
+      byres: true,
+      within: { distance: stickRadius, sel: { resn: "AZM" } }
+    };
 
-  // Sticks nur in der engeren Zone
-  vWT.setStyle(stickSel, { stick: { radius: 0.14, colorscheme: "Jmol" } });
+    // Sticks nur in der engeren Zone
+    vWT.setStyle(stickSel, { stick: { radius: 0.14, colorscheme: "Jmol" } });
 
-  // Heteroatome in der engen Zone zusätzlich als Kugeln
-  vWT.setStyle(
-    { ...stickSel, elem: ["O", "N", "S"] },
-    {
-      stick: { radius: 0.16, colorscheme: "Jmol" },
-      sphere: { scale: 0.22, colorscheme: "Jmol" }
-    }
-  );
+    // Heteroatome in der engen Zone zusätzlich als Kugeln
+    vWT.setStyle(
+      { ...stickSel, elem: ["O", "N", "S"] },
+      {
+        stick: { radius: 0.16, colorscheme: "Jmol" },
+        sphere: { scale: 0.22, colorscheme: "Jmol" }
+      }
+    );
 
+  }
+
+  // Störende Moleküle ausblenden
+  vWT.setStyle({ resn: ["HOH", "GOL"] }, {});
+
+  vWT.zoomTo({ resn: "AZM" });
+  vWT.render();
 }
+
 
 // Komplex laden
 document.getElementById("btnLoadComplex").addEventListener("click", async () => {
