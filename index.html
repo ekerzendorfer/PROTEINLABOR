@@ -950,31 +950,31 @@ if (pocketMode === "cartoon") {
 
 } else { // both
 
-  // Cartoon als „Grundkörper“
+  // Cartoon: gesamter Pocket-Radius
   vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
 
-  // Stick sehr dünn, damit Cartoon sichtbar bleibt
-  vWT.setStyle(pocketSel, { stick: { radius: 0.09, colorscheme: "Jmol" } });
+  // Engere Chemie-Zone: Radius - 2 Å (min. 3 Å)
+  const stickRadius = Math.max(3, r - 2);
 
-  // Heteroatome etwas stärker + Kugeln (hier darf es „mehr“ sein)
+  const stickSel = {
+    hetflag: false,
+    byres: true,
+    within: { distance: stickRadius, sel: { resn: "AZM" } }
+  };
+
+  // Sticks nur in der engeren Zone
+  vWT.setStyle(stickSel, { stick: { radius: 0.14, colorscheme: "Jmol" } });
+
+  // Heteroatome in der engen Zone zusätzlich als Kugeln
   vWT.setStyle(
-    { ...pocketSel, elem: ["O", "N", "S"] },
+    { ...stickSel, elem: ["O", "N", "S"] },
     {
-      stick: { radius: 0.13, colorscheme: "Jmol" },
-      sphere: { scale: 0.20, colorscheme: "Jmol" }
+      stick: { radius: 0.16, colorscheme: "Jmol" },
+      sphere: { scale: 0.22, colorscheme: "Jmol" }
     }
   );
 
 }
-
-
-  // Optional: störende HETs ausblenden (Wasser + Glycerol)
-  vWT.setStyle({ resn: ["HOH", "GOL"] }, {});
-
-  vWT.zoomTo({ resn: "AZM" });
-  vWT.render();
-}
-
 
 // Komplex laden
 document.getElementById("btnLoadComplex").addEventListener("click", async () => {
