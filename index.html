@@ -937,18 +937,24 @@ function applyPocketView(rad) {
     vWT.setStyle(pocketSel, { stick: { radius: 0.16, colorscheme: "Jmol" } });
 
     // Heteroatome (O/N/S) zusätzlich als kleine Kugeln -> Interaktionen besser sichtbar
-    vWT.setStyle(
-      { ...pocketSel, elem: ["O", "N", "S"] },
-      { sphere: { scale: 0.22, colorscheme: "Jmol" } }
-    );
+   vWT.setStyle(
+    { ...pocketSel, elem: ["O", "N", "S"] },
+    {
+      stick: { radius: 0.16, colorscheme: "Jmol" },   // Stick bleibt erhalten
+      sphere: { scale: 0.22, colorscheme: "Jmol" }    // + Kugel darüber
+    }
+  );
+
   } else { // both
     vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
     vWT.setStyle(pocketSel, { stick: { radius: 0.14, colorscheme: "Jmol" } });
     vWT.setStyle(
       { ...pocketSel, elem: ["O", "N", "S"] },
-      { sphere: { scale: 0.20, colorscheme: "Jmol" } }
-    );
-  }
+      {
+        stick: { radius: 0.14, colorscheme: "Jmol" },   // Stick bleibt erhalten
+        sphere: { scale: 0.20, colorscheme: "Jmol" }
+      }
+  );
 
   // Optional: störende HETs ausblenden (Wasser + Glycerol)
   vWT.setStyle({ resn: ["HOH", "GOL"] }, {});
