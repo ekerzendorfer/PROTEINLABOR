@@ -746,7 +746,9 @@ document.addEventListener("DOMContentLoaded", () => {
       else loaded = await loadModelFromPDBId(id, vWT);
 
       wtRaw = loaded.text; wtFmt = loaded.format;
-
+      applyComplexView();
+      vWT.zoomTo();
+      vWT.render();
       applyStyleBoth();
       highlightBoth(document.getElementById("hlResi").value);
       setupSync();
@@ -830,6 +832,29 @@ function showErr(where, e) {
   const msg = (e && e.message) ? e.message : String(e);
   alert(`${where}: ${msg}`);
   setStatus(`${where}: Fehler`, "warn");
+}
+
+  function ensureWTModel() {
+  ensureViewers();
+
+  // Wenn Viewer leer ist, aber Rohdaten vorhanden: neu aufbauen
+  const hasModels =
+    (typeof vWT.getNumModels === "function" && vWT.getNumModels() > 0) ||
+    (typeof vWT.getModels === "function" && (vWT.getModels() || []).length > 0) ||
+    (Array.isArray(vWT.models) && vWT.models.length > 0);
+
+  if (!hasModels && wtRaw) {
+    vWT.clear();
+    vWT.addModel(wtRaw, wtFmt || "pdb");
+  }
+
+  // Wenn wir weder Modelle noch Rohdaten haben, wirklich nicht geladen
+  const hasNow =
+    (typeof vWT.getNumModels === "function" && vWT.getNumModels() > 0) ||
+    (typeof vWT.getModels === "function" && (vWT.getModels() || []).length > 0) ||
+    (Array.isArray(vWT.models) && vWT.models.length > 0);
+
+  return hasNow || !!wtRaw;
 }
 
 function applyComplexView() {
@@ -930,7 +955,7 @@ document.getElementById("btnShowPocket").addEventListener("click", () => {
   try {
     ensureViewers();
     const models = vWT.getModels?.() || [];
-    if (models.length === 0) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
+   if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
 
     const rad = document.getElementById("pocketRadius")?.value ?? 6;
     applyPocketView(rad);
@@ -946,7 +971,7 @@ document.getElementById("btnShowFullComplex").addEventListener("click", () => {
   try {
     ensureViewers();
     const models = vWT.getModels?.() || [];
-    if (models.length === 0) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
+   if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
 
     applyComplexView();
     vWT.zoomTo();
@@ -963,7 +988,7 @@ document.getElementById("btnZoomLigand").addEventListener("click", () => {
   try {
     ensureViewers();
     const models = vWT.getModels?.() || [];
-    if (models.length === 0) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
+   if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
 
     vWT.zoomTo({ resn: "AZM" });
     vWT.render();
