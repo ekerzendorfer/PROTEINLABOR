@@ -752,9 +752,9 @@ document.getElementById("btnOpenRCSB").addEventListener("click", () => {
 });
 
 // =========================
-// Boot
+// Boot (DOM-ready)
 // =========================
-(function boot() {
+document.addEventListener("DOMContentLoaded", () => {
   setModeUI();
   updateMutInfo();
   restoreFromStorage();
@@ -762,11 +762,10 @@ document.getElementById("btnOpenRCSB").addEventListener("click", () => {
   // If nothing stored yet, preload defaults (smoother for live demo)
   if (!LS.get("fastaWT","")) loadDefaults();
 
-  // ❌ Viewer NICHT automatisch initialisieren (verhindert Canvas-Overlay-Bug)
+  // Viewer NICHT automatisch initialisieren (verhindert Canvas-Overlay-Bug)
   // ensureViewers();
   // applyStyleBoth();
   // setupSync();
 
   setStatus("bereit", "ok");
-})();
-
+});
