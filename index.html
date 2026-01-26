@@ -306,6 +306,28 @@
                 <button id="btnZoomLigand">Zoom auf Ligand</button>
               </div>
               <div class="hint">Erfordert: Komplex vorher laden.</div>
+              <div class="row" style="margin-top:10px;">
+                <div>
+                  <label>Kontaktzone / H-Brücken (Option A)</label>
+                  <div class="row3">
+                    <button id="btnToggleContacts">Kontaktzone hervorheben</button>
+                    <button id="btnToggleHBonds">H-Brücken (einfach) an/aus</button>
+                    <button id="btnClearDrawings">Linien löschen</button>
+                  </div>
+                  <div class="hint">Kontaktzone = Residuen ≤ 4 Å um AZM. H-Brücken: Linien zwischen nahen O/N (Näherung).</div>
+                </div>
+              
+                <div>
+                  <label>Screenshot</label>
+                  <div class="row3">
+                    <button id="btnShotWT">Screenshot WT (PNG)</button>
+                    <button id="btnShotMut">Screenshot Mut (PNG)</button>
+                    <button id="btnShotPocket">Screenshot Pocket (PNG)</button>
+                  </div>
+                  <div class="hint">Erzeugt eine PNG-Datei zum Einfügen in Arbeitsblätter.</div>
+                </div>
+              </div>
+              
             </div>
           </div>
         </div>
@@ -1076,6 +1098,221 @@ document.getElementById("btnZoomLigand").addEventListener("click", () => {
   }
 });
 
+// ===== Add-ons: Kontaktzone / H-Bonds / Screenshots =====
+
+// Zustände
+let contactsOn = false;
+let hbondsOn = false;
+
+function getContactSel(distance = 4.0) {
+  return {
+    hetflag: false,
+    byres: true,
+    within: { distance, sel: { resn: "AZM" } }
+  };
+}
+
+function highlightContactZone() {
+  ensureViewers();
+  if (!ensureWTModel()) throw new Error("Bitte zuerst Komplex laden (3HS4).");
+
+  // Kontaktzone optisch leicht hervorheben (SEK2 tauglich, nicht schrill)
+  const contactSel = getContactSel(4.0);
+
+  // Cartoon-Farbe in der Kontaktzone leicht abdunkeln (funktioniert gut im Pocket+Cartoon)
+  // (Wenn du gerade Stick-only nutzt, wirkt es weniger — ist aber ok.)
+  vWT.setStyle(contactSel, { cartoon: { color: "#c9c9c9" } });
+
+  // zusätzlich dünne Sticks für Kontaktzone, damit „Chemie“ sichtbar wird
+  vWT.setStyle(contactSel, { stick: { radius: 0.15, colorscheme: "Jmol" } });
+
+  vWT.render();
+}
+
+function clearAllDrawings() {
+  // entfernt addLine/addShape-Objekte
+  try {
+    vWT.removeAllShapes();
+  } catch (_) {}
+  try {
+    vWT.removeAllLabels();
+  } catch (_) {}
+  vWT.render();
+}
+
+// --- H-Bonds Option A: Linien zwischen nahen O/N (Näherung) ---
+// Heuristik: O/N im Ligand (AZM) zu O/N im Pocket (Protein) unter 3.5 Å
+function drawHBondsApprox() {
+  ensureViewers();
+  if (!ensureWTModel()) throw new Error("Bitte zuerst Komplex laden (3HS4).");
+
+  clearAllDrawings();
+
+  const maxDist = 3.5;
+  const pocketDist = 4.0;
+
+  // 1) Atomlisten holen
+  const ligAtoms = vWT.selectedAtoms({ resn: "AZM", elem: ["O", "N"] }) || [];
+  const pocketAtoms = vWT.selectedAtoms({
+    hetflag: false,
+    elem: ["O", "N"],
+    within: { distance: pocketDist, sel: { resn: "AZM" } }
+  }) || [];
+
+  if (ligAtoms.length === 0 || pocketAtoms.length === 0) {
+    throw new Error("Keine passenden O/N-Atome für H-Bond-Näherung gefunden.");
+  }
+
+  // 2) Distanzcheck und Linien zeichnen (max. N Linien, sonst zu voll)
+  let count = 0;
+  const MAX = 20;
+
+  for (const a of ligAtoms) {
+    for (const b of pocketAtoms) {
+      const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+      const d = Math.sqrt(dx*dx + dy*dy + dz*dz);
+      if (d <= maxDist) {
+        // dünne Linie (gestrichelt ist nicht überall unterstützt; Linie wirkt trotzdem)
+        vWT.addLine({
+          start: { x: a.x, y: a.y, z: a.z },
+          end:   { x: b.x, y: b.y, z: b.z },
+          color: 0x444444,
+          linewidth: 2
+        });
+        count++;
+        if (count >= MAX) break;
+      }
+    }
+    if (count >= MAX) break;
+  }
+
+  vWT.render();
+  setStatus(`H-Bonds (Näherung) gezeichnet: ${count}`, "ok");
+}
+
+// --- Screenshot helper ---
+// Versuch 1: pngURI() (3Dmol unterstützt das in vielen Builds)
+// Fallback: Canvas toDataURL
+function downloadURI(uri, filename) {
+  const a = document.createElement("a");
+  a.href = uri;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function screenshotViewer(viewer, filename) {
+  if (!viewer) throw new Error("Viewer ist nicht initialisiert.");
+
+  // 1) bevorzugt
+  if (typeof viewer.pngURI === "function") {
+    const uri = await viewer.pngURI();
+    downloadURI(uri, filename);
+    return;
+  }
+
+  // 2) Fallback: Canvas suchen
+  const container = viewer.getContainer?.() || null;
+  const canvas = (container ? container.querySelector("canvas") : null);
+  if (canvas && canvas.toDataURL) {
+    const uri = canvas.toDataURL("image/png");
+    downloadURI(uri, filename);
+    return;
+  }
+
+  throw new Error("Screenshot nicht möglich (pngURI/canvas nicht verfügbar).");
+}
+
+// Buttons verdrahten
+document.getElementById("btnToggleContacts").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    if (!ensureWTModel()) { alert("Bitte zuerst Komplex laden (3HS4)."); return; }
+
+    contactsOn = !contactsOn;
+
+    // Wir „zeichnen“ Kontaktzone über Style -> dafür müssen wir die aktuelle Ansicht neu stylen.
+    // Wenn Pocket gerade aktiv ist, bleibt es; wir legen nur Kontaktzone oben drauf.
+    if (contactsOn) {
+      highlightContactZone();
+      setStatus("Kontaktzone: AN", "ok");
+    } else {
+      // Kontaktzone ist Style-basiert: am saubersten Pocket/Gesamtansicht erneut anwenden.
+      // Wir nehmen: wenn hbondsOn -> Linien bleiben separat.
+      // -> einfach aktuelle Ansicht per "Zurück" oder "Pocket" neu aufbauen ist ideal,
+      // aber wir machen hier minimal: render ohne Zusatz.
+      setStatus("Kontaktzone: AUS (Ansicht ggf. über Pocket/Gesamtansicht refreshen)", "ok");
+    }
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+
+document.getElementById("btnToggleHBonds").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    if (!ensureWTModel()) { alert("Bitte zuerst Komplex laden (3HS4)."); return; }
+
+    hbondsOn = !hbondsOn;
+    if (hbondsOn) {
+      drawHBondsApprox();
+      setStatus("H-Bonds (einfach): AN", "ok");
+    } else {
+      clearAllDrawings();
+      setStatus("H-Bonds (einfach): AUS", "ok");
+    }
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+
+document.getElementById("btnClearDrawings").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    clearAllDrawings();
+    setStatus("Linien/Shapes gelöscht", "ok");
+  } catch (e) {
+    console.error(e);
+  }
+});
+
+// Screenshots
+document.getElementById("btnShotWT").addEventListener("click", async () => {
+  try {
+    ensureViewers();
+    await screenshotViewer(vWT, "WT.png");
+    setStatus("Screenshot WT gespeichert", "ok");
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+
+document.getElementById("btnShotMut").addEventListener("click", async () => {
+  try {
+    ensureViewers();
+    await screenshotViewer(vMut, "Mut.png");
+    setStatus("Screenshot Mut gespeichert", "ok");
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+
+document.getElementById("btnShotPocket").addEventListener("click", async () => {
+  try {
+    ensureViewers();
+    await screenshotViewer(vWT, "Pocket.png");
+    setStatus("Screenshot Pocket gespeichert", "ok");
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+  
 // Links
 document.getElementById("btnOpenProteinsPlus").addEventListener("click", () => {
   window.open("https://proteins.plus/", "_blank");
