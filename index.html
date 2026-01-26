@@ -822,7 +822,88 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Station 5
+// ===== Station 5 (Austauschblock) =====
+
+// helper: zeigt echte Fehlermeldung statt „stummem“ Popup
+function showErr(where, e) {
+  console.error(where, e);
+  const msg = (e && e.message) ? e.message : String(e);
+  alert(`${where}: ${msg}`);
+  setStatus(`${where}: Fehler`, "warn");
+}
+
+function applyComplexView() {
+  // WT-Viewer muss existieren
+  ensureViewers();
+
+  // alles aus
+  vWT.setStyle({}, {});
+
+  // Protein zuverlässig: alles ohne HETATM
+  vWT.setStyle({ hetflag: false }, { cartoon: { color: "lightgray" } });
+
+  // Ligand AZM (Elementfarben, aber dick genug)
+  vWT.setStyle(
+    { resn: "AZM" },
+    { stick: { radius: 0.32, colorscheme: "Jmol" }, sphere: { scale: 0.28, colorscheme: "Jmol" } }
+  );
+
+  // Zn deutlich sichtbar
+  vWT.setStyle(
+    { elem: "ZN" },
+    { sphere: { scale: 0.9, colorscheme: "Jmol" }, stick: { radius: 0.25, colorscheme: "Jmol" } }
+  );
+
+  // optional: andere HETs (außer Wasser/Glycerol) dezent
+  vWT.setStyle(
+    { hetflag: true, not: { resn: "HOH" }, invert: false },
+    { stick: { radius: 0.12, colorscheme: "Jmol" } }
+  );
+  // Glycerol ggf. komplett aus (falls es stört)
+  vWT.setStyle({ resn: "GOL" }, {});
+
+  vWT.render();
+}
+
+function applyPocketView(rad) {
+  ensureViewers();
+
+  const r = Number(rad);
+  if (!Number.isFinite(r) || r <= 0) throw new Error("Pocket-Radius ist keine gültige Zahl.");
+
+  // alles aus
+  vWT.setStyle({}, {});
+
+  // Ligand + Zn immer sichtbar
+  vWT.setStyle(
+    { resn: "AZM" },
+    { stick: { radius: 0.34, colorscheme: "Jmol" }, sphere: { scale: 0.30, colorscheme: "Jmol" } }
+  );
+  vWT.setStyle(
+    { elem: "ZN" },
+    { sphere: { scale: 0.95, colorscheme: "Jmol" }, stick: { radius: 0.28, colorscheme: "Jmol" } }
+  );
+
+  // Pocket: Proteinreste im Umkreis um AZM
+  // byres:true -> zeigt ganze Reste, nicht nur einzelne Atome innerhalb der Distanz
+  const pocketSel = {
+    hetflag: false,
+    byres: true,
+    within: { distance: r, sel: { resn: "AZM" } }
+  };
+
+  vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+
+  // SEK2: Pocket zusätzlich als Sticks (Kontakt/Interaktionen besser sichtbar)
+  if (document.getElementById("mode")?.value === "sek2") {
+    vWT.setStyle(pocketSel, { stick: { radius: 0.16, colorscheme: "Jmol" } });
+  }
+
+  vWT.zoomTo({ resn: "AZM" });
+  vWT.render();
+}
+
+// Komplex laden
 document.getElementById("btnLoadComplex").addEventListener("click", async () => {
   try {
     ensureViewers();
@@ -833,129 +914,39 @@ document.getElementById("btnLoadComplex").addEventListener("click", async () => 
     const loaded = await loadModelFromPDBId(DEFAULTS.pdbComplex, vWT);
     wtRaw = loaded.text; wtFmt = loaded.format;
 
-    // Alles zurücksetzen
-    vWT.setStyle({}, {});
-
-    // 1) Protein zuverlässig (alles ohne HETATM)
-    vWT.setStyle(
-      { hetflag: false },
-      { cartoon: { color: "lightgray" } }
-    );
-
-   // 2) Ligand: Acetazolamid (AZM) in Elementfarben, aber kräftiger
-  vWT.setStyle(
-    { resn: "AZM" },
-    {
-    stick: { radius: 0.32, colorscheme: "Jmol" },
-    sphere: { scale: 0.28, colorscheme: "Jmol" }
-  }
-);
-
-    // 3) Andere HET-Gruppen (außer Wasser) dezent als Stick
-    vWT.setStyle(
-      { hetflag: true, not: { resn: ["HOH", "AZM"] } },
-      { stick: { radius: 0.18 } }
-    );
-
-    // 4) Zn deutlich sichtbar
-    vWT.setStyle(
-      { elem: "ZN" },
-      { sphere: { scale: 0.9, color: "gray" }, stick: { radius: 0.25, color: "gray" } }
-    );
-
+    applyComplexView();
     vWT.zoomTo();
     vWT.render();
 
     setupSync();
-    setStatus("Komplex 3HS4 geladen: Protein + AZM hervorgehoben", "ok");
+    setStatus("Komplex 3HS4 geladen (Protein + AZM)", "ok");
   } catch (e) {
-    console.error(e);
-    alert(e.message);
-    setStatus("Komplex-Laden fehlgeschlagen", "warn");
+    showErr("Komplex laden", e);
   }
 });
-function applyComplexView() {
-  // Protein: Ribbon, Ligand: Stick, Zn sichtbar (Elementfarben)
-  vWT.setStyle({}, {});
-  vWT.setStyle({ hetflag: false }, { cartoon: { color: "lightgray" } });
 
-  // Ligand (Acetazolamid) = AZM
-  vWT.setStyle(
-    { resn: "AZM" },
-    { stick: { radius: 0.32, colorscheme: "Jmol" }, sphere: { scale: 0.28, colorscheme: "Jmol" } }
-  );
-
-  // Andere HETs (ohne Wasser/Glycerol) dezent
-  vWT.setStyle(
-    { hetflag: true, not: { resn: ["HOH", "AZM", "GOL"] } },
-    { stick: { radius: 0.18, colorscheme: "Jmol" } }
-  );
-
-  // Zn sichtbar
-  vWT.setStyle(
-    { elem: "ZN" },
-    { sphere: { scale: 0.9, colorscheme: "Jmol" }, stick: { radius: 0.25, colorscheme: "Jmol" } }
-  );
-}
-
+// Nur Bindungstasche
 document.getElementById("btnShowPocket").addEventListener("click", () => {
   try {
     ensureViewers();
-    const models = vWT.getModels();
-    if (!models || models.length === 0) {
-      alert("Bitte zuerst den Komplex laden (3HS4).");
-      return;
-    }
+    const models = vWT.getModels?.() || [];
+    if (models.length === 0) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
 
-    const rad = Number(document.getElementById("pocketRadius").value) || 6;
+    const rad = document.getElementById("pocketRadius")?.value ?? 6;
+    applyPocketView(rad);
 
-    // alles aus
-    vWT.setStyle({}, {});
-
-    // Ligand AZM
-    vWT.setStyle(
-      { resn: "AZM" },
-      { stick: { radius: 0.32, colorscheme: "Jmol" }, sphere: { scale: 0.28, colorscheme: "Jmol" } }
-    );
-
-    // Zn
-    vWT.setStyle(
-      { elem: "ZN" },
-      { sphere: { scale: 0.9, colorscheme: "Jmol" }, stick: { radius: 0.25, colorscheme: "Jmol" } }
-    );
-
-    // Pocket: nur Protein-Atome (hetflag:false) im Umkreis um AZM
-    vWT.setStyle(
-      { hetflag: false, within: { distance: rad, sel: { resn: "AZM" } } },
-      { cartoon: { color: "lightgray" } }
-    );
-
-    // SEK2: Pocket zusätzlich als Sticks (leichter zu erklären: Kontakte)
-    if (document.getElementById("mode").value === "sek2") {
-      vWT.setStyle(
-        { hetflag: false, within: { distance: rad, sel: { resn: "AZM" } } },
-        { stick: { radius: 0.16, colorscheme: "Jmol" } }
-      );
-    }
-
-    vWT.zoomTo({ resn: "AZM" });
-    vWT.render();
-
-    setStatus(`Bindungstasche angezeigt (≤ ${rad} Å um AZM)`, "ok");
+    setStatus(`Bindungstasche (≤ ${Number(rad) || 6} Å um AZM)`, "ok");
   } catch (e) {
-    console.error(e);
-    alert("Bindungstasche konnte nicht dargestellt werden.");
+    showErr("Bindungstasche", e);
   }
 });
 
+// Zurück zur Gesamtansicht
 document.getElementById("btnShowFullComplex").addEventListener("click", () => {
   try {
     ensureViewers();
-    const models = vWT.getModels();
-    if (!models || models.length === 0) {
-      alert("Bitte zuerst den Komplex laden (3HS4).");
-      return;
-    }
+    const models = vWT.getModels?.() || [];
+    if (models.length === 0) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
 
     applyComplexView();
     vWT.zoomTo();
@@ -963,39 +954,37 @@ document.getElementById("btnShowFullComplex").addEventListener("click", () => {
 
     setStatus("Gesamtansicht wiederhergestellt", "ok");
   } catch (e) {
-    console.error(e);
-    alert("Gesamtansicht konnte nicht wiederhergestellt werden.");
+    showErr("Gesamtansicht", e);
   }
 });
 
+// Zoom auf Ligand
 document.getElementById("btnZoomLigand").addEventListener("click", () => {
   try {
     ensureViewers();
-    const models = vWT.getModels();
-    if (!models || models.length === 0) {
-      alert("Bitte zuerst den Komplex laden (3HS4).");
-      return;
-    }
+    const models = vWT.getModels?.() || [];
+    if (models.length === 0) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
+
     vWT.zoomTo({ resn: "AZM" });
     vWT.render();
     setStatus("Zoom auf Ligand (AZM)", "ok");
   } catch (e) {
-    console.error(e);
+    showErr("Zoom Ligand", e);
   }
 });
 
+// Links
+document.getElementById("btnOpenProteinsPlus").addEventListener("click", () => {
+  window.open("https://proteins.plus/", "_blank");
+});
+document.getElementById("btnOpenRowan").addEventListener("click", () => {
+  window.open("https://labs.rowansci.com/folder/d85b3f11-1954-4480-b2fa-9f25b2757552", "_blank");
+});
+document.getElementById("btnOpenRCSB").addEventListener("click", () => {
+  window.open("https://www.rcsb.org/structure/3HS4", "_blank");
+});
 
-  document.getElementById("btnOpenProteinsPlus").addEventListener("click", () => {
-    window.open("https://proteins.plus/", "_blank");
-  });
-
-  document.getElementById("btnOpenRowan").addEventListener("click", () => {
-    window.open("https://labs.rowansci.com/folder/d85b3f11-1954-4480-b2fa-9f25b2757552", "_blank");
-  });
-
-  document.getElementById("btnOpenRCSB").addEventListener("click", () => {
-    window.open("https://www.rcsb.org/structure/3HS4", "_blank");
-  });
+// ===== Ende Station 5 (Austauschblock) =====
 
   // Boot
   setModeUI();
