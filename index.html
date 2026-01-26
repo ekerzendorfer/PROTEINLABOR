@@ -196,132 +196,93 @@
       </div>
     </div>
 
-    <!-- Station 4: Dual Viewer -->
-    <div class="card span12">
-      <h2>Station 4 – Vergleich im Viewer (WT vs. Mutante)</h2>
+   <h2>Station 4 – Vergleich im Viewer (WT vs. Mutante)</h2>
 
-      <div class="toolbar">
-        <div>
-          <label>Darstellung</label>
-          <select id="style">
-            <option value="cartoon">Cartoon (Ribbon)</option>
-            <option value="stick">Stick</option>
-            <option value="sphere">Sphere (CPK)</option>
-            <option value="line">Line</option>
-          </select>
-        </div>
-        <div>
-          <label>Färbung</label>
-          <select id="color">
-            <option value="spectrum">Spectrum</option>
-            <option value="chain">Chain</option>
-            <option value="residue">Residue (jmol)</option>
-            <option value="bfactor">B-Factor</option>
-            <option value="white">Weiß</option>
-          </select>
-        </div>
-        <div>
-          <label>Highlight Residue (z.B. 94)</label>
-          <input id="hlResi" type="number" min="1" placeholder="94" />
-        </div>
-        <div>
-          <label>&nbsp;</label>
-          <button id="btnHighlight">Highlight anwenden</button>
-          <button id="btnOverlay">WT + Mut überlagern (ein Viewer)</button>
-        </div>
-      </div>
-
-      <div class="row" style="margin-top:10px;">
-        <div>
-          <label>WT laden (PDB-ID oder Datei)</label>
-          <div class="row3">
-            <input id="pdbWT" class="mono" type="text" placeholder="PDB-ID (z.B. 3HS4)" />
-            <input id="fileWT" type="file" accept=".pdb,.cif,.mmcif,.ent,.txt" />
-            <button id="btnLoadWT">WT laden</button>
-            let loaded;
-            if (f) loaded = await loadModelFromFile(f, vWT);
-            else loaded = await loadModelFromPDBId(id, vWT);
-
-            wtRaw = loaded.text; wtFmt = loaded.format;
-
-          </div>
-          <div class="hint">Backup/„Ground truth“: 3HS4 (CA2 + Acetazolamid). :contentReference[oaicite:6]{index=6}</div>
-        </div>
-        <div>
-          <label>Mutante laden (PDB-ID oder Datei)</label>
-          <div class="row3">
-            <input id="pdbMut" class="mono" type="text" placeholder="PDB-ID (oder leer)" />
-            <input id="fileMut" type="file" accept=".pdb,.cif,.mmcif,.ent,.txt" />
-            <button id="btnLoadMut">Mutante laden</button>
-            mutRaw = loaded.text; mutFmt = loaded.format;
-          </div>
-          <div class="hint">Mutante kommt typischerweise aus ColabFold als .pdb (Download aus Colab).</div>
-        </div>
-      </div>
-
-      <div class="row" style="margin-top:10px;">
-        <div>
-          <label>Sync (Kamera)</label>
-          <select id="sync">
-            <option value="off">Aus</option>
-            <option value="wt_to_mut">WT → Mut (WT steuert)</option>
-            <option value="mut_to_wt">Mut → WT (Mut steuert)</option>
-          </select>
-          <div class="hint">Für Live-Vortrag: synchron drehen/zoomen.</div>
-        </div>
-        <div>
-          <label>Status</label>
-          <div id="status" class="small">bereit</div>
-        </div>
-      </div>
-
-      <div class="viewerWrap" style="margin-top:12px;">
-        <div class="card" style="padding:10px;">
-          <div class="small"><b>WT Viewer</b></div>
-          <div id="viewerWT" class="viewer"></div>
-        </div>
-        <div class="card" style="padding:10px;">
-          <div class="small"><b>Mutante Viewer</b></div>
-          <div id="viewerMut" class="viewer"></div>
-        </div>
-      </div>
-
-      <div class="hint">
-        Tipp: Wenn URL/Upload im Schulnetz zickt, nutze PDB-ID-Download (3Dmol lädt direkt).
-      </div>
-    </div>
-
-    <!-- Station 5: Docking -->
-    <div class="card span12">
-      <h2>Station 5 – Docking / Bindung (Demo)</h2>
-
-      <div class="row">
-        <div>
-          <label>Ground-Truth: Protein + Ligand aus PDB</label>
-          <button id="btnLoadComplex">Komplex laden (3HS4: CA2 + Acetazolamid)</button>
-          <div class="hint">
-            Zeigt „echte“ Bindepose als Referenz. :contentReference[oaicite:7]{index=7}
-          </div>
-        </div>
-        <div>
-          <label>Web-Docking / Tools</label>
-          <div class="row3">
-            <button id="btnOpenProteinsPlus">ProteinsPlus öffnen</button>
-            <button id="btnOpenRowan">Rowan öffnen</button>
-            <button id="btnOpenRCSB">RCSB 3HS4 öffnen</button>
-          </div>
-          <div class="hint">
-            ProteinsPlus als browserbasierte Plattform. :contentReference[oaicite:8]{index=8}
-          </div>
-        </div>
-      </div>
-
-      <div class="hint">
-        <b>SEK1-Ablauf:</b> „Medikament sitzt in Tasche“ (zeigen) → „Warum blockiert es?“<br/>
-        <span id="sek2note5" style="display:none;"><b>SEK2:</b> Interaktionen/Zn²⁺-Koordination, Vergleich WT vs Mutante (Bindung schwächer/stärker).</span>
-      </div>
-    </div>
+<div class="toolbar">
+  <div>
+    <label>Darstellung</label>
+    <select id="style">
+      <option value="cartoon">Cartoon (Ribbon)</option>
+      <option value="stick">Stick</option>
+      <option value="sphere">Sphere (CPK)</option>
+      <option value="line">Line</option>
+    </select>
   </div>
+  <div>
+    <label>Färbung</label>
+    <select id="color">
+      <option value="spectrum">Spectrum</option>
+      <option value="chain">Chain</option>
+      <option value="residue">Residue (jmol)</option>
+      <option value="bfactor">B-Factor</option>
+      <option value="white">Weiß</option>
+    </select>
+  </div>
+  <div>
+    <label>Highlight Residue (z.B. 94)</label>
+    <input id="hlResi" type="number" min="1" placeholder="94" />
+  </div>
+  <div>
+    <label>&nbsp;</label>
+    <button id="btnHighlight">Highlight anwenden</button>
+  </div>
+  <div>
+    <label>&nbsp;</label>
+    <button id="btnOverlay">WT + Mut überlagern</button>
+  </div>
+</div>
+
+<div class="row" style="margin-top:10px;">
+  <div>
+    <label>WT laden (PDB-ID oder Datei)</label>
+    <div class="row3">
+      <input id="pdbWT" class="mono" type="text" placeholder="PDB-ID (z.B. 3HS4)" />
+      <input id="fileWT" type="file" accept=".pdb,.cif,.mmcif,.ent,.txt" />
+      <button id="btnLoadWT">WT laden</button>
+    </div>
+    <div class="hint">Backup/„Ground truth“: 3HS4 (CA2 + Acetazolamid).</div>
+  </div>
+  <div>
+    <label>Mutante laden (PDB-ID oder Datei)</label>
+    <div class="row3">
+      <input id="pdbMut" class="mono" type="text" placeholder="PDB-ID (oder leer)" />
+      <input id="fileMut" type="file" accept=".pdb,.cif,.mmcif,.ent,.txt" />
+      <button id="btnLoadMut">Mutante laden</button>
+    </div>
+    <div class="hint">Mutante kommt typischerweise aus ColabFold als .pdb (Download aus Colab).</div>
+  </div>
+</div>
+
+<div class="row" style="margin-top:10px;">
+  <div>
+    <label>Sync (Kamera)</label>
+    <select id="sync">
+      <option value="off">Aus</option>
+      <option value="wt_to_mut">WT → Mut (WT steuert)</option>
+      <option value="mut_to_wt">Mut → WT (Mut steuert)</option>
+    </select>
+    <div class="hint">Für Live-Vortrag: synchron drehen/zoomen.</div>
+  </div>
+  <div>
+    <label>Status</label>
+    <div id="status" class="small">bereit</div>
+  </div>
+</div>
+
+<div class="viewerWrap" style="margin-top:12px;">
+  <div class="card" style="padding:10px;">
+    <div class="small"><b>WT Viewer</b></div>
+    <div id="viewerWT" class="viewer"></div>
+  </div>
+  <div class="card" style="padding:10px;">
+    <div class="small"><b>Mutante Viewer</b></div>
+    <div id="viewerMut" class="viewer"></div>
+  </div>
+</div>
+
+<div class="hint">
+  Tipp: Wenn URL/Upload im Schulnetz zickt, nutze PDB-ID-Download.
+</div>
 
 <script>
 /** =========================
@@ -716,6 +677,10 @@ document.getElementById("color").addEventListener("change", () => {
 
 document.getElementById("sync").addEventListener("change", setupSync);
 
+// Rohdaten-Speicher für Overlay
+let wtRaw = null, wtFmt = null;
+let mutRaw = null, mutFmt = null;
+
 document.getElementById("btnLoadWT").addEventListener("click", async () => {
   try {
     ensureViewers();
@@ -723,17 +688,27 @@ document.getElementById("btnLoadWT").addEventListener("click", async () => {
     const id = document.getElementById("pdbWT").value.trim();
     const f = document.getElementById("fileWT").files?.[0];
 
-    if (f) await loadModelFromFile(f, vWT);
-    else await loadModelFromPDBId(id, vWT);
+    let loaded;
+    if (f) {
+      loaded = await loadModelFromFile(f, vWT);      // gibt {text, format} zurück
+    } else {
+      loaded = await loadModelFromPDBId(id, vWT);    // gibt {text, format} zurück
+    }
+
+    // <<< HIER ist der richtige Platz: nach dem Laden, im JS-Block
+    wtRaw = loaded.text;
+    wtFmt = loaded.format;
 
     applyStyleBoth();
-    setupSync();   // <<< Patch
+    setupSync();
     highlightResidue(document.getElementById("hlResi").value);
+
     LS.set("pdbWT", id);
     setStatus("WT geladen", "ok");
-  } catch(e) { 
-    alert(e.message); 
-    setStatus("WT-Laden fehlgeschlagen", "warn"); 
+  } catch (e) {
+    console.error(e);
+    alert(e.message);
+    setStatus("WT-Laden fehlgeschlagen", "warn");
   }
 });
 
@@ -744,22 +719,31 @@ document.getElementById("btnLoadMut").addEventListener("click", async () => {
     const id = document.getElementById("pdbMut").value.trim();
     const f = document.getElementById("fileMut").files?.[0];
 
-    if (f) await loadModelFromFile(f, vMut);
-    else {
+    let loaded;
+    if (f) {
+      loaded = await loadModelFromFile(f, vMut);
+    } else {
       if (!id) throw new Error("Mutante: Bitte Datei wählen oder PDB-ID eintragen.");
-      await loadModelFromPDBId(id, vMut);
+      loaded = await loadModelFromPDBId(id, vMut);
     }
 
+    // <<< HIER ist der richtige Platz: nach dem Laden, im JS-Block
+    mutRaw = loaded.text;
+    mutFmt = loaded.format;
+
     applyStyleBoth();
-    setupSync();   // <<< Patch
+    setupSync();
     highlightResidue(document.getElementById("hlResi").value);
+
     LS.set("pdbMut", id);
     setStatus("Mutante geladen", "ok");
-  } catch(e) { 
-    alert(e.message); 
-    setStatus("Mut-Laden fehlgeschlagen", "warn"); 
+  } catch (e) {
+    console.error(e);
+    alert(e.message);
+    setStatus("Mut-Laden fehlgeschlagen", "warn");
   }
 });
+
 
 document.getElementById("btnHighlight").addEventListener("click", () => {
   ensureViewers();
