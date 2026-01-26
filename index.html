@@ -289,6 +289,14 @@
               <label>Bindungstasche (Radius in Å)</label>
               <input id="pocketRadius" type="number" min="2" max="15" step="0.5" value="6" />
               <div class="hint">Typisch: 5–7 Å (SEK1: 6 Å ist gut).</div>
+              <label>Pocket-Protein Darstellung</label>
+              <select id="pocketStyle">
+                <option value="cartoon" selected>Cartoon (Übersicht)</option>
+                <option value="both">Cartoon + Stick (Übergang)</option>
+                <option value="stick">Ball&Stick (Interaktionen)</option>
+              </select>
+              <div class="hint">Für SEK2: „Ball&Stick“ zeigt Wechselwirkungen besser.</div>
+
             </div>
             <div>
               <label>&nbsp;</label>
@@ -892,41 +900,63 @@ function applyComplexView() {
 
 function applyPocketView(rad) {
   ensureViewers();
+  if (!ensureWTModel()) throw new Error("Kein Komplex im WT-Viewer (erst 3HS4 laden).");
 
   const r = Number(rad);
   if (!Number.isFinite(r) || r <= 0) throw new Error("Pocket-Radius ist keine gültige Zahl.");
 
-  // alles aus
+  const pocketMode = document.getElementById("pocketStyle")?.value || "cartoon";
+
+  // Alles aus
   vWT.setStyle({}, {});
 
-  // Ligand + Zn immer sichtbar
+  // Ligand AZM (Elementfarben, aber dominant)
   vWT.setStyle(
     { resn: "AZM" },
     { stick: { radius: 0.34, colorscheme: "Jmol" }, sphere: { scale: 0.30, colorscheme: "Jmol" } }
   );
+
+  // Zn deutlich sichtbar
   vWT.setStyle(
     { elem: "ZN" },
-    { sphere: { scale: 0.95, colorscheme: "Jmol" }, stick: { radius: 0.28, colorscheme: "Jmol" } }
+    { sphere: { scale: 1.00, colorscheme: "Jmol" }, stick: { radius: 0.30, colorscheme: "Jmol" } }
   );
 
-  // Pocket: Proteinreste im Umkreis um AZM
-  // byres:true -> zeigt ganze Reste, nicht nur einzelne Atome innerhalb der Distanz
+  // Pocket-Selektor: ganze Reste innerhalb Radius um AZM
   const pocketSel = {
     hetflag: false,
     byres: true,
     within: { distance: r, sel: { resn: "AZM" } }
   };
 
-  vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
-
-  // SEK2: Pocket zusätzlich als Sticks (Kontakt/Interaktionen besser sichtbar)
-  if (document.getElementById("mode")?.value === "sek2") {
+  // Darstellung je nach Modus
+  if (pocketMode === "cartoon") {
+    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+  } else if (pocketMode === "stick") {
+    // Protein als Sticks in Elementfarben, dünner als Ligand
     vWT.setStyle(pocketSel, { stick: { radius: 0.16, colorscheme: "Jmol" } });
+
+    // Heteroatome (O/N/S) zusätzlich als kleine Kugeln -> Interaktionen besser sichtbar
+    vWT.setStyle(
+      { ...pocketSel, elem: ["O", "N", "S"] },
+      { sphere: { scale: 0.22, colorscheme: "Jmol" } }
+    );
+  } else { // both
+    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+    vWT.setStyle(pocketSel, { stick: { radius: 0.14, colorscheme: "Jmol" } });
+    vWT.setStyle(
+      { ...pocketSel, elem: ["O", "N", "S"] },
+      { sphere: { scale: 0.20, colorscheme: "Jmol" } }
+    );
   }
+
+  // Optional: störende HETs ausblenden (Wasser + Glycerol)
+  vWT.setStyle({ resn: ["HOH", "GOL"] }, {});
 
   vWT.zoomTo({ resn: "AZM" });
   vWT.render();
 }
+
 
 // Komplex laden
 document.getElementById("btnLoadComplex").addEventListener("click", async () => {
@@ -963,6 +993,29 @@ document.getElementById("btnShowPocket").addEventListener("click", () => {
     setStatus(`Bindungstasche (≤ ${Number(rad) || 6} Å um AZM)`, "ok");
   } catch (e) {
     showErr("Bindungstasche", e);
+  }
+});
+
+  // Live-Update: wenn Pocket gerade angezeigt werden soll, sofort neu rendern
+document.getElementById("pocketStyle").addEventListener("change", () => {
+  try {
+    if (!ensureWTModel()) return;
+    const rad = document.getElementById("pocketRadius").value || 6;
+    applyPocketView(rad);
+    setStatus("Pocket-Ansicht aktualisiert", "ok");
+  } catch (e) {
+    console.error(e);
+  }
+});
+
+document.getElementById("pocketRadius").addEventListener("input", () => {
+  try {
+    if (!ensureWTModel()) return;
+    const rad = document.getElementById("pocketRadius").value || 6;
+    applyPocketView(rad);
+    setStatus("Pocket-Radius aktualisiert", "ok");
+  } catch (e) {
+    console.error(e);
   }
 });
 
