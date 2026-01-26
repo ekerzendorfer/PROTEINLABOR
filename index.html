@@ -826,13 +826,14 @@ document.getElementById("btnLoadComplex").addEventListener("click", async () => 
       { cartoon: { color: "lightgray" } }
     );
 
-    // 2) Ligand: Acetazolamid (AZM) fett & auffällig
-    //    (Stick + kleine Kugeln, dickere Sticks)
-    vWT.setStyle(
-      { resn: "AZM" },
-      { stick: { radius: 0.35, color: "hotpink" },
-        sphere: { scale: 0.30, color: "hotpink" } }
-    );
+   // 2) Ligand: Acetazolamid (AZM) in Elementfarben, aber kräftiger
+  vWT.setStyle(
+    { resn: "AZM" },
+    {
+    stick: { radius: 0.32, colorscheme: "Jmol" },
+    sphere: { scale: 0.28, colorscheme: "Jmol" }
+  }
+);
 
     // 3) Andere HET-Gruppen (außer Wasser) dezent als Stick
     vWT.setStyle(
