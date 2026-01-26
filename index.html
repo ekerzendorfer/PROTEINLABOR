@@ -929,31 +929,41 @@ function applyPocketView(rad) {
     within: { distance: r, sel: { resn: "AZM" } }
   };
 
-  // Darstellung je nach Modus
-  if (pocketMode === "cartoon") {
-    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
-  } else if (pocketMode === "stick") {
-    // Protein als Sticks in Elementfarben, dünner als Ligand
-    vWT.setStyle(pocketSel, { stick: { radius: 0.16, colorscheme: "Jmol" } });
+ // Darstellung je nach Modus
+if (pocketMode === "cartoon") {
 
-    // Heteroatome (O/N/S) zusätzlich als kleine Kugeln -> Interaktionen besser sichtbar
-   vWT.setStyle(
+  vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+
+} else if (pocketMode === "stick") {
+
+  // Protein als Sticks in Elementfarben, dünner als Ligand
+  vWT.setStyle(pocketSel, { stick: { radius: 0.16, colorscheme: "Jmol" } });
+
+  // Heteroatome (O/N/S) zusätzlich als Kugeln, ohne Sticks zu verlieren
+  vWT.setStyle(
     { ...pocketSel, elem: ["O", "N", "S"] },
     {
-      stick: { radius: 0.16, colorscheme: "Jmol" },   // Stick bleibt erhalten
-      sphere: { scale: 0.22, colorscheme: "Jmol" }    // + Kugel darüber
+      stick: { radius: 0.16, colorscheme: "Jmol" },
+      sphere: { scale: 0.22, colorscheme: "Jmol" }
     }
   );
 
-  } else { // both
-    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
-   vWT.setStyle(
-  { ...pocketSel, elem: ["O", "N", "S"] },
-  {
-    stick: { radius: 0.14, colorscheme: "Jmol" },   // Stick bleibt erhalten
-    sphere: { scale: 0.20, colorscheme: "Jmol" }
-  }
-);
+} else { // both
+
+  // Übersicht + Chemie
+  vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+  vWT.setStyle(pocketSel, { stick: { radius: 0.14, colorscheme: "Jmol" } });
+
+  // Heteroatome (O/N/S) zusätzlich als Kugeln
+  vWT.setStyle(
+    { ...pocketSel, elem: ["O", "N", "S"] },
+    {
+      stick: { radius: 0.14, colorscheme: "Jmol" },
+      sphere: { scale: 0.20, colorscheme: "Jmol" }
+    }
+  );
+
+}
 
 
   // Optional: störende HETs ausblenden (Wasser + Glycerol)
