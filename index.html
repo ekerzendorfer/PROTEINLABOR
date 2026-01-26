@@ -171,6 +171,7 @@
       <div class="row3">
         <button id="btnApplyMutation">Mutante erzeugen</button>
         <button id="btnCopyMut">Mut-FASTA kopieren</button>
+        <button id="btnCopyMutSeq">Nur Sequenz kopieren (Colab)</button>
         <button id="btnSwapWTMut">WT ↔ Mut tauschen</button>
       </div>
 
@@ -216,6 +217,7 @@
         <div>
           <label>&nbsp;</label>
           <button id="btnHighlight">Highlight anwenden</button>
+          <button id="btnOverlay">WT + Mut überlagern (ein Viewer)</button>
         </div>
       </div>
 
@@ -642,6 +644,17 @@ document.getElementById("btnCopyMut").addEventListener("click", async () => {
   setStatus("Mut-FASTA kopiert", "ok");
 });
 
+  document.getElementById("btnCopyMutSeq").addEventListener("click", async () => {
+  const fasta = document.getElementById("fastaMut").value.trim();
+  if (!fasta) return alert("Mut-FASTA ist leer.");
+
+  const parsed = parseFASTA(fasta);
+  if (!parsed.seq) return alert("Keine Sequenz gefunden.");
+
+  await copyToClipboard(parsed.seq);
+  setStatus("Nur Sequenz (ohne Header) kopiert – bereit für Colab", "ok");
+});
+
 document.getElementById("btnSwapWTMut").addEventListener("click", () => {
   const a = document.getElementById("fastaWT").value;
   const b = document.getElementById("fastaMut").value;
@@ -719,6 +732,45 @@ document.getElementById("btnHighlight").addEventListener("click", () => {
   setupSync();   // <<< optional, aber sauber
   highlightResidue(document.getElementById("hlResi").value);
   setStatus("Highlight aktualisiert", "ok");
+});
+
+  document.getElementById("btnOverlay").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    if (!vWT || !vMut) {
+      alert("Bitte zuerst WT und Mutante laden.");
+      return;
+    }
+
+    // Wir nutzen den WT-Viewer als Overlay-Viewer
+    const viewer = vWT;
+    viewer.clear();
+
+    // Modelle aus beiden Viewern neu hinzufügen
+    const modelsWT  = vWT.getModels();
+    const modelsMut = vMut.getModels();
+
+    if (!modelsWT.length || !modelsMut.length) {
+      alert("Beide Modelle müssen geladen sein.");
+      return;
+    }
+
+    // Clone durch erneutes Add (3Dmol speichert intern Kopien)
+    modelsWT.forEach(m => viewer.addModel(m.getMolData(), "pdb"));
+    modelsMut.forEach(m => viewer.addModel(m.getMolData(), "pdb"));
+
+    // Style: WT blau, Mut rot
+    viewer.setStyle({ model: 0 }, { cartoon: { color: "steelblue" } });
+    viewer.setStyle({ model: 1 }, { cartoon: { color: "tomato" } });
+
+    viewer.zoomTo();
+    viewer.render();
+
+    setStatus("Overlay: WT (blau) + Mutante (rot)", "ok");
+  } catch (e) {
+    console.error(e);
+    alert("Overlay fehlgeschlagen.");
+  }
 });
 
 // =========================
