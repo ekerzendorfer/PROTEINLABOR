@@ -38,7 +38,14 @@
     .divider { height: 1px; background: #eee; margin: 10px 0; }
 
     .viewerWrap { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .viewer { width: 100%; height: 440px; border: var(--b); border-radius: 14px; overflow: hidden; }
+    .viewer {
+      position: relative;   /* <<< wichtig: Canvas wird im Container verankert */
+      width: 100%;
+      height: 440px;
+      border: var(--b);
+      border-radius: 14px;
+      overflow: hidden;
+    }
     @media (max-width: 1100px) { .viewerWrap { grid-template-columns: 1fr; } .viewer { height: 380px; } }
 
     .toolbar { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
@@ -640,10 +647,21 @@ document.getElementById("btnSwapWTMut").addEventListener("click", () => {
   LS.set("fastaMut", document.getElementById("fastaMut").value);
   setStatus("WT und Mutante getauscht", "ok");
 });
-
+// =========================
 // Station 4 viewer controls
-document.getElementById("style").addEventListener("change", () => { applyStyleBoth(); highlightResidue(document.getElementById("hlResi").value); });
-document.getElementById("color").addEventListener("change", () => { applyStyleBoth(); highlightResidue(document.getElementById("hlResi").value); });
+// =========================
+document.getElementById("style").addEventListener("change", () => { 
+  ensureViewers(); 
+  applyStyleBoth(); 
+  highlightResidue(document.getElementById("hlResi").value); 
+});
+
+document.getElementById("color").addEventListener("change", () => { 
+  ensureViewers(); 
+  applyStyleBoth(); 
+  highlightResidue(document.getElementById("hlResi").value); 
+});
+
 document.getElementById("sync").addEventListener("change", setupSync);
 
 document.getElementById("btnLoadWT").addEventListener("click", async () => {
@@ -657,10 +675,14 @@ document.getElementById("btnLoadWT").addEventListener("click", async () => {
     else await loadModelFromPDBId(id, vWT);
 
     applyStyleBoth();
+    setupSync();   // <<< Patch
     highlightResidue(document.getElementById("hlResi").value);
     LS.set("pdbWT", id);
     setStatus("WT geladen", "ok");
-  } catch(e) { alert(e.message); setStatus("WT-Laden fehlgeschlagen", "warn"); }
+  } catch(e) { 
+    alert(e.message); 
+    setStatus("WT-Laden fehlgeschlagen", "warn"); 
+  }
 });
 
 document.getElementById("btnLoadMut").addEventListener("click", async () => {
@@ -677,19 +699,27 @@ document.getElementById("btnLoadMut").addEventListener("click", async () => {
     }
 
     applyStyleBoth();
+    setupSync();   // <<< Patch
     highlightResidue(document.getElementById("hlResi").value);
     LS.set("pdbMut", id);
     setStatus("Mutante geladen", "ok");
-  } catch(e) { alert(e.message); setStatus("Mut-Laden fehlgeschlagen", "warn"); }
+  } catch(e) { 
+    alert(e.message); 
+    setStatus("Mut-Laden fehlgeschlagen", "warn"); 
+  }
 });
 
 document.getElementById("btnHighlight").addEventListener("click", () => {
+  ensureViewers();
   applyStyleBoth();
+  setupSync();   // <<< optional, aber sauber
   highlightResidue(document.getElementById("hlResi").value);
   setStatus("Highlight aktualisiert", "ok");
 });
 
+// =========================
 // Station 5
+// =========================
 document.getElementById("btnLoadComplex").addEventListener("click", async () => {
   try {
     ensureViewers();
@@ -697,24 +727,29 @@ document.getElementById("btnLoadComplex").addEventListener("click", async () => 
     document.getElementById("pdbWT").value = DEFAULTS.pdbComplex;
     await loadModelFromPDBId(DEFAULTS.pdbComplex, vWT);
     applyStyleBoth();
+    setupSync();   // <<< Patch
     setStatus("Komplex 3HS4 geladen (WT)", "ok");
-  } catch(e) { alert(e.message); setStatus("Komplex-Laden fehlgeschlagen", "warn"); }
+  } catch(e) { 
+    alert(e.message); 
+    setStatus("Komplex-Laden fehlgeschlagen", "warn"); 
+  }
 });
 
 document.getElementById("btnOpenProteinsPlus").addEventListener("click", () => {
   window.open("https://proteins.plus/", "_blank");
 });
+
 document.getElementById("btnOpenRowan").addEventListener("click", () => {
-  // ggf. anpassen, falls du eine konkrete Rowan-URL verwendest
-  window.open("https://rowan.biorxiv.org/", "_blank");
+  window.open("https://labs.rowansci.com/folder/d85b3f11-1954-4480-b2fa-9f25b2757552", "_blank");
 });
+
 document.getElementById("btnOpenRCSB").addEventListener("click", () => {
   window.open("https://www.rcsb.org/structure/3HS4", "_blank");
 });
 
-/** =========================
- *  Boot
- *  ========================= */
+// =========================
+// Boot
+// =========================
 (function boot() {
   setModeUI();
   updateMutInfo();
@@ -723,13 +758,11 @@ document.getElementById("btnOpenRCSB").addEventListener("click", () => {
   // If nothing stored yet, preload defaults (smoother for live demo)
   if (!LS.get("fastaWT","")) loadDefaults();
 
-  // Build viewers early so UI feels responsive
-  ensureViewers();
-  applyStyleBoth();
-  setupSync();
+  // ❌ Viewer NICHT automatisch initialisieren (verhindert Canvas-Overlay-Bug)
+  // ensureViewers();
+  // applyStyleBoth();
+  // setupSync();
 
   setStatus("bereit", "ok");
 })();
-</script>
-</body>
-</html>
+
