@@ -284,6 +284,22 @@
           <label>Komplex (Protein + Ligand) als Referenz</label>
           <button id="btnLoadComplex">Komplex laden (3HS4: CA2 + Acetazolamid)</button>
           <div class="hint">Im Viewer: Protein = Ribbon, Ligand = Ball&Stick.</div>
+          <div class="row" style="margin-top:10px;">
+            <div>
+              <label>Bindungstasche (Radius in Å)</label>
+              <input id="pocketRadius" type="number" min="2" max="15" step="0.5" value="6" />
+              <div class="hint">Typisch: 5–7 Å (SEK1: 6 Å ist gut).</div>
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <div class="row3">
+                <button id="btnShowPocket">Nur Bindungstasche (um AZM)</button>
+                <button id="btnShowFullComplex">Zurück zur Gesamtansicht</button>
+                <button id="btnZoomLigand">Zoom auf Ligand</button>
+              </div>
+              <div class="hint">Erfordert: Komplex vorher laden.</div>
+            </div>
+          </div>
         </div>
         <div>
           <label>Web-Tools</label>
@@ -856,6 +872,115 @@ document.getElementById("btnLoadComplex").addEventListener("click", async () => 
     console.error(e);
     alert(e.message);
     setStatus("Komplex-Laden fehlgeschlagen", "warn");
+  }
+});
+function applyComplexView() {
+  // Protein: Ribbon, Ligand: Stick, Zn sichtbar (Elementfarben)
+  vWT.setStyle({}, {});
+  vWT.setStyle({ hetflag: false }, { cartoon: { color: "lightgray" } });
+
+  // Ligand (Acetazolamid) = AZM
+  vWT.setStyle(
+    { resn: "AZM" },
+    { stick: { radius: 0.32, colorscheme: "Jmol" }, sphere: { scale: 0.28, colorscheme: "Jmol" } }
+  );
+
+  // Andere HETs (ohne Wasser/Glycerol) dezent
+  vWT.setStyle(
+    { hetflag: true, not: { resn: ["HOH", "AZM", "GOL"] } },
+    { stick: { radius: 0.18, colorscheme: "Jmol" } }
+  );
+
+  // Zn sichtbar
+  vWT.setStyle(
+    { elem: "ZN" },
+    { sphere: { scale: 0.9, colorscheme: "Jmol" }, stick: { radius: 0.25, colorscheme: "Jmol" } }
+  );
+}
+
+document.getElementById("btnShowPocket").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    const models = vWT.getModels();
+    if (!models || models.length === 0) {
+      alert("Bitte zuerst den Komplex laden (3HS4).");
+      return;
+    }
+
+    const rad = Number(document.getElementById("pocketRadius").value) || 6;
+
+    // alles aus
+    vWT.setStyle({}, {});
+
+    // Ligand AZM
+    vWT.setStyle(
+      { resn: "AZM" },
+      { stick: { radius: 0.32, colorscheme: "Jmol" }, sphere: { scale: 0.28, colorscheme: "Jmol" } }
+    );
+
+    // Zn
+    vWT.setStyle(
+      { elem: "ZN" },
+      { sphere: { scale: 0.9, colorscheme: "Jmol" }, stick: { radius: 0.25, colorscheme: "Jmol" } }
+    );
+
+    // Pocket: nur Protein-Atome (hetflag:false) im Umkreis um AZM
+    vWT.setStyle(
+      { hetflag: false, within: { distance: rad, sel: { resn: "AZM" } } },
+      { cartoon: { color: "lightgray" } }
+    );
+
+    // SEK2: Pocket zusätzlich als Sticks (leichter zu erklären: Kontakte)
+    if (document.getElementById("mode").value === "sek2") {
+      vWT.setStyle(
+        { hetflag: false, within: { distance: rad, sel: { resn: "AZM" } } },
+        { stick: { radius: 0.16, colorscheme: "Jmol" } }
+      );
+    }
+
+    vWT.zoomTo({ resn: "AZM" });
+    vWT.render();
+
+    setStatus(`Bindungstasche angezeigt (≤ ${rad} Å um AZM)`, "ok");
+  } catch (e) {
+    console.error(e);
+    alert("Bindungstasche konnte nicht dargestellt werden.");
+  }
+});
+
+document.getElementById("btnShowFullComplex").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    const models = vWT.getModels();
+    if (!models || models.length === 0) {
+      alert("Bitte zuerst den Komplex laden (3HS4).");
+      return;
+    }
+
+    applyComplexView();
+    vWT.zoomTo();
+    vWT.render();
+
+    setStatus("Gesamtansicht wiederhergestellt", "ok");
+  } catch (e) {
+    console.error(e);
+    alert("Gesamtansicht konnte nicht wiederhergestellt werden.");
+  }
+});
+
+document.getElementById("btnZoomLigand").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    const models = vWT.getModels();
+    if (!models || models.length === 0) {
+      alert("Bitte zuerst den Komplex laden (3HS4).");
+      return;
+    }
+    vWT.zoomTo({ resn: "AZM" });
+    vWT.render();
+    setStatus("Zoom auf Ligand (AZM)", "ok");
+  } catch (e) {
+    console.error(e);
   }
 });
 
