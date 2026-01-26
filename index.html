@@ -52,9 +52,18 @@
 
     @media (max-width: 1100px) { .viewerWrap { grid-template-columns: 1fr; } .viewer { height: 380px; } }
 
-    .toolbar { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+    .toolbar { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 10px; }
     @media (max-width: 900px) { .toolbar { grid-template-columns: 1fr 1fr; } }
+
     .small { font-size: 12px; opacity:.75; }
+
+    /* kompaktere Buttons */
+    button { padding: 8px 10px; font-weight: 650; font-size: 13px; }
+
+    /* 4er-Reihe für Buttons */
+    .row4 { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 1100px) { .row4 { grid-template-columns: 1fr 1fr; } }
+
   </style>
 </head>
 
@@ -130,9 +139,10 @@
       <label>FASTA (WT) – wird gespeichert</label>
       <textarea id="fastaWT" placeholder=">CA2_WT&#10;MSHHWG..."></textarea>
 
-      <div class="row3">
+      <div class="row4">
         <button id="btnMakeFASTA">FASTA aus Protein erstellen</button>
         <button id="btnCopyWT">WT-FASTA kopieren</button>
+        <button id="btnCopyWTSeq">Nur Sequenz kopieren (Colab)</button>
         <button id="btnOpenColab">ColabFold öffnen</button>
       </div>
 
@@ -228,6 +238,12 @@
             <input id="pdbWT" class="mono" type="text" placeholder="PDB-ID (z.B. 3HS4)" />
             <input id="fileWT" type="file" accept=".pdb,.cif,.mmcif,.ent,.txt" />
             <button id="btnLoadWT">WT laden</button>
+            let loaded;
+            if (f) loaded = await loadModelFromFile(f, vWT);
+            else loaded = await loadModelFromPDBId(id, vWT);
+
+            wtRaw = loaded.text; wtFmt = loaded.format;
+
           </div>
           <div class="hint">Backup/„Ground truth“: 3HS4 (CA2 + Acetazolamid). :contentReference[oaicite:6]{index=6}</div>
         </div>
@@ -237,6 +253,7 @@
             <input id="pdbMut" class="mono" type="text" placeholder="PDB-ID (oder leer)" />
             <input id="fileMut" type="file" accept=".pdb,.cif,.mmcif,.ent,.txt" />
             <button id="btnLoadMut">Mutante laden</button>
+            mutRaw = loaded.text; mutFmt = loaded.format;
           </div>
           <div class="hint">Mutante kommt typischerweise aus ColabFold als .pdb (Download aus Colab).</div>
         </div>
@@ -455,15 +472,19 @@ async function loadModelFromFile(file, viewer) {
   const format = (name.endsWith(".cif") || name.endsWith(".mmcif")) ? "mmcif" : "pdb";
   viewer.clear();
   viewer.addModel(text, format);
+  return { text, format };
 }
 
-function loadModelFromPDBId(pdbId, viewer) {
+async function loadModelFromPDBId(pdbId, viewer) {
   const id = (pdbId || "").trim();
   if (!id) throw new Error("Bitte PDB-ID eingeben (z.B. 3HS4).");
+  const url = `https://files.rcsb.org/download/${id.toUpperCase()}.pdb`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("PDB-Download fehlgeschlagen: " + r.status);
+  const text = await r.text();
   viewer.clear();
-  return new Promise((resolve) => {
-    $3Dmol.download("pdb:" + id, viewer, {}, () => resolve());
-  });
+  viewer.addModel(text, "pdb");
+  return { text, format: "pdb" };
 }
 
 function setupSync() {
@@ -524,6 +545,9 @@ function loadDefaults() {
   LS.set("fastaWT", document.getElementById("fastaWT").value);
   LS.set("pdbWT", DEFAULTS.pdbComplex);
   LS.set("pdbMut", "");
+  // synthetische Beispiel-DNA (codiert den Proteinstart, nicht die echte Gen-Sequenz)
+  document.getElementById("dna").value =
+  "ATGTCTCATCACCATTGGTGGTTATGGCAAACACAATGGTCCTGAACATTGGCATAAAGACTTTCCCATCGCCAAGGGTGAGCGTCAG";
   setStatus("Defaults geladen", "ok");
 }
 
@@ -591,6 +615,17 @@ document.getElementById("btnCopyWT").addEventListener("click", async () => {
   if (!fasta) return alert("WT-FASTA ist leer.");
   await copyToClipboard(fasta);
   setStatus("WT-FASTA kopiert", "ok");
+});
+
+document.getElementById("btnCopyWTSeq").addEventListener("click", async () => {
+  const fasta = document.getElementById("fastaWT").value.trim();
+  if (!fasta) return alert("WT-FASTA ist leer.");
+
+  const parsed = parseFASTA(fasta);
+  if (!parsed.seq) return alert("Keine Sequenz gefunden.");
+
+  await copyToClipboard(parsed.seq);
+  setStatus("WT: Nur Sequenz (ohne Header) kopiert – bereit für Colab", "ok");
 });
 
 document.getElementById("btnOpenColab").addEventListener("click", () => {
@@ -734,42 +769,35 @@ document.getElementById("btnHighlight").addEventListener("click", () => {
   setStatus("Highlight aktualisiert", "ok");
 });
 
-  document.getElementById("btnOverlay").addEventListener("click", () => {
+document.getElementById("btnOverlay").addEventListener("click", () => {
   try {
     ensureViewers();
-    if (!vWT || !vMut) {
-      alert("Bitte zuerst WT und Mutante laden.");
+    if (!wtRaw || !mutRaw) {
+      alert("Bitte zuerst WT und Mutante laden (damit Rohdaten vorhanden sind).");
       return;
     }
 
-    // Wir nutzen den WT-Viewer als Overlay-Viewer
-    const viewer = vWT;
-    viewer.clear();
+    vWT.clear();
+    vWT.addModel(wtRaw, wtFmt || "pdb");
+    vWT.addModel(mutRaw, mutFmt || "pdb");
 
-    // Modelle aus beiden Viewern neu hinzufügen
-    const modelsWT  = vWT.getModels();
-    const modelsMut = vMut.getModels();
+    // Styles: Modell 0 = WT, Modell 1 = Mut
+    vWT.setStyle({ model: 0 }, { cartoon: { color: "steelblue" } });
+    vWT.setStyle({ model: 1 }, { cartoon: { color: "tomato" } });
 
-    if (!modelsWT.length || !modelsMut.length) {
-      alert("Beide Modelle müssen geladen sein.");
-      return;
+    const resi = Number(document.getElementById("hlResi").value);
+    if (resi) {
+      vWT.setStyle({ model: 0, resi }, { stick: { color: "magenta" }, sphere: { scale: 0.35, color: "magenta" } });
+      vWT.setStyle({ model: 1, resi }, { stick: { color: "magenta" }, sphere: { scale: 0.35, color: "magenta" } });
     }
 
-    // Clone durch erneutes Add (3Dmol speichert intern Kopien)
-    modelsWT.forEach(m => viewer.addModel(m.getMolData(), "pdb"));
-    modelsMut.forEach(m => viewer.addModel(m.getMolData(), "pdb"));
+    vWT.zoomTo();
+    vWT.render();
 
-    // Style: WT blau, Mut rot
-    viewer.setStyle({ model: 0 }, { cartoon: { color: "steelblue" } });
-    viewer.setStyle({ model: 1 }, { cartoon: { color: "tomato" } });
-
-    viewer.zoomTo();
-    viewer.render();
-
-    setStatus("Overlay: WT (blau) + Mutante (rot)", "ok");
+    setStatus("Overlay im WT-Viewer: WT (blau) + Mut (rot)", "ok");
   } catch (e) {
     console.error(e);
-    alert("Overlay fehlgeschlagen.");
+    alert("Überlagerung gescheitert");
   }
 });
 
@@ -784,6 +812,15 @@ document.getElementById("btnLoadComplex").addEventListener("click", async () => 
     await loadModelFromPDBId(DEFAULTS.pdbComplex, vWT);
     applyStyleBoth();
     setupSync();   // <<< Patch
+    // Protein als Cartoon, Liganden als Stick (ohne Wasser)
+    vWT.setStyle({},{ cartoon: { color: "spectrum" } });
+    vWT.setStyle({ hetflag: true, not: { resn: "HOH" } }, { stick: {} });
+
+    // Zn sichtbar (falls vorhanden)
+    vWT.setStyle({ elem: "ZN" }, { sphere: { scale: 0.8 }, stick: {} });
+
+    vWT.render();
+
     setStatus("Komplex 3HS4 geladen (WT)", "ok");
   } catch(e) { 
     alert(e.message); 
