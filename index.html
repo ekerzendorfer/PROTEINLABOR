@@ -807,33 +807,57 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Station 5
-  document.getElementById("btnLoadComplex").addEventListener("click", async () => {
-    try {
-      ensureViewers();
-      setStatus("Komplex lädt…");
-      document.getElementById("pdbWT").value = DEFAULTS.pdbComplex;
+document.getElementById("btnLoadComplex").addEventListener("click", async () => {
+  try {
+    ensureViewers();
+    setStatus("Komplex lädt…");
 
-      const loaded = await loadModelFromPDBId(DEFAULTS.pdbComplex, vWT);
-      wtRaw = loaded.text; wtFmt = loaded.format;
+    document.getElementById("pdbWT").value = DEFAULTS.pdbComplex;
 
-      // Protein: Ribbon, Ligand: Stick (ohne Wasser)
-      vWT.setStyle({}, {});
-      vWT.setStyle({ protein: true }, { cartoon: { color: "spectrum" } });
-      vWT.setStyle({ hetflag: true, not: { resn: "HOH" } }, { stick: {} });
-      vWT.setStyle({ elem: "ZN" }, { sphere: { scale: 0.8 }, stick: {} });
+    const loaded = await loadModelFromPDBId(DEFAULTS.pdbComplex, vWT);
+    wtRaw = loaded.text; wtFmt = loaded.format;
 
-      vWT.zoomTo();
-      vWT.render();
+    // Alles zurücksetzen
+    vWT.setStyle({}, {});
 
-      // Mut-Viewer bleibt, wie er ist
-      setupSync();
-      setStatus("Komplex 3HS4 geladen (Ligand als Stick)", "ok");
-    } catch (e) {
-      console.error(e);
-      alert(e.message);
-      setStatus("Komplex-Laden fehlgeschlagen", "warn");
-    }
-  });
+    // 1) Protein zuverlässig (alles ohne HETATM)
+    vWT.setStyle(
+      { hetflag: false },
+      { cartoon: { color: "lightgray" } }
+    );
+
+    // 2) Ligand: Acetazolamid (AZM) fett & auffällig
+    //    (Stick + kleine Kugeln, dickere Sticks)
+    vWT.setStyle(
+      { resn: "AZM" },
+      { stick: { radius: 0.35, color: "hotpink" },
+        sphere: { scale: 0.30, color: "hotpink" } }
+    );
+
+    // 3) Andere HET-Gruppen (außer Wasser) dezent als Stick
+    vWT.setStyle(
+      { hetflag: true, not: { resn: ["HOH", "AZM"] } },
+      { stick: { radius: 0.18 } }
+    );
+
+    // 4) Zn deutlich sichtbar
+    vWT.setStyle(
+      { elem: "ZN" },
+      { sphere: { scale: 0.9, color: "gray" }, stick: { radius: 0.25, color: "gray" } }
+    );
+
+    vWT.zoomTo();
+    vWT.render();
+
+    setupSync();
+    setStatus("Komplex 3HS4 geladen: Protein + AZM hervorgehoben", "ok");
+  } catch (e) {
+    console.error(e);
+    alert(e.message);
+    setStatus("Komplex-Laden fehlgeschlagen", "warn");
+  }
+});
+
 
   document.getElementById("btnOpenProteinsPlus").addEventListener("click", () => {
     window.open("https://proteins.plus/", "_blank");
