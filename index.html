@@ -950,22 +950,22 @@ if (pocketMode === "cartoon") {
 
 } else { // both
 
-  // Übersicht + Chemie
- // Cartoon als „Grundkörper“
-vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+  // Cartoon als „Grundkörper“
+  vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
 
-// Stick sehr dünn, damit Cartoon sichtbar bleibt
-vWT.setStyle(pocketSel, { stick: { radius: 0.09, colorscheme: "Jmol" } });
+  // Stick sehr dünn, damit Cartoon sichtbar bleibt
+  vWT.setStyle(pocketSel, { stick: { radius: 0.09, colorscheme: "Jmol" } });
 
-// Heteroatome etwas stärker + Kugeln (hier darf es „mehr“ sein)
-vWT.setStyle(
-  { ...pocketSel, elem: ["O", "N", "S"] },
-  {
-    stick: { radius: 0.13, colorscheme: "Jmol" },
-    sphere: { scale: 0.20, colorscheme: "Jmol" }
-  }
-);
+  // Heteroatome etwas stärker + Kugeln (hier darf es „mehr“ sein)
+  vWT.setStyle(
+    { ...pocketSel, elem: ["O", "N", "S"] },
+    {
+      stick: { radius: 0.13, colorscheme: "Jmol" },
+      sphere: { scale: 0.20, colorscheme: "Jmol" }
+    }
+  );
 
+}
 
 
   // Optional: störende HETs ausblenden (Wasser + Glycerol)
