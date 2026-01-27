@@ -1087,16 +1087,24 @@ document.getElementById("btnShowFullComplex").addEventListener("click", () => {
 document.getElementById("btnZoomLigand").addEventListener("click", () => {
   try {
     ensureViewers();
-    const models = vWT.getModels?.() || [];
-   if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
+    if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
 
-    vWT.zoomTo({ resn: "AZM" });
+    const ligAtoms = vWT.selectedAtoms({ resn: "AZM" }) || [];
+    if (ligAtoms.length === 0) { alert("Kein AZM gefunden."); return; }
+
+    // nimm Kette/Residue des ersten AZM-Atoms
+    const a0 = ligAtoms[0];
+    const selOne = { resn: "AZM", chain: a0.chain, resi: a0.resi };
+
+    vWT.zoomTo(selOne);
     vWT.render();
-    setStatus("Zoom auf Ligand (AZM)", "ok");
+    setStatus(`Zoom auf AZM: chain ${a0.chain || "?"}, resi ${a0.resi}`, "ok");
   } catch (e) {
-    showErr("Zoom Ligand", e);
+    console.error(e);
+    alert(e.message || String(e));
   }
 });
+
 
 // ===== Add-ons: Kontaktzone / H-Bonds / Screenshots =====
 
@@ -1116,15 +1124,19 @@ function highlightContactZone() {
   ensureViewers();
   if (!ensureWTModel()) throw new Error("Bitte zuerst Komplex laden (3HS4).");
 
-  // Kontaktzone optisch leicht hervorheben (SEK2 tauglich, nicht schrill)
   const contactSel = getContactSel(4.0);
 
-  // Cartoon-Farbe in der Kontaktzone leicht abdunkeln (funktioniert gut im Pocket+Cartoon)
-  // (Wenn du gerade Stick-only nutzt, wirkt es weniger — ist aber ok.)
-  vWT.setStyle(contactSel, { cartoon: { color: "#c9c9c9" } });
+  // 1) Kontaktzone als etwas kräftigere Sticks (Elementfarben)
+  vWT.setStyle(contactSel, { stick: { radius: 0.22, colorscheme: "Jmol" } });
 
-  // zusätzlich dünne Sticks für Kontaktzone, damit „Chemie“ sichtbar wird
-  vWT.setStyle(contactSel, { stick: { radius: 0.15, colorscheme: "Jmol" } });
+  // 2) Heteroatome in der Kontaktzone zusätzlich als „Marker-Kugeln“
+  vWT.setStyle(
+    { ...contactSel, elem: ["O", "N", "S"] },
+    {
+      stick: { radius: 0.22, colorscheme: "Jmol" },
+      sphere: { scale: 0.32, colorscheme: "Jmol" }
+    }
+  );
 
   vWT.render();
 }
