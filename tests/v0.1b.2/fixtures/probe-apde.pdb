@@ -1,0 +1,18 @@
+REMARK 900 SYNTHETIC IMPORT TEST ONLY - NOT A MEASURED STRUCTURE OR PREDICTED FOLD
+ATOM      1    N ALA A   1      98.800   0.200   0.000  1.00 20.00           N  
+ATOM      2   CA ALA A   1     100.000   0.000   0.000  1.00 20.00           C  
+ATOM      3    C ALA A   1     101.250   0.650   0.000  1.00 20.00           C  
+ATOM      4    O ALA A   1     101.550   1.750   0.000  1.00 20.00           O  
+ATOM      5    N PRO A   2     102.600   0.200   0.000  1.00 20.00           N  
+ATOM      6   CA PRO A   2     103.800   0.000   0.000  1.00 20.00           C  
+ATOM      7    C PRO A   2     105.050   0.650   0.000  1.00 20.00           C  
+ATOM      8    O PRO A   2     105.350   1.750   0.000  1.00 20.00           O  
+ATOM      9    N ASP A   3     106.400   0.200   0.000  1.00 20.00           N  
+ATOM     10   CA ASP A   3     107.600   0.000   0.000  1.00 20.00           C  
+ATOM     11    C ASP A   3     108.850   0.650   0.000  1.00 20.00           C  
+ATOM     12    O ASP A   3     109.150   1.750   0.000  1.00 20.00           O  
+ATOM     13    N GLU A   4     110.200   0.200   0.000  1.00 20.00           N  
+ATOM     14   CA GLU A   4     111.400   0.000   0.000  1.00 20.00           C  
+ATOM     15    C GLU A   4     112.650   0.650   0.000  1.00 20.00           C  
+ATOM     16    O GLU A   4     112.950   1.750   0.000  1.00 20.00           O  
+END

@@ -1015,7 +1015,11 @@ function renderStructure(side) {
   structureRendered[side] = false;
   const record = structureRecords[side];
   let viewer = side === 'wt' ? vWT : vMut;
-  if (!record) { clearViewer(viewer); return true; }
+  if (!record) {
+    clearViewer(viewer);
+    feedback('modelStatus' + sideSuffix(side), side === 'wt' ? 'Ausgangsstruktur noch nicht geladen.' : 'Struktur der Vergleichsvariante noch nicht geladen.');
+    return true;
+  }
   try {
     ensureViewers(); viewer = side === 'wt' ? vWT : vMut;
     viewer.clear(); viewer.removeAllShapes(); viewer.removeAllLabels();

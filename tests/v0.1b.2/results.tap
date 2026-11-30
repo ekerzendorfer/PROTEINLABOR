@@ -1,0 +1,228 @@
+TAP version 13
+# Subtest: 64 standard codons are independently mapped; stops are not residues
+ok 1 - 64 standard codons are independently mapped; stops are not residues
+  ---
+  duration_ms: 2.557184
+  type: 'test'
+  ...
+# Subtest: DNA case/whitespace normalization and stop metadata preserve the chosen sequence
+ok 2 - DNA case/whitespace normalization and stop metadata preserve the chosen sequence
+  ---
+  duration_ms: 0.270526
+  type: 'test'
+  ...
+# Subtest: the first stop terminates translation and retains downstream input
+ok 3 - the first stop terminates translation and retains downstream input
+  ---
+  duration_ms: 0.305438
+  type: 'test'
+  ...
+# Subtest: untranslated terminal bases are explicit, not deleted
+ok 4 - untranslated terminal bases are explicit, not deleted
+  ---
+  duration_ms: 0.276975
+  type: 'test'
+  ...
+# Subtest: invalid DNA is rejected everywhere, including after stop
+ok 5 - invalid DNA is rejected everywhere, including after stop
+  ---
+  duration_ms: 1.164106
+  type: 'test'
+  ...
+# Subtest: protein normalization accepts only the 20 canonical residues
+ok 6 - protein normalization accepts only the 20 canonical residues
+  ---
+  duration_ms: 0.516464
+  type: 'test'
+  ...
+# Subtest: FASTA requires exactly one nonempty record with one nonempty header
+ok 7 - FASTA requires exactly one nonempty record with one nonempty header
+  ---
+  duration_ms: 0.674672
+  type: 'test'
+  ...
+# Subtest: FASTA export roundtrips fully and cannot inject a second record
+ok 8 - FASTA export roundtrips fully and cannot inject a second record
+  ---
+  duration_ms: 1.116414
+  type: 'test'
+  ...
+# Subtest: a valid point mutation changes exactly one residue without changing length
+ok 9 - a valid point mutation changes exactly one residue without changing length
+  ---
+  duration_ms: 0.556735
+  type: 'test'
+  ...
+# Subtest: mutation positions must be integral and within the actual sequence
+ok 10 - mutation positions must be integral and within the actual sequence
+  ---
+  duration_ms: 0.69331
+  type: 'test'
+  ...
+# Subtest: mutation source, target and sequence are validated rather than silently repaired
+ok 11 - mutation source, target and sequence are validated rather than silently repaired
+  ---
+  duration_ms: 0.503064
+  type: 'test'
+  ...
+# b.2 import sources: {"app":"a5bd128c84586844f7532af8e896d4909f746a365c1cb509efc5c1569366f874","build":"a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"}
+# Subtest: real PDB/mmCIF inspection preserves four explicit residues and source data without requiring a viewer
+ok 12 - real PDB/mmCIF inspection preserves four explicit residues and source data without requiring a viewer
+  ---
+  duration_ms: 14.012894
+  type: 'test'
+  ...
+# Subtest: empty/noncoordinate/nonprotein/invalid-coordinate files are rejected instead of becoming successful empty models
+ok 13 - empty/noncoordinate/nonprotein/invalid-coordinate files are rejected instead of becoming successful empty models
+  ---
+  duration_ms: 16.387935
+  type: 'test'
+  ...
+# Subtest: size and filename policy reject early and independently check the actual UTF-8 payload
+ok 14 - size and filename policy reject early and independently check the actual UTF-8 payload
+  ---
+  duration_ms: 86.561341
+  type: 'test'
+  ...
+# Subtest: multiple or unfinished models and CIF blocks are rejected before parser flattening can hide them
+ok 15 - multiple or unfinished models and CIF blocks are rejected before parser flattening can hide them
+  ---
+  duration_ms: 7.88215
+  type: 'test'
+  ...
+# Subtest: PDB insertion codes remain separate residues; unsupported mmCIF insertion codes are explicitly rejected
+ok 16 - PDB insertion codes remain separate residues; unsupported mmCIF insertion codes are explicitly rejected
+  ---
+  duration_ms: 7.007674
+  type: 'test'
+  ...
+# Subtest: missing CA, CA-only traces and alternative locations preserve residue counts with limitations made explicit
+ok 17 - missing CA, CA-only traces and alternative locations preserve residue counts with limitations made explicit
+  ---
+  duration_ms: 8.110397
+  type: 'test'
+  ...
+# Subtest: unknown and modified residues are represented as X and prevent exact canonical matching
+ok 18 - unknown and modified residues are represented as X and prevent exact canonical matching
+  ---
+  duration_ms: 12.544292
+  type: 'test'
+  ...
+# Subtest: exact, unmatched, unassigned and ambiguous chain states depend on full explicit chain identity
+ok 19 - exact, unmatched, unassigned and ambiguous chain states depend on full explicit chain identity
+  ---
+  duration_ms: 11.781457
+  type: 'test'
+  ...
+# Subtest: failed imports keep the prior record/model/source intact and the new selected filename does not relabel old data
+ok 20 - failed imports keep the prior record/model/source intact and the new selected filename does not relabel old data
+  ---
+  duration_ms: 11.661432
+  type: 'test'
+  ...
+# Subtest: the latest file request wins and late network bodies/errors cannot overwrite a source edit
+ok 21 - the latest file request wins and late network bodies/errors cannot overwrite a source edit
+  ---
+  duration_ms: 6.143263
+  type: 'test'
+  ...
+# Subtest: PDB source metadata is normalized and preserved while invalid IDs fail before network use
+ok 22 - PDB source metadata is normalized and preserved while invalid IDs fail before network use
+  ---
+  duration_ms: 5.05479
+  type: 'test'
+  ...
+# Subtest: normal PDB residues are actually highlighted in the real parsed atom model
+ok 23 - normal PDB residues are actually highlighted in the real parsed atom model
+  ---
+  duration_ms: 10.924481
+  type: 'test'
+  ...
+# Subtest: renderer failure keeps validated data but disables drawing-dependent exports until a successful rerender
+ok 24 - renderer failure keeps validated data but disables drawing-dependent exports until a successful rerender
+  ---
+  duration_ms: 15.907386
+  type: 'test'
+  ...
+# b.2 state sources: {"app":"a5bd128c84586844f7532af8e896d4909f746a365c1cb509efc5c1569366f874","build":"a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"}
+# Subtest: sequence-only swap preserves both records and headers, reverses direction, and roundtrips
+ok 25 - sequence-only swap preserves both records and headers, reverses direction, and roundtrips
+  ---
+  duration_ms: 12.27963
+  type: 'test'
+  ...
+# Subtest: DNA provenance and exact original DNA input return with a double swap
+ok 26 - DNA provenance and exact original DNA input return with a double swap
+  ---
+  duration_ms: 11.299725
+  type: 'test'
+  ...
+# Subtest: structures, selected chains, source metadata, raw data and models follow the swapped sequences
+ok 27 - structures, selected chains, source metadata, raw data and models follow the swapped sequences
+  ---
+  duration_ms: 25.465478
+  type: 'test'
+  ...
+# Subtest: one-sided structures clear obsolete import errors from the empty side after swap and reverse swap
+ok 28 - one-sided structures clear obsolete import errors from the empty side after swap and reverse swap
+  ---
+  duration_ms: 21.549475
+  type: 'test'
+  ...
+# Subtest: explicit chain selection changes assignment and survives role swaps as structure metadata
+ok 29 - explicit chain selection changes assignment and survives role swaps as structure metadata
+  ---
+  duration_ms: 9.714219
+  type: 'test'
+  ...
+# Subtest: a swapped mutation base restores only itself and its validated inverse choice, never old outputs or models
+ok 30 - a swapped mutation base restores only itself and its validated inverse choice, never old outputs or models
+  ---
+  duration_ms: 11.855728
+  type: 'test'
+  ...
+# Subtest: corrupt mutation provenance cannot be restored as a trusted mutation; b.1 and generic storage stay separate
+ok 31 - corrupt mutation provenance cannot be restored as a trusted mutation; b.1 and generic storage stay separate
+  ---
+  duration_ms: 13.246815
+  type: 'test'
+  ...
+# Subtest: defaults and Reset clear structures, inputs, render controls and mutant; Reset preserves unrelated storage
+ok 32 - defaults and Reset clear structures, inputs, render controls and mutant; Reset preserves unrelated storage
+  ---
+  duration_ms: 18.126977
+  type: 'test'
+  ...
+# Subtest: complex context blocks swap/pair controls; leaving it keeps both sequences and the right structure
+ok 33 - complex context blocks swap/pair controls; leaving it keeps both sequences and the right structure
+  ---
+  duration_ms: 9.913001
+  type: 'test'
+  ...
+# Subtest: late clipboard responses after swap cannot restore feedback or copy fallback for the former role
+ok 34 - late clipboard responses after swap cannot restore feedback or copy fallback for the former role
+  ---
+  duration_ms: 14.873304
+  type: 'test'
+  ...
+# Subtest: creating a new inverse mutation after swap keeps the current left structure and removes the former right structure
+ok 35 - creating a new inverse mutation after swap keeps the current left structure and removes the former right structure
+  ---
+  duration_ms: 11.219585
+  type: 'test'
+  ...
+# Subtest: file responses after swap, defaults, Reset or source edit cannot replace the state established meanwhile
+ok 36 - file responses after swap, defaults, Reset or source edit cannot replace the state established meanwhile
+  ---
+  duration_ms: 55.798113
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 434.446251

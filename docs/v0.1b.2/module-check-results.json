@@ -1,0 +1,231 @@
+{
+  "moduleSHA256": "4a12ebc23fcbf65f9e05fe9b3c42bee64392112be0799f43d2386893c2a18a72",
+  "parserSHA256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053",
+  "parserSRI": "sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=",
+  "sourceFiles": {
+    "pdb": {
+      "name": "3HS4.pdb",
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+    },
+    "cif": {
+      "name": "3HS4.cif",
+      "sha256": "84e006ac301979de150f351fdc235a97ba73bffec8514dfe6c96447517da91d6"
+    },
+    "fasta": {
+      "name": "P00918.fasta",
+      "sha256": "74cc1e0de5c8488d747471c3b3f4d2c219bc0afbd3d324cc65e017a65209bf8b"
+    }
+  },
+  "passed": 42,
+  "failed": 0,
+  "realStructures": {
+    "pdb": {
+      "atoms": 2494,
+      "residues": 257,
+      "first": {
+        "resn": "HIS",
+        "resi": 4,
+        "icode": "",
+        "letter": "H"
+      },
+      "last": {
+        "resn": "LYS",
+        "resi": 261,
+        "icode": "",
+        "letter": "K"
+      },
+      "warnings": [
+        "PDB-Alternativlagen: Der Parser verwendet A und nicht alternativ bezeichnete Atome; die Restzählung verdoppelt keine Konformere."
+      ]
+    },
+    "cif": {
+      "atoms": 2536,
+      "residues": 257,
+      "first": {
+        "resn": "HIS",
+        "resi": 4,
+        "icode": "",
+        "letter": "H"
+      },
+      "last": {
+        "resn": "LYS",
+        "resi": 261,
+        "icode": "",
+        "letter": "K"
+      },
+      "warnings": [
+        "CIF-Alternativlagen werden vom verwendeten Parser gemeinsam geladen; Konformere werden in der Restzählung nicht verdoppelt."
+      ]
+    }
+  },
+  "results": [
+    {
+      "name": "acdePdb",
+      "pass": true
+    },
+    {
+      "name": "apdePdb",
+      "pass": true
+    },
+    {
+      "name": "acdeCif",
+      "pass": true
+    },
+    {
+      "name": "apdeCif",
+      "pass": true
+    },
+    {
+      "name": "differentChainsPdb",
+      "pass": true
+    },
+    {
+      "name": "identicalChainsPdb",
+      "pass": true
+    },
+    {
+      "name": "differentChainsCif",
+      "pass": true
+    },
+    {
+      "name": "identicalChainsCif",
+      "pass": true
+    },
+    {
+      "name": "incompletePdb",
+      "pass": true
+    },
+    {
+      "name": "insertionPdb",
+      "pass": true
+    },
+    {
+      "name": "unknownPdb",
+      "pass": true
+    },
+    {
+      "name": "unknownCif",
+      "pass": true
+    },
+    {
+      "name": "reject insertionCif",
+      "pass": true
+    },
+    {
+      "name": "reject multipleModelsPdb",
+      "pass": true
+    },
+    {
+      "name": "reject multipleModelsCif",
+      "pass": true
+    },
+    {
+      "name": "reject nonfinitePdb",
+      "pass": true
+    },
+    {
+      "name": "reject nonfiniteCif",
+      "pass": true
+    },
+    {
+      "name": "reject nonProteinPdb",
+      "pass": true
+    },
+    {
+      "name": "reject nonProteinCif",
+      "pass": true
+    },
+    {
+      "name": "reject empty",
+      "pass": true
+    },
+    {
+      "name": "reject nonCoordinates",
+      "pass": true
+    },
+    {
+      "name": "reject htmlError",
+      "pass": true
+    },
+    {
+      "name": "PDB insertion keeps 2 and 2A separate",
+      "pass": true
+    },
+    {
+      "name": "missing CA residue remains in sequence",
+      "pass": true
+    },
+    {
+      "name": "CA-only trace is explicitly limited",
+      "pass": true
+    },
+    {
+      "name": "calcium named CA is not a protein trace",
+      "pass": true
+    },
+    {
+      "name": "pdb preserves modified residue as X",
+      "pass": true
+    },
+    {
+      "name": "pdb rejects nucleotide-only ATOM data",
+      "pass": true
+    },
+    {
+      "name": "pdb rejects HETATM-only free amino acid",
+      "pass": true
+    },
+    {
+      "name": "pdb alternate locations count residue once",
+      "pass": true
+    },
+    {
+      "name": "pdb conflicting altloc residues prevent exact identity",
+      "pass": true
+    },
+    {
+      "name": "cif preserves modified residue as X",
+      "pass": true
+    },
+    {
+      "name": "cif rejects nucleotide-only ATOM data",
+      "pass": true
+    },
+    {
+      "name": "cif rejects HETATM-only free amino acid",
+      "pass": true
+    },
+    {
+      "name": "cif alternate locations count residue once",
+      "pass": true
+    },
+    {
+      "name": "cif conflicting altloc residues prevent exact identity",
+      "pass": true
+    },
+    {
+      "name": "CIF recognizes quoted method and semicolon metadata",
+      "pass": true
+    },
+    {
+      "name": "CIF multiple data blocks explicitly rejected",
+      "pass": true
+    },
+    {
+      "name": "10 MiB boundary accepted",
+      "pass": true
+    },
+    {
+      "name": "over 10 MiB rejected",
+      "pass": true
+    },
+    {
+      "name": "real 3HS4 pdb against independent P00918",
+      "pass": true
+    },
+    {
+      "name": "real 3HS4 cif against independent P00918",
+      "pass": true
+    }
+  ]
+}

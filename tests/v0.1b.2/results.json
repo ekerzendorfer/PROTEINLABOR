@@ -1,0 +1,261 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-11-30T21:26:55.718Z",
+  "finishedAt": "2026-11-30T21:26:56.256Z",
+  "node": "v24.22.3",
+  "exitCode": 0,
+  "app": {
+    "path": "versions/v0.1b.2/index.html",
+    "sha256": "a5bd128c84586844f7532af8e896d4909f746a365c1cb509efc5c1569366f874",
+    "unchangedDuringRun": true
+  },
+  "parser": {
+    "file": "3Dmol-3.0.0-pinned.js",
+    "version": "3.0.0",
+    "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+  },
+  "command": {
+    "executable": "node",
+    "args": [
+      "--test",
+      "--test-reporter=tap",
+      "tests/core.test.cjs",
+      "tests/v0.1b.2/imports.test.cjs",
+      "tests/v0.1b.2/state.test.cjs"
+    ],
+    "environment": {
+      "PROTEINLAB_HTML": "versions/v0.1b.2/index.html",
+      "PROTEINLAB_3DMOL": "/workspace/scratch/d4a17104a40b/protein-audit/3Dmol-3.0.0-pinned.js"
+    }
+  },
+  "counts": {
+    "tests": 36,
+    "suites": 0,
+    "pass": 36,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "groups": {
+    "sequence": 11,
+    "imports": 13,
+    "state": 12
+  },
+  "inputs": [
+    {
+      "path": "tests/core.test.cjs",
+      "sha256": "fe4385936019e98dac85eec7d802fbe5d5174885dd191ca4a89b01fcf627f48c"
+    },
+    {
+      "path": "tests/load-app.cjs",
+      "sha256": "75e6ca06335af30d1c72451d36e2c00033bfc4d8170b41752605e78aa26531c2"
+    },
+    {
+      "path": "tests/v0.1b.2/imports.test.cjs",
+      "sha256": "a15ebf6634d05a7e37a71821c2b5d959c99d8bc9b16fb2019ab99bddc7de1f3a"
+    },
+    {
+      "path": "tests/v0.1b.2/state.test.cjs",
+      "sha256": "524fceaaf75418190fe90116e05903d7c78b56b3aec1a1f1f092006e49528e10"
+    },
+    {
+      "path": "tests/v0.1b.2/harness.cjs",
+      "sha256": "c60699d7241efe211b8733cee94951d578166dd50b55a6f30ad74bcc794e4f03"
+    },
+    {
+      "path": "tests/v0.1b.2/support.cjs",
+      "sha256": "e212d683a55a37a45e0bc09afe33d7996b60ecc2127c8b23c152cc04185cacca"
+    },
+    {
+      "path": "tests/v0.1b.2/fixtures.cjs",
+      "sha256": "2125e1ff7c28e5f851e2c5c28767316da3e1d98c15e5e2eb46718a61dcfde42b"
+    }
+  ],
+  "cases": [
+    {
+      "number": 1,
+      "name": "64 standard codons are independently mapped; stops are not residues",
+      "status": "PASS"
+    },
+    {
+      "number": 2,
+      "name": "DNA case/whitespace normalization and stop metadata preserve the chosen sequence",
+      "status": "PASS"
+    },
+    {
+      "number": 3,
+      "name": "the first stop terminates translation and retains downstream input",
+      "status": "PASS"
+    },
+    {
+      "number": 4,
+      "name": "untranslated terminal bases are explicit, not deleted",
+      "status": "PASS"
+    },
+    {
+      "number": 5,
+      "name": "invalid DNA is rejected everywhere, including after stop",
+      "status": "PASS"
+    },
+    {
+      "number": 6,
+      "name": "protein normalization accepts only the 20 canonical residues",
+      "status": "PASS"
+    },
+    {
+      "number": 7,
+      "name": "FASTA requires exactly one nonempty record with one nonempty header",
+      "status": "PASS"
+    },
+    {
+      "number": 8,
+      "name": "FASTA export roundtrips fully and cannot inject a second record",
+      "status": "PASS"
+    },
+    {
+      "number": 9,
+      "name": "a valid point mutation changes exactly one residue without changing length",
+      "status": "PASS"
+    },
+    {
+      "number": 10,
+      "name": "mutation positions must be integral and within the actual sequence",
+      "status": "PASS"
+    },
+    {
+      "number": 11,
+      "name": "mutation source, target and sequence are validated rather than silently repaired",
+      "status": "PASS"
+    },
+    {
+      "number": 12,
+      "name": "real PDB/mmCIF inspection preserves four explicit residues and source data without requiring a viewer",
+      "status": "PASS"
+    },
+    {
+      "number": 13,
+      "name": "empty/noncoordinate/nonprotein/invalid-coordinate files are rejected instead of becoming successful empty models",
+      "status": "PASS"
+    },
+    {
+      "number": 14,
+      "name": "size and filename policy reject early and independently check the actual UTF-8 payload",
+      "status": "PASS"
+    },
+    {
+      "number": 15,
+      "name": "multiple or unfinished models and CIF blocks are rejected before parser flattening can hide them",
+      "status": "PASS"
+    },
+    {
+      "number": 16,
+      "name": "PDB insertion codes remain separate residues; unsupported mmCIF insertion codes are explicitly rejected",
+      "status": "PASS"
+    },
+    {
+      "number": 17,
+      "name": "missing CA, CA-only traces and alternative locations preserve residue counts with limitations made explicit",
+      "status": "PASS"
+    },
+    {
+      "number": 18,
+      "name": "unknown and modified residues are represented as X and prevent exact canonical matching",
+      "status": "PASS"
+    },
+    {
+      "number": 19,
+      "name": "exact, unmatched, unassigned and ambiguous chain states depend on full explicit chain identity",
+      "status": "PASS"
+    },
+    {
+      "number": 20,
+      "name": "failed imports keep the prior record/model/source intact and the new selected filename does not relabel old data",
+      "status": "PASS"
+    },
+    {
+      "number": 21,
+      "name": "the latest file request wins and late network bodies/errors cannot overwrite a source edit",
+      "status": "PASS"
+    },
+    {
+      "number": 22,
+      "name": "PDB source metadata is normalized and preserved while invalid IDs fail before network use",
+      "status": "PASS"
+    },
+    {
+      "number": 23,
+      "name": "normal PDB residues are actually highlighted in the real parsed atom model",
+      "status": "PASS"
+    },
+    {
+      "number": 24,
+      "name": "renderer failure keeps validated data but disables drawing-dependent exports until a successful rerender",
+      "status": "PASS"
+    },
+    {
+      "number": 25,
+      "name": "sequence-only swap preserves both records and headers, reverses direction, and roundtrips",
+      "status": "PASS"
+    },
+    {
+      "number": 26,
+      "name": "DNA provenance and exact original DNA input return with a double swap",
+      "status": "PASS"
+    },
+    {
+      "number": 27,
+      "name": "structures, selected chains, source metadata, raw data and models follow the swapped sequences",
+      "status": "PASS"
+    },
+    {
+      "number": 28,
+      "name": "one-sided structures clear obsolete import errors from the empty side after swap and reverse swap",
+      "status": "PASS"
+    },
+    {
+      "number": 29,
+      "name": "explicit chain selection changes assignment and survives role swaps as structure metadata",
+      "status": "PASS"
+    },
+    {
+      "number": 30,
+      "name": "a swapped mutation base restores only itself and its validated inverse choice, never old outputs or models",
+      "status": "PASS"
+    },
+    {
+      "number": 31,
+      "name": "corrupt mutation provenance cannot be restored as a trusted mutation; b.1 and generic storage stay separate",
+      "status": "PASS"
+    },
+    {
+      "number": 32,
+      "name": "defaults and Reset clear structures, inputs, render controls and mutant; Reset preserves unrelated storage",
+      "status": "PASS"
+    },
+    {
+      "number": 33,
+      "name": "complex context blocks swap/pair controls; leaving it keeps both sequences and the right structure",
+      "status": "PASS"
+    },
+    {
+      "number": 34,
+      "name": "late clipboard responses after swap cannot restore feedback or copy fallback for the former role",
+      "status": "PASS"
+    },
+    {
+      "number": 35,
+      "name": "creating a new inverse mutation after swap keeps the current left structure and removes the former right structure",
+      "status": "PASS"
+    },
+    {
+      "number": 36,
+      "name": "file responses after swap, defaults, Reset or source edit cannot replace the state established meanwhile",
+      "status": "PASS"
+    }
+  ],
+  "limits": [
+    "Actual application functions and 3Dmol parsing/atom states; simulated DOM and renderer surfaces.",
+    "No browser process, WebGL sight check, real clipboard/storage or network requests."
+  ]
+}

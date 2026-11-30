@@ -1,0 +1,75 @@
+{
+  "scope": "Four targeted V0.1b.2 code-review regressions; no full-suite or browser result",
+  "appSha256": "a5bd128c84586844f7532af8e896d4909f746a365c1cb509efc5c1569366f874",
+  "buildSha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053",
+  "complexSha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb",
+  "tests": [
+    {
+      "name": "Regular PDB residue marking changes actual parsed atom styles",
+      "status": "PASS",
+      "evidence": [
+        {
+          "side": "wt",
+          "selectedAtoms": 4,
+          "parserIcodes": [
+            " "
+          ]
+        },
+        {
+          "side": "mut",
+          "selectedAtoms": 4,
+          "parserIcodes": [
+            " "
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Style/color and early viewer failures preserve data and immediately disable unavailable exports",
+      "status": "PASS",
+      "evidence": [
+        {
+          "control": "style",
+          "rendered": false,
+          "pngDisabled": true,
+          "message": "Strukturdaten geprüft; 3D-Anzeige derzeit nicht verfügbar. injected addModel failure"
+        },
+        {
+          "control": "color",
+          "rendered": false,
+          "pngDisabled": true,
+          "message": "Strukturdaten geprüft; 3D-Anzeige derzeit nicht verfügbar. injected addModel failure"
+        },
+        {
+          "control": "ensureViewers early failure",
+          "rendered": {
+            "wt": false,
+            "mut": false
+          },
+          "exportsDisabled": true
+        }
+      ]
+    },
+    {
+      "name": "Complex styling failure reports retained new validated data after import commit",
+      "status": "PASS",
+      "evidence": {
+        "source": "RCSB/PDB 3HS4",
+        "retainedAtoms": 2494,
+        "rendered": false,
+        "message": "Referenzdaten 3HS4 wurden geprüft und übernommen; ihre 3D-Darstellung ist fehlgeschlagen: injected complex style failure"
+      }
+    },
+    {
+      "name": "Overlay rendering failure clears display flags and blocks PNG while preserving both source records",
+      "status": "PASS",
+      "evidence": {
+        "overlayActive": false,
+        "rendered": false,
+        "pngDisabled": true,
+        "rightPngAvailable": true,
+        "message": "Die gemeinsame Anzeige ist fehlgeschlagen: injected overlay render failure. Die geprüften Strukturquellen bleiben in den Datenkarten erhalten."
+      }
+    }
+  ]
+}
