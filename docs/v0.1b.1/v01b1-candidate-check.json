@@ -1,0 +1,959 @@
+{
+  "app": "versions/v0.1b.1/index.html",
+  "appSHA256": "52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2",
+  "referenceSHA256": "c8f1af502e4a89e795103ee01dadf96e9209a00d980e4b1f7edc980a1bb4113b",
+  "passed": 236,
+  "failed": 0,
+  "groups": {
+    "codonMappings": 64,
+    "framedTranslations": 64,
+    "standaloneFragments": 64
+  },
+  "results": [
+    {
+      "name": "64 unique codons, independent NCBI reference row",
+      "pass": true
+    },
+    {
+      "name": "mapping TTT",
+      "pass": true
+    },
+    {
+      "name": "framed translation TTT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TTT",
+      "pass": true
+    },
+    {
+      "name": "mapping TTC",
+      "pass": true
+    },
+    {
+      "name": "framed translation TTC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TTC",
+      "pass": true
+    },
+    {
+      "name": "mapping TTA",
+      "pass": true
+    },
+    {
+      "name": "framed translation TTA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TTA",
+      "pass": true
+    },
+    {
+      "name": "mapping TTG",
+      "pass": true
+    },
+    {
+      "name": "framed translation TTG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TTG",
+      "pass": true
+    },
+    {
+      "name": "mapping TCT",
+      "pass": true
+    },
+    {
+      "name": "framed translation TCT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TCT",
+      "pass": true
+    },
+    {
+      "name": "mapping TCC",
+      "pass": true
+    },
+    {
+      "name": "framed translation TCC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TCC",
+      "pass": true
+    },
+    {
+      "name": "mapping TCA",
+      "pass": true
+    },
+    {
+      "name": "framed translation TCA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TCA",
+      "pass": true
+    },
+    {
+      "name": "mapping TCG",
+      "pass": true
+    },
+    {
+      "name": "framed translation TCG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TCG",
+      "pass": true
+    },
+    {
+      "name": "mapping TAT",
+      "pass": true
+    },
+    {
+      "name": "framed translation TAT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TAT",
+      "pass": true
+    },
+    {
+      "name": "mapping TAC",
+      "pass": true
+    },
+    {
+      "name": "framed translation TAC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TAC",
+      "pass": true
+    },
+    {
+      "name": "mapping TAA",
+      "pass": true
+    },
+    {
+      "name": "framed translation TAA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TAA",
+      "pass": true
+    },
+    {
+      "name": "mapping TAG",
+      "pass": true
+    },
+    {
+      "name": "framed translation TAG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TAG",
+      "pass": true
+    },
+    {
+      "name": "mapping TGT",
+      "pass": true
+    },
+    {
+      "name": "framed translation TGT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TGT",
+      "pass": true
+    },
+    {
+      "name": "mapping TGC",
+      "pass": true
+    },
+    {
+      "name": "framed translation TGC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TGC",
+      "pass": true
+    },
+    {
+      "name": "mapping TGA",
+      "pass": true
+    },
+    {
+      "name": "framed translation TGA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TGA",
+      "pass": true
+    },
+    {
+      "name": "mapping TGG",
+      "pass": true
+    },
+    {
+      "name": "framed translation TGG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment TGG",
+      "pass": true
+    },
+    {
+      "name": "mapping CTT",
+      "pass": true
+    },
+    {
+      "name": "framed translation CTT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CTT",
+      "pass": true
+    },
+    {
+      "name": "mapping CTC",
+      "pass": true
+    },
+    {
+      "name": "framed translation CTC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CTC",
+      "pass": true
+    },
+    {
+      "name": "mapping CTA",
+      "pass": true
+    },
+    {
+      "name": "framed translation CTA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CTA",
+      "pass": true
+    },
+    {
+      "name": "mapping CTG",
+      "pass": true
+    },
+    {
+      "name": "framed translation CTG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CTG",
+      "pass": true
+    },
+    {
+      "name": "mapping CCT",
+      "pass": true
+    },
+    {
+      "name": "framed translation CCT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CCT",
+      "pass": true
+    },
+    {
+      "name": "mapping CCC",
+      "pass": true
+    },
+    {
+      "name": "framed translation CCC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CCC",
+      "pass": true
+    },
+    {
+      "name": "mapping CCA",
+      "pass": true
+    },
+    {
+      "name": "framed translation CCA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CCA",
+      "pass": true
+    },
+    {
+      "name": "mapping CCG",
+      "pass": true
+    },
+    {
+      "name": "framed translation CCG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CCG",
+      "pass": true
+    },
+    {
+      "name": "mapping CAT",
+      "pass": true
+    },
+    {
+      "name": "framed translation CAT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CAT",
+      "pass": true
+    },
+    {
+      "name": "mapping CAC",
+      "pass": true
+    },
+    {
+      "name": "framed translation CAC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CAC",
+      "pass": true
+    },
+    {
+      "name": "mapping CAA",
+      "pass": true
+    },
+    {
+      "name": "framed translation CAA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CAA",
+      "pass": true
+    },
+    {
+      "name": "mapping CAG",
+      "pass": true
+    },
+    {
+      "name": "framed translation CAG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CAG",
+      "pass": true
+    },
+    {
+      "name": "mapping CGT",
+      "pass": true
+    },
+    {
+      "name": "framed translation CGT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CGT",
+      "pass": true
+    },
+    {
+      "name": "mapping CGC",
+      "pass": true
+    },
+    {
+      "name": "framed translation CGC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CGC",
+      "pass": true
+    },
+    {
+      "name": "mapping CGA",
+      "pass": true
+    },
+    {
+      "name": "framed translation CGA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CGA",
+      "pass": true
+    },
+    {
+      "name": "mapping CGG",
+      "pass": true
+    },
+    {
+      "name": "framed translation CGG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment CGG",
+      "pass": true
+    },
+    {
+      "name": "mapping ATT",
+      "pass": true
+    },
+    {
+      "name": "framed translation ATT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment ATT",
+      "pass": true
+    },
+    {
+      "name": "mapping ATC",
+      "pass": true
+    },
+    {
+      "name": "framed translation ATC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment ATC",
+      "pass": true
+    },
+    {
+      "name": "mapping ATA",
+      "pass": true
+    },
+    {
+      "name": "framed translation ATA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment ATA",
+      "pass": true
+    },
+    {
+      "name": "mapping ATG",
+      "pass": true
+    },
+    {
+      "name": "framed translation ATG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment ATG",
+      "pass": true
+    },
+    {
+      "name": "mapping ACT",
+      "pass": true
+    },
+    {
+      "name": "framed translation ACT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment ACT",
+      "pass": true
+    },
+    {
+      "name": "mapping ACC",
+      "pass": true
+    },
+    {
+      "name": "framed translation ACC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment ACC",
+      "pass": true
+    },
+    {
+      "name": "mapping ACA",
+      "pass": true
+    },
+    {
+      "name": "framed translation ACA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment ACA",
+      "pass": true
+    },
+    {
+      "name": "mapping ACG",
+      "pass": true
+    },
+    {
+      "name": "framed translation ACG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment ACG",
+      "pass": true
+    },
+    {
+      "name": "mapping AAT",
+      "pass": true
+    },
+    {
+      "name": "framed translation AAT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment AAT",
+      "pass": true
+    },
+    {
+      "name": "mapping AAC",
+      "pass": true
+    },
+    {
+      "name": "framed translation AAC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment AAC",
+      "pass": true
+    },
+    {
+      "name": "mapping AAA",
+      "pass": true
+    },
+    {
+      "name": "framed translation AAA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment AAA",
+      "pass": true
+    },
+    {
+      "name": "mapping AAG",
+      "pass": true
+    },
+    {
+      "name": "framed translation AAG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment AAG",
+      "pass": true
+    },
+    {
+      "name": "mapping AGT",
+      "pass": true
+    },
+    {
+      "name": "framed translation AGT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment AGT",
+      "pass": true
+    },
+    {
+      "name": "mapping AGC",
+      "pass": true
+    },
+    {
+      "name": "framed translation AGC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment AGC",
+      "pass": true
+    },
+    {
+      "name": "mapping AGA",
+      "pass": true
+    },
+    {
+      "name": "framed translation AGA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment AGA",
+      "pass": true
+    },
+    {
+      "name": "mapping AGG",
+      "pass": true
+    },
+    {
+      "name": "framed translation AGG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment AGG",
+      "pass": true
+    },
+    {
+      "name": "mapping GTT",
+      "pass": true
+    },
+    {
+      "name": "framed translation GTT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GTT",
+      "pass": true
+    },
+    {
+      "name": "mapping GTC",
+      "pass": true
+    },
+    {
+      "name": "framed translation GTC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GTC",
+      "pass": true
+    },
+    {
+      "name": "mapping GTA",
+      "pass": true
+    },
+    {
+      "name": "framed translation GTA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GTA",
+      "pass": true
+    },
+    {
+      "name": "mapping GTG",
+      "pass": true
+    },
+    {
+      "name": "framed translation GTG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GTG",
+      "pass": true
+    },
+    {
+      "name": "mapping GCT",
+      "pass": true
+    },
+    {
+      "name": "framed translation GCT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GCT",
+      "pass": true
+    },
+    {
+      "name": "mapping GCC",
+      "pass": true
+    },
+    {
+      "name": "framed translation GCC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GCC",
+      "pass": true
+    },
+    {
+      "name": "mapping GCA",
+      "pass": true
+    },
+    {
+      "name": "framed translation GCA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GCA",
+      "pass": true
+    },
+    {
+      "name": "mapping GCG",
+      "pass": true
+    },
+    {
+      "name": "framed translation GCG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GCG",
+      "pass": true
+    },
+    {
+      "name": "mapping GAT",
+      "pass": true
+    },
+    {
+      "name": "framed translation GAT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GAT",
+      "pass": true
+    },
+    {
+      "name": "mapping GAC",
+      "pass": true
+    },
+    {
+      "name": "framed translation GAC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GAC",
+      "pass": true
+    },
+    {
+      "name": "mapping GAA",
+      "pass": true
+    },
+    {
+      "name": "framed translation GAA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GAA",
+      "pass": true
+    },
+    {
+      "name": "mapping GAG",
+      "pass": true
+    },
+    {
+      "name": "framed translation GAG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GAG",
+      "pass": true
+    },
+    {
+      "name": "mapping GGT",
+      "pass": true
+    },
+    {
+      "name": "framed translation GGT",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GGT",
+      "pass": true
+    },
+    {
+      "name": "mapping GGC",
+      "pass": true
+    },
+    {
+      "name": "framed translation GGC",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GGC",
+      "pass": true
+    },
+    {
+      "name": "mapping GGA",
+      "pass": true
+    },
+    {
+      "name": "framed translation GGA",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GGA",
+      "pass": true
+    },
+    {
+      "name": "mapping GGG",
+      "pass": true
+    },
+    {
+      "name": "framed translation GGG",
+      "pass": true
+    },
+    {
+      "name": "standalone fragment GGG",
+      "pass": true
+    },
+    {
+      "name": "actual default synthetic DNA demo",
+      "pass": true
+    },
+    {
+      "name": "full CA2 default equals independent UniProt P00918",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \" atg\\tGcc\\n\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"GCTATG\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"CTGTTG\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"ATGTAAGGGC\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"ATGTAAAC\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"ATGTAATAGGCT\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"ATGG\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"ATGGC\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"ATGGCTA\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"TAAATG\"",
+      "pass": true
+    },
+    {
+      "name": "fragment boundary \"AT\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \"\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \" \\n\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \"ATGNGC\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \"AUGGCC\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \"ATG-GCC\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \"ATG1GCC\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \"ATG.GCC\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \"ATGTAA?\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \"ATGTAAN\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \">dna\\nATGGCC\"",
+      "pass": true
+    },
+    {
+      "name": "reject DNA \"ATG​GCC\"",
+      "pass": true
+    },
+    {
+      "name": "all canonical residues accepted without loss",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MßH\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MıH\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MſH\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MKH\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MA*\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MAX\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MAB\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MAJ\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MAO\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MAU\"",
+      "pass": true
+    },
+    {
+      "name": "reject noncanonical/Unicode protein \"MAZ\"",
+      "pass": true
+    },
+    {
+      "name": "single FASTA record, header remains metadata",
+      "pass": true
+    },
+    {
+      "name": "reject malformed FASTA \">a\\nMA\\n>b\\nGH\"",
+      "pass": true
+    },
+    {
+      "name": "reject malformed FASTA \"MA\\n>a\\nGH\"",
+      "pass": true
+    },
+    {
+      "name": "reject malformed FASTA \">demo\\n\"",
+      "pass": true
+    },
+    {
+      "name": "reject malformed FASTA \">\\nMA\"",
+      "pass": true
+    },
+    {
+      "name": "true CA2 H64P",
+      "pass": true
+    },
+    {
+      "name": "true CA2 H94N",
+      "pass": true
+    }
+  ],
+  "appUnchangedDuringRun": true
+}

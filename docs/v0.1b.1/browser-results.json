@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "sourceSha256": "52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2",
+  "passed": 8,
+  "groups": 8,
+  "storage": "isolated in-memory; native localStorage untouched",
+  "results": [
+    {
+      "name": "Ohne 3Dmol/WebGL: DNA, FASTA, Mutation und manueller Kopierersatz",
+      "status": "PASS",
+      "webgl": false,
+      "externalLibrary": false,
+      "sequence": "MA",
+      "mutant": "MG"
+    },
+    {
+      "name": "Ungültige DNA und Stop ohne Aminosäure sperren alte Ergebnisse und Exporte",
+      "status": "PASS",
+      "inputPreserved": true,
+      "stopOnlyHasNoExport": true
+    },
+    {
+      "name": "Fehlerhafte Mutation invalidiert nur die alte Mutante",
+      "status": "PASS",
+      "validWTPreserved": true
+    },
+    {
+      "name": "Eine bearbeitete Proteinsequenz invalidiert die abhängigen Ergebnisse sofort",
+      "status": "PASS",
+      "sequence": "ACDE"
+    },
+    {
+      "name": "Eigener FASTA-Eintrag wird bewusst übernommen; Mehrfacheinträge bleiben ungültig",
+      "status": "PASS",
+      "recordPolicy": "exactly one"
+    },
+    {
+      "name": "Keine Legacy-Übernahme; Reset erhält fremde und unbekannte Speicherschlüssel",
+      "status": "PASS",
+      "preservedKeys": [
+        "dna",
+        "protein",
+        "fastaWT",
+        "chemki.genlab.v1.fixture",
+        "chemki.proteinlab.v01b1.unknown-future-key"
+      ],
+      "clearCalls": 0
+    },
+    {
+      "name": "Gespeicherter Workspace wird neu geprüft; alte Mutantenausgabe wird nicht wiederbelebt",
+      "status": "PASS",
+      "revalidated": true,
+      "oldMutantRestored": false
+    },
+    {
+      "name": "Lesefehler und voller Speicher verhindern die Sequenzarbeit nicht",
+      "status": "PASS",
+      "readErrorFallback": true,
+      "writeErrorFallback": true
+    }
+  ],
+  "limit": "Prüft Sequenz-/Ereignis-/Speicherzustände. Keine Prüfung von 3D, Modellzuordnung oder Struktur-Fit."
+}

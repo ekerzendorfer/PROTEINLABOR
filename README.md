@@ -1,2 +1,107 @@
-# PROTEINLABOR
-Vom genetischen Code über das gefaltete Protein zum Docking
+# PROTEINLABOR – Sequenz, Mutation und Struktur
+
+Browseranwendung für den Chemie- und Biologieunterricht. Vorhandene Werkzeuge
+werden in kleinen, fachlich geprüften Schritten überarbeitet.
+
+## Aktueller Entwicklungsstand
+
+**V0.1b.1 ist eine Prüffassung zur Autorenabnahme.** Der bisherige Einstieg auf
+GitHub Pages bleibt bis zur Freigabe unverändert.
+
+- **[V0.1b.1 im Browser prüfen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ec45d5f0b01950f95700e80d8c8fa3c654a72bbb/versions/v0.1b.1/index.html)**
+- [Acht kurze Abnahmetests](docs/V0.1b.1_ABNAHME.md)
+- [Prüfprotokoll und Grenzen](docs/V0.1b.1_PRUEFUNG.md)
+- [Erstanalyse und weitere Entwicklungsschritte](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md)
+- [Bisheriger veröffentlichter Einstieg](https://ekerzendorfer.github.io/PROTEINLABOR/)
+- [Unverändertes Original](versions/original-f537b61/index.html)
+
+Bei einem Hinweis des Vorschau-Dienstes führt **Open the page** zur Prüffassung.
+Der Versionslink ist auf einen festen Commit gebunden.
+
+## In wenigen Schritten beginnen
+
+1. Beim Start steht die vollständige **CA2-Referenz P00918 mit 260 Aminosäuren**
+   samt passender FASTA bereit. Das DNA-Feld bleibt leer.
+2. Für eine Übersetzungsübung **DNA-Beispiel einsetzen** und anschließend
+   **DNA → Protein übersetzen** wählen. Das synthetische Beispiel ergibt
+   **MSHHWGYGKHNG**, zwölf Aminosäuren des CA2-Anfangs, und einen künstlichen
+   Stop TAA. Es ist kein natürliches Gen und kein vollständiges CA2-Protein.
+3. Für eine eigene Sequenz das Protein-Feld verwenden und **Protein prüfen &
+   FASTA erstellen** wählen. Ein eingefügter FASTA-Eintrag wird über **Eingefügtes
+   FASTA prüfen & übernehmen** ausdrücklich angenommen.
+4. Unter **Eigene Punktmutation** eine Position ab 1 und einen anderen Zielrest
+   angeben. Der Ausgangsrest ist optional; falls angegeben, wird er geprüft.
+   Die CA2-Presets benötigen die bewusst geladene vollständige Referenz.
+5. FASTA mit Header oder reine Sequenz kopieren. Der direkte
+   [ColabFold-Zugang](https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb)
+   bleibt eine freiwillige externe Vertiefung; es erfolgt kein automatischer Upload.
+
+## Was V0.1b.1 verbessert
+
+- **Sichere DNA-Übersetzung:** expliziter Standardcode, Fragmentmodus ab Base 1,
+  Fehlermeldung statt Zeichenlöschung, Ende am ersten Stop, sichtbarer
+  Folgeabschnitt und sichtbare Restbasen.
+- **Strikte Protein-/FASTA-Prüfung:** 20 kanonische Aminosäuren, genau ein
+  FASTA-Eintrag. Fremde Sequenzen erhalten keine automatische CA2-Zuordnung.
+- **Geprüfte Punktmutation:** ganze gültige Position, zulässiger anderer Zielrest,
+  gleiche Kettenlänge. Eigene Angaben überstimmen kein gewähltes Preset.
+- **Aktueller Arbeitsstand:** Änderungen entwerten abhängige Ergebnisse,
+  Strukturen und Kopierhilfen sofort. Veraltete Ladeantworten werden verworfen.
+  Die Oberfläche unterscheidet eine erzeugte Sequenz von einer geladenen Struktur.
+- **Verständliche Rückmeldungen:** Meldungen bei den Eingaben, sinnvolle
+  Export-Sperren und markierter Ersatztext bei gesperrter Zwischenablage.
+- **Begrenzter Reset:** ausschließlich bekannte eigene Speicherschlüssel;
+  bei Speicherfehlern bleibt die laufende Sitzung benutzbar.
+- **Unabhängige Sequenzarbeit:** Eine nicht verfügbare 3D-Bibliothek oder
+  fehlendes WebGL blockieren Übersetzung, Mutation und FASTA nicht.
+
+Gespeicherte Ausgangseingaben werden beim Wiederöffnen erneut geprüft.
+Die Mutationswahl wird wiederhergestellt; die Mutantensequenz ist neu zu
+erzeugen. Strukturdateien werden nicht dauerhaft gespeichert. Die Prüffassung
+übernimmt mehrdeutige generische Speicherschlüssel des Originals nicht automatisch.
+
+## Prüfstand
+
+Für die versionierte App mit SHA-256
+`52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2`
+wurden **11 Kerntestgruppen**, **236 fachliche Einzelprüfungen**,
+**17 Zustands-/Speicher-/Async-Gruppen** und **8 isolierte Browsergruppen**
+erfolgreich ausgeführt. Die Gruppen überschneiden sich teilweise; ihre Zahlen
+werden nicht zu einer Gesamtzahl unabhängiger Funktionen addiert.
+Zusätzlich wurde der Eingabeumbruch in Browser-Testframes mit 1024 und
+390 Pixeln Breite visuell kontrolliert.
+
+Das [Prüfprotokoll](docs/V0.1b.1_PRUEFUNG.md) nennt Quellen, konkrete Ergebnisse,
+Reproduktion und die Grenzen der Prüfung. Die Autorenabnahme steht aus.
+
+## Modellgrenzen und folgende Schritte
+
+Eine Sequenzmutation berechnet keine Proteinfaltung. Die 3D-Modelle werden
+separat geladen; ihre Zuordnung zur Sequenz ist noch nicht automatisch geprüft.
+Die gemeinsame Rohansicht enthält keinen Strukturfit. O/N-Abstandslinien
+weisen für sich keine Wasserstoffbrücken nach. Das H64P-Beispiel verspricht
+keinen sichtbaren Helixknick oder bestimmten Funktionseffekt.
+
+Die bestehende CA2-/AZM-/Zn-Darstellung, allgemeine Strukturzuordnung, echter
+Fit und die Führung durch drei Arbeitsbereiche folgen in den gesondert
+vereinbarten Schritten. Der bisherige reine FASTA-Tausch ist bis zu einem
+konsistenten vollständigen Datentausch deaktiviert. Mutanten-FASTA ist die
+schreibgeschützte Ausgabe der geprüften Punktmutation.
+
+## Lokal verwenden
+
+`versions/v0.1b.1/index.html` ist eine eigenständige HTML-Datei. Für einen
+lokalen HTTP-Start im Repository genügt beispielsweise:
+
+```bash
+python -m http.server 8000
+```
+
+Danach `http://localhost:8000/versions/v0.1b.1/` öffnen. Die 3D-Darstellung
+benötigt die extern geladene 3Dmol-Bibliothek und WebGL; die Sequenzfunktionen
+führen keine externe Berechnung aus. Details zu den Tests stehen unter
+[tests/README.md](tests/README.md).
+
+Das Original des Commits `f537b61d36a2bd75c004eeb92294e23b27c2e694` und
+die bisherige Startdatei sind bytegleich erhalten. Veröffentlichung der
+neuen Startdatei auf `main` erfolgt nach der Autorenabnahme.
