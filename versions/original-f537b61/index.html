@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PROTEINLABOR – CHEMIE mit KI (SEK1→SEK2)</title>
+
+  <!-- 3Dmol.js -->
+  <script src="https://3dmol.csb.pitt.edu/build/3Dmol-min.js"></script>
+
+  <style>
+    :root { --r: 16px; --b: 1px solid #ddd; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 18px; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    h2 { font-size: 16px; margin: 18px 0 10px; }
+    .sub { opacity: .8; margin-bottom: 14px; line-height: 1.35; }
+    .grid { display: grid; gap: 12px; }
+    .cards { grid-template-columns: repeat(12, 1fr); }
+    .card { border: var(--b); border-radius: var(--r); padding: 14px; background: #fff; }
+    .span6 { grid-column: span 6; }
+    .span12 { grid-column: span 12; }
+    @media (max-width: 1100px) { .span6 { grid-column: span 12; } }
+
+    label { display:block; font-size:12px; opacity:.8; margin: 10px 0 6px; }
+    input, select, textarea, button {
+      width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #ccc; box-sizing: border-box;
+      font: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    button { cursor: pointer; font-weight: 650; font-size: 13px; padding: 8px 10px; }
+    .row { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .row4 { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 1100px) { .row4 { grid-template-columns: 1fr 1fr; } }
+
+    .hint { font-size: 12px; opacity: .75; margin-top: 6px; }
+    .pill { display:inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: var(--b); opacity: .85; margin-right: 6px; }
+    .ok { color: #0b6; }
+    .warn { color: #b60; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .divider { height: 1px; background: #eee; margin: 10px 0; }
+
+    .viewerWrap { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .viewer {
+      position: relative; /* wichtig gegen Canvas-Overlay */
+      width: 100%;
+      height: 600px;
+      border: var(--b);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    @media (max-width: 1100px) { .viewerWrap { grid-template-columns: 1fr; } .viewer { height: 480px; } }
+
+    .toolbar { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 900px) { .toolbar { grid-template-columns: 1fr 1fr; } }
+
+    .small { font-size: 12px; opacity:.75; }
+  </style>
+</head>
+
+<body>
+  <h1>PROTEINLABOR – CHEMIE mit KI</h1>
+  <div class="sub">
+    <span class="pill">SEK1 Einstieg</span>
+    <span class="pill">SEK2 Ausbau</span>
+    <span class="pill">Workflow: DNA → Protein → FASTA → ColabFold → Mutation → Vergleich → Docking</span><br/>
+    Default-Demo: CA2 (P00918) + Komplex 3HS4 (Acetazolamid)
+  </div>
+
+  <div class="grid cards">
+
+    <!-- Station 0 -->
+    <div class="card span12">
+      <div class="row">
+        <div>
+          <label>Modus</label>
+          <select id="mode">
+            <option value="sek1">SEK1 (reduziert, Story-first)</option>
+            <option value="sek2">SEK2 (Mechanismus: aktives Zentrum / Inhibitor)</option>
+          </select>
+          <div class="hint">Schaltet Zusatzinfos ein (SEK2). Für SEK1 bleibt es bewusst „leicht“.</div>
+        </div>
+        <div>
+          <label>Projekt / Protein</label>
+          <select id="project">
+            <option value="ca2">Carbonanhydrase II (CA2, Human)</option>
+          </select>
+          <div class="hint">Später erweiterbar (Lysozym, Beta-Lactamase, …).</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <button id="btnLoadDefaults">Defaults laden (DNA-Beispiel, WT/Mut, Viewer-IDs)</button>
+        <button id="btnResetAll">Alles zurücksetzen (localStorage löschen)</button>
+      </div>
+
+      <div class="hint" id="modeHint">
+        <b>SEK1:</b> Bauplan → Aminosäurekette → 3D-Struktur → Wirkung / Medikament.<br/>
+        <span id="sek2hint" style="display:none;"><b>SEK2:</b> aktives Zentrum & Bindung vergleichen (WT vs Mutante).</span>
+      </div>
+    </div>
+
+    <!-- Station 1 -->
+    <div class="card span6">
+      <h2>Station 1 – Genetischer Code → Primärstruktur</h2>
+
+      <label>DNA (Coding strand, 5'→3') – Beispiel (SEK1: 10–15 Codons „von Hand“)</label>
+      <textarea id="dna" placeholder="ATG... (A,C,G,T)"></textarea>
+
+      <div class="row3">
+        <button id="btnTranslate">DNA → Protein übersetzen</button>
+        <button id="btnUseWT">WT-Protein als Referenz</button>
+        <button id="btnClearDNA">DNA leeren</button>
+      </div>
+
+      <label>Protein-Sequenz (Primärstruktur, 1-Letter)</label>
+      <textarea id="protein" placeholder="MSHHWG..."></textarea>
+
+      <div class="hint">
+        Hinweis: Das DNA-Feld ist als <b>didaktisches Beispiel</b> gedacht (kein Anspruch: „echte Gen-Sequenz“).
+      </div>
+    </div>
+
+    <!-- Station 2 -->
+    <div class="card span6">
+      <h2>Station 2 – FASTA → ColabFold</h2>
+
+      <label>FASTA (WT)</label>
+      <textarea id="fastaWT" placeholder=">CA2_WT&#10;MSHHWG..."></textarea>
+
+      <div class="row4">
+        <button id="btnMakeFASTA">FASTA aus Protein erstellen</button>
+        <button id="btnCopyWT">WT-FASTA kopieren</button>
+        <button id="btnCopyWTSeq">Nur Sequenz (Colab)</button>
+        <button id="btnOpenColab">ColabFold öffnen</button>
+      </div>
+
+      <div class="hint">
+        ColabFold öffnet aktuelle Version (main). Im Notebook ggf. <b>nur die Sequenz</b> einfügen.
+      </div>
+    </div>
+
+    <!-- Station 3 -->
+    <div class="card span12">
+      <h2>Station 3 – Punktmutation erzeugen (Histidin)</h2>
+
+      <div class="row">
+        <div>
+          <label>Mutations-Preset</label>
+          <select id="mutPreset">
+            <option value="H64P">Preset (SEK1): H→P (Prolin-Knick, oft lokal sichtbar)</option>
+            <option value="H94N">Preset (SEK2): H→N (Bindungs-/Zentrumsnähe)</option>
+            <option value="custom">Custom: Position + Von/Nach</option>
+          </select>
+          <div class="hint" id="mutInfo"></div>
+        </div>
+
+        <div>
+          <label>Custom Mutation</label>
+          <div class="row3">
+            <input id="mutPos" type="number" min="1" placeholder="Position (z.B. 64)" />
+            <input id="mutFrom" class="mono" type="text" maxlength="1" placeholder="Von (H)" />
+            <input id="mutTo" class="mono" type="text" maxlength="1" placeholder="Nach (P)" />
+          </div>
+          <div class="hint">Custom überschreibt Preset (wenn Position+Nach gesetzt).</div>
+        </div>
+      </div>
+
+      <div class="row4">
+        <button id="btnApplyMutation">Mutante erzeugen</button>
+        <button id="btnCopyMut">Mut-FASTA kopieren</button>
+        <button id="btnCopyMutSeq">Nur Sequenz (Colab)</button>
+        <button id="btnSwapWTMut">WT ↔ Mut tauschen</button>
+      </div>
+
+      <label>FASTA (Mutante)</label>
+      <textarea id="fastaMut" placeholder=">CA2_MUT_H64P&#10;MSHHWG..."></textarea>
+
+      <div class="hint">
+        <span class="pill">SEK1</span> Fokus: „1 Buchstabe ändert möglicherweise Struktur/Funktion“.
+        <span id="sek2note3" style="display:none;"><span class="pill">SEK2</span> Fokus: Bindung / aktives Zentrum.</span>
+      </div>
+    </div>
+
+    <!-- Station 4 -->
+    <div class="card span12">
+      <h2>Station 4 – Vergleich im Viewer (WT vs. Mutante)</h2>
+
+      <div class="toolbar">
+        <div>
+          <label>Darstellung</label>
+          <select id="style">
+            <option value="cartoon">Cartoon (Ribbon)</option>
+            <option value="stick">Stick</option>
+            <option value="sphere">Sphere (CPK)</option>
+            <option value="line">Line</option>
+          </select>
+        </div>
+        <div>
+          <label>Färbung</label>
+          <select id="color">
+            <option value="spectrum">Spectrum</option>
+            <option value="chain">Chain</option>
+            <option value="residue">Residue (jmol)</option>
+            <option value="bfactor">B-Factor</option>
+            <option value="white">Weiß</option>
+          </select>
+        </div>
+        <div>
+          <label>Highlight Residue</label>
+          <input id="hlResi" type="number" min="1" placeholder="64" />
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button id="btnHighlight">Highlight anwenden</button>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button id="btnOverlay">WT + Mut überlagern</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <div>
+          <label>WT laden (PDB-ID oder Datei)</label>
+          <div class="row3">
+            <input id="pdbWT" class="mono" type="text" placeholder="PDB-ID (z.B. 3HS4)" />
+            <input id="fileWT" type="file" accept=".pdb,.cif,.mmcif,.ent,.txt" />
+            <button id="btnLoadWT">WT laden</button>
+          </div>
+          <div class="hint">Demo/Backup: 3HS4 (CA2 + Acetazolamid).</div>
+        </div>
+        <div>
+          <label>Mutante laden (PDB-ID oder Datei)</label>
+          <div class="row3">
+            <input id="pdbMut" class="mono" type="text" placeholder="PDB-ID (oder leer)" />
+            <input id="fileMut" type="file" accept=".pdb,.cif,.mmcif,.ent,.txt" />
+            <button id="btnLoadMut">Mutante laden</button>
+          </div>
+          <div class="hint">Mutante kommt meist aus ColabFold als .pdb (Download).</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <div>
+          <label>Sync (Kamera)</label>
+          <select id="sync">
+            <option value="off">Aus</option>
+            <option value="wt_to_mut">WT → Mut (WT steuert)</option>
+            <option value="mut_to_wt">Mut → WT (Mut steuert)</option>
+          </select>
+          <div class="hint">Für Live-Vortrag: synchron drehen/zoomen.</div>
+        </div>
+        <div>
+          <label>Status</label>
+          <div id="status" class="small">bereit</div>
+        </div>
+      </div>
+
+      <div class="viewerWrap" style="margin-top:12px;">
+        <div class="card" style="padding:10px;">
+          <div class="small"><b>WT Viewer</b></div>
+          <div id="viewerWT" class="viewer"></div>
+        </div>
+        <div class="card" style="padding:10px;">
+          <div class="small"><b>Mutante Viewer</b></div>
+          <div id="viewerMut" class="viewer"></div>
+        </div>
+      </div>
+
+      <div class="hint">
+        Tipp: erst WT/Mut laden, dann Overlay. Overlay läuft über Rohdaten (robust).
+      </div>
+    </div>
+
+    <!-- Station 5 -->
+    <div class="card span12">
+      <h2>Station 5 – Docking / Bindung (Demo)</h2>
+
+      <div class="row">
+        <div>
+          <label>Komplex (Protein + Ligand) als Referenz</label>
+          <button id="btnLoadComplex">Komplex laden (3HS4: CA2 + Acetazolamid)</button>
+          <div class="hint">Im Viewer: Protein = Ribbon, Ligand = Ball&Stick.</div>
+          <div class="row" style="margin-top:10px;">
+            <div>
+              <label>Bindungstasche (Radius in Å)</label>
+              <input id="pocketRadius" type="number" min="2" max="15" step="0.5" value="6" />
+              <div class="hint">Typisch: 5–7 Å (SEK1: 6 Å ist gut).</div>
+              <label>Pocket-Protein Darstellung</label>
+              <select id="pocketStyle">
+                <option value="cartoon" selected>Cartoon (Übersicht)</option>
+                <option value="both">Cartoon + Stick (Übergang)</option>
+                <option value="stick">Ball&Stick (Interaktionen)</option>
+              </select>
+              <div class="hint">Für SEK2: „Ball&Stick“ zeigt Wechselwirkungen besser.</div>
+
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <div class="row3">
+                <button id="btnShowPocket">Nur Bindungstasche (um AZM)</button>
+                <button id="btnShowFullComplex">Zurück zur Gesamtansicht</button>
+                <button id="btnZoomLigand">Zoom auf Ligand</button>
+              </div>
+              <div class="hint">Erfordert: Komplex vorher laden.</div>
+              <div class="row" style="margin-top:10px;">
+                <div>
+                  <label>Kontaktzone / H-Brücken (Option A)</label>
+                  <div class="row3">
+                    <button id="btnToggleContacts">Kontaktzone hervorheben</button>
+                    <button id="btnToggleHBonds">H-Brücken (einfach) an/aus</button>
+                    <button id="btnClearDrawings">Linien löschen</button>
+                  </div>
+                  <div class="hint">Kontaktzone = Residuen ≤ 4 Å um AZM. H-Brücken: Linien zwischen nahen O/N (Näherung).</div>
+                </div>
+              
+                <div>
+                  <label>Screenshot</label>
+                  <div class="row3">
+                    <button id="btnShotWT">Screenshot WT (PNG)</button>
+                    <button id="btnShotMut">Screenshot Mut (PNG)</button>
+                    <button id="btnShotPocket">Screenshot Pocket (PNG)</button>
+                  </div>
+                  <div class="hint">Erzeugt eine PNG-Datei zum Einfügen in Arbeitsblätter.</div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+        <div>
+          <label>Web-Tools</label>
+          <div class="row3">
+            <button id="btnOpenProteinsPlus">ProteinsPlus öffnen</button>
+            <button id="btnOpenRowan">Rowan (Folder) öffnen</button>
+            <button id="btnOpenRCSB">RCSB 3HS4 öffnen</button>
+          </div>
+          <div class="hint">Workflow: Docking → Pose exportieren → wieder in Viewer laden.</div>
+        </div>
+      </div>
+
+      <div class="hint">
+        <b>SEK1:</b> „Medikament sitzt in Tasche“ (Pose zeigen).<br/>
+        <span id="sek2note5" style="display:none;"><b>SEK2:</b> Interaktionen/Bindungsänderung WT vs Mutante.</span>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+/** =========================
+ *  Defaults
+ *  ========================= */
+const DEFAULTS = {
+  name: "CA2",
+  uniprot: "P00918",
+  // Referenz-Proteinsequenz (aus deinem bisherigen Stand)
+  seqWT:
+"MSHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFHFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK",
+  // synthetische DNA als DIDAKTISCHES BEISPIEL: codiert den Proteinstart (nicht das echte Gen)
+  dnaExample:
+"ATGTCTCATCACCATTGGTGGTTATGGCAAACACAATGGTCCTGAACATTGGCATAAAGACTTTCCCATCGCCAAGGGTGAGCGTCAG",
+  pdbComplex: "3HS4",
+  preset: {
+    H64P: { pos: 64, from: "H", to: "P", label: "H64P" },
+    H94N: { pos: 94, from: "H", to: "N", label: "H94N" }
+  }
+};
+
+/** =========================
+ *  localStorage helpers
+ *  ========================= */
+const LS = {
+  get(k, fallback="") { return localStorage.getItem(k) ?? fallback; },
+  set(k, v) { localStorage.setItem(k, v); },
+  del(k) { localStorage.removeItem(k); }
+};
+
+function setStatus(msg, cls="") {
+  const el = document.getElementById("status");
+  el.textContent = msg;
+  el.className = "small " + cls;
+}
+
+/** =========================
+ *  DNA -> Protein translate
+ *  ========================= */
+const CODON = {
+  TTT:"F",TTC:"F",TTA:"L",TTG:"L",TCT:"S",TCC:"S",TCA:"S",TCG:"S",TAT:"Y",TAC:"Y",TAA:"*",TAG:"*",
+  TGT:"C",TGC:"C",TGA:"*",TGG:"W",CTT:"L",CTC:"L",CTA:"L",CTG:"L",CCT:"P",CCC:"P",CCA:"P",CCG:"P",
+  CAT:"H",CAC:"H",CAA:"Q",CAG:"Q",CGT:"R",CGC:"R",CGA:"R",CGG:"R",ATT:"I",ATC:"I",ATA:"I",ATG:"M",
+  ACT:"T",ACC:"T",ACA:"T",ACG:"T",AAT:"N",AAC:"N",AAA:"K",AAG:"K",AGT:"S",AGC:"S",AGA:"R",AGG:"R",
+  GTT:"V",GTC:"V",GTA:"V",GTG:"V",GCT:"A",GCC:"A",GCA:"A",GCG:"A",GAT:"D",GAC:"D",GAA:"E",GAG:"E",
+  GGT:"G",GGC:"G",GGA:"G",GGG:"G"
+};
+
+function translateDNA(dna) {
+  const clean = dna.toUpperCase().replace(/[^ACGT]/g,"");
+  let aa = "";
+  for (let i=0; i+2<clean.length; i+=3) {
+    const cod = clean.slice(i,i+3);
+    aa += (CODON[cod] ?? "X");
+  }
+  return aa;
+}
+
+/** =========================
+ *  FASTA / Mutation
+ *  ========================= */
+function makeFASTA(header, seq) {
+  const s = (seq || "").toUpperCase().replace(/[^ACDEFGHIKLMNPQRSTVWY*X]/g,"");
+  const lines = [];
+  for (let i=0; i<s.length; i+=70) lines.push(s.slice(i,i+70));
+  // Header nur mit sicheren Zeichen (keine Klammern etc.)
+  const safeHeader = header.replace(/[^A-Za-z0-9._-]/g, "_");
+  return `>${safeHeader}\n${lines.join("\n")}`.trim();
+}
+
+function parseFASTA(text) {
+  const t = (text || "").trim();
+  if (!t) return { header:"", seq:"" };
+  const lines = t.split(/\r?\n/);
+  let header = "SEQ";
+  let seqLines = [];
+  for (const ln of lines) {
+    if (ln.startsWith(">")) header = ln.slice(1).trim() || header;
+    else seqLines.push(ln.trim());
+  }
+  return { header, seq: seqLines.join("").replace(/\s+/g,"") };
+}
+
+function applyMutationToSeq(seq, pos1, fromAA, toAA) {
+  const s = seq.toUpperCase();
+  const pos = Number(pos1);
+  if (!pos || pos < 1 || pos > s.length) throw new Error(`Position ${pos} liegt außerhalb (1..${s.length})`);
+  const i = pos - 1;
+  const current = s[i];
+  if (fromAA && current !== fromAA.toUpperCase()) {
+    throw new Error(`An Position ${pos} steht '${current}', nicht '${fromAA.toUpperCase()}'`);
+  }
+  const mutated = s.slice(0,i) + toAA.toUpperCase() + s.slice(i+1);
+  return { mutated, current };
+}
+
+async function copyToClipboard(text) {
+  await navigator.clipboard.writeText(text);
+}
+
+/** =========================
+ *  3Dmol Dual Viewer
+ *  ========================= */
+let vWT = null, vMut = null;
+let syncTimer = null;
+
+// Rohdaten-Speicher für Overlay
+let wtRaw = null, wtFmt = null;
+let mutRaw = null, mutFmt = null;
+
+function ensureViewers() {
+  if (!vWT) vWT = $3Dmol.createViewer(document.getElementById("viewerWT"), { backgroundColor: "#ffffff" });
+  if (!vMut) vMut = $3Dmol.createViewer(document.getElementById("viewerMut"), { backgroundColor: "#ffffff" });
+}
+
+function colorSpecFromUI() {
+  const c = document.getElementById("color").value;
+  return (
+    c === "spectrum" ? { color: "spectrum" } :
+    c === "chain"    ? { colorscheme: "chain" } :
+    c === "residue"  ? { colorscheme: "residue" } :
+    c === "bfactor"  ? { colorscheme: "bfactor" } :
+                       { color: "white" }
+  );
+}
+
+function styleObjFromUI() {
+  const style = document.getElementById("style").value;
+  const cs = colorSpecFromUI();
+  if (style === "cartoon") return { cartoon: { ...cs } };
+  if (style === "stick")   return { stick:   { ...cs } };
+  if (style === "sphere")  return { sphere:  { ...cs } };
+  return { line: { ...cs } };
+}
+
+function applyStyleBoth() {
+  if (!vWT || !vMut) return;
+  const st = styleObjFromUI();
+  vWT.setStyle({}, {}); vMut.setStyle({}, {});
+  vWT.setStyle({}, st); vMut.setStyle({}, st);
+  vWT.zoomTo(); vMut.zoomTo();
+  vWT.render(); vMut.render();
+}
+
+function highlightBoth(resi) {
+  if (!vWT || !vMut) return;
+  const r = Number(resi);
+  if (!r) return;
+  const sel = { resi: r };
+  vWT.setStyle(sel, { stick: { color: "magenta" }, sphere: { scale: 0.35, color: "magenta" } });
+  vMut.setStyle(sel, { stick: { color: "magenta" }, sphere: { scale: 0.35, color: "magenta" } });
+  vWT.render(); vMut.render();
+}
+
+function setupSync() {
+  if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+  const mode = document.getElementById("sync").value;
+  if (mode === "off") return;
+  syncTimer = setInterval(() => {
+    try {
+      if (!vWT || !vMut) return;
+      if (mode === "wt_to_mut") vMut.setView(vWT.getView());
+      if (mode === "mut_to_wt") vWT.setView(vMut.getView());
+      vWT.render(); vMut.render();
+    } catch(_) {}
+  }, 220);
+}
+
+async function loadModelFromFile(file, viewer) {
+  const text = await file.text();
+  const name = (file.name || "").toLowerCase();
+  const format = (name.endsWith(".cif") || name.endsWith(".mmcif")) ? "mmcif" : "pdb";
+  viewer.clear();
+  viewer.addModel(text, format);
+  return { text, format };
+}
+
+// PDB-ID robust laden: direktes Download-File (kein 3Dmol-download, damit wir Rohtext sicher haben)
+async function loadModelFromPDBId(pdbId, viewer) {
+  const id = (pdbId || "").trim();
+  if (!id) throw new Error("Bitte PDB-ID eingeben (z.B. 3HS4).");
+  const url = `https://files.rcsb.org/download/${id.toUpperCase()}.pdb`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("PDB-Download fehlgeschlagen: " + r.status);
+  const text = await r.text();
+  viewer.clear();
+  viewer.addModel(text, "pdb");
+  return { text, format: "pdb" };
+}
+
+/** =========================
+ *  UI helpers
+ *  ========================= */
+function setModeUI() {
+  const mode = document.getElementById("mode").value;
+  document.getElementById("sek2hint").style.display  = (mode === "sek2") ? "" : "none";
+  document.getElementById("sek2note3").style.display = (mode === "sek2") ? "" : "none";
+  document.getElementById("sek2note5").style.display = (mode === "sek2") ? "" : "none";
+}
+
+function updateMutInfo() {
+  const preset = document.getElementById("mutPreset").value;
+  const info = document.getElementById("mutInfo");
+  if (preset === "H64P") info.textContent = "SEK1: Prolin kann Helices knicken → oft gut sichtbar.";
+  else if (preset === "H94N") info.textContent = "SEK2: Mutationsstelle näher an „funktionellem Zentrum/Bindung“ (Vergleich WT vs Mut).";
+  else info.textContent = "Custom: Position + Von/Nach setzen (z.B. 64 H→P).";
+}
+
+function loadDefaults() {
+  // Station 1
+  document.getElementById("dna").value = DEFAULTS.dnaExample;
+  document.getElementById("protein").value = DEFAULTS.seqWT;
+
+  // Station 2
+  document.getElementById("fastaWT").value = makeFASTA(`${DEFAULTS.name}_WT`, DEFAULTS.seqWT);
+
+  // Station 3 preset
+  document.getElementById("mutPreset").value = "H64P";
+  updateMutInfo();
+  document.getElementById("hlResi").value = 64;
+
+  // Viewer defaults
+  document.getElementById("pdbWT").value = DEFAULTS.pdbComplex;
+  document.getElementById("pdbMut").value = "";
+
+  // Persist
+  LS.set("dna", document.getElementById("dna").value);
+  LS.set("protein", DEFAULTS.seqWT);
+  LS.set("fastaWT", document.getElementById("fastaWT").value);
+  LS.set("pdbWT", DEFAULTS.pdbComplex);
+  LS.set("pdbMut", "");
+
+  setStatus("Defaults geladen", "ok");
+}
+
+function restoreFromStorage() {
+  const dna = LS.get("dna", "");
+  const protein = LS.get("protein", "");
+  const fastaWT = LS.get("fastaWT", "");
+  const fastaMut = LS.get("fastaMut", "");
+  const pdbWT = LS.get("pdbWT", "");
+  const pdbMut = LS.get("pdbMut", "");
+
+  if (dna) document.getElementById("dna").value = dna;
+  if (protein) document.getElementById("protein").value = protein;
+  if (fastaWT) document.getElementById("fastaWT").value = fastaWT;
+  if (fastaMut) document.getElementById("fastaMut").value = fastaMut;
+  if (pdbWT) document.getElementById("pdbWT").value = pdbWT;
+  if (pdbMut) document.getElementById("pdbMut").value = pdbMut;
+}
+
+/** =========================
+ *  Wire events
+ *  ========================= */
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Mode
+  document.getElementById("mode").addEventListener("change", () => {
+    setModeUI();
+  });
+
+  // Defaults / Reset
+  document.getElementById("btnLoadDefaults").addEventListener("click", () => {
+    loadDefaults();
+    setModeUI();
+  });
+
+  document.getElementById("btnResetAll").addEventListener("click", () => {
+    if (!confirm("Wirklich alles zurücksetzen? (localStorage wird gelöscht)")) return;
+    localStorage.clear();
+    location.reload();
+  });
+
+  // Station 1
+  document.getElementById("btnTranslate").addEventListener("click", () => {
+    const dna = document.getElementById("dna").value;
+    const aa = translateDNA(dna);
+    document.getElementById("protein").value = aa;
+    LS.set("dna", dna);
+    LS.set("protein", aa);
+    setStatus("DNA übersetzt", "ok");
+  });
+
+  document.getElementById("btnUseWT").addEventListener("click", () => {
+    document.getElementById("protein").value = DEFAULTS.seqWT;
+    LS.set("protein", DEFAULTS.seqWT);
+    setStatus("WT-Sequenz gesetzt", "ok");
+  });
+
+  document.getElementById("btnClearDNA").addEventListener("click", () => {
+    document.getElementById("dna").value = "";
+    LS.set("dna", "");
+    setStatus("DNA-Feld geleert");
+  });
+
+  // Station 2
+  document.getElementById("btnMakeFASTA").addEventListener("click", () => {
+    const seq = document.getElementById("protein").value.trim();
+    if (!seq) return alert("Bitte erst eine Proteinsequenz erzeugen/einfügen.");
+    const fasta = makeFASTA(`${DEFAULTS.name}_WT`, seq);
+    document.getElementById("fastaWT").value = fasta;
+    LS.set("protein", seq);
+    LS.set("fastaWT", fasta);
+    setStatus("WT-FASTA erstellt", "ok");
+  });
+
+  document.getElementById("btnCopyWT").addEventListener("click", async () => {
+    const fasta = document.getElementById("fastaWT").value.trim();
+    if (!fasta) return alert("WT-FASTA ist leer.");
+    await copyToClipboard(fasta);
+    setStatus("WT-FASTA kopiert", "ok");
+  });
+
+  document.getElementById("btnCopyWTSeq").addEventListener("click", async () => {
+    const fasta = document.getElementById("fastaWT").value.trim();
+    if (!fasta) return alert("WT-FASTA ist leer.");
+    const parsed = parseFASTA(fasta);
+    if (!parsed.seq) return alert("Keine Sequenz gefunden.");
+    await copyToClipboard(parsed.seq);
+    setStatus("WT: Nur Sequenz kopiert (Colab)", "ok");
+  });
+
+  document.getElementById("btnOpenColab").addEventListener("click", () => {
+    window.open("https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb", "_blank");
+  });
+
+  // Station 3
+  document.getElementById("mutPreset").addEventListener("change", updateMutInfo);
+
+  document.getElementById("btnApplyMutation").addEventListener("click", () => {
+    try {
+      const wt = parseFASTA(document.getElementById("fastaWT").value).seq || document.getElementById("protein").value.trim();
+      if (!wt) return alert("Bitte zuerst WT-Sequenz/FASTA erzeugen.");
+
+      const preset = document.getElementById("mutPreset").value;
+      let pos, fromAA, toAA, label;
+
+      const customPos = document.getElementById("mutPos").value;
+      const customFrom = document.getElementById("mutFrom").value.trim();
+      const customTo = document.getElementById("mutTo").value.trim();
+
+      if (customPos && customTo) {
+        pos = Number(customPos);
+        fromAA = customFrom || "";
+        toAA = customTo;
+        label = `Custom_${(fromAA || wt[pos-1] || "X")}${pos}${toAA}`;
+      } else if (preset !== "custom") {
+        const p = DEFAULTS.preset[preset];
+        pos = p.pos; fromAA = p.from; toAA = p.to; label = p.label;
+      } else {
+        return alert("Custom gewählt – bitte Position und Ziel-Aminosäure eintragen.");
+      }
+
+      const { mutated } = applyMutationToSeq(wt, pos, fromAA, toAA);
+      const fasta = makeFASTA(`${DEFAULTS.name}_MUT_${label}`, mutated);
+      document.getElementById("fastaMut").value = fasta;
+      LS.set("fastaMut", fasta);
+
+      document.getElementById("hlResi").value = pos;
+      setStatus(`Mutante erzeugt: ${(fromAA || wt[pos-1])}${pos}${toAA}`, "ok");
+    } catch (e) {
+      alert(e.message);
+      setStatus("Mutation fehlgeschlagen", "warn");
+    }
+  });
+
+  document.getElementById("btnCopyMut").addEventListener("click", async () => {
+    const fasta = document.getElementById("fastaMut").value.trim();
+    if (!fasta) return alert("Mut-FASTA ist leer.");
+    await copyToClipboard(fasta);
+    setStatus("Mut-FASTA kopiert", "ok");
+  });
+
+  document.getElementById("btnCopyMutSeq").addEventListener("click", async () => {
+    const fasta = document.getElementById("fastaMut").value.trim();
+    if (!fasta) return alert("Mut-FASTA ist leer.");
+    const parsed = parseFASTA(fasta);
+    if (!parsed.seq) return alert("Keine Sequenz gefunden.");
+    await copyToClipboard(parsed.seq);
+    setStatus("Mut: Nur Sequenz kopiert (Colab)", "ok");
+  });
+
+  document.getElementById("btnSwapWTMut").addEventListener("click", () => {
+    const a = document.getElementById("fastaWT").value;
+    const b = document.getElementById("fastaMut").value;
+    document.getElementById("fastaWT").value = b;
+    document.getElementById("fastaMut").value = a;
+    LS.set("fastaWT", document.getElementById("fastaWT").value);
+    LS.set("fastaMut", document.getElementById("fastaMut").value);
+    setStatus("WT und Mutante getauscht", "ok");
+  });
+
+  // Station 4 controls
+  document.getElementById("style").addEventListener("change", () => {
+    ensureViewers();
+    applyStyleBoth();
+    highlightBoth(document.getElementById("hlResi").value);
+  });
+
+  document.getElementById("color").addEventListener("change", () => {
+    ensureViewers();
+    applyStyleBoth();
+    highlightBoth(document.getElementById("hlResi").value);
+  });
+
+  document.getElementById("sync").addEventListener("change", setupSync);
+
+  document.getElementById("btnHighlight").addEventListener("click", () => {
+    ensureViewers();
+    applyStyleBoth();
+    highlightBoth(document.getElementById("hlResi").value);
+    setupSync();
+    setStatus("Highlight aktualisiert", "ok");
+  });
+
+  document.getElementById("btnLoadWT").addEventListener("click", async () => {
+    try {
+      ensureViewers();
+      setStatus("WT lädt…");
+      const id = document.getElementById("pdbWT").value.trim();
+      const f = document.getElementById("fileWT").files?.[0];
+
+      let loaded;
+      if (f) loaded = await loadModelFromFile(f, vWT);
+      else loaded = await loadModelFromPDBId(id, vWT);
+
+      wtRaw = loaded.text; wtFmt = loaded.format;
+      applyComplexView();
+      vWT.zoomTo();
+      vWT.render();
+      applyStyleBoth();
+      highlightBoth(document.getElementById("hlResi").value);
+      setupSync();
+
+      LS.set("pdbWT", id);
+      setStatus("WT geladen", "ok");
+    } catch (e) {
+      console.error(e);
+      alert(e.message);
+      setStatus("WT-Laden fehlgeschlagen", "warn");
+    }
+  });
+
+  document.getElementById("btnLoadMut").addEventListener("click", async () => {
+    try {
+      ensureViewers();
+      setStatus("Mutante lädt…");
+      const id = document.getElementById("pdbMut").value.trim();
+      const f = document.getElementById("fileMut").files?.[0];
+
+      let loaded;
+      if (f) loaded = await loadModelFromFile(f, vMut);
+      else {
+        if (!id) throw new Error("Mutante: Bitte Datei wählen oder PDB-ID eintragen.");
+        loaded = await loadModelFromPDBId(id, vMut);
+      }
+
+      mutRaw = loaded.text; mutFmt = loaded.format;
+
+      applyStyleBoth();
+      highlightBoth(document.getElementById("hlResi").value);
+      setupSync();
+
+      LS.set("pdbMut", id);
+      setStatus("Mutante geladen", "ok");
+    } catch (e) {
+      console.error(e);
+      alert(e.message);
+      setStatus("Mut-Laden fehlgeschlagen", "warn");
+    }
+  });
+
+  document.getElementById("btnOverlay").addEventListener("click", () => {
+    try {
+      ensureViewers();
+      if (!wtRaw || !mutRaw) {
+        alert("Bitte zuerst WT und Mutante laden (damit Rohdaten vorhanden sind).");
+        return;
+      }
+
+      // Overlay im WT-Viewer
+      vWT.clear();
+      vWT.addModel(wtRaw, wtFmt || "pdb");
+      vWT.addModel(mutRaw, mutFmt || "pdb");
+
+      // Farben fest (übersichtlich)
+      vWT.setStyle({ model: 0 }, { cartoon: { color: "steelblue" } });
+      vWT.setStyle({ model: 1 }, { cartoon: { color: "tomato" } });
+
+      const resi = Number(document.getElementById("hlResi").value);
+      if (resi) {
+        vWT.setStyle({ model: 0, resi }, { stick: { color: "magenta" }, sphere: { scale: 0.35, color: "magenta" } });
+        vWT.setStyle({ model: 1, resi }, { stick: { color: "magenta" }, sphere: { scale: 0.35, color: "magenta" } });
+      }
+
+      vWT.zoomTo();
+      vWT.render();
+
+      setStatus("Overlay im WT-Viewer: WT(blau) + Mut(rot)", "ok");
+    } catch (e) {
+      console.error(e);
+      alert("Überlagerung gescheitert");
+    }
+  });
+
+// ===== Station 5 (Austauschblock) =====
+
+// helper: zeigt echte Fehlermeldung statt „stummem“ Popup
+function showErr(where, e) {
+  console.error(where, e);
+  const msg = (e && e.message) ? e.message : String(e);
+  alert(`${where}: ${msg}`);
+  setStatus(`${where}: Fehler`, "warn");
+}
+
+  function ensureWTModel() {
+  ensureViewers();
+
+  // Wenn Viewer leer ist, aber Rohdaten vorhanden: neu aufbauen
+  const hasModels =
+    (typeof vWT.getNumModels === "function" && vWT.getNumModels() > 0) ||
+    (typeof vWT.getModels === "function" && (vWT.getModels() || []).length > 0) ||
+    (Array.isArray(vWT.models) && vWT.models.length > 0);
+
+  if (!hasModels && wtRaw) {
+    vWT.clear();
+    vWT.addModel(wtRaw, wtFmt || "pdb");
+  }
+
+  // Wenn wir weder Modelle noch Rohdaten haben, wirklich nicht geladen
+  const hasNow =
+    (typeof vWT.getNumModels === "function" && vWT.getNumModels() > 0) ||
+    (typeof vWT.getModels === "function" && (vWT.getModels() || []).length > 0) ||
+    (Array.isArray(vWT.models) && vWT.models.length > 0);
+
+  return hasNow || !!wtRaw;
+}
+
+function applyComplexView() {
+  // WT-Viewer muss existieren
+  ensureViewers();
+
+  // alles aus
+  vWT.setStyle({}, {});
+
+  // Protein zuverlässig: alles ohne HETATM
+  vWT.setStyle({ hetflag: false }, { cartoon: { color: "lightgray" } });
+
+  // Ligand AZM (Elementfarben, aber dick genug)
+  vWT.setStyle(
+    { resn: "AZM" },
+    { stick: { radius: 0.32, colorscheme: "Jmol" }, sphere: { scale: 0.28, colorscheme: "Jmol" } }
+  );
+
+  // Zn deutlich sichtbar
+  vWT.setStyle(
+    { elem: "ZN" },
+    { sphere: { scale: 0.9, colorscheme: "Jmol" }, stick: { radius: 0.25, colorscheme: "Jmol" } }
+  );
+
+  // optional: andere HETs (außer Wasser/Glycerol) dezent
+  vWT.setStyle(
+    { hetflag: true, not: { resn: "HOH" }, invert: false },
+    { stick: { radius: 0.12, colorscheme: "Jmol" } }
+  );
+  // Glycerol ggf. komplett aus (falls es stört)
+  vWT.setStyle({ resn: "GOL" }, {});
+
+  vWT.render();
+}
+
+function applyPocketView(rad) {
+  ensureViewers();
+  if (!ensureWTModel()) throw new Error("Kein Komplex im WT-Viewer (erst 3HS4 laden).");
+
+  const r = Number(rad);
+  if (!Number.isFinite(r) || r <= 0) throw new Error("Pocket-Radius ist keine gültige Zahl.");
+
+  const pocketMode = document.getElementById("pocketStyle")?.value || "cartoon";
+
+  // Alles aus
+  vWT.setStyle({}, {});
+
+  // Ligand AZM (Elementfarben, dominant)
+  vWT.setStyle(
+    { resn: "AZM" },
+    { stick: { radius: 0.34, colorscheme: "Jmol" }, sphere: { scale: 0.30, colorscheme: "Jmol" } }
+  );
+
+  // Zn deutlich sichtbar
+  vWT.setStyle(
+    { elem: "ZN" },
+    { sphere: { scale: 1.00, colorscheme: "Jmol" }, stick: { radius: 0.30, colorscheme: "Jmol" } }
+  );
+
+  // Pocket-Selektor: ganze Reste innerhalb Radius um AZM
+  const pocketSel = {
+    hetflag: false,
+    byres: true,
+    within: { distance: r, sel: { resn: "AZM" } }
+  };
+
+  // Darstellung je nach Modus
+  if (pocketMode === "cartoon") {
+
+    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+
+  } else if (pocketMode === "stick") {
+
+    vWT.setStyle(pocketSel, { stick: { radius: 0.16, colorscheme: "Jmol" } });
+
+    // Heteroatome (O/N/S) zusätzlich als Kugeln, ohne Sticks zu verlieren
+    vWT.setStyle(
+      { ...pocketSel, elem: ["O", "N", "S"] },
+      {
+        stick: { radius: 0.16, colorscheme: "Jmol" },
+        sphere: { scale: 0.22, colorscheme: "Jmol" }
+      }
+    );
+
+  } else { // both
+
+    // Cartoon: gesamter Pocket-Radius
+    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
+
+    // Engere Chemie-Zone: Radius - 2 Å (min. 3 Å)
+    const stickRadius = Math.max(3, r - 2);
+
+    const stickSel = {
+      hetflag: false,
+      byres: true,
+      within: { distance: stickRadius, sel: { resn: "AZM" } }
+    };
+
+    // Sticks nur in der engeren Zone
+    vWT.setStyle(stickSel, { stick: { radius: 0.14, colorscheme: "Jmol" } });
+
+    // Heteroatome in der engen Zone zusätzlich als Kugeln
+    vWT.setStyle(
+      { ...stickSel, elem: ["O", "N", "S"] },
+      {
+        stick: { radius: 0.16, colorscheme: "Jmol" },
+        sphere: { scale: 0.22, colorscheme: "Jmol" }
+      }
+    );
+
+  }
+
+  // Störende Moleküle ausblenden
+  vWT.setStyle({ resn: ["HOH", "GOL"] }, {});
+
+  vWT.zoomTo({ resn: "AZM" });
+  vWT.render();
+}
+
+
+// Komplex laden
+document.getElementById("btnLoadComplex").addEventListener("click", async () => {
+  try {
+    ensureViewers();
+    setStatus("Komplex lädt…");
+
+    document.getElementById("pdbWT").value = DEFAULTS.pdbComplex;
+
+    const loaded = await loadModelFromPDBId(DEFAULTS.pdbComplex, vWT);
+    wtRaw = loaded.text; wtFmt = loaded.format;
+
+    applyComplexView();
+    vWT.zoomTo();
+    vWT.render();
+
+    setupSync();
+    setStatus("Komplex 3HS4 geladen (Protein + AZM)", "ok");
+  } catch (e) {
+    showErr("Komplex laden", e);
+  }
+});
+
+// Nur Bindungstasche
+document.getElementById("btnShowPocket").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    const models = vWT.getModels?.() || [];
+   if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
+
+    const rad = document.getElementById("pocketRadius")?.value ?? 6;
+    applyPocketView(rad);
+
+    setStatus(`Bindungstasche (≤ ${Number(rad) || 6} Å um AZM)`, "ok");
+  } catch (e) {
+    showErr("Bindungstasche", e);
+  }
+});
+
+  // Live-Update: wenn Pocket gerade angezeigt werden soll, sofort neu rendern
+document.getElementById("pocketStyle").addEventListener("change", () => {
+  try {
+    if (!ensureWTModel()) return;
+    const rad = document.getElementById("pocketRadius").value || 6;
+    applyPocketView(rad);
+    setStatus("Pocket-Ansicht aktualisiert", "ok");
+  } catch (e) {
+    console.error(e);
+  }
+});
+
+document.getElementById("pocketRadius").addEventListener("input", () => {
+  try {
+    if (!ensureWTModel()) return;
+    const rad = document.getElementById("pocketRadius").value || 6;
+    applyPocketView(rad);
+    setStatus("Pocket-Radius aktualisiert", "ok");
+  } catch (e) {
+    console.error(e);
+  }
+});
+
+// Zurück zur Gesamtansicht
+document.getElementById("btnShowFullComplex").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    const models = vWT.getModels?.() || [];
+   if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
+
+    applyComplexView();
+    vWT.zoomTo();
+    vWT.render();
+
+    setStatus("Gesamtansicht wiederhergestellt", "ok");
+  } catch (e) {
+    showErr("Gesamtansicht", e);
+  }
+});
+
+// Zoom auf Ligand
+document.getElementById("btnZoomLigand").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
+
+    const ligAtoms = vWT.selectedAtoms({ resn: "AZM" }) || [];
+    if (ligAtoms.length === 0) { alert("Kein AZM gefunden."); return; }
+
+    // nimm Kette/Residue des ersten AZM-Atoms
+    const a0 = ligAtoms[0];
+    const selOne = { resn: "AZM", chain: a0.chain, resi: a0.resi };
+
+    vWT.zoomTo(selOne);
+    vWT.render();
+    setStatus(`Zoom auf AZM: chain ${a0.chain || "?"}, resi ${a0.resi}`, "ok");
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+
+
+// ===== Add-ons: Kontaktzone / H-Bonds / Screenshots =====
+
+// Zustände
+let contactsOn = false;
+let hbondsOn = false;
+
+function getContactSel(distance = 4.0) {
+  return {
+    hetflag: false,
+    byres: true,
+    within: { distance, sel: { resn: "AZM" } }
+  };
+}
+
+function highlightContactZone() {
+  ensureViewers();
+  if (!ensureWTModel()) throw new Error("Bitte zuerst Komplex laden (3HS4).");
+
+  const contactSel = getContactSel(4.0);
+
+  // 1) Kontaktzone als etwas kräftigere Sticks (Elementfarben)
+  vWT.setStyle(contactSel, { stick: { radius: 0.22, colorscheme: "Jmol" } });
+
+  // 2) Heteroatome in der Kontaktzone zusätzlich als „Marker-Kugeln“
+  vWT.setStyle(
+    { ...contactSel, elem: ["O", "N", "S"] },
+    {
+      stick: { radius: 0.22, colorscheme: "Jmol" },
+      sphere: { scale: 0.32, colorscheme: "Jmol" }
+    }
+  );
+
+  vWT.render();
+}
+
+function clearAllDrawings() {
+  // entfernt addLine/addShape-Objekte
+  try {
+    vWT.removeAllShapes();
+  } catch (_) {}
+  try {
+    vWT.removeAllLabels();
+  } catch (_) {}
+  vWT.render();
+}
+
+// --- H-Bonds Option A: Linien zwischen nahen O/N (Näherung) ---
+// Heuristik: O/N im Ligand (AZM) zu O/N im Pocket (Protein) unter 3.5 Å
+function drawHBondsApprox() {
+  ensureViewers();
+  if (!ensureWTModel()) throw new Error("Bitte zuerst Komplex laden (3HS4).");
+
+  clearAllDrawings();
+
+  const maxDist = 3.5;
+  const pocketDist = 4.0;
+
+  // 1) Atomlisten holen
+  const ligAtoms = vWT.selectedAtoms({ resn: "AZM", elem: ["O", "N"] }) || [];
+  const pocketAtoms = vWT.selectedAtoms({
+    hetflag: false,
+    elem: ["O", "N"],
+    within: { distance: pocketDist, sel: { resn: "AZM" } }
+  }) || [];
+
+  if (ligAtoms.length === 0 || pocketAtoms.length === 0) {
+    throw new Error("Keine passenden O/N-Atome für H-Bond-Näherung gefunden.");
+  }
+
+  // 2) Distanzcheck und Linien zeichnen (max. N Linien, sonst zu voll)
+  let count = 0;
+  const MAX = 20;
+
+  for (const a of ligAtoms) {
+    for (const b of pocketAtoms) {
+      const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
+      const d = Math.sqrt(dx*dx + dy*dy + dz*dz);
+      if (d <= maxDist) {
+        // dünne Linie (gestrichelt ist nicht überall unterstützt; Linie wirkt trotzdem)
+        vWT.addLine({
+          start: { x: a.x, y: a.y, z: a.z },
+          end:   { x: b.x, y: b.y, z: b.z },
+          color: 0x444444,
+          linewidth: 2
+        });
+        count++;
+        if (count >= MAX) break;
+      }
+    }
+    if (count >= MAX) break;
+  }
+
+  vWT.render();
+  setStatus(`H-Bonds (Näherung) gezeichnet: ${count}`, "ok");
+}
+
+// --- Screenshot helper ---
+// Versuch 1: pngURI() (3Dmol unterstützt das in vielen Builds)
+// Fallback: Canvas toDataURL
+function downloadURI(uri, filename) {
+  const a = document.createElement("a");
+  a.href = uri;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+async function screenshotViewer(viewer, filename) {
+  if (!viewer) throw new Error("Viewer ist nicht initialisiert.");
+
+  // 1) bevorzugt
+  if (typeof viewer.pngURI === "function") {
+    const uri = await viewer.pngURI();
+    downloadURI(uri, filename);
+    return;
+  }
+
+  // 2) Fallback: Canvas suchen
+  const container = viewer.getContainer?.() || null;
+  const canvas = (container ? container.querySelector("canvas") : null);
+  if (canvas && canvas.toDataURL) {
+    const uri = canvas.toDataURL("image/png");
+    downloadURI(uri, filename);
+    return;
+  }
+
+  throw new Error("Screenshot nicht möglich (pngURI/canvas nicht verfügbar).");
+}
+
+// Buttons verdrahten
+document.getElementById("btnToggleContacts").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    if (!ensureWTModel()) { alert("Bitte zuerst Komplex laden (3HS4)."); return; }
+
+    contactsOn = !contactsOn;
+
+    // Wir „zeichnen“ Kontaktzone über Style -> dafür müssen wir die aktuelle Ansicht neu stylen.
+    // Wenn Pocket gerade aktiv ist, bleibt es; wir legen nur Kontaktzone oben drauf.
+    if (contactsOn) {
+      highlightContactZone();
+      setStatus("Kontaktzone: AN", "ok");
+    } else {
+      // Kontaktzone ist Style-basiert: am saubersten Pocket/Gesamtansicht erneut anwenden.
+      // Wir nehmen: wenn hbondsOn -> Linien bleiben separat.
+      // -> einfach aktuelle Ansicht per "Zurück" oder "Pocket" neu aufbauen ist ideal,
+      // aber wir machen hier minimal: render ohne Zusatz.
+      setStatus("Kontaktzone: AUS (Ansicht ggf. über Pocket/Gesamtansicht refreshen)", "ok");
+    }
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+
+document.getElementById("btnToggleHBonds").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    if (!ensureWTModel()) { alert("Bitte zuerst Komplex laden (3HS4)."); return; }
+
+    hbondsOn = !hbondsOn;
+    if (hbondsOn) {
+      drawHBondsApprox();
+      setStatus("H-Bonds (einfach): AN", "ok");
+    } else {
+      clearAllDrawings();
+      setStatus("H-Bonds (einfach): AUS", "ok");
+    }
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+
+document.getElementById("btnClearDrawings").addEventListener("click", () => {
+  try {
+    ensureViewers();
+    clearAllDrawings();
+    setStatus("Linien/Shapes gelöscht", "ok");
+  } catch (e) {
+    console.error(e);
+  }
+});
+
+// Screenshots
+document.getElementById("btnShotWT").addEventListener("click", async () => {
+  try {
+    ensureViewers();
+    await screenshotViewer(vWT, "WT.png");
+    setStatus("Screenshot WT gespeichert", "ok");
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+
+document.getElementById("btnShotMut").addEventListener("click", async () => {
+  try {
+    ensureViewers();
+    await screenshotViewer(vMut, "Mut.png");
+    setStatus("Screenshot Mut gespeichert", "ok");
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+
+document.getElementById("btnShotPocket").addEventListener("click", async () => {
+  try {
+    ensureViewers();
+    await screenshotViewer(vWT, "Pocket.png");
+    setStatus("Screenshot Pocket gespeichert", "ok");
+  } catch (e) {
+    console.error(e);
+    alert(e.message || String(e));
+  }
+});
+  
+// Links
+document.getElementById("btnOpenProteinsPlus").addEventListener("click", () => {
+  window.open("https://proteins.plus/", "_blank");
+});
+document.getElementById("btnOpenRowan").addEventListener("click", () => {
+  window.open("https://labs.rowansci.com/folder/d85b3f11-1954-4480-b2fa-9f25b2757552", "_blank");
+});
+document.getElementById("btnOpenRCSB").addEventListener("click", () => {
+  window.open("https://www.rcsb.org/structure/3HS4", "_blank");
+});
+
+// ===== Ende Station 5 (Austauschblock) =====
+
+  // Boot
+  setModeUI();
+  updateMutInfo();
+  restoreFromStorage();
+
+  // Wenn noch nichts da: Defaults rein (für Live-Demo)
+  if (!LS.get("fastaWT","")) loadDefaults();
+
+  setStatus("bereit", "ok");
+});
+</script>
+</body>
+</html>
