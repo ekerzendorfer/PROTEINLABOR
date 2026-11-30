@@ -99,7 +99,7 @@
           <div class="hint">Schaltet zusätzliche Erklärungstexte ein. Die verfügbaren Werkzeuge bleiben gleich.</div>
         </div>
         <div>
-          <label for="project">Projekt / Protein</label>
+          <label for="project">Vorbereitetes Referenzbeispiel</label>
           <select id="project">
             <option value="ca2">Carbonanhydrase II (CA2, Human)</option>
           </select>
@@ -158,7 +158,7 @@
       <h2>Station 2 – FASTA → ColabFold</h2>
 
       <label for="fastaWT">FASTA des Ausgangsproteins (genau ein Eintrag)</label>
-      <textarea id="fastaWT" placeholder=">CA2_WT&#10;MSHHWG..."></textarea>
+      <textarea id="fastaWT" placeholder=">Meine_Sequenz&#10;ACDE..."></textarea>
       <button id="btnUseFASTA">Eingefügtes FASTA prüfen & übernehmen</button>
 
       <div class="row4">
@@ -560,10 +560,12 @@ function ensureViewers() {
     if (!vWT) vWT = $3Dmol.createViewer(document.getElementById("viewerWT"), { backgroundColor: "#ffffff" });
     if (!vMut) vMut = $3Dmol.createViewer(document.getElementById("viewerMut"), { backgroundColor: "#ffffff" });
     if (!vWT || !vMut || typeof vWT.render !== "function" || typeof vMut.render !== "function") throw new Error("Kein nutzbarer 3D-Viewer");
+    feedback("viewerNotice", "Strukturdateien werden separat geladen. Ihre Zuordnung zur Sequenz ist hier noch nicht automatisch geprüft. Eine neue Sequenz berechnet keine neue Faltung.");
   } catch (_) {
     vWT = vMut = null;
     document.getElementById("viewerWT").replaceChildren?.();
     document.getElementById("viewerMut").replaceChildren?.();
+    clearStructures();
     const message = "3D ist derzeit nicht verfügbar. Bitte Netzwerk und WebGL-Unterstützung des Browsers prüfen. Sequenz, Mutation und FASTA funktionieren weiterhin.";
     feedback("viewerNotice", message, "warn");
     throw new Error(message);
@@ -662,9 +664,11 @@ let baseRevision = 0, mutantRevision = 0;
 let draftKind = "protein", restoringWorkspace = false;
 let overlayActive = false, contactsOn = false, hbondsOn = false;
 const structureEpoch = { wt: 0, mut: 0 };
+const copyTicket = { WT: 0, Mut: 0 };
 const el = id => document.getElementById(id);
 
 function clearManualCopy(side) {
+  copyTicket[side]++;
   el("manualCopy" + side).hidden = true;
   el("copyFallback" + side).value = "";
 }
@@ -678,6 +682,7 @@ function clearStructures(scope = "all") {
     el("modelStatusWT").textContent = "Ausgangsstruktur noch nicht geladen. Nach einer Eingabeänderung bitte neu laden.";
     overlayActive = false;
     contactsOn = hbondsOn = false;
+    el("hlResi").value = "";
   }
   structureEpoch.mut++;
   mutRaw = mutFmt = null;
@@ -685,6 +690,9 @@ function clearStructures(scope = "all") {
   el("modelStatusMut").textContent = "Mutantenstruktur noch nicht geladen.";
   if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
   el("sync").value = "off";
+  setStatus(wtRaw
+    ? "Ausgangsstruktur vorhanden, Zuordnung ungeprüft. Keine aktuelle Mutantenstruktur."
+    : "Keine aktuellen Strukturansichten. Strukturen bei Bedarf separat laden.");
   refreshControls();
 }
 
@@ -867,6 +875,8 @@ function restoreFromStorage() {
 
 async function copyResult(side, sequenceOnly) {
   const statusId = side === "WT" ? "fastaStatus" : "mutationStatus";
+  clearManualCopy(side);
+  const ticket = ++copyTicket[side];
   const beforeBase = baseRevision, beforeMutant = mutantRevision;
   let text;
   try {
@@ -883,11 +893,11 @@ async function copyResult(side, sequenceOnly) {
   }
   try {
     await copyToClipboard(text);
-    if (beforeBase !== baseRevision || (side === "Mut" && beforeMutant !== mutantRevision)) return;
+    if (ticket !== copyTicket[side] || beforeBase !== baseRevision || (side === "Mut" && beforeMutant !== mutantRevision)) return;
     clearManualCopy(side);
     feedback(statusId, sequenceOnly ? "Nur die aktuelle Sequenz wurde kopiert." : "Der aktuelle FASTA-Eintrag wurde kopiert.", "ok");
   } catch (_) {
-    if (beforeBase !== baseRevision || (side === "Mut" && beforeMutant !== mutantRevision)) return;
+    if (ticket !== copyTicket[side] || beforeBase !== baseRevision || (side === "Mut" && beforeMutant !== mutantRevision)) return;
     el("copyFallback" + side).value = text;
     el("manualCopy" + side).hidden = false;
     el("copyFallback" + side).focus();
@@ -1080,6 +1090,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!loaded || !isCurrent()) return;
 
       mutRaw = loaded.text; mutFmt = loaded.format;
+
+      // Eine gemeinsame Rohansicht enthält sonst noch das vorige rechte Modell.
+      if (overlayActive) {
+        vWT.clear();
+        if (wtRaw) vWT.addModel(wtRaw, wtFmt || "pdb");
+        overlayActive = false;
+        el("modelStatusWT").textContent = "Ausgangsstruktur separat angezeigt · Zuordnung zur Sequenz noch nicht geprüft.";
+      }
 
       applyStyleBoth();
       highlightBoth(document.getElementById("hlResi").value);
