@@ -22,6 +22,24 @@ bei einem Hinweis des Vorschau-Dienstes führt **Open the page** dorthin. Die
 Startdatei unterscheidet sich von ihr ausschließlich durch den Seitentitel und
 die Versionskennzeichnung ohne den Zusatz „Prüffassung“.
 
+### Nächster kleiner Schritt: V0.1b.2 zur Autorenabnahme
+
+Die nächste Revision liegt auf dem separaten Review-Zweig vor. **V0.1b.2 ist
+noch nicht freigegeben; die veröffentlichte Startdatei bleibt V0.1b.1.**
+
+- **[Prüffassung V0.1b.2 öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/f9d67fc3e20485d988b4142b4e8ce627d74419c5/versions/v0.1b.2/index.html)**
+- [Geführte Abnahme: neun Prüfgruppen mit kleinen Importdateien](docs/V0.1b.2_ABNAHME.md)
+- [Prüfprotokoll, Nachweise und Grenzen](docs/V0.1b.2_PRUEFUNG.md)
+
+V0.1b.2 hält Sequenz, Herkunft und geladene Strukturquelle beim Rollentausch
+zusammen. PDB-/mmCIF-Importe werden vor der Übernahme geprüft. Jede Quellenkarte
+nennt die gewählte Kette und deren modellierte Restfolge; nur vollständige
+Sequenzgleichheit wird bestätigt. Der 3HS4-Komplex hat einen ausdrücklich
+getrennten Referenzkontext. Die CA2-/AZM-/Zn-Korrekturen bleiben V0.1b.3, die
+Neuordnung der Oberfläche bleibt V0.2a.
+
+Die folgenden Abschnitte beschreiben weiterhin die veröffentlichte V0.1b.1.
+
 ## In wenigen Schritten beginnen
 
 1. Beim Start steht die vollständige **CA2-Referenz P00918 mit 260 Aminosäuren**
