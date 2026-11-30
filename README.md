@@ -9,7 +9,7 @@ werden in kleinen, fachlich geprüften Schritten überarbeitet.
 GitHub Pages bleibt bis zur Freigabe unverändert.
 
 - **[V0.1b.1 im Browser prüfen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ec45d5f0b01950f95700e80d8c8fa3c654a72bbb/versions/v0.1b.1/index.html)**
-- [Acht kurze Abnahmetests](docs/V0.1b.1_ABNAHME.md)
+- [Geführter Abnahmedurchlauf mit Eingaben und Sollanzeigen (8 Prüfgruppen)](docs/V0.1b.1_ABNAHME.md)
 - [Prüfprotokoll und Grenzen](docs/V0.1b.1_PRUEFUNG.md)
 - [Erstanalyse und weitere Entwicklungsschritte](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md)
 - [Bisheriger veröffentlichter Einstieg](https://ekerzendorfer.github.io/PROTEINLABOR/)
