@@ -5,18 +5,22 @@ werden in kleinen, fachlich geprüften Schritten überarbeitet.
 
 ## Aktueller Entwicklungsstand
 
-**V0.1b.1 ist eine Prüffassung zur Autorenabnahme.** Der bisherige Einstieg auf
-GitHub Pages bleibt bis zur Freigabe unverändert.
+**V0.1b.1 wurde am 30. November 2026 vom Autor freigegeben:**
+„1–8 bestanden, V0.1b.1 freigegeben“. Die freigegebene Anwendung ist die
+Startdatei `index.html` auf `main`.
 
-- **[V0.1b.1 im Browser prüfen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ec45d5f0b01950f95700e80d8c8fa3c654a72bbb/versions/v0.1b.1/index.html)**
+- **[PROTEINLABOR V0.1b.1 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
 - [Geführter Abnahmedurchlauf mit Eingaben und Sollanzeigen (8 Prüfgruppen)](docs/V0.1b.1_ABNAHME.md)
 - [Prüfprotokoll und Grenzen](docs/V0.1b.1_PRUEFUNG.md)
 - [Erstanalyse und weitere Entwicklungsschritte](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md)
-- [Bisheriger veröffentlichter Einstieg](https://ekerzendorfer.github.io/PROTEINLABOR/)
+- [Übergabe für den Artikelchat](docs/ARTIKELCHAT_UEBERGABE_V0.1b.1.md)
+- [Unveränderte Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ec45d5f0b01950f95700e80d8c8fa3c654a72bbb/versions/v0.1b.1/index.html)
 - [Unverändertes Original](versions/original-f537b61/index.html)
 
-Bei einem Hinweis des Vorschau-Dienstes führt **Open the page** zur Prüffassung.
-Der Versionslink ist auf einen festen Commit gebunden.
+Die unveränderte Abnahmefassung ist zusätzlich auf einen festen Commit gebunden;
+bei einem Hinweis des Vorschau-Dienstes führt **Open the page** dorthin. Die
+Startdatei unterscheidet sich von ihr ausschließlich durch den Seitentitel und
+die Versionskennzeichnung ohne den Zusatz „Prüffassung“.
 
 ## In wenigen Schritten beginnen
 
@@ -57,7 +61,7 @@ Der Versionslink ist auf einen festen Commit gebunden.
 
 Gespeicherte Ausgangseingaben werden beim Wiederöffnen erneut geprüft.
 Die Mutationswahl wird wiederhergestellt; die Mutantensequenz ist neu zu
-erzeugen. Strukturdateien werden nicht dauerhaft gespeichert. Die Prüffassung
+erzeugen. Strukturdateien werden nicht dauerhaft gespeichert. V0.1b.1
 übernimmt mehrdeutige generische Speicherschlüssel des Originals nicht automatisch.
 
 ## Prüfstand
@@ -72,7 +76,8 @@ Zusätzlich wurde der Eingabeumbruch in Browser-Testframes mit 1024 und
 390 Pixeln Breite visuell kontrolliert.
 
 Das [Prüfprotokoll](docs/V0.1b.1_PRUEFUNG.md) nennt Quellen, konkrete Ergebnisse,
-Reproduktion und die Grenzen der Prüfung. Die Autorenabnahme steht aus.
+Reproduktion und die Grenzen der Prüfung. Der Autor hat alle acht Prüfgruppen
+des geführten Abnahmedurchlaufs bestanden und V0.1b.1 am 30.11.2026 freigegeben.
 
 ## Modellgrenzen und folgende Schritte
 
@@ -102,6 +107,8 @@ benötigt die extern geladene 3Dmol-Bibliothek und WebGL; die Sequenzfunktionen
 führen keine externe Berechnung aus. Details zu den Tests stehen unter
 [tests/README.md](tests/README.md).
 
-Das Original des Commits `f537b61d36a2bd75c004eeb92294e23b27c2e694` und
-die bisherige Startdatei sind bytegleich erhalten. Veröffentlichung der
-neuen Startdatei auf `main` erfolgt nach der Autorenabnahme.
+Das Original des Commits `f537b61d36a2bd75c004eeb92294e23b27c2e694` ist unter
+`versions/original-f537b61/index.html` bytegleich erhalten. Auch die geprüfte
+Datei `versions/v0.1b.1/index.html` bleibt unverändert. Die Freigabe vom
+30.11.2026 ist im Abnahme- und Prüfprotokoll dokumentiert. Weitere Revisionen
+werden wieder gesondert vorbereitet und vor Veröffentlichung vom Autor geprüft.
