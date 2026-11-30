@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROTEINLABOR V0.1b.1 – Sequenz- und Zustandstest</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;color:#243746;background:#eef3f6;margin:24px}h1{font-size:1.4rem}
+button{font:inherit;padding:9px 16px;background:#216b97;color:white;border:0;border-radius:5px;cursor:pointer}
+button:disabled{opacity:.5}.pass{color:#175a36}.fail{color:#a22727}li{margin:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+iframe{display:block;border:1px solid #96a9b5;background:white;max-width:none;margin:12px 0}.frame-wrap{max-width:100%;overflow:auto}
+.preview-controls button{padding:5px 10px;font-size:.9rem}.preview-controls button[aria-pressed="true"]{outline:2px solid #243746;outline-offset:2px}
+</style>
+<h1>PROTEINLABOR V0.1b.1 – Sequenz- und Zustandstest</h1>
+<p>Der Prüfstand verwendet die tatsächlichen Appfunktionen und DOM-Ereignisse.
+3Dmol und externe Netzaufrufe werden im Testframe blockiert; WebGL-Kontexte sind
+dort absichtlich nicht verfügbar. Sequenzarbeit muss weiterhin funktionieren.</p>
+<p><strong>Speicherisolation:</strong> Die App wird erst ausgeführt, nachdem im leeren
+Frame ein ausschließlich testeigener In-Memory-Storage installiert und überprüft
+wurde. Falls das nicht gelingt, wird abgebrochen. Dein tatsächlicher localStorage
+und deine Zwischenablage werden nicht verändert.</p>
+<button id="run" type="button">Zustände und Offline-Fälle prüfen</button>
+<p id="status" role="status">Noch nicht gestartet.</p>
+<ol id="results"></ol><pre id="report"></pre>
+<p class="preview-controls">Vorschaubreite:
+<button type="button" data-frame-width="1024" aria-controls="app" aria-pressed="true">1024 px</button>
+<button type="button" data-frame-width="390" aria-controls="app" aria-pressed="false">390 px</button></p>
+<div class="frame-wrap"><iframe id="app" title="PROTEINLABOR – isolierte Testvorschau" width="1024" height="900"></iframe></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const PREFIX='chemki.proteinlab.v01b1.';
+const OWN_KEYS=['workspace','dna','protein','fastaWT','fastaMut','pdbWT','pdbMut'].map(key=>PREFIX+key);
+const results=[];let source='',sourceHash='';
+function assert(condition,message){if(!condition)throw new Error(message);}
+async function until(predicate,label,timeout=10000){
+    const start=performance.now();while(!predicate()){
+        if(performance.now()-start>timeout)throw new Error('Zeitüberschreitung: '+label);await pause(25);
+    }
+}
+function field(id){return $('app').contentDocument.getElementById(id);}
+function edit(id,value,type='input'){
+    const win=$('app').contentWindow;
+    field(id).value=value;field(id).dispatchEvent(new win.Event(type,{bubbles:true}));
+}
+function click(id){assert(!field(id).disabled,'Erforderliche Aktion ist gesperrt: '+id);field(id).click();}
+function makeStore(seed={},fault=''){
+    const store={data:new Map(Object.entries(seed)),fault,calls:[],errors:[],alerts:[],boots:0};
+    const operations={
+        getItem(key){if(fault==='read')throw new DOMException('Test: Speicherlesen gesperrt','SecurityError');return store.data.get(String(key))??null;},
+        setItem(key,value){store.calls.push({operation:'set',key:String(key)});if(fault==='write')throw new DOMException('Test: Speicher voll','QuotaExceededError');store.data.set(String(key),String(value));},
+        removeItem(key){store.calls.push({operation:'remove',key:String(key)});store.data.delete(String(key));},
+        clear(){store.calls.push({operation:'clear'});store.data.clear();},
+        key(index){return [...store.data.keys()][index]??null;},
+        get length(){return store.data.size;}
+    };
+    store.storage=new Proxy(operations,{
+        get(target,key){return key in target?Reflect.get(target,key):store.data.get(String(key));},
+        set(_target,key,value){operations.setItem(key,value);return true;},
+        ownKeys(){return [...store.data.keys()];},
+        getOwnPropertyDescriptor(_target,key){return store.data.has(String(key))?{enumerable:true,configurable:true,value:store.data.get(String(key))}:undefined;}
+    });
+    return store;
+}
+async function load(store=makeStore()){
+    const frame=$('app');
+    // Phase 1 contains NO application source or external script. Failure to
+    // isolate storage therefore cannot fall through to an unsafe app startup.
+    await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error('Leerer Testframe lädt nicht')),10000);
+        frame.onload=()=>{clearTimeout(timer);resolve();};
+        frame.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:;"></head><body></body></html>`;
+    });
+    const win=frame.contentWindow,doc=frame.contentDocument;
+    try{Object.defineProperty(win,'localStorage',{configurable:true,value:store.storage});}
+    catch(_){throw new Error('Abbruch vor Appstart: isolierter localStorage nicht installierbar');}
+    assert(win.localStorage===store.storage,'Abbruch vor Appstart: localStorage ist nicht der Teststore');
+    const clipboard={writeText:async()=>{throw new Error('Test: Zwischenablage verweigert');}};
+    Object.defineProperty(win.navigator,'clipboard',{configurable:true,value:clipboard});
+    assert(win.navigator.clipboard===clipboard,'Abbruch vor Appstart: Zwischenablage nicht isoliert');
+    const getContext=win.HTMLCanvasElement.prototype.getContext;
+    win.HTMLCanvasElement.prototype.getContext=function(type,...args){
+        if(/^(webgl2?|experimental-webgl)$/i.test(type))return null;
+        return getContext.call(this,type,...args);
+    };
+    win.alert=message=>store.alerts.push(String(message));win.confirm=()=>true;
+    win.addEventListener('error',event=>{if(event.error||event.message)store.errors.push(event.message||String(event.error));});
+    win.addEventListener('unhandledrejection',event=>store.errors.push(String(event.reason)));
+    // Phase 2 installs the original DOM/styles and then executes the original
+    // inline scripts. No application function is rewritten or replaced.
+    const parsed=new DOMParser().parseFromString(source,'text/html');
+    const scripts=[...parsed.querySelectorAll('script')].map(script=>({src:script.getAttribute('src'),text:script.textContent,type:script.getAttribute('type')}));
+    parsed.querySelectorAll('script').forEach(script=>script.remove());
+    for(const style of parsed.head.querySelectorAll('style'))doc.head.append(doc.importNode(style,true));
+    doc.body.innerHTML=parsed.body.innerHTML;
+    for(const original of scripts){
+        if(original.type&&!/^(text\/javascript|application\/javascript)$/.test(original.type))continue;
+        const script=doc.createElement('script');
+        if(original.src)script.src=original.src;else script.textContent=original.text;
+        doc.head.append(script);
+    }
+    doc.dispatchEvent(new win.Event('DOMContentLoaded',{bubbles:true}));store.boots++;
+    await until(()=>field('sequenceSource')?.textContent&&field('btnTranslate'),'Appstart');
+    assert(win.localStorage===store.storage,'App hat die Testisolation verändert');
+    assert(typeof win.$3Dmol==='undefined','3Dmol wurde trotz Offline-Test geladen');
+    assert(doc.createElement('canvas').getContext('webgl')===null,'WebGL im Testframe verfügbar');
+    assert(!store.errors.length,'Unbehandelter Startfehler: '+store.errors.join('; '));
+    return store;
+}
+function fastaSequence(text){return text.trim().split(/\r?\n/).slice(1).join('');}
+function noMutant(){
+    assert(field('fastaMut').value==='','Alte Mutantensequenz bleibt verfügbar');
+    for(const id of ['btnCopyMut','btnCopyMutSeq'])assert(field(id).disabled,'Alter Mutantenexport aktiv: '+id);
+}
+function noBase(){
+    for(const id of ['btnCopyWT','btnCopyWTSeq','btnApplyMutation'])assert(field(id).disabled,'Ungeprüfte Ausgangssequenz verwendbar: '+id);
+    noMutant();
+}
+function flow(){
+    edit('dna','ATG GCT TAA');click('btnTranslate');
+    assert(field('protein').value==='MA','DNA ergibt nicht MA');
+    assert(fastaSequence(field('fastaWT').value)==='MA','Passendes FASTA nicht synchron erzeugt');
+    edit('mutPreset','custom','change');
+    for(const [id,value] of Object.entries({mutPos:'2',mutFrom:'A',mutTo:'G'}))edit(id,value);
+    click('btnApplyMutation');assert(fastaSequence(field('fastaMut').value)==='MG','Punktmutation A2G nicht korrekt');
+}
+async function check(name,run){
+    const li=document.createElement('li');$('results').append(li);
+    try{const details=await run();results.push({name,status:'PASS',...details});li.className='pass';li.textContent='BESTANDEN · '+name;}
+    catch(error){results.push({name,status:'FAIL',error:error.message});li.className='fail';li.textContent='FEHLER · '+name+': '+error.message;}
+}
+async function run(){
+    $('run').disabled=true;$('results').replaceChildren();$('report').textContent='';results.length=0;
+    $('status').textContent='Sequenz- und Zustandstest läuft …';
+    try{
+        const response=await fetch('../versions/v0.1b.1/index.html');assert(response.ok,'Kandidatenquelle nicht erreichbar');source=await response.text();
+        if(globalThis.crypto?.subtle){const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(source));sourceHash=[...new Uint8Array(hash)].map(n=>n.toString(16).padStart(2,'0')).join('');}
+        await check('Ohne 3Dmol/WebGL: DNA, FASTA, Mutation und manueller Kopierersatz',async()=>{
+            const store=await load();
+            assert(field('dna').value==='','Referenzstart setzt ungefragt ein DNA-Fragment ein');
+            assert(field('protein').value.length===260,'CA2-Referenzstart hat nicht 260 AS');
+            click('btnLoadWT');assert(field('viewerNotice').textContent.includes('3D ist derzeit nicht verfügbar'),'Fehlender Viewer wird nicht verständlich gemeldet');
+            flow();click('btnCopyWT');await until(()=>!field('manualCopyWT').hidden,'Kopierersatz');
+            assert(fastaSequence(field('copyFallbackWT').value)==='MA','Kopierersatz enthält falsche Sequenz');
+            assert(!store.errors.length,'Unbehandelter Offlinefehler');return {webgl:false,externalLibrary:false,sequence:'MA',mutant:'MG'};
+        });
+        await check('Ungültige DNA und Stop ohne Aminosäure sperren alte Ergebnisse und Exporte',async()=>{
+            const store=await load();flow();edit('dna','ATG NAA GCT');click('btnTranslate');
+            assert(field('dna').value==='ATG NAA GCT','Ungültiges N wurde entfernt');
+            assert(field('dnaStatus').textContent.includes('Position 4'),'Fehlerposition fehlt');
+            assert(!field('protein').value&&!field('fastaWT').value,'Alte DNA-Folgeergebnisse bleiben stehen');noBase();
+            edit('dna','TAA GCT');click('btnTranslate');
+            assert(!field('protein').value&&!field('fastaWT').value,'Stop wurde als Protein ausgegeben');noBase();
+            assert(field('afterStop').textContent.includes('GCT'),'Folgeabschnitt nach Stop fehlt');
+            assert(!store.errors.length,'Unbehandelter Eingabefehler');return {inputPreserved:true,stopOnlyHasNoExport:true};
+        });
+        await check('Fehlerhafte Mutation invalidiert nur die alte Mutante',async()=>{
+            await load();flow();const wt=field('fastaWT').value;edit('mutTo','*');click('btnApplyMutation');
+            noMutant();assert(field('fastaWT').value===wt,'Fehlmutation zerstört gültige Ausgangssequenz');
+            assert(field('mutationStatus').textContent.includes('Zielrest'),'Zielrestfehler nicht kontextnah erklärt');
+            return {validWTPreserved:true};
+        });
+        await check('Eine bearbeitete Proteinsequenz invalidiert die abhängigen Ergebnisse sofort',async()=>{
+            await load();flow();edit('protein','ACDE');
+            assert(field('protein').value==='ACDE','Bearbeitete Eingabe wurde überschrieben');
+            assert(!field('fastaWT').value,'Altes FASTA bleibt als Ergebnis stehen');noBase();
+            click('btnMakeFASTA');assert(fastaSequence(field('fastaWT').value)==='ACDE','Neues Protein nicht übernommen');
+            assert(!field('fastaWT').value.startsWith('>CA2'),'Eigene Sequenz als CA2 bezeichnet');return {sequence:'ACDE'};
+        });
+        await check('Eigener FASTA-Eintrag wird bewusst übernommen; Mehrfacheinträge bleiben ungültig',async()=>{
+            await load();flow();edit('fastaWT','>My_Protein\nMSHH');noBase();click('btnUseFASTA');
+            assert(field('protein').value==='MSHH'&&field('fastaWT').value.startsWith('>My_Protein'),'FASTA-Name/Sequenz falsch übernommen');
+            edit('fastaWT','>first\nMA\n>second\nGG');click('btnUseFASTA');noBase();
+            assert(field('fastaWT').value.includes('>second'),'Ungültiger Mehrfacheintrag wurde heimlich umgeschrieben');
+            assert(field('fastaStatus').textContent.includes('genau einen Eintrag'),'FASTA-Fehler nicht kontextnah erklärt');return {recordPolicy:'exactly one'};
+        });
+        await check('Keine Legacy-Übernahme; Reset erhält fremde und unbekannte Speicherschlüssel',async()=>{
+            const seed={dna:'LEGACY_DNA',protein:'LEGACY_INVALID_X',fastaWT:'>LEGACY\nGGG','chemki.genlab.v1.fixture':'KEEP_OTHER_APP',[PREFIX+'unknown-future-key']:'KEEP_UNKNOWN'};
+            const store=await load(makeStore(seed));
+            assert(field('protein').value!==seed.protein&&field('fastaWT').value!==seed.fastaWT,'Generische Altdaten wurden übernommen');
+            flow();click('btnResetAll');
+            for(const [key,value] of Object.entries(seed))assert(store.data.get(key)===value,'Fremder/unbekannter Schlüssel verändert: '+key);
+            assert(!store.calls.some(call=>call.operation==='clear'),'Reset benutzt localStorage.clear');
+            assert(store.calls.every(call=>!call.key||OWN_KEYS.includes(call.key)),'Schreib-/Löschoperation außerhalb bekannter eigener Keys');
+            noMutant();assert(field('protein').value.length===260,'Reset stellt keinen klaren CA2-Ausgangsstand her');
+            return {preservedKeys:Object.keys(seed),clearCalls:0};
+        });
+        await check('Gespeicherter Workspace wird neu geprüft; alte Mutantenausgabe wird nicht wiederbelebt',async()=>{
+            const store=await load();flow();const fasta=field('fastaWT').value;
+            assert(store.data.has(PREFIX+'workspace'),'Kein Workspace gespeichert');await load(store);
+            assert(field('protein').value==='MA'&&field('fastaWT').value===fasta,'Gültige Ausgangssequenz nicht wiederhergestellt');
+            assert(field('mutPreset').value==='custom'&&field('mutPos').value==='2','Mutationswahl nicht wiederhergestellt');noMutant();
+            click('btnApplyMutation');assert(fastaSequence(field('fastaMut').value)==='MG','Wiederhergestellte Wahl lässt sich nicht erneut ausführen');
+            const altered=JSON.parse(store.data.get(PREFIX+'workspace'));altered.protein='MAX';
+            store.data.set(PREFIX+'workspace',JSON.stringify(altered));await load(store);noBase();
+            assert(!store.errors.length,'Unbehandelter Wiederherstellungsfehler');return {revalidated:true,oldMutantRestored:false};
+        });
+        await check('Lesefehler und voller Speicher verhindern die Sequenzarbeit nicht',async()=>{
+            for(const fault of ['read','write']){
+                const store=await load(makeStore({},fault));flow();
+                assert(field('storageNotice').textContent.includes('Speichern')&&field('storageNotice').textContent.includes('nicht verfügbar'),'Speichergrenze wird nicht angezeigt');
+                assert(!store.errors.length,'Unbehandelter Speicherfehler: '+fault);
+            }
+            return {readErrorFallback:true,writeErrorFallback:true};
+        });
+    }catch(error){results.push({name:'Prüfstand',status:'FAIL',error:error.message});}
+    finally{
+        const passed=results.filter(result=>result.status==='PASS').length,status=passed===8&&results.length===8?'PASS':'FAIL';
+        $('status').textContent=`${status==='PASS'?'BESTANDEN':'NICHT BESTANDEN'}: ${passed}/${results.length} isolierte Browser-Prüfgruppen.`;
+        $('report').textContent=JSON.stringify({status,sourceSha256:sourceHash,passed,groups:results.length,
+            storage:'isolated in-memory; native localStorage untouched',results,
+            limit:'Prüft Sequenz-/Ereignis-/Speicherzustände. Keine Prüfung von 3D, Modellzuordnung oder Struktur-Fit.'},null,2);
+        $('run').disabled=false;
+    }
+}
+$('run').addEventListener('click',run);
+document.querySelectorAll('[data-frame-width]').forEach(button=>button.addEventListener('click',()=>{
+    $('app').width=button.dataset.frameWidth;
+    document.querySelectorAll('[data-frame-width]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+}));
+</script>
+</html>

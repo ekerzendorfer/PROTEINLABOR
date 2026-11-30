@@ -1,0 +1,120 @@
+{
+  "appSha256": "52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2",
+  "buildSha256": "07f31adf8c1ce44c46c3dcfbc46ed0a0d6b20d6ce170099c708b3c481a7f68df",
+  "tests": [
+    {
+      "name": "Boot without 3D; own storage only; clear DNA does not erase independent reference",
+      "status": "PASS",
+      "detail": {
+        "viewers": 0,
+        "source": "reference"
+      }
+    },
+    {
+      "name": "Immediate DNA/protein/FASTA invalidation clears records/raw/viewers/exports",
+      "status": "PASS",
+      "detail": {
+        "inputs": 3
+      }
+    },
+    {
+      "name": "Mutation fields and presets invalidate mutant immediately; standalone WT remains",
+      "status": "PASS",
+      "detail": {
+        "inputs": 4
+      }
+    },
+    {
+      "name": "Mutation change clears an active overlay as well as right model",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Late file responses after input/reset/defaults are discarded",
+      "status": "PASS",
+      "detail": {
+        "combinations": 6
+      }
+    },
+    {
+      "name": "Latest request per slot wins; late remote response or error cannot overwrite input feedback",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Late clipboard success/failure after sequence or mutation edit cannot restore status/fallback",
+      "status": "PASS",
+      "detail": {
+        "combinations": 4
+      }
+    },
+    {
+      "name": "Clipboard fallback contains only current validated output and clears on edit",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "Storage getter/read/write failures preserve a working in-memory session",
+      "status": "PASS",
+      "detail": {
+        "modes": 3
+      }
+    },
+    {
+      "name": "Targeted reset leaves all generic and foreign keys byte-identical",
+      "status": "PASS",
+      "detail": {
+        "foreignKeys": 7
+      }
+    },
+    {
+      "name": "Valid workspace restore revalidates source and never restores models/mutant",
+      "status": "PASS",
+      "detail": {
+        "kinds": 4
+      }
+    },
+    {
+      "name": "Corrupt, mismatched or invalid stored records do not become valid output",
+      "status": "PASS",
+      "detail": {
+        "cases": 5
+      }
+    },
+    {
+      "name": "No fallback from invalid FASTA to stale protein; preset never overrides custom mode",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "R2: recovered 3D availability removes the obsolete unavailable notice",
+      "status": "PASS",
+      "detail": {
+        "notice": "Strukturdateien werden separat geladen. Ihre Zuordnung zur Sequenz ist hier noch nicht automatisch geprüft. Eine neue Sequenz berechnet keine neue Faltung."
+      }
+    },
+    {
+      "name": "R1: replacing the right model exits the old overlay and restores the separate WT",
+      "status": "PASS",
+      "detail": {
+        "leftModels": 1,
+        "leftStatus": "Ausgangsstruktur separat angezeigt · Zuordnung zur Sequenz noch nicht geprüft."
+      }
+    },
+    {
+      "name": "R3: a superseded copy failure cannot overwrite the newer success or show its old format",
+      "status": "PASS",
+      "detail": {
+        "status": "Nur die aktuelle Sequenz wurde kopiert."
+      }
+    },
+    {
+      "name": "R4: structure invalidation removes the old general success status",
+      "status": "PASS",
+      "detail": {
+        "status": "Keine aktuellen Strukturansichten. Strukturen bei Bedarf separat laden.",
+        "modelStatus": "Ausgangsstruktur noch nicht geladen. Nach einer Eingabeänderung bitte neu laden."
+      }
+    }
+  ]
+}
