@@ -8,6 +8,7 @@ body{font:16px/1.5 system-ui,sans-serif;color:#243746;background:#eef3f6;margin:
 button{font:inherit;padding:9px 16px;background:#216b97;color:white;border:0;border-radius:5px;cursor:pointer}
 button:disabled{opacity:.5}.pass{color:#175a36}.fail{color:#a22727}li{margin:5px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 iframe{display:block;border:1px solid #96a9b5;background:white;max-width:none;margin:12px 0}.frame-wrap{max-width:100%;overflow:auto}
+.preview-controls button{padding:5px 10px;font-size:.9rem}.preview-controls button[aria-pressed="true"]{outline:2px solid #243746;outline-offset:2px}
 </style>
 <h1>PROTEINLABOR V0.1b.1 – Sequenz- und Zustandstest</h1>
 <p>Der Prüfstand verwendet die tatsächlichen Appfunktionen und DOM-Ereignisse.
@@ -20,7 +21,10 @@ und deine Zwischenablage werden nicht verändert.</p>
 <button id="run" type="button">Zustände und Offline-Fälle prüfen</button>
 <p id="status" role="status">Noch nicht gestartet.</p>
 <ol id="results"></ol><pre id="report"></pre>
-<div class="frame-wrap"><iframe id="app" title="PROTEINLABOR – isolierte Testvorschau" width="1100" height="900"></iframe></div>
+<p class="preview-controls">Vorschaubreite:
+<button type="button" data-frame-width="1024" aria-controls="app" aria-pressed="true">1024 px</button>
+<button type="button" data-frame-width="390" aria-controls="app" aria-pressed="false">390 px</button></p>
+<div class="frame-wrap"><iframe id="app" title="PROTEINLABOR – isolierte Testvorschau" width="1024" height="900"></iframe></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -35,7 +39,8 @@ async function until(predicate,label,timeout=10000){
 }
 function field(id){return $('app').contentDocument.getElementById(id);}
 function edit(id,value,type='input'){
-    field(id).value=value;field(id).dispatchEvent(new $('app').contentWindow.Event(type,{bubbles:true}));
+    const win=$('app').contentWindow;
+    field(id).value=value;field(id).dispatchEvent(new win.Event(type,{bubbles:true}));
 }
 function click(id){assert(!field(id).disabled,'Erforderliche Aktion ist gesperrt: '+id);field(id).click();}
 function makeStore(seed={},fault=''){
@@ -208,5 +213,9 @@ async function run(){
     }
 }
 $('run').addEventListener('click',run);
+document.querySelectorAll('[data-frame-width]').forEach(button=>button.addEventListener('click',()=>{
+    $('app').width=button.dataset.frameWidth;
+    document.querySelectorAll('[data-frame-width]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+}));
 </script>
 </html>
