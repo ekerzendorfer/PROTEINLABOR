@@ -1,0 +1,249 @@
+{
+  "translation": {
+    "ATG NAA GCT": "MK",
+    "ATG TAA GCT": "M*A",
+    "ATGG": "M",
+    "AUG GCU": "R"
+  },
+  "demo": {
+    "dnaLength": 88,
+    "translated": "MSHHHWWLWQTQWS*TLA*RLSHRQG*AS",
+    "referencePrefix": "MSHHWGYGKHNGPEHWHKDFPIAKGERQS",
+    "isReferencePrefix": false,
+    "firstDifference": 5
+  },
+  "fasta": {
+    "multi": {
+      "header": "second",
+      "seq": "MHHMHP"
+    },
+    "cleaned": ">CA2_WT\nACDX*",
+    "unvalidated": {
+      "header": "foo",
+      "seq": "ACD-*X?123"
+    }
+  },
+  "mutation": {
+    "decimal": {
+      "mutated": "APAA"
+    },
+    "invalidTarget": ">MUT\nMHH",
+    "stopTarget": {
+      "mutated": "M*HH",
+      "current": "S"
+    },
+    "unchangedTarget": {
+      "mutated": "MSHH",
+      "current": "S"
+    },
+    "insertMany": {
+      "mutated": "MPPHH",
+      "current": "S"
+    }
+  },
+  "staleOnNewSequence": {
+    "wtFasta": ">CA2_WT\nACDE",
+    "mutantUnchanged": true,
+    "loadedWTUnchanged": true,
+    "loadedMutantUnchanged": true,
+    "status": "WT-FASTA erstellt"
+  },
+  "staleOnFailedMutation": {
+    "alert": "Position 999 liegt außerhalb (1..4)",
+    "mutantStillOld": true,
+    "copyStillOld": true
+  },
+  "swap": {
+    "fastaSwapped": true,
+    "protein": "ACDE",
+    "rawWTStillOriginal": true,
+    "rawMutStillOriginal": true,
+    "status": "WT und Mutante getauscht"
+  },
+  "defaults": {
+    "oldMutantRetained": true,
+    "customPos": "999",
+    "customTo": "A",
+    "modelsWT": 1,
+    "modelsMut": 1,
+    "mutRawRetained": true
+  },
+  "customOverridesPreset": {
+    "chosenPreset": "H94N",
+    "fastaHeader": ">CA2_MUT_Custom_M1A",
+    "status": "Mutante erzeugt: M1A"
+  },
+  "overlay": {
+    "models": 2,
+    "rmsdUnfitted": 107.92435622539828,
+    "rawCoordinatesUnchanged": true,
+    "status": "Overlay im WT-Viewer: WT(blau) + Mut(rot)"
+  },
+  "overlayStyleChange": {
+    "modelColors": [
+      {
+        "cartoon": {
+          "colorscheme": "chain"
+        }
+      },
+      {
+        "cartoon": {
+          "colorscheme": "chain"
+        }
+      }
+    ],
+    "stillTwoModels": true
+  },
+  "highlight": {
+    "selected": [
+      {
+        "chain": "A",
+        "resi": 64,
+        "icode": " ",
+        "style": {
+          "stick": {
+            "color": "magenta"
+          },
+          "sphere": {
+            "scale": 0.35,
+            "color": "magenta"
+          }
+        }
+      },
+      {
+        "chain": "B",
+        "resi": 64,
+        "icode": " ",
+        "style": {
+          "stick": {
+            "color": "magenta"
+          },
+          "sphere": {
+            "scale": 0.35,
+            "color": "magenta"
+          }
+        }
+      },
+      {
+        "chain": "A",
+        "resi": 64,
+        "icode": "A",
+        "style": {
+          "stick": {
+            "color": "magenta"
+          },
+          "sphere": {
+            "scale": 0.35,
+            "color": "magenta"
+          }
+        }
+      }
+    ],
+    "status": "WT geladen"
+  },
+  "race": {
+    "lastRequestedFile": "new.pdb",
+    "rawMatchesOlderFile": true,
+    "inputPdbId": "BBBB",
+    "storedPdbId": "AAAA",
+    "status": "WT geladen"
+  },
+  "invalidStructure": {
+    "models": 1,
+    "atoms": 0,
+    "raw": "THIS IS NOT A STRUCTURE",
+    "status": "WT geladen",
+    "alerts": []
+  },
+  "storageReset": {
+    "keysBefore": [
+      "chemki.other.test",
+      "dna",
+      "protein",
+      "fastaWT",
+      "pdbWT",
+      "pdbMut"
+    ],
+    "keysAfter": [],
+    "foreignDeleted": true,
+    "reloads": 1
+  },
+  "storageReadFailure": {
+    "error": "SecurityError: storage blocked",
+    "status": "",
+    "wtField": ""
+  },
+  "storageWriteFailure": {
+    "error": "QuotaExceededError",
+    "status": ""
+  },
+  "sync": {
+    "afterRepeatedSetup": 1,
+    "afterOff": 0
+  },
+  "contactToggle": {
+    "newStyleCallsOn": 2,
+    "newStyleCallsOff": 0,
+    "status": "Kontaktzone: AUS (Ansicht ggf. über Pocket/Gesamtansicht refreshen)"
+  },
+  "library": {
+    "source": "https://3dmol.csb.pitt.edu/build/3Dmol-min.js",
+    "banner": "/*!\n * 3dmol v3.0.0\n * Git: 3.0.0-dirty\n * Commit: b351517bb2616ae627ef35a3d4319a3694ee1f3d\n * JavaScript/TypeScript molecular visualization library\n * Author: David Koes and contributors\n *",
+    "colors": [
+      {
+        "scheme": "bfactor",
+        "b": 0,
+        "rgb": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "scheme": "bfactor",
+        "b": 20,
+        "rgb": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "scheme": "bfactor",
+        "b": 90,
+        "rgb": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "scheme": "residue",
+        "b": 0,
+        "rgb": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "scheme": "residue",
+        "b": 20,
+        "rgb": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      },
+      {
+        "scheme": "residue",
+        "b": 90,
+        "rgb": [
+          0.8,
+          0.8,
+          0.8
+        ]
+      }
+    ]
+  }
+}
