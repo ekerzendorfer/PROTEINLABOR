@@ -1,5 +1,30 @@
 # Änderungsprotokoll
 
+## V0.1b.3 · Korrektur 1 – Prüffassung, 01.12.2026
+
+Autorenrückmeldung: ursprüngliche Gruppen 1, 3, 4, 5, 6, 7 und 8 bestanden;
+Gruppe 2 zeigte keinen wirksamen Darstellungswechsel. Gezielte Korrektur unter
+`versions/v0.1b.3-c1/index.html`; V0.1b.3-Ausgangsfassung bleibt unverändert.
+
+- Protein-Darstellung wirkt sofort auf die aktuelle Proteinmenge in Gesamt-
+  und Taschenansicht, ohne Modus- oder Kamerasprung.
+- Cartoon, Cartoon + Stick und Ball&Stick bleiben auch mit Kontakt- und
+  Koordinationsmarkierungen verschiedene Darstellungen. AZM behält seinen
+  eigenen Kugel-Stab-Stil.
+- Zink und dokumentierte Zn-Koordination violett; Referenzrest orange.
+- O/N-Abstände als petrolfarbene gestrichelte Mesh-Verbindungen, Zn-Verbindungen
+  durchgezogen; unveränderte Atompaare und Abstandsgrenzen.
+- Referenzviewer links und kompakte Steuerung rechts in Station 5. Der vorhandene
+  Viewer wird versetzt und beim Verlassen zurückgeführt. Auf breiten Fenstern
+  bleibt die Ansicht beim Scrollen sichtbar, auf schmalen wird gestapelt.
+- Rowan entfernt; ProteinsPlus und RCSB bleiben in einer optionalen Sektion.
+- Neue gezielte Geometrie- und Layoutprüfungen sowie fünf kurze Nachprüfgruppen.
+
+**Autorenfreigabe weiterhin offen; `main` bleibt V0.1b.2.**
+
+Einzelheiten: [Korrekturprotokoll](docs/V0.1b.3_KORREKTUR1_PRUEFUNG.md),
+[Nachprüfung](docs/V0.1b.3_KORREKTUR1_ABNAHME.md).
+
 ## V0.1b.3 – Prüffassung, 01.12.2026
 
 Separater Kandidat unter `versions/v0.1b.3/index.html` und auf

@@ -4,18 +4,19 @@ Browseranwendung für den Chemie- und Biologieunterricht. Vorhandene Werkzeuge
 werden in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten
 weiterentwickelt.
 
-## In Vorbereitung: V0.1b.3 – Autorenabnahme offen
+## In Vorbereitung: V0.1b.3 · Korrektur 1 – Autorenabnahme offen
 
 Die nächste kleine Revision betrifft ausschließlich die fachliche Auswahl und
 Bedienung des experimentellen **3HS4-Referenzkomplexes in Station 5**.
 Der Entwicklungsstand liegt getrennt auf `review/proteinlabor-v0.1b.3`;
 die veröffentlichte Startdatei bleibt bei der freigegebenen V0.1b.2.
 
-- **[V0.1b.3-Prüffassung öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/77882d1786dd1aee153cf835a13855289bf27620/versions/v0.1b.3/index.html)**
-- **[Geführte Autorenabnahme direkt im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/review/proteinlabor-v0.1b.3/docs/downloads/V0.1b.3_ABNAHME.html)** – acht Gruppen,
+- **[V0.1b.3 · Korrektur 1 öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/b6a600ebf3b8f2263dd2c27bd485adbe1c34656d/versions/v0.1b.3-c1/index.html)**
+- **[Geführte Nachprüfung direkt im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/review/proteinlabor-v0.1b.3/docs/downloads/V0.1b.3_KORREKTUR1_ABNAHME.html)** – fünf kurze Gruppen,
   keine Testdateien erforderlich.
-- [Abnahmeanleitung im Repository](docs/V0.1b.3_ABNAHME.md)
-- [Prüfprotokoll und Grenzen](docs/V0.1b.3_PRUEFUNG.md)
+- [Nachprüfung im Repository](docs/V0.1b.3_KORREKTUR1_ABNAHME.md)
+- [Korrekturprotokoll und Prüfgrenzen](docs/V0.1b.3_KORREKTUR1_PRUEFUNG.md)
+- [Ursprüngliche acht Prüfgruppen](docs/V0.1b.3_ABNAHME.md)
 - [Fachnachweis: AZM A701, Zn A301 und P00918↔3HS4](docs/v0.1b.3/SCIENCE.md)
 
 Der Kandidat verwendet eine eindeutige aktive AZM-Instanz für Gesamtansicht,
@@ -23,6 +24,13 @@ Bindungstasche, Kontakte und Zoom. Zink wird sichtbar dargestellt; O/N-Abstände
 und dokumentierte Zn-Koordination bleiben getrennte Aussagen. Eine eigene
 Positionsanzeige nennt sowohl die CA2-Sequenzposition als auch die passende
 3HS4-Restkennung. Die größere Oberflächenüberarbeitung bleibt ein eigener Schritt.
+
+Die Autorenprüfung bestätigte die ursprünglichen Gruppen 1, 3, 4, 5, 6, 7 und 8.
+Gruppe 2 zeigte einen wirkungslosen Protein-Stilwechsel. Korrektur 1 behebt
+die Zustands- und Überlagerungsursachen, färbt Zink violett, verbessert die
+Abstandslinien und stellt Referenzansicht und Steuerung in Station 5 nebeneinander.
+Die Referenzrest-Markierung ist zur Unterscheidung orange. Rowan wurde entfernt.
+Die ursprüngliche Prüffassung und ihre Nachweise bleiben erhalten.
 
 **Eine Übernahme von V0.1b.3 auf `main` erfolgt erst nach Autorenfreigabe.**
 

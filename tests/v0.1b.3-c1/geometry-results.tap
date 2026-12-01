@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: all three representations build distinct full-view geometry while mode, ligand and camera stay unchanged
+ok 1 - all three representations build distinct full-view geometry while mode, ligand and camera stay unchanged
+  ---
+  duration_ms: 1427.173289
+  type: 'test'
+  ...
+# Subtest: all three pocket representations remain distinct with overlays and obey both normal and empty radius boundaries
+ok 2 - all three pocket representations remain distinct with overlays and obey both normal and empty radius boundaries
+  ---
+  duration_ms: 1997.964431
+  type: 'test'
+  ...
+# Subtest: contact highlighting changes actual geometry/color buffers and ON/OFF/ON restores each selected representation
+ok 3 - contact highlighting changes actual geometry/color buffers and ON/OFF/ON restores each selected representation
+  ---
+  duration_ms: 1355.448937
+  type: 'test'
+  ...
+# Subtest: nine dashed O/N pairs and four Zn cylinders are real independent mesh families with exact scientific endpoints
+ok 4 - nine dashed O/N pairs and four Zn cylinders are real independent mesh families with exact scientific endpoints
+  ---
+  duration_ms: 271.30745
+  type: 'test'
+  ...
+# Subtest: violet zinc and orange mapped residues reach actual render color buffers in every protein representation
+ok 5 - violet zinc and orange mapped residues reach actual render color buffers in every protein representation
+  ---
+  duration_ms: 485.650235
+  type: 'test'
+  ...
+# Subtest: the existing viewer DOM node moves beside reference controls and returns without duplication or extra viewers
+ok 6 - the existing viewer DOM node moves beside reference controls and returns without duplication or extra viewers
+  ---
+  duration_ms: 342.784681
+  type: 'test'
+  ...
+# Subtest: a container resize failure disables reference exports and a new load retries resize even at the same DOM parent
+ok 7 - a container resize failure disables reference exports and a new load retries resize even at the same DOM parent
+  ---
+  duration_ms: 199.157029
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6181.134148

@@ -1,0 +1,61 @@
+{
+  "testedAt": "2026-12-01T14:46:28.516Z",
+  "app": "versions/v0.1b.3-c1/index.html",
+  "appSha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417",
+  "renderer": {
+    "name": "3Dmol.js",
+    "version": "3.0.0",
+    "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+  },
+  "fixture": {
+    "source": "https://files.rcsb.org/download/3HS4.pdb",
+    "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+  },
+  "method": "Actual application UI handlers plus pinned GLViewer render traversal, GLModel parsing/styles/cache and generated geometry, GLShape cylinder meshes and actual camera transforms. DOM parentage reconstructed from the candidate HTML with real append/move semantics. GPU drawing, layout measurement, labels, transport and PNG bytes simulated.",
+  "historicalAdaptations": [
+    "Historical test files and historical reports are unchanged. The 45 legacy tests use only a preload of their expected storage namespace to chemki.proteinlab.v01b3c1.",
+    "Ten continuity groups are copied from b.3 into this new directory. Circular actual GLShape objects are compared through geometry snapshots, and reference marking is expected in the chosen representation in orange rather than unconditionally as sticks.",
+    "Four former style/line groups are replaced by seven targeted geometry, color and DOM lifecycle groups. Shape count is two mesh families, not thirteen independent native WebGL lines. Pair identity remains nine O/N pairs and four Zn partners."
+  ],
+  "suites": [
+    {
+      "name": "continuity",
+      "status": 0,
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "expected": 10,
+      "error": null
+    },
+    {
+      "name": "geometry",
+      "status": 0,
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "expected": 7,
+      "error": null
+    },
+    {
+      "name": "legacy",
+      "status": 0,
+      "total": 45,
+      "passed": 45,
+      "failed": 0,
+      "expected": 45,
+      "error": null
+    }
+  ],
+  "limitations": [
+    "No real GPU/WebGL rasterization, screenshots or pixel comparison. Geometry and colors are verified before GPU submission.",
+    "DOM ancestry/movement is exercised, but CSS layout, responsive visual appearance, real canvas dimensions and browser resize behavior remain manual checks.",
+    "PNG tests verify export routing and scene preservation; they do not inspect real rendered PNG pixels or text-label sprites.",
+    "Data transport is simulated with a fixed official RCSB fixture; live network access is not tested.",
+    "Manual author acceptance remains required before main publication."
+  ],
+  "total": 62,
+  "passed": 62,
+  "failed": 0,
+  "appUnchangedDuringRun": true,
+  "ok": true
+}

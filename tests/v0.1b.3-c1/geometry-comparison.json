@@ -1,0 +1,164 @@
+{
+  "method": "Identical criterion applied to actual pinned 3Dmol vertex/normal/index-buffer hashes: the three selected protein representations must produce three distinct molecular geometries. Camera/mode checks are in geometry.test.cjs.",
+  "originalSha256": "26732a6e115d3e8af5d7997566f053a072e725e05c8d998c4ffbe5b6985c58b0",
+  "correctedSha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417",
+  "rendererSha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053",
+  "detectedOriginalFailures": 6,
+  "correctedCases": 8,
+  "cacheInvalidationWasAlreadyWorking": true,
+  "addedToAcceptanceCount": false,
+  "cases": [
+    {
+      "mode": "full",
+      "contacts": false,
+      "coordination": false,
+      "originalDistinctGeometries": 1,
+      "correctedDistinctGeometries": 3,
+      "originalPassed": false,
+      "correctedPassed": true,
+      "originalVertexCounts": [
+        51372,
+        51372,
+        51372
+      ],
+      "correctedVertexCounts": [
+        51372,
+        63980,
+        20956
+      ]
+    },
+    {
+      "mode": "full",
+      "contacts": false,
+      "coordination": true,
+      "originalDistinctGeometries": 1,
+      "correctedDistinctGeometries": 3,
+      "originalPassed": false,
+      "correctedPassed": true,
+      "originalVertexCounts": [
+        51564,
+        51564,
+        51564
+      ],
+      "correctedVertexCounts": [
+        51384,
+        63992,
+        20956
+      ]
+    },
+    {
+      "mode": "full",
+      "contacts": true,
+      "coordination": false,
+      "originalDistinctGeometries": 1,
+      "correctedDistinctGeometries": 3,
+      "originalPassed": false,
+      "correctedPassed": true,
+      "originalVertexCounts": [
+        52060,
+        52060,
+        52060
+      ],
+      "correctedVertexCounts": [
+        51372,
+        63980,
+        20956
+      ]
+    },
+    {
+      "mode": "full",
+      "contacts": true,
+      "coordination": true,
+      "originalDistinctGeometries": 1,
+      "correctedDistinctGeometries": 3,
+      "originalPassed": false,
+      "correctedPassed": true,
+      "originalVertexCounts": [
+        52060,
+        52060,
+        52060
+      ],
+      "correctedVertexCounts": [
+        51384,
+        63992,
+        20956
+      ]
+    },
+    {
+      "mode": "pocket",
+      "contacts": false,
+      "coordination": false,
+      "originalDistinctGeometries": 3,
+      "correctedDistinctGeometries": 3,
+      "originalPassed": true,
+      "correctedPassed": true,
+      "originalVertexCounts": [
+        1392,
+        2080,
+        1688
+      ],
+      "correctedVertexCounts": [
+        1392,
+        2288,
+        1688
+      ]
+    },
+    {
+      "mode": "pocket",
+      "contacts": false,
+      "coordination": true,
+      "originalDistinctGeometries": 3,
+      "correctedDistinctGeometries": 3,
+      "originalPassed": true,
+      "correctedPassed": true,
+      "originalVertexCounts": [
+        1584,
+        2032,
+        1568
+      ],
+      "correctedVertexCounts": [
+        1404,
+        2300,
+        1688
+      ]
+    },
+    {
+      "mode": "pocket",
+      "contacts": true,
+      "coordination": false,
+      "originalDistinctGeometries": 2,
+      "correctedDistinctGeometries": 3,
+      "originalPassed": false,
+      "correctedPassed": true,
+      "originalVertexCounts": [
+        2080,
+        2080,
+        1420
+      ],
+      "correctedVertexCounts": [
+        1392,
+        2288,
+        1688
+      ]
+    },
+    {
+      "mode": "pocket",
+      "contacts": true,
+      "coordination": true,
+      "originalDistinctGeometries": 2,
+      "correctedDistinctGeometries": 3,
+      "originalPassed": false,
+      "correctedPassed": true,
+      "originalVertexCounts": [
+        2080,
+        2080,
+        1420
+      ],
+      "correctedVertexCounts": [
+        1404,
+        2300,
+        1688
+      ]
+    }
+  ]
+}

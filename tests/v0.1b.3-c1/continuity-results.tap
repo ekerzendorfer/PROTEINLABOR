@@ -1,0 +1,71 @@
+TAP version 13
+# b.3 C1 continuity sources: {"app":"9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417","build":"a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"}
+# Subtest: curated reference shows one A701 ligand and visible A301 zinc with exact final styles
+ok 1 - curated reference shows one A701 ligand and visible A301 zinc with exact final styles
+  ---
+  duration_ms: 244.096962
+  type: 'test'
+  ...
+# Subtest: full and pocket modes select the same A701 reference, with independently known 6- and 4-Angstrom residues
+ok 2 - full and pocket modes select the same A701 reference, with independently known 6- and 4-Angstrom residues
+  ---
+  duration_ms: 278.670064
+  type: 'test'
+  ...
+# Subtest: invalid radius input keeps the last valid scene and reports a useful error in both modes
+ok 3 - invalid radius input keeps the last valid scene and reports a useful error in both modes
+  ---
+  duration_ms: 426.704974
+  type: 'test'
+  ...
+# Subtest: missing or altered curated identities are rejected before replacing the current valid source
+ok 4 - missing or altered curated identities are rejected before replacing the current valid source
+  ---
+  duration_ms: 379.125324
+  type: 'test'
+  ...
+# Subtest: reference mapping is context-specific and reports missing, normal, numbering-gap and terminal positions
+ok 5 - reference mapping is context-specific and reports missing, normal, numbering-gap and terminal positions
+  ---
+  duration_ms: 487.844764
+  type: 'test'
+  ...
+# Subtest: right-side import and chain choice preserve the complete left reference state
+ok 6 - right-side import and chain choice preserve the complete left reference state
+  ---
+  duration_ms: 234.594106
+  type: 'test'
+  ...
+# Subtest: exit, left replacement, defaults and Reset clear reference state, shapes and context-only controls
+ok 7 - exit, left replacement, defaults and Reset clear reference state, shapes and context-only controls
+  ---
+  duration_ms: 846.083969
+  type: 'test'
+  ...
+# Subtest: late reference loads cannot override reset, edited source or a newer left import
+ok 8 - late reference loads cannot override reset, edited source or a newer left import
+  ---
+  duration_ms: 31.462427
+  type: 'test'
+  ...
+# Subtest: failed reference redraw keeps the validated source but disables all drawing-dependent exports
+ok 9 - failed reference redraw keeps the validated source but disables all drawing-dependent exports
+  ---
+  duration_ms: 277.343147
+  type: 'test'
+  ...
+# Subtest: PNG handlers export the current selected reference without changing molecular data, overlays or view
+ok 10 - PNG handlers export the current selected reference without changing molecular data, overlays or view
+  ---
+  duration_ms: 183.130408
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3554.144119
