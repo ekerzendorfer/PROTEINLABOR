@@ -1,5 +1,27 @@
 # Änderungsprotokoll
 
+## V0.2a.1 – Prüffassung, 01.12.2026
+
+Separater Kandidat auf `review/proteinlabor-v0.2a.1` und unter
+`versions/v0.2a.1/index.html`. Autorenabnahme offen; `index.html` und `main`
+bleiben beim freigegebenen Stand V0.1b.4.
+
+- Drei tatsächlich getrennte Arbeitsbereiche mit Leitfragen und ausdrücklicher
+  Einstiegsauswahl: Sequenz & Mutation, Strukturvergleich, Struktur & Funktion.
+- Allgemeine Einstellungen eingeklappt; PNG-Export bei der jeweiligen Ansicht;
+  ein Hinweis aus dem Vergleich öffnet die aktive Referenzansicht.
+- Bereichswechsel erhält Daten, Modelle, Kamera, Markierungen, Rohansicht und
+  Aufhellung. Kamerakopplung pausiert in verborgenen Bereichen ohne neuen Fit.
+- Viewer werden einzeln und erst in einem sichtbaren, vermessenen Bereich
+  erzeugt. Verborgen fertig geladene Quellen erhalten einen aufgeschobenen
+  Darstellungszustand; beide Referenz-Ladewege verwenden denselben Endaufbau.
+- Eigener Speicherbereich; Sequenz-, Import- und Referenzberechnungen unverändert.
+- Fünf geführte Autorenprüfgruppen; eine vollständige Browseranleitung ist
+  ohne Dateidownload verfügbar. Der geführte CA2-Lernweg folgt in V0.2a.2.
+
+Einzelheiten: [Abnahme](docs/V0.2a.1_ABNAHME.md),
+[Prüfprotokoll](docs/V0.2a.1_PRUEFUNG.md).
+
 ## V0.1b.4 – freigegeben, 01.12.2026
 
 Autorenfreigabe am 01.12.2026: **„1–3 bestanden, V0.1b.4 freigegeben.“**

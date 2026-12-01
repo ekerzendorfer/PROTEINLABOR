@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "released_main_commit": "c4c12b0a06496185b46992ef754f2506837dc93f",
+  "candidate_code_commit": "86661eaa908c1cbd0e834eab647b1225580d2cd8",
+  "candidate_sha256": "8e40156b6ffbaa386bc9f1350138b78f41701ab3c4dfb10fe77126de15d664a0",
+  "author_acceptance": "open",
+  "root_and_archives": [
+    {
+      "path": "index.html",
+      "sha256": "42cabfcba0f67687c0c10527b7c5b8f36cf8bcd0bc17faede7cf3ab7d08a911a",
+      "byte_identical_to_released_main": true
+    },
+    {
+      "path": "versions/original-f537b61/index.html",
+      "sha256": "3a084e85540e187860b0cf6ee137faed33751ba3bae6a83a5a15bf859415b2eb",
+      "byte_identical_to_released_main": true
+    },
+    {
+      "path": "versions/v0.1b.1/index.html",
+      "sha256": "52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2",
+      "byte_identical_to_released_main": true
+    },
+    {
+      "path": "versions/v0.1b.2/index.html",
+      "sha256": "a02d3475a342cf5624f13b60c438fc0c0bca446831e81537623a45bd1ef73a63",
+      "byte_identical_to_released_main": true
+    },
+    {
+      "path": "versions/v0.1b.3-c1/index.html",
+      "sha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417",
+      "byte_identical_to_released_main": true
+    },
+    {
+      "path": "versions/v0.1b.3/index.html",
+      "sha256": "26732a6e115d3e8af5d7997566f053a072e725e05c8d998c4ffbe5b6985c58b0",
+      "byte_identical_to_released_main": true
+    },
+    {
+      "path": "versions/v0.1b.4/index.html",
+      "sha256": "87cbbe1b0d7a510fedaf5ec4e2f9940cdec9afde7931ce675f85ad64f7abb00a",
+      "byte_identical_to_released_main": true
+    }
+  ],
+  "scope": "Three work areas in PROTEINLABOR only; guided CA2 route deferred to a separate V0.2a.2 review."
+}

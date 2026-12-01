@@ -23,6 +23,26 @@ Die eingefrorene Datei behält ihre damalige Kennzeichnung
 „Prüffassung – Autorenabnahme offen“. Sie dokumentiert unverändert den vom Autor
 getesteten Code; die erfolgte Freigabe ist hier und im Prüfprotokoll vermerkt.
 
+## Nächste Prüffassung: V0.2a.1 – drei Arbeitsbereiche
+
+Die [V0.2a.1-Prüffassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/86661eaa908c1cbd0e834eab647b1225580d2cd8/versions/v0.2a.1/index.html) ordnet die vorhandenen
+Werkzeuge in **Sequenz & Mutation**, **Strukturvergleich** und **Struktur &
+Funktion**. Beim Einstieg wird ein Bereich bewusst ausgewählt. Die übrigen
+Bereiche sind ausgeblendet; allgemeine Einstellungen bleiben über
+**Arbeitsstand und zusätzliche Erklärungen** erreichbar.
+
+Ein Bereichswechsel erhält Eingaben, Quellen, geladene Modelle, Kameraposition,
+Markierungen und Proteinaufhellung. Eine verborgen fertig geladene Quelle wird
+beim Öffnen ihres Bereichs dargestellt. PNG-Schaltflächen stehen bei der
+jeweiligen Ansicht. Fachliche Berechnungen und Referenzdaten bleiben gleich.
+
+**Die Autorenabnahme ist offen; die veröffentlichte Startdatei bleibt V0.1b.4.**
+Die [Abnahmeanleitung](docs/V0.2a.1_ABNAHME.md) und das
+[Prüfprotokoll](docs/V0.2a.1_PRUEFUNG.md) beschreiben den kleinen Schritt.
+**81/81 technische Prüfgruppen** sind bestanden. Die fünf realen Autorenprüfgruppen
+einschließlich sichtbarem Molekülerhalt und geöffneten PNGs bleiben getrennt davon.
+Der geführte CA2-Lernweg folgt nach dieser Abnahme als **V0.2a.2**.
+
 ## Was V0.1b.4 ergänzt
 
 Der kleine Folgeschritt ergänzt in Station 5 den Regler **Proteinfarben
@@ -166,9 +186,9 @@ allgemeines Sequenzalignment und überträgt eigene Mutationen nicht automatisch
 auf eine vorhergesagte Struktur. Der experimentelle Referenzkomplex bleibt
 von der eingegebenen Sequenz und der Vergleichsvariante getrennt.
 
-Die schülerfreundlichere Oberflächenführung wird als eigener Folgeschritt
-vorbereitet und erneut vom Autor geprüft. Die größere Überarbeitung folgt
-gesondert in **V0.2a**. Hubname, Architektur und
+Die schülerfreundlichere Oberflächenführung beginnt mit den drei Arbeitsbereichen
+in **V0.2a.1** und wird erneut vom Autor geprüft. Der geführte CA2-Lernweg folgt
+als eigener kleiner Schritt in **V0.2a.2**. Hubname, Architektur und
 Forschungswege werden mit dem Autor abgestimmt. Die
 [Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md) bleibt die Grundlage
 für diese kleinen Entwicklungsschritte.

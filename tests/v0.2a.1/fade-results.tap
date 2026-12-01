@@ -1,0 +1,65 @@
+TAP version 13
+# b.4 fade sources: {"app":"8e40156b6ffbaa386bc9f1350138b78f41701ab3c4dfb10fe77126de15d664a0","build":"a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"}
+# RGB vertex partition: {"mode":"full","style":"cartoon","protein":51232,"ligand":148,"zinc":4,"maxStickOffset":0.8873736106498537,"minStickFamilyMargin":null}
+# RGB vertex partition: {"mode":"full","style":"both","protein":63856,"ligand":148,"zinc":4,"maxStickOffset":0.8969341214780762,"minStickFamilyMargin":2.4920772124910764}
+# RGB vertex partition: {"mode":"full","style":"stick","protein":20820,"ligand":148,"zinc":4,"maxStickOffset":0.8969341214780762,"minStickFamilyMargin":2.4920772124910764}
+# RGB vertex partition: {"mode":"pocket","style":"cartoon","protein":1252,"ligand":148,"zinc":4,"maxStickOffset":0.8873736106498537,"minStickFamilyMargin":null}
+# RGB vertex partition: {"mode":"pocket","style":"both","protein":2164,"ligand":148,"zinc":4,"maxStickOffset":0.8873736106498537,"minStickFamilyMargin":2.4920772124910764}
+# RGB vertex partition: {"mode":"pocket","style":"stick","protein":1552,"ligand":148,"zinc":4,"maxStickOffset":0.8873736106498537,"minStickFamilyMargin":2.4920772124910764}
+# Subtest: zero percent exactly preserves C1 geometry/color buffers and styles in every mode/style with and without overlays
+ok 1 - zero percent exactly preserves C1 geometry/color buffers and styles in every mode/style with and without overlays
+  ---
+  duration_ms: 5401.644658
+  type: 'test'
+  ...
+# Subtest: all actual protein vertex colors whiten uniformly at 5/40/80 percent; ligand, zinc, geometry, shapes and camera remain unchanged
+ok 2 - all actual protein vertex colors whiten uniformly at 5/40/80 percent; ligand, zinc, geometry, shapes and camera remain unchanged
+  ---
+  duration_ms: 3000.394145
+  type: 'test'
+  ...
+# Subtest: range placement, native attributes and input events synchronize percentage output without changing sequence data
+ok 3 - range placement, native attributes and input events synchronize percentage output without changing sequence data
+  ---
+  duration_ms: 234.485115
+  type: 'test'
+  ...
+# Subtest: a retained fade applies to subsequently enabled contacts/marker/donor atoms and survives representation/mode changes
+ok 4 - a retained fade applies to subsequently enabled contacts/marker/donor atoms and survives representation/mode changes
+  ---
+  duration_ms: 987.634754
+  type: 'test'
+  ...
+# Subtest: invalid values preserve the last valid state and geometry rather than silently clamping or corrupting the range
+ok 5 - invalid values preserve the last valid state and geometry rather than silently clamping or corrupting the range
+  ---
+  duration_ms: 363.167771
+  type: 'test'
+  ...
+# Subtest: reset, exit, a new reference and a replacement comparison source restore zero with correct enabled state
+ok 6 - reset, exit, a new reference and a replacement comparison source restore zero with correct enabled state
+  ---
+  duration_ms: 1386.12451
+  type: 'test'
+  ...
+# Subtest: renderer failure rolls back the percentage, disables the controls, and a successful reference reload restores zero
+ok 7 - renderer failure rolls back the percentage, disables the controls, and a successful reference reload restores zero
+  ---
+  duration_ms: 375.880224
+  type: 'test'
+  ...
+# Subtest: an empty two-angstrom pocket changes no molecular color or geometry when the fade moves to eighty percent
+ok 8 - an empty two-angstrom pocket changes no molecular color or geometry when the fade moves to eighty percent
+  ---
+  duration_ms: 146.150037
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12062.783737
