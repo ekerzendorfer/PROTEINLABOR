@@ -19,8 +19,8 @@ nennen die tatsächlich geprüften Quellhashes. Derselbe Kameratest schlägt am
 vorigen Stand in sieben von neun Gruppen fehl; die absichtlich fehlgeschlagene
 [Kontrollausgabe](camera-before.tap) dokumentiert dies. Die korrigierte Fassung
 besteht alle neun Kameragruppen und die 36 vorhandenen Sequenz-/Import-/Zustandsgruppen.
-Die Kameramathematik ist damit geprüft; eine WebGL-Sichtprüfung durch den Autor
-bleibt erforderlich.
+Die Kameramathematik ist damit geprüft. Die ergänzende WebGL-Sichtprüfung
+wurde vom Autor am 1. Dezember 2026 bestanden; siehe [Freigabeprotokoll](../../docs/V0.1b.2_PRUEFUNG.md).
 
 ## Bisheriger Import- und Zustandsprüfstand
 
