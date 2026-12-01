@@ -1,114 +1,131 @@
 # PROTEINLABOR – Sequenz, Mutation und Struktur
 
 Browseranwendung für den Chemie- und Biologieunterricht. Vorhandene Werkzeuge
-werden in kleinen, fachlich geprüften Schritten überarbeitet.
+werden in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten
+weiterentwickelt.
 
-## Aktueller Entwicklungsstand
+## Aktueller Stand: V0.1b.2
 
-**V0.1b.1 wurde am 30. November 2026 vom Autor freigegeben:**
-„1–8 bestanden, V0.1b.1 freigegeben“. Die freigegebene Anwendung ist die
-Startdatei `index.html` auf `main`.
+**V0.1b.2 einschließlich Kamerakorrektur 1 wurde am 1. Dezember 2026 vom Autor
+freigegeben:** „Kamerakorrektur und Punkt 9 bestanden, V0.1b.2 freigegeben.“
+Die neun Gruppen der geführten Autorenabnahme sind damit abgeschlossen.
+Die Startdatei `index.html` auf `main` übernimmt diesen abgenommenen Stand.
 
-- **[PROTEINLABOR V0.1b.1 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
-- [Geführter Abnahmedurchlauf mit Eingaben und Sollanzeigen (8 Prüfgruppen)](docs/V0.1b.1_ABNAHME.md)
-- [Prüfprotokoll und Grenzen](docs/V0.1b.1_PRUEFUNG.md)
-- [Erstanalyse und weitere Entwicklungsschritte](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md)
-- [Übergabe für den Artikelchat](docs/ARTIKELCHAT_UEBERGABE_V0.1b.1.md)
-- [Unveränderte Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ec45d5f0b01950f95700e80d8c8fa3c654a72bbb/versions/v0.1b.1/index.html)
-- [Unverändertes Original](versions/original-f537b61/index.html)
+- **[PROTEINLABOR V0.1b.2 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
+- [Abnahmeanleitung im Browser und vollständiges ZIP-Paket](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.1b.2_ABNAHME.html)
+- [Geführter Durchlauf: neun Prüfgruppen](docs/V0.1b.2_ABNAHME.md)
+- [Prüfprotokoll, Autorenfreigabe und Grenzen](docs/V0.1b.2_PRUEFUNG.md)
+- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.1b.2.md)
+- [Unveränderte abgenommene Fassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/a5372e2bc24037adcc65be8979c6a4f53371bd9d/versions/v0.1b.2/index.html)
 
-Die unveränderte Abnahmefassung ist zusätzlich auf einen festen Commit gebunden;
-bei einem Hinweis des Vorschau-Dienstes führt **Open the page** dorthin. Die
-Startdatei unterscheidet sich von ihr ausschließlich durch den Seitentitel und
-die Versionskennzeichnung ohne den Zusatz „Prüffassung“.
+Die eingefrorene Abnahmefassung behält ihre damalige Kennzeichnung als
+„Prüffassung“. Die veröffentlichte Startdatei unterscheidet sich ausschließlich
+durch den Seitentitel und die Versionskennzeichnung „Vom Autor freigegeben“.
 
 ## In wenigen Schritten beginnen
 
-1. Beim Start steht die vollständige **CA2-Referenz P00918 mit 260 Aminosäuren**
-   samt passender FASTA bereit. Das DNA-Feld bleibt leer.
+1. Beim ersten Start steht die vollständige **CA2-Referenz P00918 mit 260
+   Aminosäuren** samt FASTA bereit. **CA2-Beispiel neu beginnen** stellt diesen
+   Ausgangszustand jederzeit wieder her.
 2. Für eine Übersetzungsübung **DNA-Beispiel einsetzen** und anschließend
-   **DNA → Protein übersetzen** wählen. Das synthetische Beispiel ergibt
+   **DNA → Protein übersetzen** wählen. Das synthetische Fragment ergibt
    **MSHHWGYGKHNG**, zwölf Aminosäuren des CA2-Anfangs, und einen künstlichen
    Stop TAA. Es ist kein natürliches Gen und kein vollständiges CA2-Protein.
-3. Für eine eigene Sequenz das Protein-Feld verwenden und **Protein prüfen &
-   FASTA erstellen** wählen. Ein eingefügter FASTA-Eintrag wird über **Eingefügtes
-   FASTA prüfen & übernehmen** ausdrücklich angenommen.
-4. Unter **Eigene Punktmutation** eine Position ab 1 und einen anderen Zielrest
-   angeben. Der Ausgangsrest ist optional; falls angegeben, wird er geprüft.
-   Die CA2-Presets benötigen die bewusst geladene vollständige Referenz.
-5. FASTA mit Header oder reine Sequenz kopieren. Der direkte
-   [ColabFold-Zugang](https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb)
-   bleibt eine freiwillige externe Vertiefung; es erfolgt kein automatischer Upload.
+3. Eine eigene Proteinsequenz mit **Protein prüfen & FASTA erstellen**
+   übernehmen oder einen FASTA-Eintrag einfügen und **Eingefügtes FASTA prüfen &
+   übernehmen** wählen. Es gelten die 20 kanonischen Aminosäuren.
+4. In Station 3 eine Punktmutation wählen und **Mutantensequenz erzeugen**
+   klicken. Eigene Mutationen benötigen eine gültige Position und einen
+   anderen Zielrest. Der Ausgangsrest wird geprüft, wenn er angegeben ist.
+5. In Station 4 PDB-/mmCIF-Dateien oder PDB-IDs getrennt laden. Quellenkarten
+   nennen die übernommenen Daten und ihre Sequenzzuordnung. Eine erzeugte
+   Mutantensequenz liefert noch keine zugehörige Struktur.
+6. **Ausgangsprotein ↔ Vergleichsvariante tauschen** wechselt beide vollständigen
+   Datensätze einschließlich FASTA, Herkunft, Strukturquelle und Kettenwahl.
+   Die Mutationsrichtung wird umgekehrt; die Kamerakopplung wird ausgeschaltet.
+7. Zum gemeinsamen Betrachten **Links steuert rechts** oder **Rechts steuert
+   links** wählen. Beide Modelle werden zunächst eingepasst. Danach folgen
+   Drehung und relative Vergrößerung; jede Struktur behält ihre eigene Zentrierung.
 
-## Was V0.1b.1 verbessert
+Der direkte [ColabFold-Zugang](https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb)
+bleibt eine freiwillige externe Vertiefung. Es erfolgt kein automatischer Upload.
 
-- **Sichere DNA-Übersetzung:** expliziter Standardcode, Fragmentmodus ab Base 1,
-  Fehlermeldung statt Zeichenlöschung, Ende am ersten Stop, sichtbarer
-  Folgeabschnitt und sichtbare Restbasen.
-- **Strikte Protein-/FASTA-Prüfung:** 20 kanonische Aminosäuren, genau ein
-  FASTA-Eintrag. Fremde Sequenzen erhalten keine automatische CA2-Zuordnung.
-- **Geprüfte Punktmutation:** ganze gültige Position, zulässiger anderer Zielrest,
-  gleiche Kettenlänge. Eigene Angaben überstimmen kein gewähltes Preset.
-- **Aktueller Arbeitsstand:** Änderungen entwerten abhängige Ergebnisse,
-  Strukturen und Kopierhilfen sofort. Veraltete Ladeantworten werden verworfen.
-  Die Oberfläche unterscheidet eine erzeugte Sequenz von einer geladenen Struktur.
-- **Verständliche Rückmeldungen:** Meldungen bei den Eingaben, sinnvolle
-  Export-Sperren und markierter Ersatztext bei gesperrter Zwischenablage.
-- **Begrenzter Reset:** ausschließlich bekannte eigene Speicherschlüssel;
-  bei Speicherfehlern bleibt die laufende Sitzung benutzbar.
-- **Unabhängige Sequenzarbeit:** Eine nicht verfügbare 3D-Bibliothek oder
-  fehlendes WebGL blockieren Übersetzung, Mutation und FASTA nicht.
+## Was V0.1b.2 ergänzt
 
-Gespeicherte Ausgangseingaben werden beim Wiederöffnen erneut geprüft.
-Die Mutationswahl wird wiederhergestellt; die Mutantensequenz ist neu zu
-erzeugen. Strukturdateien werden nicht dauerhaft gespeichert. V0.1b.1
-übernimmt mehrdeutige generische Speicherschlüssel des Originals nicht automatisch.
+- **Vollständiger Rollentausch:** Sequenzen und zugehörige Daten bleiben zusammen;
+  ein zweiter Tausch stellt die ursprünglichen Rollen wieder her.
+- **Geprüfte Strukturimporte:** ungültige oder nicht unterstützte Daten werden
+  vor der Übernahme abgewiesen. Eine zuletzt gültige Quelle bleibt erhalten.
+- **Eindeutige Kettenwahl:** Ketten und Modelle werden nicht aneinandergehängt.
+  Mehrere Modelle werden abgewiesen; bei mehrdeutiger Zuordnung ist eine
+  ausdrückliche Kettenwahl erforderlich.
+- **Nachvollziehbare Sequenzzuordnung:** Bestätigung nur bei vollständiger
+  Gleichheit der modellierten Kettensequenz mit der jeweiligen Eingabesequenz.
+  Fehlende Reste werden nicht ergänzt; Teilsequenzen werden nicht automatisch
+  ausgerichtet. Herkunft und Modellqualität sind damit nicht bestätigt.
+- **Korrigierte Kamerakopplung:** eigenes Modellzentrum, gemeinsame Drehung und
+  relativer Zoom; beide Steuerrichtungen und PNG-Export vom Autor geprüft.
+- **Konsistenter Arbeitsstand:** geprüfte Wiederherstellung, vollständiger
+  CA2-Neustart und Schutz vor veralteten Datei-, Netzwerk- oder Kopierantworten.
+- **Eigenständiger Referenzkomplex:** 3HS4 wird ausdrücklich getrennt von einer
+  eigenen Eingabesequenz oder Vergleichsvariante geöffnet und beendet.
 
-## Prüfstand
+Die sichere DNA-Übersetzung mit explizitem Standardcode sowie die strikte
+Protein-/FASTA- und Punktmutationsprüfung aus V0.1b.1 bleiben erhalten.
+Beim Wiederöffnen werden der geprüfte Ausgangspunkt und die Mutationswahl
+wiederhergestellt. Die Vergleichssequenz wird neu erzeugt; Strukturdateien
+werden nicht dauerhaft gespeichert. Die Revision verwendet ihren eigenen
+Speicherbereich und übernimmt keine fremden oder mehrdeutigen Alt-Schlüssel.
 
-Für die versionierte App mit SHA-256
-`52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2`
-wurden **11 Kerntestgruppen**, **236 fachliche Einzelprüfungen**,
-**17 Zustands-/Speicher-/Async-Gruppen** und **8 isolierte Browsergruppen**
-erfolgreich ausgeführt. Die Gruppen überschneiden sich teilweise; ihre Zahlen
+## Prüfstand und Autorenabnahme
+
+Der eingefrorene Kandidat hat SHA-256
+`a02d3475a342cf5624f13b60c438fc0c0bca446831e81537623a45bd1ef73a63`.
+Die [Appregression](tests/v0.1b.2/camera-revision-results.json) besteht
+**45/45 Gruppen**: 11 Sequenz-, 13 Import-, 12 Zustands- und 9 Kameragruppen.
+Die Kameratests verwenden die tatsächlichen Methoden des gepinnten
+3Dmol-3.0.0-Builds; DOM und WebGL-Zeichnung sind im Prüfstand simuliert.
+Der [Freigabecheck](docs/v0.1b.2/release-check.json) prüft zusätzlich die
+veröffentlichte Startdatei und den unveränderten Erhalt der Archive.
+
+Die ergänzenden Fach- und Reviewprüfungen stehen im
+[Prüfprotokoll](docs/V0.1b.2_PRUEFUNG.md). Ihre teilweise überlappenden Fallzahlen
 werden nicht zu einer Gesamtzahl unabhängiger Funktionen addiert.
-Zusätzlich wurde der Eingabeumbruch in Browser-Testframes mit 1024 und
-390 Pixeln Breite visuell kontrolliert.
+**Der Autor hat die sichtbare Bedienung, die Kamerakorrektur und Punkt 9
+abschließend geprüft und V0.1b.2 freigegeben.**
 
-Das [Prüfprotokoll](docs/V0.1b.1_PRUEFUNG.md) nennt Quellen, konkrete Ergebnisse,
-Reproduktion und die Grenzen der Prüfung. Der Autor hat alle acht Prüfgruppen
-des geführten Abnahmedurchlaufs bestanden und V0.1b.1 am 30.11.2026 freigegeben.
+## Modellgrenzen und nächste Schritte
 
-## Modellgrenzen und folgende Schritte
+Eine Sequenzmutation berechnet keine Proteinfaltung. Strukturen werden separat
+geladen; bestätigte Sequenzgleichheit belegt keine physikalisch richtige Faltung
+oder Vorhersagequalität. Die gemeinsame Rohansicht und Kamerakopplung führen
+keinen Strukturfit aus. O/N-Abstandslinien belegen für sich keine Wasserstoffbrücken.
+Das H64P-Beispiel verspricht keinen sichtbaren Helixknick oder bestimmten
+Funktionseffekt.
 
-Eine Sequenzmutation berechnet keine Proteinfaltung. Die 3D-Modelle werden
-separat geladen; ihre Zuordnung zur Sequenz ist noch nicht automatisch geprüft.
-Die gemeinsame Rohansicht enthält keinen Strukturfit. O/N-Abstandslinien
-weisen für sich keine Wasserstoffbrücken nach. Das H64P-Beispiel verspricht
-keinen sichtbaren Helixknick oder bestimmten Funktionseffekt.
+Die eindeutige CA2-/AZM-/Zn-Auswahl, Kontakte und das kuratierte
+3HS4-Positionsmapping sind für **V0.1b.3** vorgesehen. Die schülerfreundlichere
+Oberflächenführung folgt gesondert in **V0.2a**. Hubname, Architektur und
+Forschungswege werden mit dem Autor abgestimmt. Die
+[Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md) bleibt die Grundlage
+für diese kleinen Entwicklungsschritte.
 
-Die bestehende CA2-/AZM-/Zn-Darstellung, allgemeine Strukturzuordnung, echter
-Fit und die Führung durch drei Arbeitsbereiche folgen in den gesondert
-vereinbarten Schritten. Der bisherige reine FASTA-Tausch ist bis zu einem
-konsistenten vollständigen Datentausch deaktiviert. Mutanten-FASTA ist die
-schreibgeschützte Ausgabe der geprüften Punktmutation.
+## Lokal verwenden und frühere Stände
 
-## Lokal verwenden
-
-`versions/v0.1b.1/index.html` ist eine eigenständige HTML-Datei. Für einen
-lokalen HTTP-Start im Repository genügt beispielsweise:
+`index.html` und `versions/v0.1b.2/index.html` sind jeweils eigenständige
+HTML-Dateien. Im Repository kann ein lokaler HTTP-Server gestartet werden:
 
 ```bash
 python -m http.server 8000
 ```
 
-Danach `http://localhost:8000/versions/v0.1b.1/` öffnen. Die 3D-Darstellung
-benötigt die extern geladene 3Dmol-Bibliothek und WebGL; die Sequenzfunktionen
-führen keine externe Berechnung aus. Details zu den Tests stehen unter
-[tests/README.md](tests/README.md).
+Danach `http://localhost:8000/` öffnen. Die 3D-Darstellung benötigt die extern
+geladene 3Dmol-Bibliothek und WebGL. Sequenz, Mutation und FASTA führen keine
+externe Berechnung aus und bleiben ohne WebGL benutzbar. Reproduzierbare
+Testaufrufe stehen unter [tests/v0.1b.2/README.md](tests/v0.1b.2/README.md).
 
-Das Original des Commits `f537b61d36a2bd75c004eeb92294e23b27c2e694` ist unter
-`versions/original-f537b61/index.html` bytegleich erhalten. Auch die geprüfte
-Datei `versions/v0.1b.1/index.html` bleibt unverändert. Die Freigabe vom
-30.11.2026 ist im Abnahme- und Prüfprotokoll dokumentiert. Weitere Revisionen
-werden wieder gesondert vorbereitet und vor Veröffentlichung vom Autor geprüft.
+Das [Original](versions/original-f537b61/index.html), die
+[V0.1b.1-Abnahmefassung](versions/v0.1b.1/index.html) und die
+[V0.1b.2-Abnahmefassung](versions/v0.1b.2/index.html) bleiben unverändert erhalten.
+Weitere Änderungen werden erneut separat vorbereitet und vor Veröffentlichung
+vom Autor abgenommen.

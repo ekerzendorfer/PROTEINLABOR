@@ -1,0 +1,27 @@
+{
+  "version": "V0.1b.2",
+  "author_approval_date": "2026-12-01",
+  "author_approval": "Kamerakorrektur und Punkt 9 bestanden, V0.1b.2 freigegeben.",
+  "accepted_code_commit": "a5372e2bc24037adcc65be8979c6a4f53371bd9d",
+  "accepted_file": "versions/v0.1b.2/index.html",
+  "accepted_sha256": "a02d3475a342cf5624f13b60c438fc0c0bca446831e81537623a45bd1ef73a63",
+  "release_file": "index.html",
+  "release_sha256": "453f0abccbd920a900fbeebe4d893c624027649451a1cc71b2dd96058e718bc2",
+  "only_release_changes": [
+    "HTML title",
+    "visible version badge"
+  ],
+  "exact_match_after_restoring_two_labels": true,
+  "preserved_archives": {
+    "versions/v0.1b.1/index.html": "52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2",
+    "versions/original-f537b61/index.html": "3a084e85540e187860b0cf6ee137faed33751ba3bae6a83a5a15bf859415b2eb"
+  },
+  "release_app_tests": {
+    "tests": 45,
+    "pass": 45,
+    "fail": 0
+  },
+  "command": "PROTEINLAB_HTML=index.html node --test --test-reporter=tap tests/core.test.cjs tests/v0.1b.2/imports.test.cjs tests/v0.1b.2/state.test.cjs tests/v0.1b.2/camera.test.cjs",
+  "result_log": "release-check.tap",
+  "limit": "Automated DOM/WebGL surfaces are simulated; manual author acceptance is recorded separately above."
+}

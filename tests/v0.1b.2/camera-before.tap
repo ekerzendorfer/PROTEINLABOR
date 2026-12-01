@@ -1,0 +1,171 @@
+TAP version 13
+# b.2 camera sources: {"app":"a5bd128c84586844f7532af8e896d4909f746a365c1cb509efc5c1569366f874","build":"a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"}
+# Subtest: real pinned camera API proves full-view copying loses the translated fixture centre
+ok 1 - real pinned camera API proves full-view copying loses the translated fixture centre
+  ---
+  duration_ms: 15.270484
+  type: 'test'
+  ...
+# Subtest: wt_to_mut: rotation and relative zoom preserve the follower's own fitted centre
+not ok 2 - wt_to_mut: rotation and relative zoom preserve the follower's own fitted centre
+  ---
+  duration_ms: 13.698611
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:64:3'
+  failureType: 'testCodeFailure'
+  error: 'own centre retained[0]: -6.1000000000000005 != -106.10000000000001'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    close (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:11:10)
+    /workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:15:32
+    Array.forEach (<anonymous>)
+    closeArray (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:15:10)
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:79:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: mut_to_wt: rotation and relative zoom preserve the follower's own fitted centre
+not ok 3 - mut_to_wt: rotation and relative zoom preserve the follower's own fitted centre
+  ---
+  duration_ms: 11.980686
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:64:3'
+  failureType: 'testCodeFailure'
+  error: 'own centre retained[0]: -106.10000000000001 != -6.1000000000000005'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    close (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:11:10)
+    /workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:15:32
+    Array.forEach (<anonymous>)
+    closeArray (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:15:10)
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:79:5)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: differently sized structures retain their individual zoom scale
+not ok 4 - differently sized structures retain their individual zoom scale
+  ---
+  duration_ms: 10.976931
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:92:1'
+  failureType: 'testCodeFailure'
+  error: 'larger target also doubles its apparent size: 170.73947130031632 != 62.21841390094909'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    close (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:11:10)
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:107:3)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: activation repairs an off-centre view and coupling off preserves the current views
+not ok 5 - activation repairs an off-centre view and coupling off preserves the current views
+  ---
+  duration_ms: 16.328905
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:112:1'
+  failureType: 'testCodeFailure'
+  error: 'activation fits each structure independently[0]: -6.1000000000000005 != -106.10000000000001'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    close (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:11:10)
+    /workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:15:32
+    Array.forEach (<anonymous>)
+    closeArray (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:15:10)
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:118:3)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: changing the driving side refits safely and keeps exactly one live interval
+not ok 6 - changing the driving side refits safely and keeps exactly one live interval
+  ---
+  duration_ms: 13.405663
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:128:1'
+  failureType: 'testCodeFailure'
+  error: 'reverse zoom follows the new source: -36.1736857997891 != 13.826314200210883'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    close (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:11:10)
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:137:3)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: raw overlay stops coupling and enabling coupling restores two separately fitted models
+not ok 7 - raw overlay stops coupling and enabling coupling restores two separately fitted models
+  ---
+  duration_ms: 7.634839
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:140:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'wt_to_mut' !== 'off'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'off'
+  actual: 'wt_to_mut'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:144:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: swapping, replacement import and CA2 restart cancel the old camera interval
+ok 8 - swapping, replacement import and CA2 restart cancel the old camera interval
+  ---
+  duration_ms: 28.240384
+  type: 'test'
+  ...
+# Subtest: an invalid source camera cannot poison the follower or silently keep coupling active
+not ok 9 - an invalid source camera cannot poison the follower or silently keep coupling active
+  ---
+  duration_ms: 9.992073
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:169:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    invalid camera stops coupling
+    
+    'wt_to_mut' !== 'off'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'off'
+  actual: 'wt_to_mut'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.2/camera.test.cjs:179:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 2
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 342.383117

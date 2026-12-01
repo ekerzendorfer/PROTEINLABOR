@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vollständige Autorenabnahme für PROTEINLABOR V0.1b.2 mit neun Prüfgruppen und einem gemeinsamen Paket aller Testdateien.">
+<meta name="source-sha256" content="bfb891bcc3ad087c53118ab51a412c473e281b1a8f839fca06af6966cf7b2a90">
+<title>PROTEINLABOR V0.1b.2 – Anleitung und Abnahmedateien</title><style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20333e;background:#edf2f5;font-size:17px;line-height:1.6;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}.page{max-width:980px;margin:32px auto;padding:0 24px}
+.access-panel,main{background:white;border:1px solid #d6e0e6;border-radius:12px;padding:26px 32px}
+.access-panel{border-top:5px solid #16718c;margin-bottom:24px}.kicker{margin:0 0 8px;color:#17677f;font-size:.82rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.access-panel p{margin:8px 0}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 16px}.actions a{display:inline-block;padding:11px 16px;border:1px solid #17677f;border-radius:7px;font-weight:650;text-decoration:none}
+.primary{background:#17677f;color:white}.secondary{background:white;color:#175d75}.actions a:hover{filter:brightness(.93)}a:focus-visible{outline:3px solid #c78000;outline-offset:3px}
+.small{font-size:.87rem;color:#425b68}.path{overflow-wrap:anywhere}.group-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-size:.92rem}.group-nav a{min-width:32px;text-align:center;padding:3px 8px;border:1px solid #c2d4de;border-radius:5px;text-decoration:none}
+h1{font-size:1.8rem;line-height:1.25;margin:0 0 20px;letter-spacing:-.02em}h2{font-size:1.35rem;line-height:1.3;margin:38px 0 16px;padding-top:12px;border-top:1px solid #dce5eb;scroll-margin-top:20px}h3{font-size:1.1rem;margin:26px 0 12px}
+p,ul,ol{margin:14px 0}li{margin:7px 0}li p{margin:8px 0}a{color:#125f7b;text-underline-offset:3px}.fixture-download{font-weight:650}code{font: .92em ui-monospace,SFMono-Regular,Consolas,monospace;background:#eff4f7;border-radius:3px;padding:.1em .3em;overflow-wrap:anywhere}pre{padding:15px 18px;background:#eff4f7;border:1px solid #d9e3ea;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{padding:0;background:none}
+.table-scroll{width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:11px 13px;border:1px solid #d5e0e7}th{background:#e8f1f5;color:#224958}td code{white-space:normal}blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #16718c;background:#eef7fa}blockquote p{margin:5px 0}hr{border:0;border-top:1px solid #d6e0e6;margin:30px 0}input[type=checkbox]{width:17px;height:17px;vertical-align:-2px;margin-right:8px}footer{margin:18px 0 30px;padding:0 6px;font-size:.8rem;color:#536975;overflow-wrap:anywhere}
+@media(max-width:600px){:root{font-size:16px}.page{margin:12px auto;padding:0 10px}.access-panel,main{padding:20px 17px;border-radius:8px}.actions{display:grid;grid-template-columns:1fr}.actions a{text-align:center}h1{font-size:1.55rem}th,td{padding:9px 10px}}
+@page{size:auto;margin:17mm}
+@media print{:root{background:white;color:black;font-size:10.5pt;line-height:1.4}.page{max-width:none;margin:0;padding:0}.access-panel,footer{display:none}main{border:0;border-radius:0;padding:0}h1{font-size:20pt}h2{font-size:15pt;margin-top:22pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}table{font-size:9.5pt}th{background:#eee}th,td{padding:7pt;border-color:#aaa}.table-scroll{overflow:visible}pre,blockquote,tr{break-inside:avoid}a{color:black}pre{padding:10pt}a[href]::after{content:none}}
+</style></head>
+<body><div class="page"><section class="access-panel" aria-label="Anleitung und Downloads">
+<p class="kicker">PROTEINLABOR · V0.1b.2 · Autorenabnahme</p>
+<p><strong>Zugang unabhängig vom Chat-Dateidownload</strong></p><p>Die vollständige Anleitung ist unten direkt lesbar. Das ZIP enthält eine offline lesbare HTML-Fassung, die Markdown-Anleitung, das Prüfprotokoll und alle sechs Testdateien.</p>
+<div class="actions"><a class="primary" href="PROTEINLABOR_V0.1b.2_Abnahmepaket.zip" download="PROTEINLABOR_V0.1b.2_Abnahmepaket.zip" type="application/zip">Abnahmepaket herunterladen (ZIP)</a><a class="secondary" href="https://raw.githack.com/ekerzendorfer/PROTEINLABOR/a5372e2bc24037adcc65be8979c6a4f53371bd9d/versions/v0.1b.2/index.html" target="_blank" rel="noopener noreferrer">Prüffassung im Browser öffnen</a></div>
+<p class="small"><strong>Nach dem ZIP-Download:</strong> das Paket vollständig entpacken und <code class="path">docs/V0.1b.2_ABNAHME.html</code> öffnen. Die sechs Originaldateien liegen unter <code class="path">tests/v0.1b.2/fixtures/</code>. Die Ordner <code>docs</code> und <code>tests</code> zusammen behalten, damit die lokalen Links funktionieren.</p>
+<p class="small"><strong>Drucken:</strong> Strg+P beziehungsweise ⌘P. Die Druckansicht enthält die vollständige Anleitung.</p>
+<nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span><a href="#pruefung-1" title="1. Mit einem klaren Ausgangszustand beginnen">1</a><a href="#pruefung-2" title="2. Ein übersichtliches Sequenzpaar erzeugen">2</a><a href="#pruefung-3" title="3. Zwei Quellen laden und die Darstellung prüfen">3</a><a href="#pruefung-4" title="4. Beide Rollen vollständig tauschen und zurücktauschen">4</a><a href="#pruefung-5" title="5. mmCIF und eine bewusst gewählte Kette prüfen">5</a><a href="#pruefung-6" title="6. Fehler abweisen und die letzte gültige Quelle erhalten">6</a><a href="#pruefung-7" title="7. Einen echten, unvollständig modellierten Datensatz prüfen">7</a><a href="#pruefung-8" title="8. Den eigenständigen Referenzkomplex öffnen und verlassen">8</a><a href="#pruefung-9" title="9. Arbeitsstand wiederherstellen, CA2 neu beginnen und Fenster verkleinern">9</a></nav>
+</section><main id="anleitung"><h1 id="proteinlabor-v01b2--geführte-autorenabnahme">PROTEINLABOR V0.1b.2 – geführte Autorenabnahme</h1>
+<p><strong>V0.1b.2 einschließlich Kamerakorrektur 1: vom Autor freigegeben am 1. Dezember 2026.</strong></p>
+<blockquote>
+<p>Kamerakorrektur und Punkt 9 bestanden, V0.1b.2 freigegeben.</p>
+</blockquote>
+<p>Die neun Prüfgruppen sind abgeschlossen. Diese Anleitung bleibt als nachvollziehbarer Abnahmedurchlauf erhalten. <a href="https://ekerzendorfer.github.io/PROTEINLABOR/" target="_blank" rel="noopener noreferrer">Veröffentlichte Anwendung</a>.</p>
+<p>Die abschließende Nachprüfung betraf die Kamerakopplung und den verständlicher formulierten Punkt 9. Für eine Wiederholung der Kameraprüfung genügt der Ablauf in Gruppe 3 mit dem bekannten ACDE-/APDE-Paar; Gruppen 1–2 helfen bei Bedarf beim Wiederherstellen dieses Ausgangszustands. Prüfe danach noch einen Rollentausch bei eingeschalteter Kopplung: Beide Quellen müssen sichtbar die Seite wechseln, die Kopplung muss auf <strong>Aus</strong> zurückgehen.</p>
+<p>Dieser Durchlauf prüft den nächsten vereinbarten Schritt: Sequenzen und Strukturquellen zusammenhalten, vollständiger Rollentausch, geprüfte Importe und ein konsistenter Arbeitsstand. Die bereits abgenommene V0.1b.1 bleibt die veröffentlichte Anwendung. Die neue Führung durch drei Arbeitsbereiche folgt später; deshalb sind die vorhandenen fünf Stationen hier noch erhalten.</p>
+<h2 id="vorbereitung">Vorbereitung</h2>
+<p><strong><a href="https://raw.githack.com/ekerzendorfer/PROTEINLABOR/a5372e2bc24037adcc65be8979c6a4f53371bd9d/versions/v0.1b.2/index.html" target="_blank" rel="noopener noreferrer">V0.1b.2 mit Kamerakorrektur 1 im Browser öffnen</a></strong></p>
+<p>Falls der Vorschau-Dienst zunächst eine Hinweisseite zeigt, wähle <strong>Open the page</strong>. Oben muss <strong>V0.1b.2 · Kamerakorrektur 1 · Prüffassung zur Autorenabnahme</strong> stehen.</p>
+<p>Halte diese Anleitung in einem zweiten Fenster und einen einfachen Texteditor für Kopierproben bereit. Die Prüfgruppen <strong>1–9</strong> sind die Nummern dieser Anleitung; die App selbst spricht von <strong>Station 1–5</strong>. Um ein Feld vollständig zu ersetzen, erst hineinklicken, dann <strong>Strg+A</strong> beziehungsweise <strong>⌘A</strong> drücken.</p>
+<h3 id="sechs-kleine-dateien-herunterladen">Sechs kleine Dateien herunterladen</h3>
+<p>Alle sechs Testdateien erhältst du gemeinsam über <strong>Abnahmepaket herunterladen (ZIP)</strong> oben auf dieser Seite. Nach dem vollständigen Entpacken liegen sie im Ordner <code>tests/v0.1b.2/fixtures/</code> und können von dort in der Prüffassung ausgewählt werden. Die Links in der folgenden Tabelle öffnen zusätzlich den jeweiligen Rohinhalt im Browser.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Datei</th>
+<th>Verwendung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../tests/v0.1b.2/fixtures/probe-acde.pdb" class="fixture-download" target="_blank" rel="noopener noreferrer">probe-acde.pdb</a></td>
+<td>Ausgangsfolge ACDE, Kette A, 16 Atome</td>
+</tr>
+<tr class="even">
+<td><a href="../../tests/v0.1b.2/fixtures/probe-apde.pdb" class="fixture-download" target="_blank" rel="noopener noreferrer">probe-apde.pdb</a></td>
+<td>Vergleichsfolge APDE, Kette A, 16 Atome</td>
+</tr>
+<tr class="odd">
+<td><a href="../../tests/v0.1b.2/fixtures/probe-acde.cif" class="fixture-download" target="_blank" rel="noopener noreferrer">probe-acde.cif</a></td>
+<td>ACDE im zweiten unterstützten Dateiformat</td>
+</tr>
+<tr class="even">
+<td><a href="../../tests/v0.1b.2/fixtures/zwei-ketten-acde.pdb" class="fixture-download" target="_blank" rel="noopener noreferrer">zwei-ketten-acde.pdb</a></td>
+<td>Zwei getrennte Ketten A/B mit jeweils ACDE</td>
+</tr>
+<tr class="odd">
+<td><a href="../../tests/v0.1b.2/fixtures/keine-struktur.pdb" class="fixture-download" target="_blank" rel="noopener noreferrer">keine-struktur.pdb</a></td>
+<td>Absichtlich unbrauchbarer Inhalt</td>
+</tr>
+<tr class="even">
+<td><a href="../../tests/v0.1b.2/fixtures/zwei-modelle.pdb" class="fixture-download" target="_blank" rel="noopener noreferrer">zwei-modelle.pdb</a></td>
+<td>Absichtlich nicht unterstützter Mehrmodellfall</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Diese Dateien sind künstliche Importproben.</strong> Die Koordinaten stellen weder experimentell bestimmte Proteinstrukturen noch berechnete Faltungen dar. Sie machen die Datenzuordnung mit vier leicht nachzählbaren Resten überprüfbar. Eine passende Restfolge allein bestätigt keine wissenschaftliche Modellqualität.</p>
+<p>Für die Sichtprüfung der Strukturfenster benötigt dein Browser WebGL und die extern geladene 3D-Bibliothek. Bei einem reinen WebGL-Ausfall können die Strukturdaten weiterhin geprüft werden; die 3D-/PNG-Prüfung bleibt offen. Ist auch die 3Dmol-Bibliothek nicht verfügbar, bleiben die Sequenzfunktionen nutzbar, Strukturimporte sind dann ebenfalls noch nicht prüfbar. Für die Beispiele ist keine ColabFold-Berechnung nötig.</p>
+<hr />
+<h2 id="pruefung-1">1. Mit einem klaren Ausgangszustand beginnen</h2>
+<ol type="1">
+<li>Klicke oben <strong>CA2-Beispiel neu beginnen</strong>.</li>
+<li>Prüfe Station 1–3 und anschließend die beiden Datenkarten in Station 4.</li>
+</ol>
+<p><strong>Soll:</strong> Die Ausgangssequenz ist die <strong>CA2-Referenz P00918 mit 260 AS</strong>, die FASTA beginnt mit <code>&gt;CA2_P00918_WT</code>. Das DNA-Feld und die Ausgabe der Vergleichsvariante sind leer. H64P ist vorausgewählt. Beide PDB-ID-Felder sind leer; in beiden Datenkarten steht, dass noch keine Strukturquelle geladen ist. Der Tausch ist deaktiviert, solange keine Variante erzeugt ist.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Prüfung 1 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-2">2. Ein übersichtliches Sequenzpaar erzeugen</h2>
+<ol type="1">
+<li><p>Ersetze in Station 2 das Feld <strong>FASTA des Ausgangsproteins</strong> durch:</p>
+<pre class="text"><code>&gt;Probe
+ACDE</code></pre></li>
+<li><p>Klicke <strong>Eingefügtes FASTA prüfen &amp; übernehmen</strong>.</p></li>
+<li><p>Wähle in Station 3 <strong>Eigene Punktmutation</strong>.</p></li>
+<li><p>Trage <strong>Position 2</strong>, <strong>Ausgangsrest C</strong>, <strong>Zielrest P</strong> ein.</p></li>
+<li><p>Klicke <strong>Mutantensequenz erzeugen</strong>.</p></li>
+</ol>
+<p><strong>Soll:</strong> Station 1 zeigt <strong>ACDE</strong>, vier AS, mit der Herkunft aus der eigenen FASTA. Die Vergleichsausgabe lautet:</p>
+<pre class="text"><code>&gt;Probe_MUT_C2P
+APDE</code></pre>
+<p>Es ist genau ein Rest verändert. Der Tauschknopf ist jetzt aktiv; die Strukturfenster bleiben leer, bis du die Dateien im nächsten Schritt lädst.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Prüfung 2 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-3">3. Zwei Quellen laden und die Darstellung prüfen</h2>
+<ol type="1">
+<li>Wähle in Station 4 bei der <strong>Ausgangsstruktur</strong> über die Dateiauswahl <code>probe-acde.pdb</code>. Klicke danach ausdrücklich <strong>Ausgangsstruktur laden</strong>.</li>
+<li>Wähle rechts <code>probe-apde.pdb</code> und klicke <strong>Vergleichsstruktur laden</strong>.</li>
+<li>Stelle <strong>Darstellung</strong> auf <strong>Stick</strong>. Die künstlichen kurzen Proben lassen sich damit besser beurteilen als mit Cartoon.</li>
+<li>Drehe beide Darstellungen mit Ziehen der Maus und zoome mit dem Mausrad.</li>
+<li>Wähle <strong>Ansichten koppeln (Kamera) → Links steuert rechts</strong>. Beide Strukturen werden neu eingepasst. Drehe links und zoome mit wenigen Mausradschritten hinein und heraus. Rechts müssen Drehung und relative Vergrößerung folgen; das Modell muss in seinem eigenen Bildausschnitt bleiben.</li>
+<li>Wechsle direkt auf <strong>Rechts steuert links</strong>. Nach dem erneuten Einpassen drehst und zoomst du rechts; jetzt muss links entsprechend folgen.</li>
+<li>Die Exportknöpfe stehen noch in Station 5: Klicke <strong>Screenshot links (PNG)</strong> und <strong>Screenshot rechts (PNG)</strong> und öffne beide Downloads. Beide müssen das jeweilige Molekül enthalten, auch die gerade mitgesteuerte Seite.</li>
+<li>Stelle die Kopplung auf <strong>Aus</strong> und drehe nur eine Seite. Die andere Ansicht muss unverändert bleiben.</li>
+</ol>
+<p><strong>Soll:</strong> Links steht als geladene Quelle <code>probe-acde.pdb</code>, rechts <code>probe-apde.pdb</code>. Beide Datenkarten nennen <strong>PDB, ein Modell, 16 Atome, eine Proteinkette, Kette A, vier modellierte Reste</strong> und bestätigen die vollständige Gleichheit <strong>4 von 4 Aminosäuren</strong>. Die PNGs zeigen die jeweiligen Darstellungen. Beim Einschalten oder Richtungswechsel werden beide Modelle neu eingepasst. Danach werden Drehung und Zoom relativ zur jeweils eigenen Ausgangsgröße übertragen; jede Struktur behält ihre eigene Zentrierung. Die Kamerakopplung berechnet keine geometrische Ausrichtung der Strukturen.</p>
+<p><strong>Falls hier kein 3D-Bild erscheint:</strong> Die konkrete Fehlermeldung notieren. Ein erfolgreicher Datenimport ersetzt diese Sichtprüfung nicht.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Prüfung 3 bestanden – einschließlich Drehen, Zoomen und beider PNGs.</strong></label></li>
+</ul>
+<h2 id="pruefung-4">4. Beide Rollen vollständig tauschen und zurücktauschen</h2>
+<ol type="1">
+<li>Klicke in Station 3 <strong>Ausgangsprotein ↔︎ Vergleichsvariante tauschen</strong>.</li>
+<li>Vergleiche die Sequenzen und die Quellen in Station 4 mit der Tabelle.</li>
+<li>Klicke in Station 2 <strong>Nur Sequenz kopieren</strong> und füge in den Texteditor ein.</li>
+<li>Klicke in Station 3 <strong>Nur Mutantensequenz kopieren</strong> und füge darunter ein.</li>
+<li>Klicke anschließend nochmals <strong>Ausgangsprotein ↔︎ Vergleichsvariante tauschen</strong>.</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Nach dem ersten Tausch</th>
+<th>Erwarteter Wert</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ausgangssequenz</td>
+<td><code>APDE</code>, Header <code>Probe_MUT_C2P</code></td>
+</tr>
+<tr class="even">
+<td>Vergleichssequenz</td>
+<td><code>ACDE</code>, ursprünglicher Header <code>Probe</code></td>
+</tr>
+<tr class="odd">
+<td>Änderungsrichtung</td>
+<td><strong>P2C</strong>, also die Umkehrung des ersten Austauschs</td>
+</tr>
+<tr class="even">
+<td>Geladene Quelle links</td>
+<td><code>probe-apde.pdb</code></td>
+</tr>
+<tr class="odd">
+<td>Geladene Quelle rechts</td>
+<td><code>probe-acde.pdb</code></td>
+</tr>
+<tr class="even">
+<td>Sequenzübereinstimmung</td>
+<td>Auf beiden Seiten weiterhin 4 von 4</td>
+</tr>
+<tr class="odd">
+<td>Kopierproben</td>
+<td>Erst <code>APDE</code>, dann <code>ACDE</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Herkunftsnamen bleiben erhalten. Sie werden nicht umbenannt, nur weil eine Sequenz nun die andere Rolle übernimmt. Datei- und PDB-ID-Eingaben werden nach dem Tausch geleert; <strong>die übernommenen Quellen stehen weiterhin in den Datenkarten</strong>. Kamerakopplung und Markierungen sind zurückgesetzt.</p>
+<p><strong>Nach dem zweiten Tausch:</strong> wieder ACDE links, APDE rechts, Richtung C2P und die ursprüngliche Quellenverteilung. So weiterarbeiten.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Prüfung 4 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-5">5. mmCIF und eine bewusst gewählte Kette prüfen</h2>
+<ol type="1">
+<li>Wähle links <code>probe-acde.cif</code> und klicke <strong>Ausgangsstruktur laden</strong>.</li>
+<li>Prüfe Quelle, Format und Restfolge.</li>
+<li>Wähle danach links <code>zwei-ketten-acde.pdb</code> und lade die Datei.</li>
+<li>Öffne <strong>Kette der Ausgangsstruktur</strong> und wähle ausdrücklich <strong>B</strong>.</li>
+<li>Stelle für die folgenden Prüfungen wieder <code>probe-acde.pdb</code> links her: auswählen und <strong>Ausgangsstruktur laden</strong>.</li>
+</ol>
+<p><strong>Soll für mmCIF:</strong> Quelle <code>probe-acde.cif</code>, Format <strong>mmCIF</strong>, ein Modell, 16 Atome und <strong>4 von 4</strong> passende Reste.</p>
+<p><strong>Soll für zwei Ketten:</strong> 32 Atome, zwei Proteinketten. Zunächst ist keine Kette gewählt; die App fordert eine bewusste Auswahl. A und B haben jeweils vier Reste. Erst nach Wahl von B wird deren <strong>4-von-4-Übereinstimmung</strong> bestätigt. Es entsteht keine zusammengeklebte Acht-AS-Sequenz.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Prüfung 5 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-6">6. Fehler abweisen und die letzte gültige Quelle erhalten</h2>
+<p>Ausgangslage: links ist wieder <code>probe-acde.pdb</code> geladen.</p>
+<ol type="1">
+<li>Wähle links <code>keine-struktur.pdb</code> und klicke <strong>Ausgangsstruktur laden</strong>.</li>
+<li>Lies die Meldung direkt am linken Strukturfenster und dessen Quellenkarte.</li>
+<li>Wiederhole mit <code>zwei-modelle.pdb</code>.</li>
+<li>Trage danach links als PDB-ID <strong>ZZZZ</strong> ein und klicke <strong>Ausgangsstruktur laden</strong>.</li>
+<li>Wähle abschließend erneut <code>probe-acde.pdb</code> und lade sie erfolgreich.</li>
+</ol>
+<p><strong>Soll:</strong> Alle drei Versuche werden verständlich abgewiesen. Die Datei ohne Koordinaten ist keine Struktur; mehrere Modelle werden in dieser Version nicht importiert; ZZZZ ist keine zulässige PDB-ID. Die zuvor geladene Quelle <code>probe-acde.pdb</code> bleibt dabei erhalten, samt ihrer bisherigen Zuordnung und Darstellung. Die Meldung erklärt, dass keine neue Quelle übernommen wurde.</p>
+<p>Die Dateiauswahl darf während eines Fehlversuchs noch den neuen, abgewiesenen Dateinamen zeigen. Entscheidend für den tatsächlich übernommenen Datensatz ist die <strong>Quellenkarte</strong>. Eine eingegebene PDB-ID leert die Dateiauswahl; eine neu gewählte Datei leert umgekehrt das PDB-ID-Feld. Es gelten nicht beide Eingaben zugleich. Nach dem letzten erfolgreichen Laden ist die Fehlermeldung weg.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Prüfung 6 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-7">7. Einen echten, unvollständig modellierten Datensatz prüfen</h2>
+<ol type="1">
+<li>Klicke in Station 1 <strong>Vollständige CA2-Referenz laden</strong>. Dadurch werden das künstliche Sequenzpaar und die dazugehörigen Strukturen entwertet.</li>
+<li>Trage in Station 4 links bei <strong>Ausgangsstruktur: PDB-ID</strong> <strong>3HS4</strong> ein.</li>
+<li>Klicke <strong>Ausgangsstruktur laden</strong> und warte auf den abgeschlossenen Import.</li>
+<li>Wähle für eine gut erkennbare Gesamtdarstellung <strong>Cartoon (Ribbon)</strong>.</li>
+<li>Wähle in Station 3 <strong>CA2 H94N</strong> und klicke <strong>Mutantensequenz erzeugen</strong>.</li>
+<li>Klicke einmal <strong>Ausgangsprotein ↔︎ Vergleichsvariante tauschen</strong> und prüfe beide Quellenkarten. Klicke dann zum Zurücktauschen nochmals.</li>
+</ol>
+<p><strong>Soll nach dem Import:</strong> Quelle <strong>RCSB/PDB 3HS4</strong>, ein Modell, Kette A, <strong>257 modellierte Reste</strong>. Die Ausgangssequenz hat weiterhin <strong>260 AS</strong>. Die App meldet deshalb <strong>keine vollständige Sequenzzuordnung</strong>. Das ist der erwartete fachliche Befund, kein fehlgeschlagener Download: Die Datei enthält nicht für alle Reste der vollständigen Referenz Koordinaten.</p>
+<p><strong>Soll beim einseitigen Tausch:</strong> 3HS4 wechselt nach rechts, links steht „noch nicht geladen“. Die Sequenzen wechseln ihre Rollen, die Richtung wird N94H. Die alte Quelle wird nicht plötzlich als berechnete Mutantenstruktur bezeichnet. Nach dem Rücktausch steht 3HS4 wieder links, rechts ist leer, und die Richtung ist H94N. Auf der leeren Seite darf keine alte Import- oder Darstellungsfehlermeldung zurückbleiben.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Prüfung 7 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-8">8. Den eigenständigen Referenzkomplex öffnen und verlassen</h2>
+<ol type="1">
+<li>Klicke in Station 5 <strong>Komplex laden (3HS4: CA2 + Acetazolamid)</strong>.</li>
+<li>Lies die linke Quellenkarte in Station 4 und den Hinweis am Tauschknopf in Station 3.</li>
+<li>Klicke in Station 5 <strong>Komplexansicht beenden</strong>.</li>
+</ol>
+<p><strong>Soll im Komplexmodus:</strong> Die linke Ansicht ist ausdrücklich ein <strong>eigenständiger experimenteller Referenzkomplex</strong>. Sie wird keiner eigenen Eingabesequenz und keiner erzeugten Variante automatisch zugeordnet. Der Rollentausch ist in diesem Kontext gesperrt.</p>
+<p><strong>Soll nach dem Beenden:</strong> Die linke Referenzansicht ist geleert. Die CA2-Ausgangssequenz und die erzeugte H94N-Vergleichssequenz bleiben erhalten; der Tausch ist wieder verfügbar. Die zuvor links geladene Ausgangsstruktur wird nicht automatisch wiederhergestellt. Eine rechts vorhandene Vergleichsstruktur bleibt unverändert erhalten.</p>
+<p>Die gezielte AZM-/Zn-Auswahl, die Bindungsstellenanalyse und das kuratierte 3HS4-Positionsmapping sind Inhalt der folgenden V0.1b.3. Diese Prüfgruppe nimmt ausschließlich den klar getrennten Arbeitskontext ab.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Prüfung 8 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-9">9. Arbeitsstand wiederherstellen, CA2 neu beginnen und Fenster verkleinern</h2>
+<p>Diese Prüfung besteht aus <strong>drei getrennten Teilen</strong>. Du kannst sie unabhängig von den Prüfgruppen 1–8 beginnen. Für diesen Teil brauchst du keine Strukturdateien zu laden. „Seite neu laden“ und „CA2-Beispiel neu beginnen“ haben unterschiedliche Aufgaben: Das Neuladen soll den gespeicherten Ausgangspunkt erhalten; der CA2-Knopf stellt das ursprüngliche Beispiel her.</p>
+<h3 id="9a-merkt-sich-die-app-den-geänderten-ausgangspunkt">9a. Merkt sich die App den geänderten Ausgangspunkt?</h3>
+<ol type="1">
+<li>Klicke oben in der App <strong>CA2-Beispiel neu beginnen</strong>. Damit beginnt diese Teilprüfung immer mit demselben Ausgangszustand.</li>
+<li>Wähle in Station 3 unter <strong>Mutation auswählen</strong> den Eintrag <strong>CA2 H94N: Histidin 94 → Asparagin</strong>.</li>
+<li>Klicke <strong>Mutantensequenz erzeugen</strong>.</li>
+<li>Klicke genau einmal <strong>Ausgangsprotein ↔︎ Vergleichsvariante tauschen</strong>. Die gerade erzeugte H94N-Variante ist jetzt die Ausgangssequenz.</li>
+<li>Prüfe vor dem Neuladen: In Station 2 beginnt die FASTA mit <code>&gt;CA2_P00918_WT_MUT_H94N</code>. In Station 3 ist <strong>Eigene Punktmutation</strong> gewählt; die drei Felder zeigen <strong>94</strong>, <strong>N</strong>, <strong>H</strong>. Das bedeutet die Rückmutation N94H.</li>
+<li>Lade <strong>denselben Browser-Tab mit F5</strong> oder dem Neuladen-Symbol des Browsers neu. Klicke dabei nicht auf einen der beiden Zurücksetzen-Knöpfe in der App.</li>
+<li>Vergleiche die wieder geöffnete App mit dieser Tabelle:</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th>Stelle in der App</th>
+<th>Soll nach dem Neuladen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Station 1, Herkunft unter der Proteinsequenz</td>
+<td>Sequenz aus einer geprüften Punktmutation, <strong>260 Aminosäuren</strong>, Name <code>CA2_P00918_WT_MUT_H94N</code></td>
+</tr>
+<tr class="even">
+<td>Station 2, FASTA des Ausgangsproteins</td>
+<td>Beginnt weiterhin mit <code>&gt;CA2_P00918_WT_MUT_H94N</code></td>
+</tr>
+<tr class="odd">
+<td>Station 3, Mutation auswählen</td>
+<td><strong>Eigene Punktmutation</strong></td>
+</tr>
+<tr class="even">
+<td>Station 3, Position / Ausgangsrest / Zielrest</td>
+<td><strong>94 / N / H</strong></td>
+</tr>
+<tr class="odd">
+<td>Station 3, FASTA der Vergleichsvariante</td>
+<td>Zunächst <strong>leer</strong>; die Meldung erklärt, dass die Mutationswahl wiederhergestellt wurde und die Variante neu erzeugt werden kann</td>
+</tr>
+<tr class="even">
+<td>Station 4, Strukturquellen und Ansichten</td>
+<td><strong>Leer</strong>; Strukturdateien werden nicht dauerhaft gespeichert</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="8" type="1">
+<li>Klicke jetzt <strong>Mutantensequenz erzeugen</strong>. Die Meldung muss <strong>N94H</strong> und <strong>260 AS</strong> nennen. Die Vergleichsausgabe ist wieder gefüllt: Durch den Rücktausch von N zu H entsteht die ursprüngliche CA2-Restfolge. Der neue FASTA-Name darf diese Ableitung mit <code>_MUT_N94H</code> am Ende kennzeichnen.</li>
+</ol>
+<p>Es ist also <strong>beabsichtigt</strong>, dass nach F5 zunächst keine Vergleichsausgabe und keine 3D-Struktur erscheint. Gespeichert werden der geprüfte Ausgangspunkt und die Mutationswahl; das Folgeergebnis wird bewusst neu erzeugt.</p>
+<p>Falls oben <strong>„Dauerhaftes Speichern ist in diesem Browser nicht verfügbar“</strong> steht, notiere das. Die aktuelle Sitzung soll benutzbar bleiben; die Wiederherstellung nach F5 gilt in diesem Fall noch nicht als geprüft.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>9a bestanden: Ausgangspunkt und Rückmutation bleiben nach F5 erhalten.</strong></label></li>
+</ul>
+<h3 id="9b-stellt-der-ca2-knopf-das-ursprüngliche-beispiel-wieder-her">9b. Stellt der CA2-Knopf das ursprüngliche Beispiel wieder her?</h3>
+<ol type="1">
+<li>Klicke oben <strong>CA2-Beispiel neu beginnen</strong>.</li>
+<li>Prüfe: Station 1 nennt wieder <strong>CA2-Referenz · Homo sapiens · UniProt P00918</strong> mit <strong>260 Aminosäuren</strong>. Die FASTA in Station 2 beginnt mit <code>&gt;CA2_P00918_WT</code>.</li>
+<li>In Station 3 ist wieder <strong>CA2 H64P: Histidin 64 → Prolin</strong> vorausgewählt. Die Vergleichsausgabe ist leer. Das DNA-Feld, beide PDB-ID-Felder und beide Strukturquellen sind ebenfalls leer. Der Rollentausch ist deaktiviert.</li>
+<li>In Station 4 stehen <strong>Darstellung: Cartoon (Ribbon)</strong>, <strong>Färbung: Spectrum</strong> und <strong>Ansichten koppeln (Kamera): Aus</strong>. Es ist keine alte Markierung oder Komplexansicht vorhanden. Dass die Darstellungs- und Kamerafelder ohne geladene Struktur deaktiviert sind, ist richtig.</li>
+</ol>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>9b bestanden: Das ursprüngliche CA2-Beispiel ist vollständig wiederhergestellt.</strong></label></li>
+</ul>
+<h3 id="9c-bleiben-die-bedienelemente-im-kleinen-fenster-erreichbar">9c. Bleiben die Bedienelemente im kleinen Fenster erreichbar?</h3>
+<ol type="1">
+<li>Falls der Browser maximiert ist, stelle ihn zunächst auf Fensteransicht um. Ziehe dann eine Seitenkante nach innen, bis das Fenster so schmal ist, dass die Eingabebereiche überwiegend untereinander stehen.</li>
+<li>Scrolle von oben durch Station 1 bis Station 5. Prüfe besonders die Sequenzfelder, Mutationswahl, Dateiauswahl, Quellenmeldungen und Screenshot-Schaltflächen: Nichts darf überlagert oder unerreichbar sein. Dass du weiter nach unten scrollen musst, ist normal.</li>
+<li>Vergrößere das Fenster wieder. Die Anordnung soll sich anpassen; die CA2-Sequenz und die Auswahl H64P bleiben erhalten.</li>
+</ol>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>9c bestanden: Alles bleibt erreichbar; die Fenstergröße verändert keine Eingaben.</strong></label></li>
+<li><label><input type="checkbox" /><strong>Prüfung 9 bestanden: 9a, 9b und 9c passen.</strong></label></li>
+</ul>
+<h2 id="abgeschlossene-autorenfreigabe">Abgeschlossene Autorenfreigabe</h2>
+<p>Der Autor hat die neun Gruppen einschließlich der nachgebesserten Kamerakopplung und des präzisierten Punkts 9 freigegeben:</p>
+<blockquote>
+<p><strong>Kamerakorrektur und Punkt 9 bestanden, V0.1b.2 freigegeben.</strong></p>
+</blockquote>
+<p>Freigabedatum: <strong>1. Dezember 2026</strong>. Der abgenommene Code wird als Startdatei auf <code>main</code> übernommen. Die feste Abnahmefassung bleibt unverändert erhalten; ihre Kennzeichnung als Prüffassung dokumentiert den geprüften Ausgangsstand. Die Kontrollkästchen im Text sind eine wiederverwendbare Prüfliste und keine offenen Freigabeanforderungen.</p>
+<p>Technischer Nachweis und Prüfgrenzen: <a href="../V0.1b.2_PRUEFUNG.md">V0.1b.2_PRUEFUNG.md</a>.</p>
+</main>
+<footer>Grundlage: <a href="../V0.1b.2_ABNAHME.md">zugehörige Markdown-Anleitung</a>. Die Dateihinweise dieser HTML-Fassung sind an die Online- beziehungsweise Offline-Nutzung angepasst; alle neun Prüfgruppen stimmen mit der Quelldatei überein. Zusätzliche technische Nachweise öffnen feste Onlinefassungen.</footer>
+</div></body></html>
