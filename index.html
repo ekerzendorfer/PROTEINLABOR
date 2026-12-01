@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.1b.3</title>
+  <title>PROTEINLABOR V0.1b.4</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -75,6 +75,12 @@
     .controlGroup { min-width:0; padding:12px; border:var(--b); border-radius:12px; background:#fafcfd; }
     .complexActions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
     .complexActions > * { min-width:0; }
+    .proteinFadeHeading, .proteinFadeScale { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+    .proteinFadeHeading { margin-top:12px; }
+    .proteinFadeHeading label { margin:0; }
+    #proteinFadeValue { font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    #proteinFade { height:32px; padding:6px 0; border:0; accent-color:#607d91; }
+    .proteinFadeScale { font-size:11px; color:#52616c; }
     .complexControls [aria-pressed="true"] { background:#e4edf3; border-color:#607d91; }
     #complexViewerHost > .viewer { height:min(62vh,600px); min-height:320px; }
     .complexPlaceholder { display:grid; align-content:center; min-height:320px; text-align:center; color:#52616c; background:#f4f7f9; border-radius:12px; padding:20px; }
@@ -100,7 +106,7 @@
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.1b.3 · Vom Autor freigegeben</span>
+    <span class="pill">V0.1b.4 · Vom Autor freigegeben</span>
     <span class="pill">Sequenz → Mutation → Struktur untersuchen</span><br/>
     Einstieg: vollständige CA2-Referenz (UniProt P00918) oder kurzes synthetisches DNA-Beispiel.
   </div>
@@ -370,6 +376,14 @@
               <option value="stick">Ball&amp;Stick (Interaktionen)</option>
             </select>
             <div class="hint">Wirkt sofort auf das Protein in der aktuellen Ansicht. AZM bleibt im Kugel-Stab-Modell; Zink bleibt als violette Kugel sichtbar.</div>
+            <div class="proteinFadeHeading">
+              <label for="proteinFade">Proteinfarben zurücknehmen</label>
+              <output id="proteinFadeValue" for="proteinFade">0 %</output>
+            </div>
+            <input id="proteinFade" type="range" min="0" max="80" step="5" value="0" aria-describedby="proteinFadeHint" aria-valuetext="0 Prozent – Originalfarben" disabled />
+            <div class="proteinFadeScale" aria-hidden="true"><span>Originalfarben</span><span>Blasser</span></div>
+            <div id="proteinFadeHint" class="hint">Hellt das gesamte sichtbare Protein auf, auch Markierungen. AZM, Zink und Abstandslinien behalten ihre kräftigen Farben. Verdeckte Atome erkennst du durch Drehen der Ansicht.</div>
+            <button id="btnResetProteinFade" style="margin-top:8px;" disabled>Proteinfarben zurücksetzen</button>
             <label for="pocketRadius">Bindungstasche (Radius in Å)</label>
             <input id="pocketRadius" type="number" min="2" max="15" step="0.5" value="6" />
             <div class="complexActions" style="margin-top:8px;">
@@ -448,7 +462,7 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v01b3c1.";
+const STORAGE_PREFIX = "chemki.proteinlab.v01b4.";
 const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut"]);
 const memoryStore = new Map();
 function storageUnavailable() {
@@ -1147,7 +1161,7 @@ function refreshControls() {
   el('btnShotMut').disabled = !structureRecords.mut || !structureRendered.mut;
   el('btnShotPocket').disabled = !complex || !structureRendered.wt;
   const complexReady = complex && !!structureRecords.wt.reference && structureRendered.wt;
-  ['btnShowPocket', 'btnShowFullComplex', 'btnZoomLigand', 'btnToggleContacts', 'btnToggleHBonds', 'btnToggleCoordination', 'btnClearDrawings', 'pocketRadius', 'pocketStyle', 'referencePos', 'btnMapReference', 'btnClearReference'].forEach(id => el(id).disabled = !complexReady);
+  ['btnShowPocket', 'btnShowFullComplex', 'btnZoomLigand', 'btnToggleContacts', 'btnToggleHBonds', 'btnToggleCoordination', 'btnClearDrawings', 'pocketRadius', 'pocketStyle', 'proteinFade', 'btnResetProteinFade', 'referencePos', 'btnMapReference', 'btnClearReference'].forEach(id => el(id).disabled = !complexReady);
   el('btnExitComplex').disabled = !complex;
 }
 function persistWorkspace() {
@@ -1470,7 +1484,7 @@ async function copyResult(side, sequenceOnly) {
 /* V0.1b.3: the curated 3HS4 context is independent of sequence variants. */
 const COMPLEX_PARSE_OPTIONS = {multimodel:false, doAssembly:false, keepH:false, altLoc:'A'};
 const REFERENCE_AA_NAMES = {A:'ALA',C:'CYS',D:'ASP',E:'GLU',F:'PHE',G:'GLY',H:'HIS',I:'ILE',K:'LYS',L:'LEU',M:'MET',N:'ASN',P:'PRO',Q:'GLN',R:'ARG',S:'SER',T:'THR',V:'VAL',W:'TRP',Y:'TYR'};
-const complexViewState = {mode:'full', radius:6, style:'cartoon', contacts:false, onContacts:false, coordination:false, referencePosition:null};
+const complexViewState = {mode:'full', radius:6, style:'cartoon', proteinFade:0, contacts:false, onContacts:false, coordination:false, referencePosition:null};
 const complexAtomKey = a => [String(a.chain || '').trim(), a.resi, String(a.icode || '').trim(), a.resn, a.atom].join('|');
 const complexResidueKey = a => [String(a.chain || '').trim(), a.resi, String(a.icode || '').trim()].join('|');
 const complexDistance = (a,b) => Math.hypot(a.x-b.x, a.y-b.y, a.z-b.z);
@@ -1543,7 +1557,7 @@ function complexResidueMapping(position) {
   return {sequencePosition:number,letter,resn:REFERENCE_AA_NAMES[letter],chain:'A',resi:residue?.resi ?? null,authorResidue:residue?.resi ?? null,icode:residue?.icode || '',modeled:!!residue,atomIndices:residue ? [...residue.atomIndices] : []};
 }
 function resetComplexViewState() {
-  Object.assign(complexViewState,{mode:'full',radius:6,style:'cartoon',contacts:false,onContacts:false,coordination:false,referencePosition:null});
+  Object.assign(complexViewState,{mode:'full',radius:6,style:'cartoon',proteinFade:0,contacts:false,onContacts:false,coordination:false,referencePosition:null});
   if (!el('complexInfo')) return;
   el('pocketRadius').value='6'; el('pocketRadius').removeAttribute('aria-invalid'); el('pocketStyle').value='cartoon'; el('referencePos').value='';
   el('complexInfo').textContent='Noch kein geprüfter Referenzkomplex geladen.';
@@ -1553,7 +1567,23 @@ function resetComplexViewState() {
   feedback('referenceMappingStatus','Diese Zuordnung gilt ausschließlich für die geprüfte P00918-/3HS4-Referenz, unabhängig von deiner Eingabesequenz.');
   updateComplexButtons();
 }
+function validateProteinFade(value) {
+  const number=Number(value);
+  if(String(value).trim()==='' || !Number.isInteger(number) || number<0 || number>80 || number%5!==0) throw new Error('Bitte die Proteinfarben in 5-%-Schritten von 0 bis 80 % einstellen.');
+  return number;
+}
+function blendProteinHexWithWhite(hex,percent) {
+  const blend=shift=>Math.round(((hex>>shift)&255)+(255-((hex>>shift)&255))*percent/100);
+  return (blend(16)<<16)|(blend(8)<<8)|blend(0);
+}
+function updateProteinFadeControl() {
+  const percent=complexViewState.proteinFade;
+  el('proteinFade').value=String(percent);
+  el('proteinFadeValue').textContent=percent+' %';
+  el('proteinFade').setAttribute('aria-valuetext',percent===0?'0 Prozent – Originalfarben':percent+' Prozent – Proteinfarben aufgehellt');
+}
 function updateComplexButtons() {
+  updateProteinFadeControl();
   for (const [id,key,label] of [['btnToggleContacts','contacts','Kontaktzone'],['btnToggleHBonds','onContacts','O/N-Kontakte'],['btnToggleCoordination','coordination','Zn-Koordination']]) {
     el(id).textContent=label+': '+(complexViewState[key]?'an':'aus'); el(id).setAttribute('aria-pressed',String(complexViewState[key]));
   }
@@ -1585,9 +1615,14 @@ function drawComplexView({refit=false}={}) {
   const selection=indices=>({model:0,index:indices});
   const paint=(indices,style)=>{if(indices.length)vWT.setStyle(selection(indices),style);};
   const colors={zinc:'#7c3aed',on:'#0f766e',reference:'#c65a0a',contact:'#475569'};
+  // Color fading keeps all representations opaque and avoids shared-model alpha.
+  // Copy the Jmol map: global element colors, AZM and Zn must remain unchanged.
+  const fadedPalette=state.proteinFade===0?null:Object.fromEntries(Object.entries($3Dmol.elementColors.Jmol).map(([element,hex])=>[element,blendProteinHexWithWhite(hex,state.proteinFade)]));
+  const proteinColor=color=>state.proteinFade===0?color:'#'+blendProteinHexWithWhite(color==='lightgray'?0xd3d3d3:parseInt(color.slice(1),16),state.proteinFade).toString(16).padStart(6,'0');
+  const proteinElementColor=color=>color?{color:proteinColor(color)}:fadedPalette?{colorscheme:{prop:'elem',map:fadedPalette}}:{colorscheme:'Jmol'};
   const proteinStyle=({emphasis=false,color=null}={})=>{
-    const elementColor=color?{color}:{colorscheme:'Jmol'};
-    const cartoon={cartoon:{color:color || (emphasis?colors.contact:'lightgray')}};
+    const elementColor=proteinElementColor(color);
+    const cartoon={cartoon:{color:proteinColor(color || (emphasis?colors.contact:'lightgray'))}};
     const stick={stick:{radius:emphasis ? .23 : .16,...elementColor}};
     if(state.style==='cartoon') return cartoon;
     if(state.style==='both') return {...cartoon,...stick};
@@ -1611,7 +1646,7 @@ function drawComplexView({refit=false}={}) {
     const atom=byIndex.get(pair.to);
     if(atom.hetflag) continue;
     const color=markedSet.has(atom.index)?colors.reference:null;
-    paint([atom.index],{...proteinStyle({emphasis:state.contacts&&contactSet.has(atom.index),color}),sphere:{scale:.24,...color?{color}:{colorscheme:'Jmol'}}});
+    paint([atom.index],{...proteinStyle({emphasis:state.contacts&&contactSet.has(atom.index),color}),sphere:{scale:.24,...proteinElementColor(color)}});
   }
   // Ligand and zinc have their own representations, independent of the protein dropdown.
   paint(ref.ligandIndices,{stick:{radius:.24,colorscheme:'Jmol'},sphere:{scale:.28,colorscheme:'Jmol'}});
@@ -1633,6 +1668,7 @@ function drawComplexView({refit=false}={}) {
     if(state.coordination) labels.push('Violett, durchgezogen: Zn-Koordination ('+ref.coordination.length+')');
     if(state.onContacts) labels.push('Petrol, gestrichelt: O/N-Nähe ('+ref.onPairs.length+')','Kein H-Brückennachweis');
     if(mapped) labels.push(`Orange: P00918 ${mapped.letter}${mapped.sequencePosition} → A ${mapped.resn}${mapped.resi}`);
+    if(state.proteinFade>0) labels.push('Proteinfarben aufgehellt: '+state.proteinFade+' %');
     labels.forEach((text,i)=>vWT.addLabel(text,{useScreen:true,position:{x:8,y:8+i*18,z:0},fontSize:12,fontColor:'#1f2937',backgroundColor:'white',backgroundOpacity:.85}));
   }
   if(refit) vWT.zoomTo(selection(state.mode==='full'?[...ref.proteinIndices,...ref.ligandIndices,ref.zincIndex]:[...pocketIndices,...ref.ligandIndices,ref.zincIndex]));
@@ -1654,6 +1690,7 @@ function changeComplexView(patch,options) {
   activeComplexReference();
   if(Object.hasOwn(patch,'radius')) complexPocketResidues(patch.radius);
   if(Object.hasOwn(patch,'style') && !['cartoon','both','stick'].includes(patch.style)) throw new Error('Bitte eine der angebotenen Pocket-Darstellungen wählen.');
+  if(Object.hasOwn(patch,'proteinFade')) patch={...patch,proteinFade:validateProteinFade(patch.proteinFade)};
   const before={...complexViewState}; Object.assign(complexViewState,patch);
   try {renderComplexView(options);} catch(error) {Object.assign(complexViewState,before);updateComplexButtons();throw error;}
 }
@@ -1701,6 +1738,15 @@ function wireComplexUI() {
   el('btnShowFullComplex').addEventListener('click',()=>{try{changeComplexView({mode:'full'},{refit:true});complexFeedback('Gesamtansicht der Proteinkette A mit AZM A701 und Zn A301. Eingeschaltete Hervorhebungen bleiben erhalten.');}catch(error){complexFailure('Gesamtansicht',error);}});
   el('pocketRadius').addEventListener('input',()=>{if(!inComplexContext())return;try{changeComplexView({radius:readComplexRadius()});complexFeedback(`Radius ${complexViewState.radius} Å übernommen. ${complexViewState.mode==='full'?'Gesamtansicht bleibt aktiv; „Bindungstasche“ zeigt den gewählten Bereich.':'Die Pocket-Ansicht ist aktualisiert; die Kamera bleibt erhalten.'}`);}catch(error){complexFailure('Radius',error);}});
   el('pocketStyle').addEventListener('change',()=>{if(!inComplexContext())return;try{changeComplexView({style:el('pocketStyle').value});complexFeedback(`Protein-Darstellung aktualisiert. ${complexViewState.mode==='full'?'Gesamtansicht':'Bindungstasche'} und Kamera bleiben erhalten; AZM behält sein Kugel-Stab-Modell.`);}catch(error){complexFailure('Protein-Darstellung',error);}});
+  const applyProteinFade=value=>{
+    if(!inComplexContext())return;
+    try {
+      changeComplexView({proteinFade:value});
+      complexFeedback(complexViewState.proteinFade===0?'Originalfarben des Proteins wiederhergestellt. Blickrichtung und Zoom bleiben erhalten.':'Proteinfarben um '+complexViewState.proteinFade+' % aufgehellt. AZM, Zink und Abstandslinien behalten ihre Farben; Blickrichtung und Zoom bleiben erhalten.');
+    } catch(error) {updateProteinFadeControl();complexFailure('Proteinfarben',error);}
+  };
+  el('proteinFade').addEventListener('input',()=>applyProteinFade(el('proteinFade').value));
+  el('btnResetProteinFade').addEventListener('click',()=>applyProteinFade(0));
   el('btnZoomLigand').addEventListener('click',()=>{try{performComplexDrawing(()=>{const ref=ensureComplexModel();vWT.zoomTo({model:0,index:[...ref.ligandIndices,ref.zincIndex]});vWT.render();});complexFeedback('Auf das gewählte AZM A701 und Zn A301 gezoomt.');}catch(error){complexFailure('Ligandenzoom',error);}});
   for(const [id,key,label] of [['btnToggleContacts','contacts','Kontaktzone ≤ 4 Å'],['btnToggleHBonds','onContacts','Geometrische O/N-Kontakte ≤ 3,5 Å'],['btnToggleCoordination','coordination','Dokumentierte Zn-Koordination']]) el(id).addEventListener('click',()=>{
     try{changeComplexView({[key]:!complexViewState[key]});const ref=activeComplexReference();complexFeedback(`${label}: ${complexViewState[key]?'AN':'AUS'}.`+(key==='onContacts'?` ${complexViewState[key]?ref.onPairs.length:0} petrolfarbene, gestrichelte Linien; kein Nachweis von Wasserstoffbrücken.`:key==='coordination'?` ${complexViewState[key]?ref.coordination.length:0} violette, durchgezogene Linien.`:''));}catch(error){complexFailure(label,error);}
