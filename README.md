@@ -27,10 +27,12 @@ die Versionskennzeichnung ohne den Zusatz „Prüffassung“.
 Die nächste Revision liegt auf dem separaten Review-Zweig vor. **V0.1b.2 ist
 noch nicht freigegeben; die veröffentlichte Startdatei bleibt V0.1b.1.**
 
-- **[Prüffassung V0.1b.2 öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/f9d67fc3e20485d988b4142b4e8ce627d74419c5/versions/v0.1b.2/index.html)**
-- **[Abnahmeanleitung im Browser lesen und alle Testdateien herunterladen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/39a0530ba845c0b525afb4a81d81aea96d683bf2/docs/downloads/V0.1b.2_ABNAHME.html)** – vollständige Anleitung und gemeinsames ZIP-Paket mit allen sechs Testdateien; unabhängig vom Chat-Dateidownload.
+- **[Prüffassung V0.1b.2 öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/a5372e2bc24037adcc65be8979c6a4f53371bd9d/versions/v0.1b.2/index.html)**
+- **[Abnahmeanleitung im Browser lesen und alle Testdateien herunterladen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/27fd30ca1a60540a575d6ea0eeda74f6880af2af/docs/downloads/V0.1b.2_ABNAHME.html)** – vollständige Anleitung und gemeinsames ZIP-Paket mit allen sechs Testdateien; unabhängig vom Chat-Dateidownload.
 - [Geführte Abnahme: neun Prüfgruppen mit kleinen Importdateien](docs/V0.1b.2_ABNAHME.md)
 - [Prüfprotokoll, Nachweise und Grenzen](docs/V0.1b.2_PRUEFUNG.md)
+
+**Kamerakorrektur 1 (1. Dezember 2026):** Die gekoppelte Ansicht behält ihre eigene Zentrierung; Drehung und relative Vergrößerung werden gemeinsam gesteuert. Einschalten und Richtungswechsel passen beide Strukturen neu ein. Die gezielte Nachprüfung betrifft die Kamera sowie den jetzt in drei konkrete Abläufe gegliederten Punkt 9. [Technischer Nachweis](tests/v0.1b.2/camera-revision-results.json): 9 Kameragruppen und die 36 vorhandenen Appgruppen bestanden; die sichtbare Autorenabnahme bleibt offen.
 
 V0.1b.2 hält Sequenz, Herkunft und geladene Strukturquelle beim Rollentausch
 zusammen. PDB-/mmCIF-Importe werden vor der Übernahme geprüft. Jede Quellenkarte
