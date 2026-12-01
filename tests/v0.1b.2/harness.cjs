@@ -118,6 +118,8 @@ function createHarness({htmlPath=process.env.PROTEINLAB_HTML||DEFAULT_HTML,htmlS
     render(){this.calls.push(['render']);}
     setView(value){this.view=[...value];this.calls.push(['setView',clone(value)]);}
     getView(){return [...this.view];}
+    getPerceivedDistance(){return 150-this.view[3];}
+    setPerceivedDistance(distance){this.view[3]=150-distance;}
     removeAllShapes(){this.shapes=[];this.calls.push(['removeAllShapes']);}
     removeAllLabels(){this.calls.push(['removeAllLabels']);}
     addLine(value){this.shapes.push(clone(value));this.calls.push(['addLine',clone(value)]);}

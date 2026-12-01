@@ -1,5 +1,29 @@
 # PROTEINLABOR V0.1b.2 – getrennte Import- und Zustandsprüfung
 
+## Kamerakorrektur 1 – 1. Dezember 2026
+
+Die Autorenprüfung meldete eine verschwindende mitgesteuerte Struktur.
+`camera.test.cjs` prüft die tatsächlichen Kamera-, Zoom- und Zentrierungsmethoden
+des gepinnten 3Dmol-Builds; ausschließlich das Zeichnen durch `show()` ist dabei
+simuliert. Die um 100 Å versetzten Probe-Dateien reproduzieren den Fehler der
+vollständigen View-Kopie. Beide Steuerrichtungen, verschiedene Modellgrößen,
+relative Vergrößerung, eigene Zentren/Clipgrenzen sowie Aus, Richtungswechsel,
+Rohansicht, Tausch, Neuimport, Neustart und ungültige Kamerawerte sind abgedeckt.
+
+```bash
+PROTEINLAB_HTML=versions/v0.1b.2/index.html node --test tests/core.test.cjs tests/v0.1b.2/imports.test.cjs tests/v0.1b.2/state.test.cjs tests/v0.1b.2/camera.test.cjs
+```
+
+[Prüfbericht](camera-revision-results.json) und [Testausgabe](camera-revision-results.tap)
+nennen die tatsächlich geprüften Quellhashes. Derselbe Kameratest schlägt am
+vorigen Stand in sieben von neun Gruppen fehl; die absichtlich fehlgeschlagene
+[Kontrollausgabe](camera-before.tap) dokumentiert dies. Die korrigierte Fassung
+besteht alle neun Kameragruppen und die 36 vorhandenen Sequenz-/Import-/Zustandsgruppen.
+Die Kameramathematik ist damit geprüft; eine WebGL-Sichtprüfung durch den Autor
+bleibt erforderlich.
+
+## Bisheriger Import- und Zustandsprüfstand
+
 Dieser Prüfstand lädt `versions/v0.1b.2/index.html`. Er verändert weder die
 veröffentlichte V0.1b.1 noch deren Prüfstände. Die 25 Prüfgruppen verwenden die
 tatsächlichen Appfunktionen und Ereignisbehandlungen sowie den echten 3Dmol-Parser.

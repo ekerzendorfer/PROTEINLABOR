@@ -30,7 +30,7 @@ test('structures, selected chains, source metadata, raw data and models follow t
   const h=await fresh();await pair(h);const before=data(h);
   assert.equal(modelX(h,'wt'),0);assert.equal(modelX(h,'mut'),100);
   await h.fire('btnOverlay');await h.edit('sync','wt_to_mut','change');h.element('hlResi').value='2';
-  assert.equal(h.read('overlayActive'),true);assert.ok(h.timers.size>0);
+  assert.equal(h.read('overlayActive'),false,'Camera coupling restores the separate models after a raw overlay');assert.ok(h.timers.size>0);
   await h.fire('btnSwapWTMut');
   assert.deepEqual(read(h,'structureRecords.wt'),before.structures.mut);assert.deepEqual(read(h,'structureRecords.mut'),before.structures.wt);
   assert.equal(modelX(h,'wt'),100);assert.equal(modelX(h,'mut'),0);

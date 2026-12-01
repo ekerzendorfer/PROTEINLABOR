@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.1b.2 – Prüffassung</title>
+  <title>PROTEINLABOR V0.1b.2 – Kamerakorrektur 1 – Prüffassung</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -79,7 +79,7 @@
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.1b.2 · Prüffassung zur Autorenabnahme</span>
+    <span class="pill">V0.1b.2 · Kamerakorrektur 1 · Prüffassung zur Autorenabnahme</span>
     <span class="pill">Sequenz → Mutation → Struktur untersuchen</span><br/>
     Einstieg: vollständige CA2-Referenz (UniProt P00918) oder kurzes synthetisches DNA-Beispiel.
   </div>
@@ -288,7 +288,7 @@
             <option value="wt_to_mut">Links steuert rechts</option>
             <option value="mut_to_wt">Rechts steuert links</option>
           </select>
-          <div class="hint">Für Live-Vortrag: synchron drehen/zoomen.</div>
+          <div class="hint">Beim Einschalten werden beide Strukturen eingepasst. Danach gemeinsam drehen und relativ zoomen; jede Struktur behält ihre eigene Zentrierung. Kein Strukturfit.</div>
         </div>
         <div>
           <label>Status</label>
@@ -630,15 +630,52 @@ function highlightBoth(resi) {
 function setupSync() {
   if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
   const mode = document.getElementById("sync").value;
-  if (mode === "off" || inComplexContext() || !structureRecords.wt || !structureRecords.mut) return;
-  syncTimer = setInterval(() => {
-    try {
-      if (!vWT || !vMut) return;
-      if (mode === "wt_to_mut") vMut.setView(vWT.getView());
-      if (mode === "mut_to_wt") vWT.setView(vMut.getView());
-      vWT.render(); vMut.render();
-    } catch(_) {}
-  }, 220);
+  if (mode === "off") return;
+  const stop = error => {
+    if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+    document.getElementById("sync").value = "off";
+    if (error) setStatus("Kamerakopplung beendet: " + error.message + " Beide Strukturen können weiterhin einzeln bedient werden.", "warn");
+  };
+  if (!["wt_to_mut", "mut_to_wt"].includes(mode) || inComplexContext() ||
+      !structureRecords.wt || !structureRecords.mut || !structureRendered.wt || !structureRendered.mut) {
+    stop(); return;
+  }
+  const validView = view => Array.isArray(view) && view.length === 8 && view.every(Number.isFinite);
+  const validDistance = distance => Number.isFinite(distance) && distance > 0;
+  try {
+    // A raw-coordinate overlay has a different centre and scale. Restore the
+    // separate models before establishing a new camera comparison.
+    if (overlayActive) { overlayActive = false; renderPair(); }
+    if (!structureRendered.wt || !structureRendered.mut) throw new Error("Eine 3D-Ansicht ist nicht verfügbar.");
+    for (const [side, viewer] of [["wt", vWT], ["mut", vMut]]) {
+      const record = structureRecords[side];
+      const chain = record.inspection.chains[record.selectedChain];
+      viewer.zoomTo(chain ? {chain: chain.id} : {});
+    }
+    const source = mode === "wt_to_mut" ? vWT : vMut;
+    const target = mode === "wt_to_mut" ? vMut : vWT;
+    const sourceDistance = source.getPerceivedDistance();
+    const targetDistance = target.getPerceivedDistance();
+    if (!validDistance(sourceDistance) || !validDistance(targetDistance)) throw new Error("Ungültiger Kameraabstand.");
+    const update = () => {
+      try {
+        const from = source.getView(), to = target.getView();
+        const distance = source.getPerceivedDistance();
+        const scaledDistance = targetDistance * (distance / sourceDistance);
+        if (!validView(from) || !validView(to) || !validDistance(distance) || !validDistance(scaledDistance)) {
+          throw new Error("Ungültige Kamerawerte.");
+        }
+        // getView()[0..2] is the model-specific translation, not a shared
+        // camera centre. Retain it and the target's own clipping planes.
+        target.setPerceivedDistance(Math.max(1, scaledDistance));
+        to[3] = target.getView()[3];
+        for (let i = 4; i < 8; i++) to[i] = from[i];
+        target.setView(to, true); // setView redraws; do not rebuild both scenes.
+        return true;
+      } catch (error) { stop(error); return false; }
+    };
+    if (update()) syncTimer = setInterval(update, 220);
+  } catch (error) { stop(error); }
 }
 
 /* PROTEINLABOR V0.1b.2: conservative, synchronous structure inspection.
@@ -1542,6 +1579,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      stopComparisonView();
       // Overlay im WT-Viewer
       structureRendered.wt = false;
       vWT.clear();
