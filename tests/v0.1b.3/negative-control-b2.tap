@@ -1,0 +1,198 @@
+TAP version 13
+# Subtest: visible zinc and ligand spheres survive the final full-view style
+not ok 1 - visible zinc and ligand spheres survive the final full-view style
+  ---
+  duration_ms: 134.528158
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.3/regression-controls.cjs:13:1'
+  failureType: 'testCodeFailure'
+  error: 'Zinc sphere is absent or overwritten'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.3/regression-controls.cjs:17:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: six-Angstrom pocket contains exactly the nineteen A701-adjacent protein residues
+not ok 2 - six-Angstrom pocket contains exactly the nineteen A701-adjacent protein residues
+  ---
+  duration_ms: 93.217489
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.3/regression-controls.cjs:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'A:106::GLU',
+    +   'A:109::VAL',
+    +   'A:10::HIS',
+    +   'A:112::LYS',
+    +   'A:114::TYR',
+        'A:119::HIS',
+    +   'A:11::ASN',
+        'A:121::VAL',
+    +   'A:12::GLY',
+        'A:131::PHE',
+        'A:141::LEU',
+        'A:143::VAL',
+    +   'A:147::PHE',
+    +   'A:149::LYS',
+    +   'A:15::HIS',
+    +   'A:16::TRP',
+    +   'A:17::HIS',
+    +   'A:18::LYS',
+    +   'A:192::TRP',
+        'A:197::SER',
+        'A:198::LEU',
+        'A:199::THR',
+    +   'A:19::ASP',
+        'A:200::THR',
+        'A:201::PRO',
+        'A:202::PRO',
+        'A:207::VAL',
+        'A:209::TRP',
+    +   'A:20::PHE',
+    +   'A:212::LEU',
+    +   'A:213::LYS',
+    +   'A:214::GLU',
+    +   'A:215::PRO',
+    +   'A:260::PHE',
+    +   'A:35::THR',
+    +   'A:4::HIS',
+    +   'A:5::TRP',
+        'A:67::ASN',
+    +   'A:6::GLY',
+        'A:91::ILE',
+        'A:92::GLN',
+        'A:94::HIS',
+        'A:96::HIS'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'A:106::GLU'
+    1: 'A:119::HIS'
+    2: 'A:121::VAL'
+    3: 'A:131::PHE'
+    4: 'A:141::LEU'
+    5: 'A:143::VAL'
+    6: 'A:197::SER'
+    7: 'A:198::LEU'
+    8: 'A:199::THR'
+    9: 'A:200::THR'
+    10: 'A:201::PRO'
+    11: 'A:202::PRO'
+    12: 'A:207::VAL'
+    13: 'A:209::TRP'
+    14: 'A:67::ASN'
+    15: 'A:91::ILE'
+    16: 'A:92::GLN'
+    17: 'A:94::HIS'
+    18: 'A:96::HIS'
+  actual:
+    0: 'A:106::GLU'
+    1: 'A:109::VAL'
+    2: 'A:10::HIS'
+    3: 'A:112::LYS'
+    4: 'A:114::TYR'
+    5: 'A:119::HIS'
+    6: 'A:11::ASN'
+    7: 'A:121::VAL'
+    8: 'A:12::GLY'
+    9: 'A:131::PHE'
+    10: 'A:141::LEU'
+    11: 'A:143::VAL'
+    12: 'A:147::PHE'
+    13: 'A:149::LYS'
+    14: 'A:15::HIS'
+    15: 'A:16::TRP'
+    16: 'A:17::HIS'
+    17: 'A:18::LYS'
+    18: 'A:192::TRP'
+    19: 'A:197::SER'
+    20: 'A:198::LEU'
+    21: 'A:199::THR'
+    22: 'A:19::ASP'
+    23: 'A:200::THR'
+    24: 'A:201::PRO'
+    25: 'A:202::PRO'
+    26: 'A:207::VAL'
+    27: 'A:209::TRP'
+    28: 'A:20::PHE'
+    29: 'A:212::LEU'
+    30: 'A:213::LYS'
+    31: 'A:214::GLU'
+    32: 'A:215::PRO'
+    33: 'A:260::PHE'
+    34: 'A:35::THR'
+    35: 'A:4::HIS'
+    36: 'A:5::TRP'
+    37: 'A:67::ASN'
+    38: 'A:6::GLY'
+    39: 'A:91::ILE'
+    40: 'A:92::GLN'
+    41: 'A:94::HIS'
+    42: 'A:96::HIS'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.3/regression-controls.cjs:25:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: contact emphasis off restores the original atom styles
+not ok 3 - contact emphasis off restores the original atom styles
+  ---
+  duration_ms: 66.951086
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.3/regression-controls.cjs:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Contact emphasis remains in the actual atom styles after switching off
+    + actual - expected
+    
+    + 'f1d037921ad7274c463eab331c95de3cf55cede4fcf720e2d06b5ffcf51372f5'
+    - 'f91ea2866041e559c3091c90513b57a579e5f39f9377e4c89e9eb39f2ee95945'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'f91ea2866041e559c3091c90513b57a579e5f39f9377e4c89e9eb39f2ee95945'
+  actual: 'f1d037921ad7274c463eab331c95de3cf55cede4fcf720e2d06b5ffcf51372f5'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.3/regression-controls.cjs:32:44)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: the first O/N click after clearing lines recreates the geometry
+not ok 4 - the first O/N click after clearing lines recreates the geometry
+  ---
+  duration_ms: 65.062872
+  type: 'test'
+  location: '/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.3/regression-controls.cjs:35:1'
+  failureType: 'testCodeFailure'
+  error: 'Cleared state must not leave the switch falsely on'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/workspace/scratch/d4a17104a40b/PROTEINLABOR/tests/v0.1b.3/regression-controls.cjs:39:42)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 490.639984

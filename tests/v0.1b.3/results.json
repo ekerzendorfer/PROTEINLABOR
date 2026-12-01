@@ -1,0 +1,47 @@
+{
+  "testedAt": "2026-12-01T12:50:04.563Z",
+  "app": "versions/v0.1b.3/index.html",
+  "appSha256": "26732a6e115d3e8af5d7997566f053a072e725e05c8d998c4ffbe5b6985c58b0",
+  "renderer": {
+    "name": "3Dmol.js",
+    "version": "3.0.0",
+    "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+  },
+  "fixture": {
+    "source": "https://files.rcsb.org/download/3HS4.pdb",
+    "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+  },
+  "method": "Actual application UI handlers plus actual pinned 3Dmol parser, selections, styles and camera/fitting methods. DOM, WebGL drawing, labels, transport and PNG bytes simulated.",
+  "legacyAdaptation": "Historical test files unchanged; only the exported expected storage PREFIX is set to chemki.proteinlab.v01b3. by legacy-preload.cjs.",
+  "suites": [
+    {
+      "name": "reference",
+      "status": 0,
+      "total": 14,
+      "passed": 14,
+      "failed": 0,
+      "expected": 14,
+      "error": null
+    },
+    {
+      "name": "legacy",
+      "status": 0,
+      "total": 45,
+      "passed": 45,
+      "failed": 0,
+      "expected": 45,
+      "error": null
+    }
+  ],
+  "limitations": [
+    "No real GPU/WebGL rasterization or pixel comparison.",
+    "PNG test verifies export routing and scene preservation; it does not inspect a real rendered image.",
+    "Data transport is simulated with a fixed official RCSB fixture; live network access is not tested.",
+    "Manual author acceptance remains required before main publication."
+  ],
+  "total": 59,
+  "passed": 59,
+  "failed": 0,
+  "appUnchangedDuringRun": true,
+  "ok": true
+}

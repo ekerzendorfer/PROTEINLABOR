@@ -1,5 +1,30 @@
 # Änderungsprotokoll
 
+## V0.1b.3 – Prüffassung, 01.12.2026
+
+Separater Kandidat unter `versions/v0.1b.3/index.html` und auf
+`review/proteinlabor-v0.1b.3`. **Autorenabnahme offen; `main` bleibt V0.1b.2.**
+
+- Eindeutig geprüfter 3HS4-Referenzkontext mit Proteinkette A, aktivem AZM A701
+  und Zn A301; Referenzfehler erhalten die zuletzt gültige Strukturquelle.
+- Einheitliche Auswahl für Gesamtansicht, Bindungstasche, Kontaktzone und Zoom;
+  weitere AZM-Instanzen werden nicht als zusätzliche Taschen eingerechnet.
+- Sichtbare Zinkkugel und stabiler Kugel-Stab-Stil für das ausgewählte AZM;
+  keine nachträgliche Überschreibung durch einen allgemeinen HETATM-Stil.
+- Gemeinsamer Ansichtszustand mit nachvollziehbarem Gesamt-/Pocket-Wechsel,
+  tatsächlichem AN/AUS der Kontaktzone und konsistentem Löschen der Linien.
+- Geometrische O/N-Abstände ≤ 3,5 Å getrennt von vier dokumentierten
+  Zn-Koordinationsverbindungen; keine automatische Wasserstoffbrückenzuordnung.
+- Kuratierte Positionsanzeige für P00918 und 3HS4 mit sichtbaren beiden
+  Nummernsystemen und ausdrücklicher Meldung für die nicht modellierten Reste 1–3.
+- Geprüfter Radius 2–15 Å; ungültige Eingaben erhalten die letzte gültige Ansicht.
+- Eigener Speicherbereich der Prüffassung; bisherige Versionen unverändert.
+- Fachnachweis mit Originalquellen, reproduzierbaren Geometriesollwerten,
+  gezielten Regressionen und einer geführten Browserabnahme ohne Testdateidownload.
+
+Einzelheiten: [Prüfprotokoll](docs/V0.1b.3_PRUEFUNG.md),
+[Autorenabnahme](docs/V0.1b.3_ABNAHME.md), [Fachnachweis](docs/v0.1b.3/SCIENCE.md).
+
 ## V0.1b.2 – freigegeben, 01.12.2026
 
 Autorenabnahme am 01.12.2026: **„Kamerakorrektur und Punkt 9 bestanden,

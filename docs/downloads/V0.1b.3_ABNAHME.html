@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Geführte Autorenabnahme für PROTEINLABOR V0.1b.3 in acht Prüfgruppen; direkt im Browser lesbar, keine Testdateien erforderlich.">
+<meta name="source-sha256" content="7203e92f2f9b0b0abde89b99074fba1dacdf6a392c64510c29afc5919dfb803b"><title>PROTEINLABOR V0.1b.3 – geführte Autorenabnahme</title>
+<style>
+:root{font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20333e;background:#edf2f5;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}.page{max-width:980px;margin:32px auto;padding:0 24px}
+header,main{background:white;border:1px solid #d6e0e6;border-radius:12px;padding:26px 32px}
+header{border-top:5px solid #17677f;margin-bottom:24px}.kicker{color:#17677f;font-size:.82rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.actions a,.actions button{font:inherit;font-weight:650;display:inline-block;padding:10px 16px;border:1px solid #17677f;border-radius:7px;text-decoration:none;background:white;color:#175d75;cursor:pointer}.actions .primary{background:#17677f;color:white}
+a{color:#125f7b;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #c78000;outline-offset:3px}
+.group-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.92rem}.group-nav a{min-width:32px;text-align:center;padding:3px 8px;border:1px solid #c2d4de;border-radius:5px;text-decoration:none}
+h1{font-size:1.8rem;line-height:1.25;letter-spacing:-.02em}h2{font-size:1.35rem;line-height:1.35;margin-top:38px;padding-top:12px;border-top:1px solid #dce5eb;scroll-margin-top:20px}h3{font-size:1.1rem}
+p,ul,ol{margin:14px 0}li{margin:7px 0}code{font: .92em ui-monospace,monospace;background:#eff4f7;border-radius:3px;padding:.1em .3em;overflow-wrap:anywhere}pre{padding:16px;background:#eff4f7;white-space:pre-wrap;overflow-wrap:anywhere}
+.table-scroll{width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:11px 13px;border:1px solid #d5e0e7}th{background:#e8f1f5}
+blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;background:#eef7fa}.small,footer{font-size:.87rem;color:#425b68}footer{margin:20px 6px;overflow-wrap:anywhere}
+@media(max-width:600px){:root{font-size:16px}.page{margin:12px auto;padding:0 10px}header,main{padding:20px 17px;border-radius:8px}.actions{display:grid;grid-template-columns:1fr}.actions a{text-align:center}h1{font-size:1.5rem}th,td{padding:9px}}
+@page{size:auto;margin:17mm}@media print{:root{background:white;color:black;font-size:10.5pt;line-height:1.4}.page{max-width:none;margin:0;padding:0}header,footer{display:none}main{border:0;padding:0}h1{font-size:20pt}h2{font-size:15pt;break-after:avoid;margin-top:22pt}table{font-size:9.5pt}th,td{padding:7pt}.table-scroll{overflow:visible}pre,blockquote,tr{break-inside:avoid}a{color:black}}
+</style></head><body><div class="page">
+<header><p class="kicker">PROTEINLABOR · V0.1b.3 · Autorenabnahme offen</p>
+<p><strong>Der vollständige Durchlauf steht direkt auf dieser Seite.</strong></p>
+<p>Du brauchst keine Testdateien herunterzuladen. Lade in der Prüffassung den vorbereiteten Referenzkomplex über Station 5. Die freigegebene V0.1b.2 bleibt auf dem öffentlichen Standardlink.</p>
+<div class="actions"><a class="primary" href="https://raw.githack.com/ekerzendorfer/PROTEINLABOR/77882d1786dd1aee153cf835a13855289bf27620/versions/v0.1b.3/index.html" target="_blank" rel="noopener noreferrer">V0.1b.3-Prüffassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+<p class="small">Prüffassung und Anleitung am besten in zwei Tabs nebeneinander öffnen. Erwartete Dauer: etwa 15–20 Minuten.</p>
+<nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span><a href="#pruefung-1" title="1. Referenz laden und Auswahl erkennen">1</a><a href="#pruefung-2" title="2. Eine Bindungstasche und drei Darstellungen">2</a><a href="#pruefung-3" title="3. Kontaktzone wirklich ein- und ausschalten">3</a><a href="#pruefung-4" title="4. O/N-Abstände und Zinkkoordination getrennt verstehen">4</a><a href="#pruefung-5" title="5. Gesamtansicht, Radius und ungültige Eingaben">5</a><a href="#pruefung-6" title="6. Sequenzposition und Strukturrest unterscheiden">6</a><a href="#pruefung-7" title="7. PNG mit derselben Auswahl">7</a><a href="#pruefung-8" title="8. Referenz verlassen und sauber neu beginnen">8</a></nav></header>
+<main><h1 id="proteinlabor-v01b3--geführte-autorenabnahme">PROTEINLABOR V0.1b.3 – geführte Autorenabnahme</h1>
+<p><strong>Stand: 1. Dezember 2026. Prüffassung; Autorenfreigabe noch offen.</strong></p>
+<p>Diese Revision konzentriert sich auf <strong>Station 5: den experimentellen CA2–Acetazolamid-Komplex 3HS4</strong>. Die auf <code>main</code> veröffentlichte und bereits abgenommene V0.1b.2 bleibt während dieser Prüfung unverändert.</p>
+<p><strong><a href="https://raw.githack.com/ekerzendorfer/PROTEINLABOR/77882d1786dd1aee153cf835a13855289bf27620/versions/v0.1b.3/index.html" target="_blank" rel="noopener noreferrer">V0.1b.3 im Browser öffnen</a></strong></p>
+<p>Für diesen Durchlauf sind <strong>keine herunterzuladenden Testdateien und kein ColabFold-Konto</strong> erforderlich. Der Komplex wird über die Schaltfläche in Station 5 direkt von RCSB geladen. Für die 3D-Ansicht wird ein Browser mit WebGL benötigt. Plane ungefähr 15–20 Minuten ein. Du kannst diese Anleitung mit Strg+P bzw. ⌘P ausdrucken.</p>
+<h2 id="vorbereitung">Vorbereitung</h2>
+<ol type="1">
+<li>Öffne den oben verlinkten V0.1b.3-Kandidaten in einem eigenen Tab. Falls raw.githack zuerst einen Quellenhinweis zeigt, führt <strong>Open the page</strong> zur Prüffassung. Dafür ist keine Anmeldung nötig.</li>
+<li>Kontrolliere oben die Kennzeichnung <strong>V0.1b.3 · Prüffassung</strong>. Der öffentliche Standardlink zeigt während der Abnahme weiterhin V0.1b.2.</li>
+<li>Klicke <strong>CA2-Beispiel neu beginnen</strong>. Die vollständige CA2-Referenz mit 260 Aminosäuren steht bereit. Es ist noch keine Struktur geladen.</li>
+<li>Scrolle zu <strong>Station 5 – Experimentellen CA2-Komplex untersuchen</strong>. Die Darstellung erscheint im <strong>linken Strukturfenster der Station 4</strong>, also oberhalb der Bedienelemente von Station 5. Nach einer Aktion dort gegebenenfalls ein Stück nach oben scrollen.</li>
+</ol>
+<p>Du untersuchst hier eine vorhandene experimentelle Referenzstruktur. Änderungen der eigenen Sequenz berechnen weder eine Faltung noch eine neue Mutantenstruktur.</p>
+<h2 id="pruefung-1">1. Referenz laden und Auswahl erkennen</h2>
+<p><strong>Bedienfolge</strong></p>
+<ol type="1">
+<li>Klicke in Station 5 <strong>Komplex laden (3HS4: CA2 + Acetazolamid)</strong>.</li>
+<li>Warte auf die Lade- und Prüfrückmeldung.</li>
+<li>Lies die Referenzinformation in Station 5 und betrachte das linke Strukturfenster.</li>
+</ol>
+<p><strong>Das soll passieren</strong></p>
+<ul>
+<li>Die Auswahl nennt ausdrücklich <strong>3HS4, Proteinkette A, AZM A701 und Zn A301</strong>.</li>
+<li>Links erscheint das Protein als Banddarstellung. Das ausgewählte AZM ist als Kugel-Stab-Modell dargestellt, das Zinkatom als sichtbare Kugel.</li>
+<li>Die zusätzlichen AZM-Moleküle A702 und A703 werden nicht als weitere Bindungstaschen eingeblendet. Wasser und Glycerol sind ausgeblendet.</li>
+<li>Die App beschreibt diesen Komplex als eigenständige experimentelle Referenz. Sie bestätigt keine Zuordnung zur eigenen Eingabe oder Mutante.</li>
+<li>Kamerakopplung und Rollentausch sind in diesem Referenzkontext gesperrt.</li>
+</ul>
+<p><strong>Bestanden, wenn</strong> die eindeutige Auswahl sichtbar ist und die Gesamtansicht ein Molekül im aktiven Zentrum samt Zink zeigt.</p>
+<h2 id="pruefung-2">2. Eine Bindungstasche und drei Darstellungen</h2>
+<p><strong>Bedienfolge</strong></p>
+<ol type="1">
+<li>Belasse <strong>Bindungstasche (Radius in Å)</strong> bei <strong>6</strong>.</li>
+<li>Wähle <strong>Bindungstasche um AZM A701</strong>.</li>
+<li>Wähle bei <strong>Pocket-Protein Darstellung</strong> nacheinander <strong>Cartoon (Übersicht)</strong>, <strong>Cartoon + Stick (Übergang)</strong> und <strong>Ball&amp;Stick (Interaktionen)</strong>.</li>
+<li>Klicke <strong>Zoom auf AZM A701 &amp; Zn</strong> und drehe die Struktur vorsichtig mit der Maus.</li>
+</ol>
+<p><strong>Das soll passieren</strong></p>
+<ul>
+<li>Die Ansicht konzentriert sich auf die Umgebung von <strong>AZM A701</strong>.</li>
+<li>Die Rückmeldung nennt für <strong>6 Å genau 19 Proteinreste</strong>.</li>
+<li>Es entstehen keine drei räumlich getrennten Taschen für A701/A702/A703.</li>
+<li>Das ausgewählte AZM und das Zink bleiben in allen drei Darstellungen sichtbar.</li>
+<li>„Cartoon + Stick“ kombiniert beide Darstellungen in der vorgesehenen Umgebung. „Ball&amp;Stick“ stellt die Atome und Bindungen deutlicher dar.</li>
+<li>Der Ligandenzoom bezieht sich auf dasselbe AZM A701.</li>
+</ul>
+<p><strong>Bestanden, wenn</strong> Darstellung und Zoom zuverlässig dieselbe Bindungstasche zeigen und das Zink nicht verschwindet.</p>
+<h2 id="pruefung-3">3. Kontaktzone wirklich ein- und ausschalten</h2>
+<p><strong>Bedienfolge</strong></p>
+<ol type="1">
+<li>Stelle <strong>Cartoon (Übersicht)</strong> ein, damit die Zusatzmarkierung gut auffällt.</li>
+<li>Schalte <strong>Kontaktzone</strong> ein.</li>
+<li>Drehe die Struktur etwas und merke dir die Blickrichtung.</li>
+<li>Schalte die Kontaktzone aus und danach wieder ein.</li>
+<li>Schalte sie für den nächsten Test wieder aus.</li>
+</ol>
+<p><strong>Das soll passieren</strong></p>
+<ul>
+<li>Die Kontaktzone umfasst <strong>11 Proteinreste mit mindestens einem Atom in höchstens 4 Å Abstand zum ausgewählten AZM</strong>.</li>
+<li>Beim Ausschalten verschwindet die zusätzliche Hervorhebung tatsächlich.</li>
+<li>Ein erneutes Einschalten stellt sie wieder her.</li>
+<li>Das Ein-/Ausschalten springt nicht zu einer anderen Kameraposition.</li>
+<li>Die Kontaktzone ist eine geometrische Nachbarschaft, keine Liste von nachgewiesenen chemischen Bindungen.</li>
+</ul>
+<p><strong>Bestanden, wenn</strong> AN → AUS → AN sichtbar und ohne Kamerasprung funktioniert.</p>
+<h2 id="pruefung-4">4. O/N-Abstände und Zinkkoordination getrennt verstehen</h2>
+<p><strong>Bedienfolge</strong></p>
+<ol type="1">
+<li>Klicke <strong>O/N-Kontakte: aus</strong>, um die geometrischen O/N-Abstände einzuschalten.</li>
+<li>Klicke zusätzlich <strong>Zn-Koordination: aus</strong>. Beide Schalter zeigen danach „an“.</li>
+<li>Schalte nur die O/N-Abstände wieder aus.</li>
+<li>Schalte sie erneut ein und klicke anschließend <strong>Linien löschen</strong>.</li>
+<li>Schalte danach beide Linienarten einzeln wieder ein.</li>
+</ol>
+<p><strong>Das soll passieren</strong></p>
+<ul>
+<li>O/N-Abstände: <strong>9 geometrische Atompaare ≤ 3,5 Å</strong>, als eigene Linienart.</li>
+<li>Zn-Koordination: <strong>4 getrennt gekennzeichnete Verbindungen</strong>, ausgehend von <strong>Zn A301</strong> zu <strong>His A94 NE2, His A96 NE2, His A119 ND1 und AZM A701 N1</strong>.</li>
+<li>Das Ausschalten einer Linienart lässt die andere aktiv.</li>
+<li>„Linien löschen“ entfernt beide Linienarten und setzt deren Schalterzustand auf AUS. Der jeweils nächste Klick zeigt die gewählte Linienart wieder an.</li>
+<li>Beim Umschalten bleibt die Blickrichtung erhalten.</li>
+<li>Die Legende bezeichnet die neun O/N-Paare <strong>nicht als neun Wasserstoffbrücken</strong>.</li>
+</ul>
+<p>Die ungefähr <strong>1,99 / 1,99 / 2,01 / 1,94 Å</strong> langen Zn-Abstände stammen aus den Koordinaten der Referenzstruktur. Du musst diese Werte nicht im Bild nachmessen. Die technisch geprüften Partner stehen im Fachnachweis.</p>
+<p><strong>Bestanden, wenn</strong> beide Linienarten unabhängig funktionieren und nach dem Löschen beim ersten erneuten Klick wieder erscheinen.</p>
+<h2 id="pruefung-5">5. Gesamtansicht, Radius und ungültige Eingaben</h2>
+<p><strong>Bedienfolge</strong></p>
+<ol type="1">
+<li>Klicke <strong>Zurück zur Gesamtansicht</strong>.</li>
+<li>Ändere den Radius auf <strong>5</strong> und wähle eine andere Pocket-Darstellung.</li>
+<li>Kontrolliere die Ansicht: Sie soll weiterhin die Gesamtansicht zeigen.</li>
+<li>Klicke <strong>Bindungstasche um AZM A701</strong>. Jetzt wird die 5-Å-Umgebung angezeigt.</li>
+<li>Gib als Radius <strong>0</strong>, anschließend <strong>16</strong> ein. Lösche das Feld einmal ganz.</li>
+<li>Trage abschließend wieder <strong>6</strong> ein.</li>
+</ol>
+<p><strong>Das soll passieren</strong></p>
+<ul>
+<li>Radius und Pocket-Stil wechseln die Gesamtansicht nicht heimlich zur Bindungstasche. Sie werden bei deren nächster Auswahl verwendet.</li>
+<li>Zulässig sind Werte von <strong>2 bis 15 Å</strong>.</li>
+<li>Bei 0, 16 oder leerem Feld erscheint eine verständliche Rückmeldung direkt bei Station 5. Die letzte gültige Darstellung bleibt erhalten.</li>
+<li>Nach Eingabe von 6 ist die Bindungstasche wieder gültig und umfasst <strong>19 Proteinreste</strong>.</li>
+</ul>
+<p><strong>Bestanden, wenn</strong> kein Molekül verschwindet und ungültige Werte weder einen falschen Erfolg melden noch die letzte gültige Ansicht zerstören.</p>
+<h2 id="pruefung-6">6. Sequenzposition und Strukturrest unterscheiden</h2>
+<p><strong>Bedienfolge</strong></p>
+<ol type="1">
+<li>Verwende in Station 5 das neue Feld <strong>Position in der Referenzsequenz P00918 (1–260)</strong>. Das allgemeine Feld „Restnummer der Struktur“ in Station 4 ist für diesen Test nicht gemeint.</li>
+<li>Gib <strong>126</strong> ein und klicke <strong>Referenzrest markieren &amp; zoomen</strong>.</li>
+<li>Wiederhole dies mit <strong>127</strong>, <strong>198</strong> und <strong>260</strong>.</li>
+<li>Gib danach <strong>1</strong> ein und führe die Markierung erneut aus.</li>
+<li>Teste eine ungültige Position, etwa <strong>261</strong>.</li>
+<li>Markiere noch einmal <strong>126</strong>, damit tatsächlich eine Markierung vorhanden ist.</li>
+<li>Klicke <strong>Referenzmarkierung entfernen</strong>.</li>
+</ol>
+<p><strong>Das soll passieren</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Eingabe: P00918-Position</th>
+<th>Erwartete Rückmeldung für 3HS4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">126</td>
+<td>Lys126 → Lys A127</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">127</td>
+<td>Tyr127 → Tyr A128</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">198</td>
+<td>Thr198 → Thr A199</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">260</td>
+<td>Lys260 → Lys A261</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td>Met1; keine modellierten Koordinaten in 3HS4</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">261</td>
+<td>Ungültig; zulässig sind Positionen 1–260</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Vorhandene Reste werden violett markiert und herangezoomt; die Rückmeldung nennt beide Nummernsysteme und die Kette. Die PDB-Restnamen stehen in Großbuchstaben, etwa <strong>LYS</strong> für Lys. Liegt der Rest außerhalb der Tasche, wechselt die App dafür ausdrücklich zur Gesamtansicht und erklärt dies.</li>
+<li>Für Position 1 erscheint kein willkürlich ausgewählter Ersatzrest. Dasselbe gilt für die ebenfalls nicht modellierten Positionen 2 und 3.</li>
+<li>Die Zuordnung wird ausdrücklich für <strong>P00918 und 3HS4</strong> angegeben. Es ist kein allgemeiner Sequenzabgleich mit beliebigen eigenen Strukturen.</li>
+<li>Das Entfernen der Markierung beseitigt die vorherige Zusatzmarkierung.</li>
+</ul>
+<p><strong>Bestanden, wenn</strong> insbesondere <strong>126 → A127</strong> nachvollziehbar wird und eine fehlende oder ungültige Position keine falsche neue Markierung erzeugt.</p>
+<h2 id="pruefung-7">7. PNG mit derselben Auswahl</h2>
+<p><strong>Bedienfolge</strong></p>
+<ol type="1">
+<li>Stelle wieder <strong>6 Å</strong>, <strong>Ball&amp;Stick (Interaktionen)</strong> und <strong>Bindungstasche um AZM A701</strong> ein.</li>
+<li>Stelle die Zn-Koordination auf <strong>an</strong>; falls sie bereits an ist, lasse sie unverändert. O/N-Abstände kannst du bei Bedarf zusätzlich anzeigen.</li>
+<li>Drehe die Ansicht so, dass AZM und Zink gut sichtbar sind.</li>
+<li>Klicke <strong>Screenshot Pocket (PNG)</strong> und öffne das gespeicherte Bild.</li>
+</ol>
+<p><strong>Das soll passieren</strong></p>
+<ul>
+<li>Das PNG zeigt dieselbe 3D-Ansicht mit ausgewähltem AZM, sichtbarem Zink und den eingeschalteten Linien.</li>
+<li>Es tauchen keine zusätzlichen A702-/A703-Taschen auf.</li>
+<li>Die aktuelle Blickrichtung und Darstellungsart bleiben im Export erhalten.</li>
+</ul>
+<p><strong>Bestanden, wenn</strong> Viewer und PNG inhaltlich übereinstimmen. Textkarten außerhalb des 3D-Fensters gehören nicht automatisch zum Screenshot; für Arbeitsblätter die Auswahl <strong>3HS4 · A701 · Zn A301</strong> und die Bedeutung der Linien dazuschreiben.</p>
+<h2 id="pruefung-8">8. Referenz verlassen und sauber neu beginnen</h2>
+<p><strong>Bedienfolge</strong></p>
+<ol type="1">
+<li>Stelle vor dem Verlassen den Radius auf <strong>5</strong> und markiere nochmals die Referenzposition <strong>126</strong>. So sind ein geänderter Radius und eine sichtbare Referenzmarkierung vorhanden.</li>
+<li>Klicke <strong>Komplexansicht beenden</strong>.</li>
+<li>Prüfe, dass Referenzmarkierungen und Linien entfernt sind und die Station-5-Werkzeuge gesperrt sind.</li>
+<li>Klicke oben <strong>CA2-Beispiel neu beginnen</strong> und anschließend <strong>Mutantensequenz erzeugen</strong> mit dem voreingestellten H64P-Beispiel.</li>
+<li>Kontrolliere: Es wird eine Mutantensequenz erzeugt; eine neue 3D-Struktur erscheint dadurch nicht.</li>
+<li>Lade zum Abschluss den Komplex in Station 5 noch einmal.</li>
+<li>Verkleinere das Browserfenster. Prüfe Erreichbarkeit von Auswahl, Rückmeldungen, Positionsfeld und Schaltflächen.</li>
+</ol>
+<p><strong>Das soll passieren</strong></p>
+<ul>
+<li>Beim Verlassen bleibt keine alte Referenzannotation zurück.</li>
+<li>Die Sequenz- und Mutationsarbeit aus V0.1b.2 funktioniert weiterhin.</li>
+<li>Das erneute Laden beginnt mit einer definierten Gesamtansicht, Radius 6, ausgeschalteten Zusatzlinien und ohne alte Referenzmarkierung.</li>
+<li>In einem schmalen Fenster bleiben Bedienfelder und Rückmeldungen erreichbar.</li>
+<li>Der zuvor freigegebene Stand V0.1b.2 ist weiterhin über den Standardlink erreichbar und wird durch die Prüffassung nicht ersetzt.</li>
+</ul>
+<p><strong>Bestanden, wenn</strong> Referenzansicht und Sequenzarbeit sauber voneinander getrennt bleiben und ein Neustart keine alten Markierungen übernimmt.</p>
+<h2 id="rückmeldung-und-freigabe">Rückmeldung und Freigabe</h2>
+<p>Wenn alles passt, genügt:</p>
+<blockquote>
+<p><strong>1–8 bestanden, V0.1b.3 freigegeben.</strong></p>
+</blockquote>
+<p>Wenn etwas abweicht, nenne bitte die Prüfgruppe, den letzten Klick und die beobachtete Anzeige; ein Screenshot hilft bei Darstellungsproblemen.</p>
+<p>Bis zu dieser Freigabe bleibt <strong>V0.1b.2 auf <code>main</code></strong>. Die Versionen und das Original bleiben erhalten. Die größere Überarbeitung der Oberflächenführung folgt als eigener Schritt; Hub und COX-LAB gehören nicht zu dieser Revision.</p>
+<h2 id="nachweise">Nachweise</h2>
+<ul>
+<li><a href="https://github.com/ekerzendorfer/PROTEINLABOR/blob/review/proteinlabor-v0.1b.3/docs/v0.1b.3/SCIENCE.md" target="_blank" rel="noopener noreferrer">Fachprüfung und Koordinatennachweise</a></li>
+<li><a href="https://github.com/ekerzendorfer/PROTEINLABOR/blob/review/proteinlabor-v0.1b.3/docs/V0.1b.3_PRUEFUNG.md" target="_blank" rel="noopener noreferrer">Technisches Prüfprotokoll</a></li>
+<li><a href="https://github.com/ekerzendorfer/PROTEINLABOR/blob/review/proteinlabor-v0.1b.3/tests/v0.1b.3/README.md" target="_blank" rel="noopener noreferrer">Reproduzierbare Tests</a></li>
+</ul>
+<p>Die automatischen Prüfungen ergänzen diesen Durchlauf. Sie ersetzen nicht deine Sichtprüfung von 3D-Darstellung, Bedienung und PNG.</p>
+</main><footer>Quelle: <a href="https://github.com/ekerzendorfer/PROTEINLABOR/blob/review/proteinlabor-v0.1b.3/docs/V0.1b.3_ABNAHME.md">V0.1b.3_ABNAHME.md im Repository</a>. Alle acht Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
+</div></body></html>
