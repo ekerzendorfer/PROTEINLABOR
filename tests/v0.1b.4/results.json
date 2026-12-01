@@ -1,0 +1,144 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-01T17:38:53.187Z",
+  "finishedAt": "2026-12-01T17:39:05.379Z",
+  "node": "v24.22.3",
+  "exitCode": 0,
+  "sources": {
+    "app": {
+      "path": "versions/v0.1b.4/index.html",
+      "sha256": "87cbbe1b0d7a510fedaf5ec4e2f9940cdec9afde7931ce675f85ad64f7abb00a"
+    },
+    "baseline": {
+      "path": "versions/v0.1b.3-c1/index.html",
+      "sha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417"
+    },
+    "parser": {
+      "path": "3Dmol-3.0.0-pinned.js",
+      "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+    },
+    "reference": {
+      "path": "tests/v0.1b.3/fixtures/3HS4.pdb",
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+    }
+  },
+  "sourcesUnchanged": true,
+  "counts": {
+    "tests": 8,
+    "suites": 0,
+    "pass": 8,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "number": 1,
+      "name": "zero percent exactly preserves C1 geometry/color buffers and styles in every mode/style with and without overlays",
+      "status": "PASS"
+    },
+    {
+      "number": 2,
+      "name": "all actual protein vertex colors whiten uniformly at 5/40/80 percent; ligand, zinc, geometry, shapes and camera remain unchanged",
+      "status": "PASS"
+    },
+    {
+      "number": 3,
+      "name": "range placement, native attributes and input events synchronize percentage output without changing sequence data",
+      "status": "PASS"
+    },
+    {
+      "number": 4,
+      "name": "a retained fade applies to subsequently enabled contacts/marker/donor atoms and survives representation/mode changes",
+      "status": "PASS"
+    },
+    {
+      "number": 5,
+      "name": "invalid values preserve the last valid state and geometry rather than silently clamping or corrupting the range",
+      "status": "PASS"
+    },
+    {
+      "number": 6,
+      "name": "reset, exit, a new reference and a replacement comparison source restore zero with correct enabled state",
+      "status": "PASS"
+    },
+    {
+      "number": 7,
+      "name": "renderer failure rolls back the percentage, disables the controls, and a successful reference reload restores zero",
+      "status": "PASS"
+    },
+    {
+      "number": 8,
+      "name": "an empty two-angstrom pocket changes no molecular color or geometry when the fade moves to eighty percent",
+      "status": "PASS"
+    }
+  ],
+  "vertexPartitions": [
+    {
+      "mode": "full",
+      "style": "cartoon",
+      "protein": 51232,
+      "ligand": 148,
+      "zinc": 4,
+      "maxStickOffset": 0.8873736106498537,
+      "minStickFamilyMargin": null
+    },
+    {
+      "mode": "full",
+      "style": "both",
+      "protein": 63856,
+      "ligand": 148,
+      "zinc": 4,
+      "maxStickOffset": 0.8969341214780762,
+      "minStickFamilyMargin": 2.4920772124910764
+    },
+    {
+      "mode": "full",
+      "style": "stick",
+      "protein": 20820,
+      "ligand": 148,
+      "zinc": 4,
+      "maxStickOffset": 0.8969341214780762,
+      "minStickFamilyMargin": 2.4920772124910764
+    },
+    {
+      "mode": "pocket",
+      "style": "cartoon",
+      "protein": 1252,
+      "ligand": 148,
+      "zinc": 4,
+      "maxStickOffset": 0.8873736106498537,
+      "minStickFamilyMargin": null
+    },
+    {
+      "mode": "pocket",
+      "style": "both",
+      "protein": 2164,
+      "ligand": 148,
+      "zinc": 4,
+      "maxStickOffset": 0.8873736106498537,
+      "minStickFamilyMargin": 2.4920772124910764
+    },
+    {
+      "mode": "pocket",
+      "style": "stick",
+      "protein": 1552,
+      "ligand": 148,
+      "zinc": 4,
+      "maxStickOffset": 0.8873736106498537,
+      "minStickFamilyMargin": 2.4920772124910764
+    }
+  ],
+  "coverage": {
+    "zeroPercentEquivalence": "2 modes × 3 representations × overlays off/on = 12 comparisons against C1",
+    "fades": "5, 40 and 80 percent in 6 mode/representation combinations, followed by reset to zero",
+    "colorTolerance": "At most 1/255 plus 0.000002 per decoded protein RGB channel; protected RGB channels are exact",
+    "protected": "AZM A701, Zn A301, rendered connection geometry/color/materials, camera, model identity, sequence data, global Jmol palette"
+  },
+  "limits": [
+    "The actual pinned GLViewer render traversal, GLModel/GLShape geometry, RGB arrays, materials and camera methods run on CPU.",
+    "The harness simulates supported-imposter capability, DOM events, viewport/GPU output, text sprites, clipboard, storage and transport.",
+    "No browser process, GPU pixel/shader execution, native slider dragging/keyboard interaction or actual PNG content is claimed."
+  ]
+}

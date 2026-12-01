@@ -4,6 +4,28 @@ Browseranwendung für den Chemie- und Biologieunterricht. Vorhandene Werkzeuge
 werden in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten
 weiterentwickelt.
 
+## Separate Prüffassung: V0.1b.4 – Proteinfarben
+
+Der kleine Folgeschritt ergänzt in Station 5 den Regler **Proteinfarben
+zurücknehmen**. Er hellt alle sichtbaren Proteinanteile einschließlich
+Markierungen gleichmäßig auf; AZM A701, Zn A301 und Abstandslinien behalten
+ihre Farben. **0 %** entspricht der abgenommenen Darstellung. Der Bereich
+reicht bis 80 %; ein eigener Knopf stellt die Originalfarben wieder her.
+Blickrichtung und Zoom bleiben beim Schieben erhalten.
+
+Es handelt sich um Farbaufhellung bei weiter deckendem Protein. Räumlich
+verdeckte Atome werden dadurch nicht freigelegt; dafür lässt sich die Ansicht
+drehen. Ein kleiner Hinweis im exportierten Bild nennt eine aktive Aufhellung.
+
+- **[V0.1b.4 am festen Prüfcommit öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/1ce76832064a797b50e46678122055e9067163ba/versions/v0.1b.4/index.html)**
+- [Drei kurze Abnahmegruppen direkt im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/review/proteinlabor-v0.1b.4/docs/downloads/V0.1b.4_ABNAHME.html)
+- [Abnahmeanleitung](docs/V0.1b.4_ABNAHME.md) und [technisches Prüfprotokoll](docs/V0.1b.4_PRUEFUNG.md)
+- [Reproduzierbare gezielte Prüfungen](tests/v0.1b.4/README.md)
+
+**Autorenabnahme für V0.1b.4 offen.** Der öffentliche Standardlink und `main`
+bleiben beim freigegebenen Stand V0.1b.3. Für die spätere Übernahme ist eine
+neue Autorenfreigabe erforderlich.
+
 ## Aktueller freigegebener Stand: V0.1b.3 einschließlich Korrektur 1
 
 **Autorenfreigabe am 01.12.2026: „Korrektur 1: 1–5 bestanden, V0.1b.3 freigegeben.“**
@@ -148,8 +170,8 @@ allgemeines Sequenzalignment und überträgt eigene Mutationen nicht automatisch
 auf eine vorhergesagte Struktur. Der experimentelle Referenzkomplex bleibt
 von der eingegebenen Sequenz und der Vergleichsvariante getrennt.
 
-Eine zusätzliche Proteindimmung ist ein eigener Entwicklungsschritt und gehört
-nicht zu diesem freigegebenen Stand. Die schülerfreundlichere Oberflächenführung folgt
+Die Farbaufhellung in der separaten Prüffassung V0.1b.4 gehört noch nicht
+zum freigegebenen Hauptstand. Die schülerfreundlichere Oberflächenführung folgt
 gesondert in **V0.2a**. Hubname, Architektur und
 Forschungswege werden mit dem Autor abgestimmt. Die
 [Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md) bleibt die Grundlage

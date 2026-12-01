@@ -1,5 +1,27 @@
 # Änderungsprotokoll
 
+## V0.1b.4 – separate Prüffassung, 01.12.2026
+
+Kleiner Folgeauftrag nach der Freigabe von V0.1b.3: Das Protein soll sich in
+Ball&Stick farblich zurücknehmen lassen, damit AZM leichter zu unterscheiden ist.
+Prüffassung unter `versions/v0.1b.4/index.html`; die freigegebene Startdatei
+und sämtliche bisherigen Versionen bleiben unverändert.
+
+- Regler **Proteinfarben zurücknehmen**, 0–80 % in Schritten von 5 %, Standard 0 %.
+- Gleichmäßige Aufhellung sämtlicher sichtbarer Proteinfarben in allen drei
+  Darstellungen, Gesamt-/Taschenansicht, Kontaktzone und Referenzmarkierung.
+- AZM, violettes Zn und beide Linienarten behalten ihre Farben und Stile.
+- Neuer Farbreset; Kamera und übrige Auswahl bleiben erhalten. Neu geladene
+  Referenz startet bei 0 %; Bedienelemente sind ohne verfügbare Referenz gesperrt.
+- PNG verwendet die aktuelle Aufhellung; die Bildlegende nennt einen aktiven Wert.
+- Weiterhin deckende Darstellung: keine Alpha-Transparenz und keine Freilegung
+  räumlich verdeckter Ligandenatome. Ein eigener Speicherbereich trennt die Prüffassung.
+- Drei geführte Abnahmegruppen, reproduzierbare Farb-/Geometrieprüfungen und
+  unabhängige Codeprüfung. **Autorenfreigabe noch offen; `main` bleibt V0.1b.3.**
+
+Einzelheiten: [Abnahme](docs/V0.1b.4_ABNAHME.md),
+[Prüfprotokoll](docs/V0.1b.4_PRUEFUNG.md).
+
 ## V0.1b.3 einschließlich Korrektur 1 – freigegeben, 01.12.2026
 
 Autorenfreigabe am 01.12.2026: **„Korrektur 1: 1–5 bestanden, V0.1b.3 freigegeben.“**
