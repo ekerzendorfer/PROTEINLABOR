@@ -1,10 +1,72 @@
 # Änderungsprotokoll
 
-## V0.1b.2 – freigegeben, 01.12.2026
+## V0.1b.3 einschließlich Korrektur 1 – freigegeben, 01.12.2026
+
+Autorenfreigabe am 01.12.2026: **„Korrektur 1: 1–5 bestanden, V0.1b.3 freigegeben.“**
+Die Startdatei übernimmt die geprüfte C1-Fassung; gegenüber
+`versions/v0.1b.3-c1/index.html` ändern sich nur Seitentitel und Versionsbadge.
+Die Abnahmefassung und alle früheren Versionen bleiben unverändert erhalten.
+
+Anlass der Korrektur war die damalige Autorenrückmeldung: ursprüngliche Gruppen
+1, 3, 4, 5, 6, 7 und 8 bestanden; Gruppe 2 zeigte keinen wirksamen
+Darstellungswechsel. Alle fünf gezielten Nachprüfgruppen sind jetzt bestanden.
+
+- Protein-Darstellung wirkt sofort auf die aktuelle Proteinmenge in Gesamt-
+  und Taschenansicht, ohne Modus- oder Kamerasprung.
+- Cartoon, Cartoon + Stick und Ball&Stick bleiben auch mit Kontakt- und
+  Koordinationsmarkierungen verschiedene Darstellungen. AZM behält seinen
+  eigenen Kugel-Stab-Stil.
+- Zink und dokumentierte Zn-Koordination violett; Referenzrest orange.
+- O/N-Abstände als petrolfarbene gestrichelte Mesh-Verbindungen, Zn-Verbindungen
+  durchgezogen; unveränderte Atompaare und Abstandsgrenzen.
+- Referenzviewer links und kompakte Steuerung rechts in Station 5. Der vorhandene
+  Viewer wird versetzt und beim Verlassen zurückgeführt. Auf breiten Fenstern
+  bleibt die Ansicht beim Scrollen sichtbar, auf schmalen wird gestapelt.
+- Rowan entfernt; ProteinsPlus und RCSB bleiben in einer optionalen Sektion.
+- Neue gezielte Geometrie- und Layoutprüfungen sowie fünf kurze Nachprüfgruppen.
+- 62/62 automatisierte Prüfgruppen bestanden: 10 Referenz-/Zuordnungs-/
+  Zustandsgruppen, 7 Geometrie-/Farb-/Viewer-Gruppen und 45 historische Gruppen.
+- Davon getrennt: reale Autoren-Sichtprüfung aller fünf C1-Gruppen bestanden,
+  einschließlich geöffneter PNG-Datei, erneutem Laden und schmalem Fenster.
+- Abgeschlossene Abnahmeanleitung und Prüfprotokoll sowie Übergabe für den
+  Artikelchat hinterlegt. Eine zusätzliche Proteindimmung gehört nicht zu diesem Stand.
+
+Einzelheiten: [Korrekturprotokoll](docs/V0.1b.3_KORREKTUR1_PRUEFUNG.md),
+[Nachprüfung](docs/V0.1b.3_KORREKTUR1_ABNAHME.md).
+
+## V0.1b.3 – ursprüngliche Prüffassung, 01.12.2026 (historisch)
+
+Damals separat vorbereiteter Kandidat unter `versions/v0.1b.3/index.html` und
+auf `review/proteinlabor-v0.1b.3`. Zu diesem Zeitpunkt war die Autorenabnahme
+noch offen und die Startdatei blieb V0.1b.2. Die anschließende Korrektur und
+Freigabe sind im Eintrag darüber dokumentiert; die ursprünglichen Nachweise
+bleiben als historische Unterlagen erhalten.
+
+- Eindeutig geprüfter 3HS4-Referenzkontext mit Proteinkette A, aktivem AZM A701
+  und Zn A301; Referenzfehler erhalten die zuletzt gültige Strukturquelle.
+- Einheitliche Auswahl für Gesamtansicht, Bindungstasche, Kontaktzone und Zoom;
+  weitere AZM-Instanzen werden nicht als zusätzliche Taschen eingerechnet.
+- Sichtbare Zinkkugel und stabiler Kugel-Stab-Stil für das ausgewählte AZM;
+  keine nachträgliche Überschreibung durch einen allgemeinen HETATM-Stil.
+- Gemeinsamer Ansichtszustand mit nachvollziehbarem Gesamt-/Pocket-Wechsel,
+  tatsächlichem AN/AUS der Kontaktzone und konsistentem Löschen der Linien.
+- Geometrische O/N-Abstände ≤ 3,5 Å getrennt von vier dokumentierten
+  Zn-Koordinationsverbindungen; keine automatische Wasserstoffbrückenzuordnung.
+- Kuratierte Positionsanzeige für P00918 und 3HS4 mit sichtbaren beiden
+  Nummernsystemen und ausdrücklicher Meldung für die nicht modellierten Reste 1–3.
+- Geprüfter Radius 2–15 Å; ungültige Eingaben erhalten die letzte gültige Ansicht.
+- Eigener Speicherbereich der Prüffassung; bisherige Versionen unverändert.
+- Fachnachweis mit Originalquellen, reproduzierbaren Geometriesollwerten,
+  gezielten Regressionen und einer geführten Browserabnahme ohne Testdateidownload.
+
+Einzelheiten: [Prüfprotokoll](docs/V0.1b.3_PRUEFUNG.md),
+[Autorenabnahme](docs/V0.1b.3_ABNAHME.md), [Fachnachweis](docs/v0.1b.3/SCIENCE.md).
+
+## V0.1b.2 – freigegeben, 01.12.2026 (historisch)
 
 Autorenabnahme am 01.12.2026: **„Kamerakorrektur und Punkt 9 bestanden,
 V0.1b.2 freigegeben.“** Die neun Abnahmegruppen sind damit abgeschlossen.
-Die Startdatei übernimmt den freigegebenen Code einschließlich Kamerakorrektur 1;
+Die Startdatei übernahm damals den freigegebenen Code einschließlich Kamerakorrektur 1;
 gegenüber der eingefrorenen Abnahmefassung ändern sich nur Seitentitel und
 Versionsbadge. V0.1b.1, Originalarchiv und Abnahmefassung bleiben unverändert.
 
@@ -24,8 +86,9 @@ Versionsbadge. V0.1b.1, Originalarchiv und Abnahmefassung bleiben unverändert.
 Einzelheiten: [Prüfprotokoll](docs/V0.1b.2_PRUEFUNG.md),
 [Abnahme](docs/V0.1b.2_ABNAHME.md).
 
-AZM-/Zn-Auswahl, Kontakte und 3HS4-Positionsmapping folgen in V0.1b.3.
-Die neue Oberflächenführung ist Gegenstand von V0.2a.
+Damals als nächster Schritt vorgesehen: AZM-/Zn-Auswahl, Kontakte und
+3HS4-Positionsmapping in V0.1b.3; mit der oben dokumentierten Revision umgesetzt.
+Die größere neue Oberflächenführung bleibt Gegenstand von V0.2a.
 
 ## V0.1b.1 – freigegeben, 30.11.2026
 

@@ -1,0 +1,751 @@
+{
+  "method": "Actual GLModel.globj() molecular geometry and cache replacement from the pinned 3Dmol build; no WebGL pixel rasterization.",
+  "results": [
+    {
+      "mode": "full",
+      "contacts": false,
+      "coordination": false,
+      "uniqueGeometries": 3,
+      "uniqueAppearances": 3,
+      "samples": [
+        {
+          "style": "cartoon",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "b4d6e95662b94e6e51d164fc56dc119a20433b891070aa732dd5565bb8726e5f",
+          "appearance": "2926979762d6ee54ec00a3255a52ed18a08e0e5148e341226de9f754e84a8ecc",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 51220,
+              "faceIndices": 307308,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 56,
+              "faceIndices": 84,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 96,
+              "faceIndices": 144,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 51372,
+          "faceIndices": 307536
+        },
+        {
+          "style": "both",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "a8ccf68aced1ba07c0eb0a96ddf889d2455b9092dab6e91d0781a7351c6defd0",
+          "appearance": "8b37f00b2e152c2d67cd0ab29656fa9de3e57cb4003f3ebaf2d9812850123d53",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 51220,
+              "faceIndices": 307308,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 56,
+              "faceIndices": 84,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 12704,
+              "faceIndices": 19056,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 63980,
+          "faceIndices": 326448
+        },
+        {
+          "style": "stick",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "8a5ee9d01b8897ae860ed8ec83c2ae05b4a5e2bc87b548efc0915733811e0703",
+          "appearance": "24a8c502f6352b70992aabd40cea8bcaf42148a70a90788dffa68036b01167be",
+          "meshes": [
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 8252,
+              "faceIndices": 12378,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 12704,
+              "faceIndices": 19056,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 20956,
+          "faceIndices": 31434
+        }
+      ]
+    },
+    {
+      "mode": "full",
+      "contacts": false,
+      "coordination": true,
+      "uniqueGeometries": 3,
+      "uniqueAppearances": 3,
+      "samples": [
+        {
+          "style": "cartoon",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "346e9ac8217bcc6af2c0b8eb5a67e9267134ba2fb506307a6bfead36023e0ffd",
+          "appearance": "9123c4de3cbeafd0f9b6496b166fafae78cfdba4c1f1019bf0201183ec9d0650",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 51220,
+              "faceIndices": 307308,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 68,
+              "faceIndices": 102,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 96,
+              "faceIndices": 144,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 51384,
+          "faceIndices": 307554
+        },
+        {
+          "style": "both",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "a6dd3b567172819e5231337d2c04f3d4a9a515404c2559f693b54dbc58344040",
+          "appearance": "071fc1f70333461b8840be844f6a0cceb2aaf964f498f9debf590569f28da0a5",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 51220,
+              "faceIndices": 307308,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 68,
+              "faceIndices": 102,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 12704,
+              "faceIndices": 19056,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 63992,
+          "faceIndices": 326466
+        },
+        {
+          "style": "stick",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "95d6ac7fcb684f9e1efc49b51869bbae16918b1c3d0b910b995c674d930ed9cc",
+          "appearance": "821d49a380cc3596a67c39d212e077e0a41716d8e6c13d7318c1d073eaef2d0f",
+          "meshes": [
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 8252,
+              "faceIndices": 12378,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 12704,
+              "faceIndices": 19056,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 20956,
+          "faceIndices": 31434
+        }
+      ]
+    },
+    {
+      "mode": "full",
+      "contacts": true,
+      "coordination": false,
+      "uniqueGeometries": 3,
+      "uniqueAppearances": 3,
+      "samples": [
+        {
+          "style": "cartoon",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "b4d6e95662b94e6e51d164fc56dc119a20433b891070aa732dd5565bb8726e5f",
+          "appearance": "13b60bddf98429396bed2836ad0cef9c7ecae42648143a388e0d8a104f7c3c19",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 51220,
+              "faceIndices": 307308,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 56,
+              "faceIndices": 84,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 96,
+              "faceIndices": 144,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 51372,
+          "faceIndices": 307536
+        },
+        {
+          "style": "both",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "00506ad6834d68a0bc246e11a3c508fdee4383866b90840780a64ef8860f4f7e",
+          "appearance": "8b09f3d454d2b31dac673e9693f09a351b1bb220f8118e0896d931bca10387ae",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 51220,
+              "faceIndices": 307308,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 56,
+              "faceIndices": 84,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 12704,
+              "faceIndices": 19056,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 63980,
+          "faceIndices": 326448
+        },
+        {
+          "style": "stick",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "bbf92b9ee3dd20df8f3e9692b5a5a29e2a4653ba7d7497706b74b8d63392034c",
+          "appearance": "ce5072976ca1d0b0df9b05fd1c1fbaebb30609fa0a8555428524196863fc2e23",
+          "meshes": [
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 8252,
+              "faceIndices": 12378,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 12704,
+              "faceIndices": 19056,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 20956,
+          "faceIndices": 31434
+        }
+      ]
+    },
+    {
+      "mode": "full",
+      "contacts": true,
+      "coordination": true,
+      "uniqueGeometries": 3,
+      "uniqueAppearances": 3,
+      "samples": [
+        {
+          "style": "cartoon",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "346e9ac8217bcc6af2c0b8eb5a67e9267134ba2fb506307a6bfead36023e0ffd",
+          "appearance": "608de43000d2a539caa47d0a0e0769ea09c7c8af6ee43fd924c0045819868efd",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 51220,
+              "faceIndices": 307308,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 68,
+              "faceIndices": 102,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 96,
+              "faceIndices": 144,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 51384,
+          "faceIndices": 307554
+        },
+        {
+          "style": "both",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "5665b18531c590e58c6c754ed0806ed0652b3a13b821525fdc4ec9650a9439d6",
+          "appearance": "6b55064fa8dd11a7909ba6b38e5dcfc50015e518b40eaae5e87b393fd68f0f8c",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 51220,
+              "faceIndices": 307308,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 68,
+              "faceIndices": 102,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 12704,
+              "faceIndices": 19056,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 63992,
+          "faceIndices": 326466
+        },
+        {
+          "style": "stick",
+          "mode": "full",
+          "cacheReplaced": true,
+          "residues": 257,
+          "geometry": "a959534436b8c1a82fc6fb6c1b4c08d2fa51e6400228679c34aa84a0784b9925",
+          "appearance": "ff547d498511bb57310bbf4d5505c8caa7ad8fe8dd6950b836a29a4cc2779b7a",
+          "meshes": [
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 8252,
+              "faceIndices": 12378,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 12704,
+              "faceIndices": 19056,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 20956,
+          "faceIndices": 31434
+        }
+      ]
+    },
+    {
+      "mode": "pocket",
+      "contacts": false,
+      "coordination": false,
+      "uniqueGeometries": 3,
+      "uniqueAppearances": 3,
+      "samples": [
+        {
+          "style": "cartoon",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "58d7582d7b136506d36ec9ca5e70012474cc08eb6f8e7e79ce8ec90e1cd3b307",
+          "appearance": "52a2769b9b376ace70451a62ad1884c2ff38fc0fa81017ffeed20caddaee810a",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 1240,
+              "faceIndices": 7416,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 56,
+              "faceIndices": 84,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 96,
+              "faceIndices": 144,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 1392,
+          "faceIndices": 7644
+        },
+        {
+          "style": "both",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "9e8b736d289dacc9e744ecca730e604a69e8b650107e1d04d7ae7a95e8bda0f5",
+          "appearance": "81fbf75131327ad0335d59c0f4eb7950edb13a6d8566616ea433c32ab9d5e0ea",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 1240,
+              "faceIndices": 7416,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 56,
+              "faceIndices": 84,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 992,
+              "faceIndices": 1488,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 2288,
+          "faceIndices": 8988
+        },
+        {
+          "style": "stick",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "8e0f61049bfb0b35405e47d7e3a6b414e6221fec9aceaf7178060191c27bb620",
+          "appearance": "de4ef66ff60987b437d331e4e643e721c7518b2f71c1862d1f3b7f6d0beb32ab",
+          "meshes": [
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 696,
+              "faceIndices": 1044,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 992,
+              "faceIndices": 1488,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 1688,
+          "faceIndices": 2532
+        }
+      ]
+    },
+    {
+      "mode": "pocket",
+      "contacts": false,
+      "coordination": true,
+      "uniqueGeometries": 3,
+      "uniqueAppearances": 3,
+      "samples": [
+        {
+          "style": "cartoon",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "a0d112291cf953cfbc940f64be1cb6407b049396bd3a236fd0d922d25dfbfe2e",
+          "appearance": "6a52a0d60ad5cae24553248442c0d919045116079daf9aa09f67fcfc2d078ca6",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 1240,
+              "faceIndices": 7416,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 68,
+              "faceIndices": 102,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 96,
+              "faceIndices": 144,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 1404,
+          "faceIndices": 7662
+        },
+        {
+          "style": "both",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "c92d20a2df08d857338127e578ddda0178ebfbecbe113ac2e9c4c3de457f4eb7",
+          "appearance": "e4ee0b5909c8951304566a4123c5147731e9fe975aece96b006a8ebaa55398ea",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 1240,
+              "faceIndices": 7416,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 68,
+              "faceIndices": 102,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 992,
+              "faceIndices": 1488,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 2300,
+          "faceIndices": 9006
+        },
+        {
+          "style": "stick",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "342be471844dd7192f7e1421c92e966bae70772fa81afa042c10438e401c9a83",
+          "appearance": "5432a15fc92480ff98fc43fca3ae5a52f9a92b6e971851e2bc87e6ef86b332fe",
+          "meshes": [
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 696,
+              "faceIndices": 1044,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 992,
+              "faceIndices": 1488,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 1688,
+          "faceIndices": 2532
+        }
+      ]
+    },
+    {
+      "mode": "pocket",
+      "contacts": true,
+      "coordination": false,
+      "uniqueGeometries": 3,
+      "uniqueAppearances": 3,
+      "samples": [
+        {
+          "style": "cartoon",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "58d7582d7b136506d36ec9ca5e70012474cc08eb6f8e7e79ce8ec90e1cd3b307",
+          "appearance": "f8033a84640e3c830716b2d795d9d0431353440f919ce4fa253678b2cdc00621",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 1240,
+              "faceIndices": 7416,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 56,
+              "faceIndices": 84,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 96,
+              "faceIndices": 144,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 1392,
+          "faceIndices": 7644
+        },
+        {
+          "style": "both",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "5cbc1fc38dfd02e53682e2e85811e7f6ef345a9494758b81cb184ceba01c7f70",
+          "appearance": "4876e3114a99baf9fde8b1d652cf8eeec90eb501e30c4ee817640447f8ed0d8c",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 1240,
+              "faceIndices": 7416,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 56,
+              "faceIndices": 84,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 992,
+              "faceIndices": 1488,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 2288,
+          "faceIndices": 8988
+        },
+        {
+          "style": "stick",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "1cd55f1b826cea412a9f5b57234c386a49fb451566a7b63aa7e9f443e1044db9",
+          "appearance": "437c07742a4d601975842eafc75b6b76df145d4df71410ab5f0f501afb877298",
+          "meshes": [
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 696,
+              "faceIndices": 1044,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 992,
+              "faceIndices": 1488,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 1688,
+          "faceIndices": 2532
+        }
+      ]
+    },
+    {
+      "mode": "pocket",
+      "contacts": true,
+      "coordination": true,
+      "uniqueGeometries": 3,
+      "uniqueAppearances": 3,
+      "samples": [
+        {
+          "style": "cartoon",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "a0d112291cf953cfbc940f64be1cb6407b049396bd3a236fd0d922d25dfbfe2e",
+          "appearance": "ed15bd12590403a0e9fec52fab56707ab931610401960f01d9b982e356627372",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 1240,
+              "faceIndices": 7416,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 68,
+              "faceIndices": 102,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 96,
+              "faceIndices": 144,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 1404,
+          "faceIndices": 7662
+        },
+        {
+          "style": "both",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "fee1218e8fec541cdfde841c4c60025f8906015007a53045cc4009b76121cbdb",
+          "appearance": "6d7c32e72a43d135345210c2067f4f0daaf214c4c3c420c9b411f6d145f7b0e6",
+          "meshes": [
+            {
+              "material": "MeshDoubleLambertMaterial",
+              "vertices": 1240,
+              "faceIndices": 7416,
+              "lineIndices": 0
+            },
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 68,
+              "faceIndices": 102,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 992,
+              "faceIndices": 1488,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 2300,
+          "faceIndices": 9006
+        },
+        {
+          "style": "stick",
+          "mode": "pocket",
+          "cacheReplaced": true,
+          "residues": 19,
+          "geometry": "f4c8494659e97949e7e9eb6cac026c3afac7d3dea630a6b0b26c61b1deee9f4d",
+          "appearance": "dc415eb3d04aa2aac2d1a1d38a8d60c4cbad202d47c267f4433525c5bcd8820f",
+          "meshes": [
+            {
+              "material": "SphereImposterMaterial",
+              "vertices": 696,
+              "faceIndices": 1044,
+              "lineIndices": 0
+            },
+            {
+              "material": "StickImposterMaterial",
+              "vertices": 992,
+              "faceIndices": 1488,
+              "lineIndices": 0
+            }
+          ],
+          "vertices": 1688,
+          "faceIndices": 2532
+        }
+      ]
+    }
+  ],
+  "appSha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417",
+  "rendererSha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+}

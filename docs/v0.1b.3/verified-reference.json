@@ -1,0 +1,2101 @@
+{
+  "checkedAt": "2026-12-01",
+  "entry": "3HS4",
+  "canonicalSequence": "P00918",
+  "sourceUrls": {
+    "pdb": "https://files.rcsb.org/download/3HS4.pdb",
+    "mmcif": "https://files.rcsb.org/download/3HS4.cif",
+    "fasta": "https://rest.uniprot.org/uniprotkb/P00918.fasta",
+    "mapping": "https://www.ebi.ac.uk/pdbe/api/mappings/uniprot/3hs4"
+  },
+  "sha256": {
+    "3HS4.pdb": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb",
+    "3HS4.cif": "84e006ac301979de150f351fdc235a97ba73bffec8514dfe6c96447517da91d6",
+    "P00918.fasta": "74cc1e0de5c8488d747471c3b3f4d2c219bc0afbd3d324cc65e017a65209bf8b",
+    "mapping.json": "5c6d2781cb8c64ddbbadcb2fe8fba087fd63e3ba5dd8ec7155e5cdefef718c5a"
+  },
+  "sequence": "MSHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFHFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK",
+  "mapping": [
+    {
+      "sequencePosition": 1,
+      "residue": "M",
+      "resn": "MET",
+      "chain": "A",
+      "authorResidue": null,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 2,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": null,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 3,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": null,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 4,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 4,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 5,
+      "residue": "W",
+      "resn": "TRP",
+      "chain": "A",
+      "authorResidue": 5,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 6,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 6,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 7,
+      "residue": "Y",
+      "resn": "TYR",
+      "chain": "A",
+      "authorResidue": 7,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 8,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 8,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 9,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 9,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 10,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 10,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 11,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 11,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 12,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 12,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 13,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 13,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 14,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 14,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 15,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 15,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 16,
+      "residue": "W",
+      "resn": "TRP",
+      "chain": "A",
+      "authorResidue": 16,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 17,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 17,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 18,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 18,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 19,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 19,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 20,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 20,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 21,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 21,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 22,
+      "residue": "I",
+      "resn": "ILE",
+      "chain": "A",
+      "authorResidue": 22,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 23,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 23,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 24,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 24,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 25,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 25,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 26,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 26,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 27,
+      "residue": "R",
+      "resn": "ARG",
+      "chain": "A",
+      "authorResidue": 27,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 28,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 28,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 29,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 29,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 30,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 30,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 31,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 31,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 32,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 32,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 33,
+      "residue": "I",
+      "resn": "ILE",
+      "chain": "A",
+      "authorResidue": 33,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 34,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 34,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 35,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 35,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 36,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 36,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 37,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 37,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 38,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 38,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 39,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 39,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 40,
+      "residue": "Y",
+      "resn": "TYR",
+      "chain": "A",
+      "authorResidue": 40,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 41,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 41,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 42,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 42,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 43,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 43,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 44,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 44,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 45,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 45,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 46,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 46,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 47,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 47,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 48,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 48,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 49,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 49,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 50,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 50,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 51,
+      "residue": "Y",
+      "resn": "TYR",
+      "chain": "A",
+      "authorResidue": 51,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 52,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 52,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 53,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 53,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 54,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 54,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 55,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 55,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 56,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 56,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 57,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 57,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 58,
+      "residue": "R",
+      "resn": "ARG",
+      "chain": "A",
+      "authorResidue": 58,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 59,
+      "residue": "I",
+      "resn": "ILE",
+      "chain": "A",
+      "authorResidue": 59,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 60,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 60,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 61,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 61,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 62,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 62,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 63,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 63,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 64,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 64,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 65,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 65,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 66,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 66,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 67,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 67,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 68,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 68,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 69,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 69,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 70,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 70,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 71,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 71,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 72,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 72,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 73,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 73,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 74,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 74,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 75,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 75,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 76,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 76,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 77,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 77,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 78,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 78,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 79,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 79,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 80,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 80,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 81,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 81,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 82,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 82,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 83,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 83,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 84,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 84,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 85,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 85,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 86,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 86,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 87,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 87,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 88,
+      "residue": "Y",
+      "resn": "TYR",
+      "chain": "A",
+      "authorResidue": 88,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 89,
+      "residue": "R",
+      "resn": "ARG",
+      "chain": "A",
+      "authorResidue": 89,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 90,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 90,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 91,
+      "residue": "I",
+      "resn": "ILE",
+      "chain": "A",
+      "authorResidue": 91,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 92,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 92,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 93,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 93,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 94,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 94,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 95,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 95,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 96,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 96,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 97,
+      "residue": "W",
+      "resn": "TRP",
+      "chain": "A",
+      "authorResidue": 97,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 98,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 98,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 99,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 99,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 100,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 100,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 101,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 101,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 102,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 102,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 103,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 103,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 104,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 104,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 105,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 105,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 106,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 106,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 107,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 107,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 108,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 108,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 109,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 109,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 110,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 110,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 111,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 111,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 112,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 112,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 113,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 113,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 114,
+      "residue": "Y",
+      "resn": "TYR",
+      "chain": "A",
+      "authorResidue": 114,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 115,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 115,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 116,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 116,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 117,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 117,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 118,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 118,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 119,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 119,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 120,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 120,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 121,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 121,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 122,
+      "residue": "H",
+      "resn": "HIS",
+      "chain": "A",
+      "authorResidue": 122,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 123,
+      "residue": "W",
+      "resn": "TRP",
+      "chain": "A",
+      "authorResidue": 123,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 124,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 124,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 125,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 125,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 126,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 127,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 127,
+      "residue": "Y",
+      "resn": "TYR",
+      "chain": "A",
+      "authorResidue": 128,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 128,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 129,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 129,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 130,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 130,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 131,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 131,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 132,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 132,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 133,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 133,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 134,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 134,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 135,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 135,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 136,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 136,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 137,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 137,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 138,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 138,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 139,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 139,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 140,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 140,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 141,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 141,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 142,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 142,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 143,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 143,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 144,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 144,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 145,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 145,
+      "residue": "I",
+      "resn": "ILE",
+      "chain": "A",
+      "authorResidue": 146,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 146,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 147,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 147,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 148,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 148,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 149,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 149,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 150,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 150,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 151,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 151,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 152,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 152,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 153,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 153,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 154,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 154,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 155,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 155,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 156,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 156,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 157,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 157,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 158,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 158,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 159,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 159,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 160,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 160,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 161,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 161,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 162,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 162,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 163,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 163,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 164,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 164,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 165,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 165,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 166,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 166,
+      "residue": "I",
+      "resn": "ILE",
+      "chain": "A",
+      "authorResidue": 167,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 167,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 168,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 168,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 169,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 169,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 170,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 170,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 171,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 171,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 172,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 172,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 173,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 173,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 174,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 174,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 175,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 175,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 176,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 176,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 177,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 177,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 178,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 178,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 179,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 179,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 180,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 180,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 181,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 181,
+      "residue": "R",
+      "resn": "ARG",
+      "chain": "A",
+      "authorResidue": 182,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 182,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 183,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 183,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 184,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 184,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 185,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 185,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 186,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 186,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 187,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 187,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 188,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 188,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 189,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 189,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 190,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 190,
+      "residue": "Y",
+      "resn": "TYR",
+      "chain": "A",
+      "authorResidue": 191,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 191,
+      "residue": "W",
+      "resn": "TRP",
+      "chain": "A",
+      "authorResidue": 192,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 192,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 193,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 193,
+      "residue": "Y",
+      "resn": "TYR",
+      "chain": "A",
+      "authorResidue": 194,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 194,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 195,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 195,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 196,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 196,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 197,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 197,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 198,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 198,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 199,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 199,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 200,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 200,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 201,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 201,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 202,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 202,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 203,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 203,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 204,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 204,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 205,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 205,
+      "residue": "C",
+      "resn": "CYS",
+      "chain": "A",
+      "authorResidue": 206,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 206,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 207,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 207,
+      "residue": "T",
+      "resn": "THR",
+      "chain": "A",
+      "authorResidue": 208,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 208,
+      "residue": "W",
+      "resn": "TRP",
+      "chain": "A",
+      "authorResidue": 209,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 209,
+      "residue": "I",
+      "resn": "ILE",
+      "chain": "A",
+      "authorResidue": 210,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 210,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 211,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 211,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 212,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 212,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 213,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 213,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 214,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 214,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 215,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 215,
+      "residue": "I",
+      "resn": "ILE",
+      "chain": "A",
+      "authorResidue": 216,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 216,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 217,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 217,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 218,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 218,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 219,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 219,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 220,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 220,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 221,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 221,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 222,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 222,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 223,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 223,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 224,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 224,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 225,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 225,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 226,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 226,
+      "residue": "R",
+      "resn": "ARG",
+      "chain": "A",
+      "authorResidue": 227,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 227,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 228,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 228,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 229,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 229,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 230,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 230,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 231,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 231,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 232,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 232,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 233,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 233,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 234,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 234,
+      "residue": "G",
+      "resn": "GLY",
+      "chain": "A",
+      "authorResidue": 235,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 235,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 236,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 236,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 237,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 237,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 238,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 238,
+      "residue": "E",
+      "resn": "GLU",
+      "chain": "A",
+      "authorResidue": 239,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 239,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 240,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 240,
+      "residue": "M",
+      "resn": "MET",
+      "chain": "A",
+      "authorResidue": 241,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 241,
+      "residue": "V",
+      "resn": "VAL",
+      "chain": "A",
+      "authorResidue": 242,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 242,
+      "residue": "D",
+      "resn": "ASP",
+      "chain": "A",
+      "authorResidue": 243,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 243,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 244,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 244,
+      "residue": "W",
+      "resn": "TRP",
+      "chain": "A",
+      "authorResidue": 245,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 245,
+      "residue": "R",
+      "resn": "ARG",
+      "chain": "A",
+      "authorResidue": 246,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 246,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 247,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 247,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 248,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 248,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 249,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 249,
+      "residue": "P",
+      "resn": "PRO",
+      "chain": "A",
+      "authorResidue": 250,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 250,
+      "residue": "L",
+      "resn": "LEU",
+      "chain": "A",
+      "authorResidue": 251,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 251,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 252,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 252,
+      "residue": "N",
+      "resn": "ASN",
+      "chain": "A",
+      "authorResidue": 253,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 253,
+      "residue": "R",
+      "resn": "ARG",
+      "chain": "A",
+      "authorResidue": 254,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 254,
+      "residue": "Q",
+      "resn": "GLN",
+      "chain": "A",
+      "authorResidue": 255,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 255,
+      "residue": "I",
+      "resn": "ILE",
+      "chain": "A",
+      "authorResidue": 256,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 256,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 257,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 257,
+      "residue": "A",
+      "resn": "ALA",
+      "chain": "A",
+      "authorResidue": 258,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 258,
+      "residue": "S",
+      "resn": "SER",
+      "chain": "A",
+      "authorResidue": 259,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 259,
+      "residue": "F",
+      "resn": "PHE",
+      "chain": "A",
+      "authorResidue": 260,
+      "insertionCode": ""
+    },
+    {
+      "sequencePosition": 260,
+      "residue": "K",
+      "resn": "LYS",
+      "chain": "A",
+      "authorResidue": 261,
+      "insertionCode": ""
+    }
+  ],
+  "mappingMethod": "_pdbx_poly_seq_scheme.seq_id to auth_seq_num, author chain via pdb_strand_id; _struct_ref_seq mapping polymer positions 1-260 to P00918 positions 1-260, independently checked with exact canonical sequence. Null means no modelled coordinate."
+}

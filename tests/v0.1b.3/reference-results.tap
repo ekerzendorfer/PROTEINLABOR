@@ -1,0 +1,95 @@
+TAP version 13
+# b.3 reference sources: {"app":"26732a6e115d3e8af5d7997566f053a072e725e05c8d998c4ffbe5b6985c58b0","build":"a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"}
+# Subtest: curated reference shows one A701 ligand and visible A301 zinc with exact final styles
+ok 1 - curated reference shows one A701 ligand and visible A301 zinc with exact final styles
+  ---
+  duration_ms: 204.514615
+  type: 'test'
+  ...
+# Subtest: full and pocket modes select the same A701 reference, with independently known 6- and 4-Angstrom residues
+ok 2 - full and pocket modes select the same A701 reference, with independently known 6- and 4-Angstrom residues
+  ---
+  duration_ms: 257.111357
+  type: 'test'
+  ...
+# Subtest: pocket styles preserve combined cartoon/stick, explicit polar markers and intentional ball-and-stick
+ok 3 - pocket styles preserve combined cartoon/stick, explicit polar markers and intentional ball-and-stick
+  ---
+  duration_ms: 244.387065
+  type: 'test'
+  ...
+# Subtest: contact highlighting really switches off and on while preserving the actual fitted camera
+ok 4 - contact highlighting really switches off and on while preserving the actual fitted camera
+  ---
+  duration_ms: 306.379087
+  type: 'test'
+  ...
+# Subtest: nine complete O/N distance lines connect A701 to exactly the independently verified protein atoms
+ok 5 - nine complete O/N distance lines connect A701 to exactly the independently verified protein atoms
+  ---
+  duration_ms: 212.986876
+  type: 'test'
+  ...
+# Subtest: four explicit zinc coordination links have the verified atoms/distances and remain independent of O/N lines
+ok 6 - four explicit zinc coordination links have the verified atoms/distances and remain independent of O/N lines
+  ---
+  duration_ms: 345.770184
+  type: 'test'
+  ...
+# Subtest: invalid radius input keeps the last valid scene and reports a useful error in both modes
+ok 7 - invalid radius input keeps the last valid scene and reports a useful error in both modes
+  ---
+  duration_ms: 308.894138
+  type: 'test'
+  ...
+# Subtest: missing or altered curated identities are rejected before replacing the current valid source
+ok 8 - missing or altered curated identities are rejected before replacing the current valid source
+  ---
+  duration_ms: 395.466183
+  type: 'test'
+  ...
+# Subtest: reference mapping is context-specific and reports missing, normal, numbering-gap and terminal positions
+ok 9 - reference mapping is context-specific and reports missing, normal, numbering-gap and terminal positions
+  ---
+  duration_ms: 297.400277
+  type: 'test'
+  ...
+# Subtest: right-side import and chain choice preserve the complete left reference state
+ok 10 - right-side import and chain choice preserve the complete left reference state
+  ---
+  duration_ms: 169.052911
+  type: 'test'
+  ...
+# Subtest: exit, left replacement, defaults and Reset clear reference state, shapes and context-only controls
+ok 11 - exit, left replacement, defaults and Reset clear reference state, shapes and context-only controls
+  ---
+  duration_ms: 637.947507
+  type: 'test'
+  ...
+# Subtest: late reference loads cannot override reset, edited source or a newer left import
+ok 12 - late reference loads cannot override reset, edited source or a newer left import
+  ---
+  duration_ms: 34.744533
+  type: 'test'
+  ...
+# Subtest: failed reference redraw keeps the validated source but disables all drawing-dependent exports
+ok 13 - failed reference redraw keeps the validated source but disables all drawing-dependent exports
+  ---
+  duration_ms: 234.677611
+  type: 'test'
+  ...
+# Subtest: PNG handlers export the current selected reference without changing molecular data, overlays or view
+ok 14 - PNG handlers export the current selected reference without changing molecular data, overlays or view
+  ---
+  duration_ms: 150.793796
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4022.293953

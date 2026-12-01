@@ -1,0 +1,461 @@
+{
+  "method": "Distances directly calculated from RCSB PDB Cartesian coordinates; blank/A altloc; no symmetry mates, waters or GOL in protein-only contacts. Distances in \u00c5. Rounded display is a teaching output, not uncertainty estimation.",
+  "coordination": [
+    {
+      "from": {
+        "chain": "A",
+        "resi": 301,
+        "icode": "",
+        "resn": "ZN",
+        "atom": "ZN"
+      },
+      "to": {
+        "chain": "A",
+        "resi": 94,
+        "icode": "",
+        "resn": "HIS",
+        "atom": "NE2"
+      },
+      "distance": 1.9913440184960518
+    },
+    {
+      "from": {
+        "chain": "A",
+        "resi": 301,
+        "icode": "",
+        "resn": "ZN",
+        "atom": "ZN"
+      },
+      "to": {
+        "chain": "A",
+        "resi": 96,
+        "icode": "",
+        "resn": "HIS",
+        "atom": "NE2"
+      },
+      "distance": 1.9873057137743053
+    },
+    {
+      "from": {
+        "chain": "A",
+        "resi": 301,
+        "icode": "",
+        "resn": "ZN",
+        "atom": "ZN"
+      },
+      "to": {
+        "chain": "A",
+        "resi": 119,
+        "icode": "",
+        "resn": "HIS",
+        "atom": "ND1"
+      },
+      "distance": 2.0139230372583747
+    },
+    {
+      "from": {
+        "chain": "A",
+        "resi": 301,
+        "icode": "",
+        "resn": "ZN",
+        "atom": "ZN"
+      },
+      "to": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "N1"
+      },
+      "distance": 1.9401693225077021
+    }
+  ],
+  "ligandToZn": [
+    {
+      "ligand": 701,
+      "nearestAtom": "N1",
+      "distance": 1.9401693225077021
+    },
+    {
+      "ligand": 702,
+      "nearestAtom": "N1",
+      "distance": 17.307518077413643
+    },
+    {
+      "ligand": 703,
+      "nearestAtom": "O1",
+      "distance": 16.620817097844498
+    }
+  ],
+  "contactZone": {
+    "4": [
+      {
+        "chain": "A",
+        "resi": 92,
+        "icode": "",
+        "resn": "GLN",
+        "minDistance": 3.097011947022485
+      },
+      {
+        "chain": "A",
+        "resi": 94,
+        "icode": "",
+        "resn": "HIS",
+        "minDistance": 3.2316763451806247
+      },
+      {
+        "chain": "A",
+        "resi": 96,
+        "icode": "",
+        "resn": "HIS",
+        "minDistance": 3.2715325155040103
+      },
+      {
+        "chain": "A",
+        "resi": 119,
+        "icode": "",
+        "resn": "HIS",
+        "minDistance": 3.3108577438482607
+      },
+      {
+        "chain": "A",
+        "resi": 121,
+        "icode": "",
+        "resn": "VAL",
+        "minDistance": 3.496516695226836
+      },
+      {
+        "chain": "A",
+        "resi": 131,
+        "icode": "",
+        "resn": "PHE",
+        "minDistance": 3.4115804255505986
+      },
+      {
+        "chain": "A",
+        "resi": 143,
+        "icode": "",
+        "resn": "VAL",
+        "minDistance": 3.9773213347679124
+      },
+      {
+        "chain": "A",
+        "resi": 198,
+        "icode": "",
+        "resn": "LEU",
+        "minDistance": 3.2962873054392565
+      },
+      {
+        "chain": "A",
+        "resi": 199,
+        "icode": "",
+        "resn": "THR",
+        "minDistance": 2.8250516809432016
+      },
+      {
+        "chain": "A",
+        "resi": 200,
+        "icode": "",
+        "resn": "THR",
+        "minDistance": 2.894387672721123
+      },
+      {
+        "chain": "A",
+        "resi": 209,
+        "icode": "",
+        "resn": "TRP",
+        "minDistance": 3.663429131292156
+      }
+    ],
+    "6": [
+      {
+        "chain": "A",
+        "resi": 67,
+        "icode": "",
+        "resn": "ASN",
+        "minDistance": 5.471147046095544
+      },
+      {
+        "chain": "A",
+        "resi": 91,
+        "icode": "",
+        "resn": "ILE",
+        "minDistance": 5.0006274606293175
+      },
+      {
+        "chain": "A",
+        "resi": 92,
+        "icode": "",
+        "resn": "GLN",
+        "minDistance": 3.097011947022485
+      },
+      {
+        "chain": "A",
+        "resi": 94,
+        "icode": "",
+        "resn": "HIS",
+        "minDistance": 3.2316763451806247
+      },
+      {
+        "chain": "A",
+        "resi": 96,
+        "icode": "",
+        "resn": "HIS",
+        "minDistance": 3.2715325155040103
+      },
+      {
+        "chain": "A",
+        "resi": 106,
+        "icode": "",
+        "resn": "GLU",
+        "minDistance": 4.083326829926794
+      },
+      {
+        "chain": "A",
+        "resi": 119,
+        "icode": "",
+        "resn": "HIS",
+        "minDistance": 3.3108577438482607
+      },
+      {
+        "chain": "A",
+        "resi": 121,
+        "icode": "",
+        "resn": "VAL",
+        "minDistance": 3.496516695226836
+      },
+      {
+        "chain": "A",
+        "resi": 131,
+        "icode": "",
+        "resn": "PHE",
+        "minDistance": 3.4115804255505986
+      },
+      {
+        "chain": "A",
+        "resi": 141,
+        "icode": "",
+        "resn": "LEU",
+        "minDistance": 5.3979056123648546
+      },
+      {
+        "chain": "A",
+        "resi": 143,
+        "icode": "",
+        "resn": "VAL",
+        "minDistance": 3.9773213347679124
+      },
+      {
+        "chain": "A",
+        "resi": 197,
+        "icode": "",
+        "resn": "SER",
+        "minDistance": 4.094469929062856
+      },
+      {
+        "chain": "A",
+        "resi": 198,
+        "icode": "",
+        "resn": "LEU",
+        "minDistance": 3.2962873054392565
+      },
+      {
+        "chain": "A",
+        "resi": 199,
+        "icode": "",
+        "resn": "THR",
+        "minDistance": 2.8250516809432016
+      },
+      {
+        "chain": "A",
+        "resi": 200,
+        "icode": "",
+        "resn": "THR",
+        "minDistance": 2.894387672721123
+      },
+      {
+        "chain": "A",
+        "resi": 201,
+        "icode": "",
+        "resn": "PRO",
+        "minDistance": 5.282249899427327
+      },
+      {
+        "chain": "A",
+        "resi": 202,
+        "icode": "",
+        "resn": "PRO",
+        "minDistance": 5.935307995378167
+      },
+      {
+        "chain": "A",
+        "resi": 207,
+        "icode": "",
+        "resn": "VAL",
+        "minDistance": 5.115634173785299
+      },
+      {
+        "chain": "A",
+        "resi": 209,
+        "icode": "",
+        "resn": "TRP",
+        "minDistance": 3.663429131292156
+      }
+    ]
+  },
+  "polarDistancePairs": [
+    {
+      "ligand": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "N1"
+      },
+      "protein": {
+        "chain": "A",
+        "resi": 94,
+        "icode": "",
+        "resn": "HIS",
+        "atom": "NE2"
+      },
+      "distance": 3.2597555123045647
+    },
+    {
+      "ligand": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "N1"
+      },
+      "protein": {
+        "chain": "A",
+        "resi": 96,
+        "icode": "",
+        "resn": "HIS",
+        "atom": "NE2"
+      },
+      "distance": 3.2715325155040103
+    },
+    {
+      "ligand": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "N1"
+      },
+      "protein": {
+        "chain": "A",
+        "resi": 119,
+        "icode": "",
+        "resn": "HIS",
+        "atom": "ND1"
+      },
+      "distance": 3.3108577438482607
+    },
+    {
+      "ligand": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "N1"
+      },
+      "protein": {
+        "chain": "A",
+        "resi": 199,
+        "icode": "",
+        "resn": "THR",
+        "atom": "OG1"
+      },
+      "distance": 2.8250516809432016
+    },
+    {
+      "ligand": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "N2"
+      },
+      "protein": {
+        "chain": "A",
+        "resi": 200,
+        "icode": "",
+        "resn": "THR",
+        "atom": "OG1"
+      },
+      "distance": 3.06510342402993
+    },
+    {
+      "ligand": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "N3"
+      },
+      "protein": {
+        "chain": "A",
+        "resi": 200,
+        "icode": "",
+        "resn": "THR",
+        "atom": "OG1"
+      },
+      "distance": 2.894387672721123
+    },
+    {
+      "ligand": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "O1"
+      },
+      "protein": {
+        "chain": "A",
+        "resi": 199,
+        "icode": "",
+        "resn": "THR",
+        "atom": "N"
+      },
+      "distance": 2.9541364220360573
+    },
+    {
+      "ligand": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "O2"
+      },
+      "protein": {
+        "chain": "A",
+        "resi": 94,
+        "icode": "",
+        "resn": "HIS",
+        "atom": "NE2"
+      },
+      "distance": 3.4718365456916325
+    },
+    {
+      "ligand": {
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "resn": "AZM",
+        "atom": "O3"
+      },
+      "protein": {
+        "chain": "A",
+        "resi": 92,
+        "icode": "",
+        "resn": "GLN",
+        "atom": "NE2"
+      },
+      "distance": 3.097011947022485
+    }
+  ]
+}

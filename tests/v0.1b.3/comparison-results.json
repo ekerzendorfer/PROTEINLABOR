@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-01T12:50:09.228Z",
+  "purpose": "The same four version-independent end-state checks fail on b.2 for the known defects and pass on b.3.",
+  "countedSeparately": true,
+  "note": "These controls overlap the main reference suite and are not added to its total of 59 groups.",
+  "results": [
+    {
+      "name": "negative-control-b2",
+      "app": "versions/v0.1b.2/index.html",
+      "sha256": "a02d3475a342cf5624f13b60c438fc0c0bca446831e81537623a45bd1ef73a63",
+      "status": 1,
+      "total": 4,
+      "passed": 0,
+      "failed": 4,
+      "expectedOutcomeObserved": true
+    },
+    {
+      "name": "positive-control-b3",
+      "app": "versions/v0.1b.3/index.html",
+      "sha256": "26732a6e115d3e8af5d7997566f053a072e725e05c8d998c4ffbe5b6985c58b0",
+      "status": 0,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "expectedOutcomeObserved": true
+    }
+  ],
+  "ok": true
+}
