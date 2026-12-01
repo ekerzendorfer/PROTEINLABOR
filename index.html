@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.1b.2</title>
+  <title>PROTEINLABOR V0.1b.3</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -67,11 +67,32 @@
     .translationDetails { margin: 8px 0; font-size: 13px; line-height: 1.5; }
     .translationDetails dd { margin: 0 0 8px; overflow-wrap: anywhere; }
     .translationDetails dt { font-weight: 650; }
+    .complexWorkspace { display:grid; grid-template-columns:minmax(0, 1.65fr) minmax(310px, 1fr); gap:18px; margin-top:14px; align-items:start; }
+    .complexScene { min-width:0; position:sticky; top:12px; padding:12px; border:var(--b); border-radius:14px; background:#fff; }
+    .complexControls { min-width:0; display:grid; gap:12px; }
+    .complexControls h3 { margin:0 0 8px; font-size:15px; }
+    .complexControls label { margin-top:6px; }
+    .controlGroup { min-width:0; padding:12px; border:var(--b); border-radius:12px; background:#fafcfd; }
+    .complexActions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .complexActions > * { min-width:0; }
+    .complexControls [aria-pressed="true"] { background:#e4edf3; border-color:#607d91; }
+    #complexViewerHost > .viewer { height:min(62vh,600px); min-height:320px; }
+    .complexPlaceholder { display:grid; align-content:center; min-height:320px; text-align:center; color:#52616c; background:#f4f7f9; border-radius:12px; padding:20px; }
+    .complexLegend { font-size:12px; line-height:1.55; margin:9px 0 6px; }
+    .complexExternal { margin-top:12px; }
+    .complexExternal summary, .complexScene summary { cursor:pointer; font-size:13px; }
+    @media (max-width: 900px) {
+      .complexWorkspace { grid-template-columns:1fr; }
+      .complexScene { position:static; }
+      #complexViewerHost > .viewer { height:400px; min-height:280px; }
+    }
     @media (max-width: 640px) {
       body { margin: 10px; }
       .row, .row3, .row4, .toolbar { grid-template-columns: 1fr; }
       .card { padding: 11px; }
       .viewer { height: 360px; }
+      #complexViewerHost > .viewer { height:340px; }
+      .complexActions { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -79,7 +100,7 @@
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.1b.2 · Vom Autor freigegeben</span>
+    <span class="pill">V0.1b.3 · Vom Autor freigegeben</span>
     <span class="pill">Sequenz → Mutation → Struktur untersuchen</span><br/>
     Einstieg: vollständige CA2-Referenz (UniProt P00918) oder kurzes synthetisches DNA-Beispiel.
   </div>
@@ -302,7 +323,8 @@
           <label for="chainWT">Kette der Ausgangsstruktur</label><select id="chainWT" disabled></select>
           <div id="modelDataWT" class="source" style="white-space:pre-line;overflow-wrap:anywhere;" role="status" aria-live="polite"></div>
           <div id="modelStatusWT" class="feedback" role="status" aria-live="polite">Ausgangsstruktur noch nicht geladen.</div>
-          <div id="viewerWT" class="viewer"></div>
+          <div id="viewerWTHome"><div id="viewerWT" class="viewer"></div></div>
+          <div id="complexMovedNotice" class="feedback" hidden>Die Referenzansicht steht bei <a href="#station5">Station 5</a> direkt neben ihren Bedienelementen.</div>
         </div>
         <div class="card" style="padding:10px;">
           <div class="small"><b>Struktur der Vergleichsvariante</b></div>
@@ -318,80 +340,87 @@
       </div>
     </div>
 
-    <!-- Station 5 -->
-    <div class="card span12">
+    <!-- Station 5: reference viewer and controls stay together. -->
+    <div class="card span12" id="station5">
       <h2>Station 5 – Experimentellen CA2-Komplex untersuchen</h2>
-      <div class="hint">3HS4 ist eine experimentelle Röntgenstruktur, keine Dockingvorhersage. Die derzeitige Bindungsumgebung kann mehrere AZM-Moleküle umfassen. Sie ist noch keine eindeutige Analyse der aktiven Bindungsstelle; auch die Zn-Darstellung ist vorläufig.</div>
-
-      <div class="row">
-        <div>
-          <label>Komplex (Protein + Ligand) als Referenz</label>
-          <button id="btnLoadComplex">Komplex laden (3HS4: CA2 + Acetazolamid)</button>
-          <button id="btnExitComplex" disabled>Komplexansicht beenden</button>
-          <div class="hint">Eigenständige Referenzansicht im linken Fenster. Sie ersetzt dort eine geladene Vergleichsstruktur und wird nicht automatisch einer eingegebenen Sequenz zugeordnet.</div>
-          <div class="hint">Im Viewer: Protein = Ribbon, Ligand = Ball&Stick.</div>
-          <div class="row" style="margin-top:10px;">
-            <div>
-              <label for="pocketRadius">Bindungstasche (Radius in Å)</label>
-              <input id="pocketRadius" type="number" min="2" max="15" step="0.5" value="6" />
-              <div class="hint">Typisch: 5–7 Å (SEK1: 6 Å ist gut).</div>
-              <label for="pocketStyle">Pocket-Protein Darstellung</label>
-              <select id="pocketStyle">
-                <option value="cartoon" selected>Cartoon (Übersicht)</option>
-                <option value="both">Cartoon + Stick (Übergang)</option>
-                <option value="stick">Ball&Stick (Interaktionen)</option>
-              </select>
-              <div class="hint">Für SEK2: „Ball&Stick“ zeigt Wechselwirkungen besser.</div>
-
-            </div>
-            <div>
-              <label>&nbsp;</label>
-              <div class="row3">
-                <button id="btnShowPocket">Nur Bindungstasche (um AZM)</button>
-                <button id="btnShowFullComplex">Zurück zur Gesamtansicht</button>
-                <button id="btnZoomLigand">Zoom auf Ligand</button>
-              </div>
-              <div class="hint">Erfordert: Komplex vorher laden.</div>
-              <div class="row" style="margin-top:10px;">
-                <div>
-                  <label>Kontaktzone / geometrische O/N-Kontakte</label>
-                  <div class="row3">
-                    <button id="btnToggleContacts">Kontaktzone hervorheben</button>
-                    <button id="btnToggleHBonds">O/N-Kontakte an/aus</button>
-                    <button id="btnClearDrawings">Linien löschen</button>
-                  </div>
-                  <div class="hint">Kontaktzone: Reste ≤ 4 Å um AZM. Linien: O/N-Abstände ≤ 3,5 Å. Nähe allein weist keine Wasserstoffbrücke nach; Zn-Koordination ist gesondert zu betrachten.</div>
-                </div>
-              
-                <div>
-                  <label>Screenshot</label>
-                  <div class="row3">
-                    <button id="btnShotWT">Screenshot links (PNG)</button>
-                    <button id="btnShotMut">Screenshot rechts (PNG)</button>
-                    <button id="btnShotPocket">Screenshot Pocket (PNG)</button>
-                  </div>
-                  <div class="hint">Erzeugt eine PNG-Datei zum Einfügen in Arbeitsblätter.</div>
-                </div>
-              </div>
-              
-            </div>
+      <div class="hint">Experimentelle Röntgenstruktur 3HS4: Proteinkette A, zinkgebundenes Acetazolamid AZM A701 und Zn A301. Die Kennungen sind PDB-Autorenkennungen. Diese eigenständige Referenz wird nicht automatisch einer eingegebenen Sequenz zugeordnet.</div>
+      <div class="row" style="margin-top:12px;">
+        <button id="btnLoadComplex">Komplex laden (3HS4: CA2 + Acetazolamid)</button>
+        <button id="btnExitComplex" disabled>Komplexansicht beenden</button>
+      </div>
+      <div class="complexWorkspace">
+        <section class="complexScene" aria-label="3D-Referenzansicht">
+          <div id="complexViewerHost">
+            <div id="complexViewerPlaceholder" class="complexPlaceholder">Zuerst den Referenzkomplex laden.<br/>Hier erscheint die 3D-Ansicht direkt neben den Bedienelementen.</div>
           </div>
-        </div>
-        <div>
-          <label>Web-Tools</label>
-          <div class="row3">
-            <button id="btnOpenProteinsPlus">ProteinsPlus öffnen</button>
-            <button id="btnOpenRowan">Rowan (Folder) öffnen</button>
-            <button id="btnOpenRCSB">RCSB 3HS4 öffnen</button>
-          </div>
-          <div class="hint">Workflow: Docking → Pose exportieren → wieder in Viewer laden.</div>
+          <div class="complexLegend">AZM: Kugeln und Stäbchen in Elementfarben · <b>Zn: violett</b> · <b>Referenzrest: orange</b>.<br/>Petrol, gestrichelt: geometrische O/N-Nähe. Violett, durchgezogen: dokumentierte Zn-Koordination. Kein automatischer Wasserstoffbrückennachweis.</div>
+          <details>
+            <summary>Referenzdaten und aktuelle Auswahl</summary>
+            <div id="complexInfo" class="source" style="white-space:pre-line;" role="status" aria-live="polite">Noch kein geprüfter Referenzkomplex geladen.</div>
+          </details>
+        </section>
+        <div class="complexControls">
+          <section class="controlGroup" aria-labelledby="complexViewHeading">
+            <h3 id="complexViewHeading">Ansicht und Darstellung</h3>
+            <div id="complexModeStatus" class="small" role="status" aria-live="polite">Noch keine Referenzansicht geladen.</div>
+            <label for="pocketStyle">Protein-Darstellung</label>
+            <select id="pocketStyle">
+              <option value="cartoon" selected>Cartoon (Übersicht)</option>
+              <option value="both">Cartoon + Stick (Übergang)</option>
+              <option value="stick">Ball&amp;Stick (Interaktionen)</option>
+            </select>
+            <div class="hint">Wirkt sofort auf das Protein in der aktuellen Ansicht. AZM bleibt im Kugel-Stab-Modell; Zink bleibt als violette Kugel sichtbar.</div>
+            <label for="pocketRadius">Bindungstasche (Radius in Å)</label>
+            <input id="pocketRadius" type="number" min="2" max="15" step="0.5" value="6" />
+            <div class="complexActions" style="margin-top:8px;">
+              <button id="btnShowPocket">Bindungstasche um AZM A701</button>
+              <button id="btnShowFullComplex">Zurück zur Gesamtansicht</button>
+            </div>
+            <button id="btnZoomLigand" style="margin-top:8px;">Zoom auf AZM A701 &amp; Zn</button>
+            <div id="complexStatus" class="feedback" role="status" aria-live="polite">Zuerst den Referenzkomplex 3HS4 laden.</div>
+          </section>
+          <section class="controlGroup" aria-labelledby="referenceHeading">
+            <h3 id="referenceHeading">Referenzrest markieren</h3>
+            <label for="referencePos">Position in der Referenzsequenz P00918 (1–260)</label>
+            <input id="referencePos" type="number" min="1" max="260" step="1" placeholder="z. B. 126" disabled />
+            <div class="complexActions" style="margin-top:8px;">
+              <button id="btnMapReference" disabled>Referenzrest markieren &amp; zoomen</button>
+              <button id="btnClearReference" disabled>Referenzmarkierung entfernen</button>
+            </div>
+            <div id="referenceMappingStatus" class="feedback" role="status" aria-live="polite">Diese Zuordnung gilt ausschließlich für die geprüfte P00918-/3HS4-Referenz, unabhängig von deiner Eingabesequenz.</div>
+            <details><summary>Sequenzposition und PDB-Restnummer</summary><div class="hint">Die ersten drei Referenzreste besitzen hier keine Koordinaten. Ab P00918-Position 126 unterscheiden sich Sequenzposition und PDB-Restnummer. Es wird kein allgemeines Sequenzalignment berechnet.</div></details>
+          </section>
+          <section class="controlGroup" aria-labelledby="contactsHeading">
+            <h3 id="contactsHeading">Kontaktzone und Abstandslinien</h3>
+            <div class="complexActions">
+              <button id="btnToggleContacts" aria-pressed="false">Kontaktzone: aus</button>
+              <button id="btnToggleHBonds" aria-pressed="false">O/N-Kontakte: aus</button>
+              <button id="btnToggleCoordination" aria-pressed="false">Zn-Koordination: aus</button>
+              <button id="btnClearDrawings">Linien löschen</button>
+            </div>
+            <div class="hint">Kontaktzone ≤ 4 Å: dunkleres Band bzw. kräftigere Stäbchen, passend zur Protein-Darstellung. O/N-Abstände ≤ 3,5 Å: petrol und gestrichelt. Die vier dokumentierten Zn-Verbindungen: violett und durchgezogen. Wasser und Symmetrienachbarn werden nicht einbezogen.</div>
+            <details><summary>Welche Abstände werden angezeigt?</summary><div id="complexDistances" class="small" style="white-space:pre-line;overflow-wrap:anywhere;">Abstände werden nach dem Laden aus den gewählten Koordinaten berechnet.</div></details>
+          </section>
+          <section class="controlGroup" aria-labelledby="screenshotHeading">
+            <h3 id="screenshotHeading">Bild exportieren</h3>
+            <button id="btnShotPocket">Screenshot Pocket (PNG)</button>
+            <div class="complexActions" style="margin-top:8px;">
+              <button id="btnShotWT">Screenshot links (PNG)</button>
+              <button id="btnShotMut">Screenshot rechts (PNG)</button>
+            </div>
+            <div class="hint">Exportiert die aktuelle 3D-Ansicht für ein Arbeitsblatt. Textkarten außerhalb der 3D-Ansicht sind nicht Teil des PNG.</div>
+          </section>
+          <details class="complexExternal">
+            <summary>Externe Werkzeuge und Strukturquelle</summary>
+            <div class="complexActions" style="margin-top:8px;">
+              <button id="btnOpenProteinsPlus">ProteinsPlus öffnen</button>
+              <button id="btnOpenRCSB">RCSB 3HS4 öffnen</button>
+            </div>
+            <div class="hint">Optionale externe Angebote; öffnen in einem neuen Tab.</div>
+          </details>
         </div>
       </div>
-
-      <div class="hint">
-        <b>SEK1:</b> „Medikament sitzt in Tasche“ (Pose zeigen).<br/>
-        <span id="sek2note5" style="display:none;"><b>SEK2:</b> Interaktionen/Bindungsänderung WT vs Mutante.</span>
-      </div>
+      <div class="hint"><b>SEK1:</b> „Medikament sitzt in Tasche“: eine experimentell bestimmte Anordnung untersuchen.<br/><span id="sek2note5" style="display:none;"><b>SEK2:</b> Geometrische Nachbarschaft und dokumentierte Koordination unterscheiden; eine Mutation berechnet hier keine neue 3D-Struktur.</span></div>
     </div>
 
   </div>
@@ -419,7 +448,7 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v01b2.";
+const STORAGE_PREFIX = "chemki.proteinlab.v01b3c1.";
 const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut"]);
 const memoryStore = new Map();
 function storageUnavailable() {
@@ -967,7 +996,7 @@ function setModeUI() {
 let baseRecord = null, mutantRecord = null;
 let baseRevision = 0, mutantRevision = 0;
 let draftKind = "protein", restoringWorkspace = false;
-let overlayActive = false, contactsOn = false, hbondsOn = false;
+let overlayActive = false;
 const structureEpoch = { wt: 0, mut: 0 };
 const copyTicket = { WT: 0, Mut: 0 };
 const el = id => document.getElementById(id);
@@ -1041,7 +1070,7 @@ function alignRawSlots() {
 function stopComparisonView(preserveComplex = false) {
   if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
   el('sync').value = 'off'; overlayActive = false;
-  if (!preserveComplex) contactsOn = hbondsOn = false;
+  if (!preserveComplex) resetComplexViewState();
   el('hlResi').value = '';
   for (const viewer of (preserveComplex ? [vMut] : [vWT, vMut])) { try { viewer?.removeAllShapes(); viewer?.removeAllLabels(); } catch (_) {} }
 }
@@ -1059,8 +1088,11 @@ function renderStructure(side) {
   }
   try {
     ensureViewers(); viewer = side === 'wt' ? vWT : vMut;
+    // Re-measure after a container move on every load, including a retry after failure.
+    // A resize failure follows the same failed-render path as a drawing failure.
+    if (typeof viewer.resize === 'function') viewer.resize();
     viewer.clear(); viewer.removeAllShapes(); viewer.removeAllLabels();
-    viewer.addModel(record.text, record.format);
+    viewer.addModel(record.text, record.format, record.reference ? COMPLEX_PARSE_OPTIONS : undefined);
     viewer.setStyle({}, {});
     const chain = record.inspection.chains[record.selectedChain];
     viewer.setStyle(chain ? {chain: chain.id} : {}, styleObjFromUI());
@@ -1089,7 +1121,16 @@ function clearStructures(scope = 'all') {
   setStatus(structureRecords.wt ? 'Linke Strukturquelle bleibt erhalten. Für die Vergleichsvariante ist keine Struktur geladen.' : 'Keine aktuellen Strukturansichten. Strukturen bei Bedarf separat laden.');
   refreshControls();
 }
+function syncReferenceLayout() {
+  const complex = inComplexContext(), container = el('viewerWT');
+  const target = el(complex ? 'complexViewerHost' : 'viewerWTHome');
+  el('complexViewerPlaceholder').hidden = complex;
+  el('complexMovedNotice').hidden = !complex;
+  if (container.parentElement === target) return;
+  target.appendChild(container);
+}
 function refreshControls() {
+  syncReferenceLayout();
   el('btnTranslate').disabled = !el('dna').value.trim();
   el('btnMakeFASTA').disabled = !el('protein').value.trim();
   el('btnUseFASTA').disabled = !el('fastaWT').value.trim();
@@ -1105,7 +1146,8 @@ function refreshControls() {
   el('btnShotWT').disabled = !structureRecords.wt || !structureRendered.wt;
   el('btnShotMut').disabled = !structureRecords.mut || !structureRendered.mut;
   el('btnShotPocket').disabled = !complex || !structureRendered.wt;
-  ['btnShowPocket', 'btnShowFullComplex', 'btnZoomLigand', 'btnToggleContacts', 'btnToggleHBonds', 'btnClearDrawings', 'pocketRadius', 'pocketStyle'].forEach(id => el(id).disabled = !complex || !structureRendered.wt);
+  const complexReady = complex && !!structureRecords.wt.reference && structureRendered.wt;
+  ['btnShowPocket', 'btnShowFullComplex', 'btnZoomLigand', 'btnToggleContacts', 'btnToggleHBonds', 'btnToggleCoordination', 'btnClearDrawings', 'pocketRadius', 'pocketStyle', 'referencePos', 'btnMapReference', 'btnClearReference'].forEach(id => el(id).disabled = !complexReady);
   el('btnExitComplex').disabled = !complex;
 }
 function persistWorkspace() {
@@ -1191,6 +1233,7 @@ function installStructure(side, loaded, context = 'comparison') {
   const record = {...loaded, context, selectedChain: initialChain(loaded.inspection, sideSequence(side))};
   const hadOverlay = overlayActive;
   stopComparisonView(side === 'mut' && inComplexContext()); structureRecords[side] = record; alignRawSlots(); updateStructureCards();
+  syncReferenceLayout();
   if (hadOverlay && side === 'mut') renderStructure('wt');
   const displayed = renderStructure(side);
   if (displayed) feedback('modelStatus' + sideSuffix(side), 'Struktur geladen. ' + associationFor(side).message, associationFor(side).status === 'exact' ? 'ok' : 'warn');
@@ -1424,6 +1467,265 @@ async function copyResult(side, sequenceOnly) {
   }
 }
 
+/* V0.1b.3: the curated 3HS4 context is independent of sequence variants. */
+const COMPLEX_PARSE_OPTIONS = {multimodel:false, doAssembly:false, keepH:false, altLoc:'A'};
+const REFERENCE_AA_NAMES = {A:'ALA',C:'CYS',D:'ASP',E:'GLU',F:'PHE',G:'GLY',H:'HIS',I:'ILE',K:'LYS',L:'LEU',M:'MET',N:'ASN',P:'PRO',Q:'GLN',R:'ARG',S:'SER',T:'THR',V:'VAL',W:'TRP',Y:'TYR'};
+const complexViewState = {mode:'full', radius:6, style:'cartoon', contacts:false, onContacts:false, coordination:false, referencePosition:null};
+const complexAtomKey = a => [String(a.chain || '').trim(), a.resi, String(a.icode || '').trim(), a.resn, a.atom].join('|');
+const complexResidueKey = a => [String(a.chain || '').trim(), a.resi, String(a.icode || '').trim()].join('|');
+const complexDistance = (a,b) => Math.hypot(a.x-b.x, a.y-b.y, a.z-b.z);
+
+function validate3HS4Reference(loaded) {
+  const fail = message => { throw new Error('3HS4-Referenz nicht übernommen: ' + message); };
+  if (!loaded || loaded.format !== 'pdb' || loaded.source?.type !== 'pdb' || loaded.source?.id !== '3HS4') fail('Erwartet wird die ausdrücklich geladene RCSB/PDB-Quelle 3HS4.');
+  const inspection = loaded.inspection;
+  if (!inspection || inspection.chains.length !== 1) fail('Die erwartete einzelne Proteinkette A fehlt oder ist mehrdeutig.');
+  const chain = inspection.chains[0];
+  if (chain.id !== 'A' || !chain.canonical || chain.sequence !== DEFAULTS.seqWT.slice(3) || chain.residues.length !== 257) fail('Die modellierte Kette stimmt nicht mit der geprüften P00918-Referenzfolge 4–260 überein.');
+  chain.residues.forEach((residue, index) => {
+    const position = index + 4, expected = position <= 125 ? position : position + 1;
+    if (residue.resi !== expected || String(residue.icode || '').trim() || residue.letter !== DEFAULTS.seqWT[position-1] || residue.resn !== REFERENCE_AA_NAMES[residue.letter]) fail('Die geprüfte Restnummernzuordnung ist an P00918-Position ' + position + ' nicht erfüllt.');
+  });
+  const model = new $3Dmol.GLModel(0, {});
+  model.addMolData(loaded.text, 'pdb', COMPLEX_PARSE_OPTIONS);
+  const atoms = model.selectedAtoms({}).map(a => ({index:a.index, atom:a.atom, elem:a.elem, resn:a.resn, chain:String(a.chain || '').trim(), resi:a.resi, icode:String(a.icode || '').trim(), hetflag:!!a.hetflag, x:a.x, y:a.y, z:a.z}));
+  if (!atoms.length || atoms.some(a => !Number.isInteger(a.index) || ![a.x,a.y,a.z].every(Number.isFinite))) fail('Keine eindeutig indexierten, endlichen Koordinaten.');
+  const unique = new Set();
+  for (const atom of atoms) { const key = complexAtomKey(atom); if (unique.has(key)) fail('Mehrdeutige Atome in der ausgewählten Konformation.'); unique.add(key); }
+  const exact = (resn, resi) => atoms.filter(a => a.chain === 'A' && a.resi === resi && a.resn === resn && !a.icode);
+  const ligand = exact('AZM',701), zinc = exact('ZN',301);
+  const ligandNames = ['C1','C2','C3','C4','N1','N2','N3','N4','O1','O2','O3','S1','S2'];
+  if (ligand.length !== ligandNames.length || ligandNames.some(name => ligand.filter(a => a.atom === name && a.hetflag && a.elem.toUpperCase() === name[0]).length !== 1)) fail('AZM A701 ist nicht mit den 13 eindeutigen erwarteten Schweratomen vorhanden.');
+  if (zinc.length !== 1 || zinc[0].atom !== 'ZN' || zinc[0].elem.toUpperCase() !== 'ZN' || !zinc[0].hetflag) fail('Zink A301 ist nicht eindeutig vorhanden.');
+  const residues = chain.residues.map((r,index) => {
+    const group = atoms.filter(a => !a.hetflag && a.chain === 'A' && a.resi === r.resi && a.icode === String(r.icode || '').trim() && a.resn === r.resn);
+    if (!group.length) fail('Ein Referenzrest besitzt keine dargestellten Proteinatomkoordinaten.');
+    return {...r, chain:'A', sequencePosition:index+4, atomIndices:group.map(a=>a.index), minDistance:Math.min(...group.flatMap(a=>ligand.map(b=>complexDistance(a,b))))};
+  });
+  const proteinIndices = residues.flatMap(r=>r.atomIndices), proteinSet = new Set(proteinIndices);
+  const protein = atoms.filter(a=>proteinSet.has(a.index));
+  const partners = [{resn:'HIS',resi:94,atom:'NE2'},{resn:'HIS',resi:96,atom:'NE2'},{resn:'HIS',resi:119,atom:'ND1'},{resn:'AZM',resi:701,atom:'N1'}];
+  const linkKey = (a,b) => [complexAtomKey(a),complexAtomKey(b)].sort().join('~');
+  const links = new Set(loaded.text.split(/\r?\n/).filter(line=>line.startsWith('LINK  ')).filter(line=>line.slice(59,65).trim()==='1555' && line.slice(66,72).trim()==='1555').map(line=>linkKey(
+    {atom:line.slice(12,16).trim(),resn:line.slice(17,20).trim(),chain:line.slice(21,22).trim(),resi:Number(line.slice(22,26)),icode:line.slice(26,27).trim()},
+    {atom:line.slice(42,46).trim(),resn:line.slice(47,50).trim(),chain:line.slice(51,52).trim(),resi:Number(line.slice(52,56)),icode:line.slice(56,57).trim()}
+  )));
+  const coordination = partners.map(partner=>{
+    const matches = exact(partner.resn,partner.resi).filter(a=>a.atom===partner.atom && a.elem==='N');
+    if (matches.length !== 1 || !links.has(linkKey(zinc[0],matches[0]))) fail('Ein dokumentierter Zn-Koordinationspartner ist nicht eindeutig durch Koordinaten und LINK-Datensatz belegt.');
+    const distance = complexDistance(zinc[0],matches[0]);
+    if (distance < 1.5 || distance > 2.5) fail('Die Zn-Koordinationsgeometrie weicht vom geprüften Referenzkontext ab.');
+    return {from:zinc[0].index,to:matches[0].index,distance};
+  });
+  const onPairs = [];
+  for (const a of ligand.filter(a=>['O','N'].includes(a.elem))) for (const b of protein.filter(a=>['O','N'].includes(a.elem))) {
+    const distance = complexDistance(a,b);
+    if (distance <= 3.5) onPairs.push({from:a.index,to:b.index,distance});
+  }
+  onPairs.sort((a,b)=>a.from-b.from || a.to-b.to);
+  return {entry:'3HS4',accession:'P00918',chain:'A',atoms,residues,proteinIndices,ligandIndices:ligand.map(a=>a.index),zincIndex:zinc[0].index,coordination,onPairs};
+}
+
+function activeComplexReference() {
+  const record = structureRecords.wt;
+  if (!inComplexContext() || !record.reference) throw new Error('Bitte zuerst den geprüften 3HS4-Referenzkomplex laden.');
+  return record.reference;
+}
+function complexPocketResidues(radius) {
+  const number = Number(radius);
+  if (String(radius).trim() === '' || !Number.isFinite(number) || number < 2 || number > 15) throw new Error('Bitte einen Radius von 2 bis 15 Å eingeben. Die letzte gültige Ansicht bleibt erhalten.');
+  return activeComplexReference().residues.filter(residue=>residue.minDistance <= number);
+}
+function complexResidueMapping(position) {
+  const ref = activeComplexReference(), number = Number(position);
+  if (String(position).trim() === '' || !Number.isInteger(number) || number < 1 || number > DEFAULTS.seqWT.length) throw new Error('Bitte eine ganze P00918-Referenzposition von 1 bis 260 eingeben.');
+  const letter = DEFAULTS.seqWT[number-1], residue = ref.residues.find(r=>r.sequencePosition===number);
+  return {sequencePosition:number,letter,resn:REFERENCE_AA_NAMES[letter],chain:'A',resi:residue?.resi ?? null,authorResidue:residue?.resi ?? null,icode:residue?.icode || '',modeled:!!residue,atomIndices:residue ? [...residue.atomIndices] : []};
+}
+function resetComplexViewState() {
+  Object.assign(complexViewState,{mode:'full',radius:6,style:'cartoon',contacts:false,onContacts:false,coordination:false,referencePosition:null});
+  if (!el('complexInfo')) return;
+  el('pocketRadius').value='6'; el('pocketRadius').removeAttribute('aria-invalid'); el('pocketStyle').value='cartoon'; el('referencePos').value='';
+  el('complexInfo').textContent='Noch kein geprüfter Referenzkomplex geladen.';
+  el('complexModeStatus').textContent='Noch keine Referenzansicht geladen.';
+  el('complexDistances').textContent='Abstände werden nach dem Laden aus den gewählten Koordinaten berechnet.';
+  feedback('complexStatus','Zuerst den Referenzkomplex 3HS4 laden.');
+  feedback('referenceMappingStatus','Diese Zuordnung gilt ausschließlich für die geprüfte P00918-/3HS4-Referenz, unabhängig von deiner Eingabesequenz.');
+  updateComplexButtons();
+}
+function updateComplexButtons() {
+  for (const [id,key,label] of [['btnToggleContacts','contacts','Kontaktzone'],['btnToggleHBonds','onContacts','O/N-Kontakte'],['btnToggleCoordination','coordination','Zn-Koordination']]) {
+    el(id).textContent=label+': '+(complexViewState[key]?'an':'aus'); el(id).setAttribute('aria-pressed',String(complexViewState[key]));
+  }
+}
+function ensureComplexModel() {
+  const ref=activeComplexReference(); ensureViewers();
+  if (!vWT.getModel?.(0)) {
+    vWT.clear(); vWT.addModel(structureRecords.wt.text,structureRecords.wt.format,COMPLEX_PARSE_OPTIONS);
+  }
+  const displayed=vWT.selectedAtoms({model:0});
+  if (displayed.length !== ref.atoms.length || displayed.some((a,i)=>a.index!==ref.atoms[i].index || complexAtomKey(a)!==complexAtomKey(ref.atoms[i]) || a.x!==ref.atoms[i].x || a.y!==ref.atoms[i].y || a.z!==ref.atoms[i].z)) throw new Error('Die angezeigten Atome stimmen nicht mehr mit der geprüften Referenz überein. Bitte 3HS4 neu laden.');
+  return ref;
+}
+function performComplexDrawing(action) {
+  try {return action();}
+  catch(error) {
+    if(inComplexContext()) {
+      structureRendered.wt=false; clearViewer(vWT);
+      feedback('modelStatusWT','Die geprüfte Referenzquelle bleibt erhalten; ihre 3D-Anzeige ist fehlgeschlagen. Bitte 3HS4 erneut laden. '+error.message,'warn');
+      el('complexInfo').textContent+='\n3D-Anzeige derzeit nicht verfügbar; bitte den Referenzkomplex erneut laden.';
+      refreshControls();
+    }
+    throw error;
+  }
+}
+function renderComplexView(options={}) {return performComplexDrawing(()=>drawComplexView(options));}
+function drawComplexView({refit=false}={}) {
+  const ref=ensureComplexModel(), state=complexViewState, byIndex=new Map(ref.atoms.map(a=>[a.index,a]));
+  const selection=indices=>({model:0,index:indices});
+  const paint=(indices,style)=>{if(indices.length)vWT.setStyle(selection(indices),style);};
+  const colors={zinc:'#7c3aed',on:'#0f766e',reference:'#c65a0a',contact:'#475569'};
+  const proteinStyle=({emphasis=false,color=null}={})=>{
+    const elementColor=color?{color}:{colorscheme:'Jmol'};
+    const cartoon={cartoon:{color:color || (emphasis?colors.contact:'lightgray')}};
+    const stick={stick:{radius:emphasis ? .23 : .16,...elementColor}};
+    if(state.style==='cartoon') return cartoon;
+    if(state.style==='both') return {...cartoon,...stick};
+    return {...stick,sphere:{scale:emphasis ? .28 : .22,...elementColor}};
+  };
+  const pocket=complexPocketResidues(state.radius), pocketIndices=pocket.flatMap(r=>r.atomIndices);
+  const contacts=complexPocketResidues(4), contactIndices=contacts.flatMap(r=>r.atomIndices), contactSet=new Set(contactIndices);
+  const mapped=state.referencePosition===null?null:complexResidueMapping(state.referencePosition);
+  const markedSet=new Set(mapped?.modeled?mapped.atomIndices:[]);
+  vWT.setStyle({},{}); vWT.removeAllShapes(); vWT.removeAllLabels();
+  // The chosen representation applies to the actual visible protein set in both modes.
+  paint(state.mode==='full'?ref.proteinIndices:pocketIndices,proteinStyle());
+  if(state.coordination) {
+    const partnerKeys=new Set(ref.coordination.map(pair=>complexResidueKey(byIndex.get(pair.to))));
+    paint(ref.residues.filter(r=>partnerKeys.has(complexResidueKey(r))).flatMap(r=>r.atomIndices),proteinStyle());
+  }
+  if(state.contacts) paint(contactIndices,proteinStyle({emphasis:true}));
+  if(mapped?.modeled) paint(mapped.atomIndices,proteinStyle({color:colors.reference}));
+  // Small donor-N spheres make the coordination endpoints visible without forcing sticks/cartoon.
+  if(state.coordination) for(const pair of ref.coordination) {
+    const atom=byIndex.get(pair.to);
+    if(atom.hetflag) continue;
+    const color=markedSet.has(atom.index)?colors.reference:null;
+    paint([atom.index],{...proteinStyle({emphasis:state.contacts&&contactSet.has(atom.index),color}),sphere:{scale:.24,...color?{color}:{colorscheme:'Jmol'}}});
+  }
+  // Ligand and zinc have their own representations, independent of the protein dropdown.
+  paint(ref.ligandIndices,{stick:{radius:.24,colorscheme:'Jmol'},sphere:{scale:.28,colorscheme:'Jmol'}});
+  paint([ref.zincIndex],{sphere:{radius:.65,color:colors.zinc}});
+  const drawConnections=(pairs,color,radius,dashes=1)=>{
+    const shape=vWT.addShape({color,opacity:1}), denominator=2*dashes-1;
+    for(const pair of pairs) {
+      const a=byIndex.get(pair.from),b=byIndex.get(pair.to);
+      const at=t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t});
+      for(let i=0;i<dashes;i++) shape.addCylinder({start:at(2*i/denominator),end:at((2*i+1)/denominator),radius,color,fromCap:1,toCap:1});
+    }
+    shape.finalize();
+  };
+  // Mesh cylinders have a real width; native WebGL line width is often fixed to one pixel.
+  if(state.onContacts) drawConnections(ref.onPairs,colors.on,.045,5);
+  if(state.coordination) drawConnections(ref.coordination,colors.zinc,.065);
+  if(typeof vWT.addLabel==='function') {
+    const labels=['3HS4 · AZM A701 · Zn A301 (violett)'];
+    if(state.coordination) labels.push('Violett, durchgezogen: Zn-Koordination ('+ref.coordination.length+')');
+    if(state.onContacts) labels.push('Petrol, gestrichelt: O/N-Nähe ('+ref.onPairs.length+')','Kein H-Brückennachweis');
+    if(mapped) labels.push(`Orange: P00918 ${mapped.letter}${mapped.sequencePosition} → A ${mapped.resn}${mapped.resi}`);
+    labels.forEach((text,i)=>vWT.addLabel(text,{useScreen:true,position:{x:8,y:8+i*18,z:0},fontSize:12,fontColor:'#1f2937',backgroundColor:'white',backgroundOpacity:.85}));
+  }
+  if(refit) vWT.zoomTo(selection(state.mode==='full'?[...ref.proteinIndices,...ref.ligandIndices,ref.zincIndex]:[...pocketIndices,...ref.ligandIndices,ref.zincIndex]));
+  vWT.render();
+  const styleName={cartoon:'Cartoon',both:'Cartoon + Stick',stick:'Ball&Stick'}[state.style];
+  el('complexModeStatus').textContent=`${state.mode==='full'?'Gesamtansicht':'Bindungstasche'} · ${styleName}${state.mode==='pocket'?` · ${state.radius} Å · ${pocket.length} Proteinreste`:''}`;
+  el('complexInfo').textContent=`RCSB/PDB 3HS4 · experimenteller Referenzkomplex
+Gewählt: Proteinkette A, AZM A701, Zn A301 (PDB-Autorenkennungen). AZM A702/A703, Wasser und Glycerol werden hier ausgeblendet.
+Ansicht: ${state.mode==='full'?'Gesamtansicht':'Bindungstasche'} · Protein-Darstellung: ${styleName} · gültiger Radius ${state.radius} Å: ${pocket.length} Proteinreste · Kontaktzone ≤ 4 Å: ${contacts.length} Proteinreste.
+Nur geometrische Nachbarschaft in dieser Koordinatendatei; keine automatische Zuordnung zur eigenen Sequenz.`;
+  const describe=i=>{const a=byIndex.get(i);return `${a.resn} A${a.resi} ${a.atom}`;};
+  const rows=[];
+  if(state.coordination) rows.push('Violette, durchgezogene Linien: im PDB-LINK-Datensatz dokumentierte Zn-Koordination.',...ref.coordination.map(p=>`${describe(p.from)} — ${describe(p.to)}: ${p.distance.toFixed(2)} Å`));
+  if(state.onContacts) rows.push('Petrolfarbene, gestrichelte Linien: O/N-Abstände ≤ 3,5 Å, keine H-Brückenbestimmung.',...ref.onPairs.map(p=>`${describe(p.from)} — ${describe(p.to)}: ${p.distance.toFixed(2)} Å`));
+  el('complexDistances').textContent=rows.length?rows.join('\n'):'Keine Abstandslinien eingeschaltet. Zn-Koordination und O/N-Nähe lassen sich getrennt einschalten.';
+  updateComplexButtons();
+}
+function changeComplexView(patch,options) {
+  activeComplexReference();
+  if(Object.hasOwn(patch,'radius')) complexPocketResidues(patch.radius);
+  if(Object.hasOwn(patch,'style') && !['cartoon','both','stick'].includes(patch.style)) throw new Error('Bitte eine der angebotenen Pocket-Darstellungen wählen.');
+  const before={...complexViewState}; Object.assign(complexViewState,patch);
+  try {renderComplexView(options);} catch(error) {Object.assign(complexViewState,before);updateComplexButtons();throw error;}
+}
+function complexFeedback(message,kind='ok') {feedback('complexStatus',message,kind);setStatus(message,kind);}
+function complexFailure(where,error) {console.error(where,error);complexFeedback(where+': '+(error?.message || String(error)),'warn');}
+function readComplexRadius() {
+  const value=el('pocketRadius').value;
+  try {complexPocketResidues(value);el('pocketRadius').removeAttribute('aria-invalid');return Number(value);}
+  catch(error) {el('pocketRadius').setAttribute('aria-invalid','true');throw error;}
+}
+function downloadURI(uri,filename) {
+  const link=document.createElement('a');link.href=uri;link.download=filename;document.body.appendChild(link);link.click();link.remove();
+}
+async function screenshotViewer(viewer,filename) {
+  if(!viewer) throw new Error('Viewer ist nicht initialisiert.');
+  if(typeof viewer.pngURI==='function') {downloadURI(await viewer.pngURI(),filename);return;}
+  const canvas=viewer.getContainer?.()?.querySelector('canvas');
+  if(canvas?.toDataURL) {downloadURI(canvas.toDataURL('image/png'),filename);return;}
+  throw new Error('Screenshot ist in diesem Browser nicht verfügbar.');
+}
+
+function wireComplexUI() {
+  el('btnLoadComplex').addEventListener('click',async()=>{
+    const ticket=++structureEpoch.wt,isCurrent=()=>ticket===structureEpoch.wt;
+    feedback('modelStatusWT','Experimenteller Referenzkomplex 3HS4 wird geprüft …');
+    feedback('complexStatus','3HS4, AZM A701, Zn A301 und Referenzzuordnung werden geprüft …');
+    try {
+      const loaded=await readStructurePDB(DEFAULTS.pdbComplex,isCurrent);if(!loaded || !isCurrent()) return;
+      loaded.reference=validate3HS4Reference(loaded);if(!isCurrent())return;
+      el('fileWT').value='';el('pdbWT').value='';
+      const displayed=installStructure('wt',loaded,'complex');
+      if(displayed) {
+        try {renderComplexView({refit:true});}
+        catch(error) {structureRendered.wt=false;clearViewer(vWT);feedback('modelStatusWT','Referenzdaten geprüft; ihre 3D-Darstellung ist fehlgeschlagen: '+error.message,'warn');complexFailure('Referenzanzeige',error);refreshControls();return;}
+        complexFeedback('3HS4 geladen: AZM A701 und Zn A301 sind eindeutig geprüft. Gesamtansicht bereit.');
+      } else feedback('complexStatus','Referenzdaten geprüft; 3D ist derzeit nicht verfügbar.','warn');
+    } catch(error) {
+      if(!isCurrent())return;
+      const message='Referenzimport nicht übernommen: '+error.message+(structureRecords.wt?' Die zuvor gültige Strukturquelle bleibt erhalten.':'');
+      feedback('modelStatusWT',message,'warn');complexFeedback(message,'warn');
+    }
+    refreshControls();
+  });
+  el('btnShowPocket').addEventListener('click',()=>{try{changeComplexView({mode:'pocket',radius:readComplexRadius(),style:el('pocketStyle').value},{refit:true});complexFeedback(`Bindungstasche um AZM A701: ${complexPocketResidues(complexViewState.radius).length} Proteinreste innerhalb ${complexViewState.radius} Å.`);}catch(error){complexFailure('Bindungstasche',error);}});
+  el('btnShowFullComplex').addEventListener('click',()=>{try{changeComplexView({mode:'full'},{refit:true});complexFeedback('Gesamtansicht der Proteinkette A mit AZM A701 und Zn A301. Eingeschaltete Hervorhebungen bleiben erhalten.');}catch(error){complexFailure('Gesamtansicht',error);}});
+  el('pocketRadius').addEventListener('input',()=>{if(!inComplexContext())return;try{changeComplexView({radius:readComplexRadius()});complexFeedback(`Radius ${complexViewState.radius} Å übernommen. ${complexViewState.mode==='full'?'Gesamtansicht bleibt aktiv; „Bindungstasche“ zeigt den gewählten Bereich.':'Die Pocket-Ansicht ist aktualisiert; die Kamera bleibt erhalten.'}`);}catch(error){complexFailure('Radius',error);}});
+  el('pocketStyle').addEventListener('change',()=>{if(!inComplexContext())return;try{changeComplexView({style:el('pocketStyle').value});complexFeedback(`Protein-Darstellung aktualisiert. ${complexViewState.mode==='full'?'Gesamtansicht':'Bindungstasche'} und Kamera bleiben erhalten; AZM behält sein Kugel-Stab-Modell.`);}catch(error){complexFailure('Protein-Darstellung',error);}});
+  el('btnZoomLigand').addEventListener('click',()=>{try{performComplexDrawing(()=>{const ref=ensureComplexModel();vWT.zoomTo({model:0,index:[...ref.ligandIndices,ref.zincIndex]});vWT.render();});complexFeedback('Auf das gewählte AZM A701 und Zn A301 gezoomt.');}catch(error){complexFailure('Ligandenzoom',error);}});
+  for(const [id,key,label] of [['btnToggleContacts','contacts','Kontaktzone ≤ 4 Å'],['btnToggleHBonds','onContacts','Geometrische O/N-Kontakte ≤ 3,5 Å'],['btnToggleCoordination','coordination','Dokumentierte Zn-Koordination']]) el(id).addEventListener('click',()=>{
+    try{changeComplexView({[key]:!complexViewState[key]});const ref=activeComplexReference();complexFeedback(`${label}: ${complexViewState[key]?'AN':'AUS'}.`+(key==='onContacts'?` ${complexViewState[key]?ref.onPairs.length:0} petrolfarbene, gestrichelte Linien; kein Nachweis von Wasserstoffbrücken.`:key==='coordination'?` ${complexViewState[key]?ref.coordination.length:0} violette, durchgezogene Linien.`:''));}catch(error){complexFailure(label,error);}
+  });
+  el('btnClearDrawings').addEventListener('click',()=>{try{changeComplexView({onContacts:false,coordination:false});complexFeedback('Abstandslinien gelöscht: O/N-Kontakte und Zn-Koordination sind ausgeschaltet. Die Kontaktzone bleibt unverändert.');}catch(error){complexFailure('Linien löschen',error);}});
+  el('btnMapReference').addEventListener('click',()=>{
+    try {
+      const mapped=complexResidueMapping(el('referencePos').value);
+      if(!mapped.modeled) {changeComplexView({referencePosition:null});feedback('referenceMappingStatus',`P00918 ${mapped.resn} ${mapped.sequencePosition} (${mapped.letter}) → keine modellierten Koordinaten in 3HS4 Kette A. Die Positionen 1–3 fehlen; es wurde kein Strukturrest markiert.`,'warn');return;}
+      const outside=complexViewState.mode==='pocket' && !complexPocketResidues(complexViewState.radius).some(r=>r.resi===mapped.resi);
+      changeComplexView({referencePosition:mapped.sequencePosition,...outside?{mode:'full'}:{}});
+      performComplexDrawing(()=>{vWT.zoomTo({model:0,index:mapped.atomIndices});vWT.render();});
+      feedback('referenceMappingStatus',`P00918 ${mapped.resn} ${mapped.sequencePosition} (${mapped.letter}) → 3HS4 Kette A, PDB-Rest ${mapped.resn} ${mapped.resi}. Orange markiert und herangezoomt.${outside?' Dafür wurde die Pocket-Ansicht verlassen.':''} „Gesamtansicht“ zeigt wieder den ganzen Komplex.`,'ok');
+      complexFeedback('Geprüften Referenzrest markiert und herangezoomt. Diese Zuordnung gilt nicht automatisch für deine Eingabesequenz.');
+    }catch(error){feedback('referenceMappingStatus',error.message,'warn');complexFailure('Referenzzuordnung',error);}
+  });
+  el('btnClearReference').addEventListener('click',()=>{try{changeComplexView({referencePosition:null});el('referencePos').value='';feedback('referenceMappingStatus','Referenzmarkierung entfernt. Die Kamera bleibt erhalten.');complexFeedback('Referenzmarkierung entfernt.');}catch(error){complexFailure('Markierung entfernen',error);}});
+  for(const [id,side,name]of [['btnShotWT','wt','Ausgangsstruktur.png'],['btnShotMut','mut','Vergleichsstruktur.png'],['btnShotPocket','wt','3HS4_AZM_A701.png']]) el(id).addEventListener('click',async()=>{
+    try{ensureViewers();await screenshotViewer(side==='wt'?vWT:vMut,side==='wt'&&inComplexContext()?'3HS4_AZM_A701.png':name);setStatus('PNG der aktuellen Ansicht gespeichert.','ok');}catch(error){feedback(inComplexContext()?'complexStatus':'viewerNotice','PNG-Export: '+error.message,'warn');setStatus('PNG-Export nicht abgeschlossen.','warn');}
+  });
+  el('btnOpenProteinsPlus').addEventListener('click',()=>window.open('https://proteins.plus/','_blank'));
+  el('btnOpenRCSB').addEventListener('click',()=>window.open('https://www.rcsb.org/structure/3HS4','_blank'));
+}
+
+
 document.addEventListener("DOMContentLoaded", () => {
   el("mode").addEventListener("change", setModeUI);
   el("btnLoadDefaults").addEventListener("click", loadDefaults);
@@ -1610,492 +1912,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-// ===== Station 5 (Austauschblock) =====
+// Station 5: independent, validated reference context.
+  wireComplexUI();
 
-// helper: zeigt echte Fehlermeldung statt „stummem“ Popup
-function showErr(where, e) {
-  console.error(where, e);
-  const msg = (e && e.message) ? e.message : String(e);
-  alert(`${where}: ${msg}`);
-  setStatus(`${where}: Fehler`, "warn");
-}
-
-  function ensureWTModel() {
-  if (!inComplexContext()) return false;
-  ensureViewers();
-
-  // Wenn Viewer leer ist, aber Rohdaten vorhanden: neu aufbauen
-  const hasModels =
-    (typeof vWT.getNumModels === "function" && vWT.getNumModels() > 0) ||
-    (typeof vWT.getModels === "function" && (vWT.getModels() || []).length > 0) ||
-    (Array.isArray(vWT.models) && vWT.models.length > 0);
-
-  if (!hasModels && wtRaw) {
-    vWT.clear();
-    vWT.addModel(wtRaw, wtFmt || "pdb");
-  }
-
-  // Wenn wir weder Modelle noch Rohdaten haben, wirklich nicht geladen
-  const hasNow =
-    (typeof vWT.getNumModels === "function" && vWT.getNumModels() > 0) ||
-    (typeof vWT.getModels === "function" && (vWT.getModels() || []).length > 0) ||
-    (Array.isArray(vWT.models) && vWT.models.length > 0);
-
-  return hasNow || !!wtRaw;
-}
-
-function applyComplexView() {
-  // WT-Viewer muss existieren
-  ensureViewers();
-
-  // alles aus
-  vWT.setStyle({}, {});
-
-  // Protein zuverlässig: alles ohne HETATM
-  vWT.setStyle({ hetflag: false }, { cartoon: { color: "lightgray" } });
-
-  // Ligand AZM (Elementfarben, aber dick genug)
-  vWT.setStyle(
-    { resn: "AZM" },
-    { stick: { radius: 0.32, colorscheme: "Jmol" }, sphere: { scale: 0.28, colorscheme: "Jmol" } }
-  );
-
-  // Zn deutlich sichtbar
-  vWT.setStyle(
-    { elem: "ZN" },
-    { sphere: { scale: 0.9, colorscheme: "Jmol" }, stick: { radius: 0.25, colorscheme: "Jmol" } }
-  );
-
-  // optional: andere HETs (außer Wasser/Glycerol) dezent
-  vWT.setStyle(
-    { hetflag: true, not: { resn: "HOH" }, invert: false },
-    { stick: { radius: 0.12, colorscheme: "Jmol" } }
-  );
-  // Glycerol ggf. komplett aus (falls es stört)
-  vWT.setStyle({ resn: "GOL" }, {});
-
-  vWT.render();
-}
-
-function applyPocketView(rad) {
-  ensureViewers();
-  if (!ensureWTModel()) throw new Error("Kein Komplex im WT-Viewer (erst 3HS4 laden).");
-
-  const r = Number(rad);
-  if (!Number.isFinite(r) || r <= 0) throw new Error("Pocket-Radius ist keine gültige Zahl.");
-
-  const pocketMode = document.getElementById("pocketStyle")?.value || "cartoon";
-
-  // Alles aus
-  vWT.setStyle({}, {});
-
-  // Ligand AZM (Elementfarben, dominant)
-  vWT.setStyle(
-    { resn: "AZM" },
-    { stick: { radius: 0.34, colorscheme: "Jmol" }, sphere: { scale: 0.30, colorscheme: "Jmol" } }
-  );
-
-  // Zn deutlich sichtbar
-  vWT.setStyle(
-    { elem: "ZN" },
-    { sphere: { scale: 1.00, colorscheme: "Jmol" }, stick: { radius: 0.30, colorscheme: "Jmol" } }
-  );
-
-  // Pocket-Selektor: ganze Reste innerhalb Radius um AZM
-  const pocketSel = {
-    hetflag: false,
-    byres: true,
-    within: { distance: r, sel: { resn: "AZM" } }
-  };
-
-  // Darstellung je nach Modus
-  if (pocketMode === "cartoon") {
-
-    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
-
-  } else if (pocketMode === "stick") {
-
-    vWT.setStyle(pocketSel, { stick: { radius: 0.16, colorscheme: "Jmol" } });
-
-    // Heteroatome (O/N/S) zusätzlich als Kugeln, ohne Sticks zu verlieren
-    vWT.setStyle(
-      { ...pocketSel, elem: ["O", "N", "S"] },
-      {
-        stick: { radius: 0.16, colorscheme: "Jmol" },
-        sphere: { scale: 0.22, colorscheme: "Jmol" }
-      }
-    );
-
-  } else { // both
-
-    // Cartoon: gesamter Pocket-Radius
-    vWT.setStyle(pocketSel, { cartoon: { color: "lightgray" } });
-
-    // Engere Chemie-Zone: Radius - 2 Å (min. 3 Å)
-    const stickRadius = Math.max(3, r - 2);
-
-    const stickSel = {
-      hetflag: false,
-      byres: true,
-      within: { distance: stickRadius, sel: { resn: "AZM" } }
-    };
-
-    // Sticks nur in der engeren Zone
-    vWT.setStyle(stickSel, { stick: { radius: 0.14, colorscheme: "Jmol" } });
-
-    // Heteroatome in der engen Zone zusätzlich als Kugeln
-    vWT.setStyle(
-      { ...stickSel, elem: ["O", "N", "S"] },
-      {
-        stick: { radius: 0.16, colorscheme: "Jmol" },
-        sphere: { scale: 0.22, colorscheme: "Jmol" }
-      }
-    );
-
-  }
-
-  // Störende Moleküle ausblenden
-  vWT.setStyle({ resn: ["HOH", "GOL"] }, {});
-
-  vWT.zoomTo({ resn: "AZM" });
-  vWT.render();
-}
-
-
-// The reference context is explicit and never silently becomes a sequence variant.
-el('btnLoadComplex').addEventListener('click', async () => {
-  const ticket = ++structureEpoch.wt;
-  const isCurrent = () => ticket === structureEpoch.wt;
-  feedback('modelStatusWT', 'Experimenteller Referenzkomplex 3HS4 wird geprüft …');
-  try {
-    const loaded = await readStructurePDB(DEFAULTS.pdbComplex, isCurrent);
-    if (!loaded || !isCurrent()) return;
-    el('fileWT').value = ''; el('pdbWT').value = '';
-    const displayed = installStructure('wt', loaded, 'complex');
-    if (displayed) {
-      try { applyComplexView(); vWT.zoomTo(); vWT.render(); }
-      catch (error) {
-        structureRendered.wt = false; clearViewer(vWT);
-        feedback('modelStatusWT', 'Referenzdaten 3HS4 wurden geprüft und übernommen; ihre 3D-Darstellung ist fehlgeschlagen: ' + error.message, 'warn');
-        refreshControls(); return;
-      }
-    }
-    setStatus('Eigenständiger Referenzkomplex 3HS4 links geladen. Kein Sequenz-/Variantentausch in diesem Kontext.');
-  } catch (error) {
-    if (!isCurrent()) return;
-    feedback('modelStatusWT', 'Referenzimport nicht übernommen: ' + error.message + (structureRecords.wt ? ' Die bisherige Strukturquelle bleibt erhalten.' : ''), 'warn');
-  }
-  refreshControls();
-});
-
-// Nur Bindungstasche
-document.getElementById("btnShowPocket").addEventListener("click", () => {
-  try {
-    ensureViewers();
-    const models = vWT.getModels?.() || [];
-   if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
-
-    const rad = document.getElementById("pocketRadius")?.value ?? 6;
-    applyPocketView(rad);
-
-    setStatus(`Bindungstasche (≤ ${Number(rad) || 6} Å um AZM)`, "ok");
-  } catch (e) {
-    showErr("Bindungstasche", e);
-  }
-});
-
-  // Live-Update: wenn Pocket gerade angezeigt werden soll, sofort neu rendern
-document.getElementById("pocketStyle").addEventListener("change", () => {
-  try {
-    if (!ensureWTModel()) return;
-    const rad = document.getElementById("pocketRadius").value || 6;
-    applyPocketView(rad);
-    setStatus("Pocket-Ansicht aktualisiert", "ok");
-  } catch (e) {
-    console.error(e);
-  }
-});
-
-document.getElementById("pocketRadius").addEventListener("input", () => {
-  try {
-    if (!ensureWTModel()) return;
-    const rad = document.getElementById("pocketRadius").value || 6;
-    applyPocketView(rad);
-    setStatus("Pocket-Radius aktualisiert", "ok");
-  } catch (e) {
-    console.error(e);
-  }
-});
-
-// Zurück zur Gesamtansicht
-document.getElementById("btnShowFullComplex").addEventListener("click", () => {
-  try {
-    ensureViewers();
-    const models = vWT.getModels?.() || [];
-   if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
-
-    applyComplexView();
-    vWT.zoomTo();
-    vWT.render();
-
-    setStatus("Gesamtansicht wiederhergestellt", "ok");
-  } catch (e) {
-    showErr("Gesamtansicht", e);
-  }
-});
-
-// Zoom auf Ligand
-document.getElementById("btnZoomLigand").addEventListener("click", () => {
-  try {
-    ensureViewers();
-    if (!ensureWTModel()) { alert("Bitte zuerst den Komplex laden (3HS4)."); return; }
-
-    const ligAtoms = vWT.selectedAtoms({ resn: "AZM" }) || [];
-    if (ligAtoms.length === 0) { alert("Kein AZM gefunden."); return; }
-
-    // nimm Kette/Residue des ersten AZM-Atoms
-    const a0 = ligAtoms[0];
-    const selOne = { resn: "AZM", chain: a0.chain, resi: a0.resi };
-
-    vWT.zoomTo(selOne);
-    vWT.render();
-    setStatus(`Zoom auf AZM: chain ${a0.chain || "?"}, resi ${a0.resi}`, "ok");
-  } catch (e) {
-    console.error(e);
-    alert(e.message || String(e));
-  }
-});
-
-
-// ===== Add-ons: Kontaktzone / H-Bonds / Screenshots =====
-
-// Ansichtszustände sind zentral definiert und werden bei Eingabeänderungen entwertet.
-
-function getContactSel(distance = 4.0) {
-  return {
-    hetflag: false,
-    byres: true,
-    within: { distance, sel: { resn: "AZM" } }
-  };
-}
-
-function highlightContactZone() {
-  ensureViewers();
-  if (!ensureWTModel()) throw new Error("Bitte zuerst Komplex laden (3HS4).");
-
-  const contactSel = getContactSel(4.0);
-
-  // 1) Kontaktzone als etwas kräftigere Sticks (Elementfarben)
-  vWT.setStyle(contactSel, { stick: { radius: 0.22, colorscheme: "Jmol" } });
-
-  // 2) Heteroatome in der Kontaktzone zusätzlich als „Marker-Kugeln“
-  vWT.setStyle(
-    { ...contactSel, elem: ["O", "N", "S"] },
-    {
-      stick: { radius: 0.22, colorscheme: "Jmol" },
-      sphere: { scale: 0.32, colorscheme: "Jmol" }
-    }
-  );
-
-  vWT.render();
-}
-
-function clearAllDrawings() {
-  // entfernt addLine/addShape-Objekte
-  try {
-    vWT.removeAllShapes();
-  } catch (_) {}
-  try {
-    vWT.removeAllLabels();
-  } catch (_) {}
-  vWT.render();
-}
-
-// --- H-Bonds Option A: Linien zwischen nahen O/N (Näherung) ---
-// Heuristik: O/N im Ligand (AZM) zu O/N im Pocket (Protein) unter 3.5 Å
-function drawHBondsApprox() {
-  ensureViewers();
-  if (!ensureWTModel()) throw new Error("Bitte zuerst Komplex laden (3HS4).");
-
-  clearAllDrawings();
-
-  const maxDist = 3.5;
-  const pocketDist = 4.0;
-
-  // 1) Atomlisten holen
-  const ligAtoms = vWT.selectedAtoms({ resn: "AZM", elem: ["O", "N"] }) || [];
-  const pocketAtoms = vWT.selectedAtoms({
-    hetflag: false,
-    elem: ["O", "N"],
-    within: { distance: pocketDist, sel: { resn: "AZM" } }
-  }) || [];
-
-  if (ligAtoms.length === 0 || pocketAtoms.length === 0) {
-    throw new Error("Keine passenden O/N-Atome für die geometrische Kontaktanzeige gefunden.");
-  }
-
-  // 2) Distanzcheck und Linien zeichnen (max. N Linien, sonst zu voll)
-  let count = 0;
-  const MAX = 20;
-
-  for (const a of ligAtoms) {
-    for (const b of pocketAtoms) {
-      const dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z;
-      const d = Math.sqrt(dx*dx + dy*dy + dz*dz);
-      if (d <= maxDist) {
-        // dünne Linie (gestrichelt ist nicht überall unterstützt; Linie wirkt trotzdem)
-        vWT.addLine({
-          start: { x: a.x, y: a.y, z: a.z },
-          end:   { x: b.x, y: b.y, z: b.z },
-          color: 0x444444,
-          linewidth: 2
-        });
-        count++;
-        if (count >= MAX) break;
-      }
-    }
-    if (count >= MAX) break;
-  }
-
-  vWT.render();
-  setStatus(`Geometrische O/N-Kontakte ≤ 3,5 Å: ${count}. Kein Nachweis von Wasserstoffbrücken.`);
-}
-
-// --- Screenshot helper ---
-// Versuch 1: pngURI() (3Dmol unterstützt das in vielen Builds)
-// Fallback: Canvas toDataURL
-function downloadURI(uri, filename) {
-  const a = document.createElement("a");
-  a.href = uri;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
-async function screenshotViewer(viewer, filename) {
-  if (!viewer) throw new Error("Viewer ist nicht initialisiert.");
-
-  // 1) bevorzugt
-  if (typeof viewer.pngURI === "function") {
-    const uri = await viewer.pngURI();
-    downloadURI(uri, filename);
-    return;
-  }
-
-  // 2) Fallback: Canvas suchen
-  const container = viewer.getContainer?.() || null;
-  const canvas = (container ? container.querySelector("canvas") : null);
-  if (canvas && canvas.toDataURL) {
-    const uri = canvas.toDataURL("image/png");
-    downloadURI(uri, filename);
-    return;
-  }
-
-  throw new Error("Screenshot nicht möglich (pngURI/canvas nicht verfügbar).");
-}
-
-// Buttons verdrahten
-document.getElementById("btnToggleContacts").addEventListener("click", () => {
-  try {
-    ensureViewers();
-    if (!ensureWTModel()) { alert("Bitte zuerst Komplex laden (3HS4)."); return; }
-
-    contactsOn = !contactsOn;
-
-    // Wir „zeichnen“ Kontaktzone über Style -> dafür müssen wir die aktuelle Ansicht neu stylen.
-    // Wenn Pocket gerade aktiv ist, bleibt es; wir legen nur Kontaktzone oben drauf.
-    if (contactsOn) {
-      highlightContactZone();
-      setStatus("Kontaktzone: AN", "ok");
-    } else {
-      // Kontaktzone ist Style-basiert: am saubersten Pocket/Gesamtansicht erneut anwenden.
-      // Wir nehmen: wenn hbondsOn -> Linien bleiben separat.
-      // -> einfach aktuelle Ansicht per "Zurück" oder "Pocket" neu aufbauen ist ideal,
-      // aber wir machen hier minimal: render ohne Zusatz.
-      setStatus("Kontaktzone: AUS (Ansicht ggf. über Pocket/Gesamtansicht refreshen)", "ok");
-    }
-  } catch (e) {
-    console.error(e);
-    alert(e.message || String(e));
-  }
-});
-
-document.getElementById("btnToggleHBonds").addEventListener("click", () => {
-  try {
-    ensureViewers();
-    if (!ensureWTModel()) { alert("Bitte zuerst Komplex laden (3HS4)."); return; }
-
-    hbondsOn = !hbondsOn;
-    if (hbondsOn) {
-      drawHBondsApprox();
-      setStatus("Geometrische O/N-Kontakte: AN. Nähe allein weist keine Wasserstoffbrücke nach.");
-    } else {
-      clearAllDrawings();
-      setStatus("Geometrische O/N-Kontakte: AUS");
-    }
-  } catch (e) {
-    console.error(e);
-    alert(e.message || String(e));
-  }
-});
-
-document.getElementById("btnClearDrawings").addEventListener("click", () => {
-  try {
-    ensureViewers();
-    clearAllDrawings();
-    setStatus("Linien/Shapes gelöscht", "ok");
-  } catch (e) {
-    console.error(e);
-  }
-});
-
-// Screenshots
-document.getElementById("btnShotWT").addEventListener("click", async () => {
-  try {
-    ensureViewers();
-    await screenshotViewer(vWT, inComplexContext() ? "Referenzkomplex_3HS4.png" : "Ausgangsstruktur.png");
-    setStatus("Screenshot WT gespeichert", "ok");
-  } catch (e) {
-    console.error(e);
-    alert(e.message || String(e));
-  }
-});
-
-document.getElementById("btnShotMut").addEventListener("click", async () => {
-  try {
-    ensureViewers();
-    await screenshotViewer(vMut, "Vergleichsstruktur.png");
-    setStatus("Screenshot Mut gespeichert", "ok");
-  } catch (e) {
-    console.error(e);
-    alert(e.message || String(e));
-  }
-});
-
-document.getElementById("btnShotPocket").addEventListener("click", async () => {
-  try {
-    ensureViewers();
-    await screenshotViewer(vWT, "Pocket.png");
-    setStatus("Screenshot Pocket gespeichert", "ok");
-  } catch (e) {
-    console.error(e);
-    alert(e.message || String(e));
-  }
-});
-  
-// Links
-document.getElementById("btnOpenProteinsPlus").addEventListener("click", () => {
-  window.open("https://proteins.plus/", "_blank");
-});
-document.getElementById("btnOpenRowan").addEventListener("click", () => {
-  window.open("https://labs.rowansci.com/folder/d85b3f11-1954-4480-b2fa-9f25b2757552", "_blank");
-});
-document.getElementById("btnOpenRCSB").addEventListener("click", () => {
-  window.open("https://www.rcsb.org/structure/3HS4", "_blank");
-});
-
-// ===== Ende Station 5 (Austauschblock) =====
 
   // Boot
   setModeUI();

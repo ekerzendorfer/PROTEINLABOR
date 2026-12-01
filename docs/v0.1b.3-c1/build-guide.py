@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "docs/V0.1b.3_KORREKTUR1_ABNAHME.md"
 TARGET = REPO / "docs/downloads/V0.1b.3_KORREKTUR1_ABNAHME.html"
-DOC_ROOT = "https://github.com/ekerzendorfer/PROTEINLABOR/blob/review/proteinlabor-v0.1b.3/"
+DOC_ROOT = "https://github.com/ekerzendorfer/PROTEINLABOR/blob/main/"
 
 
 def pandoc(content: str, source: str, target: str) -> str:
@@ -106,14 +106,14 @@ blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;backgro
 """
 result = f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Gezielte Autoren-Nachprüfung für PROTEINLABOR V0.1b.3 Korrektur 1 in fünf Prüfgruppen; direkt im Browser lesbar, keine Testdateien erforderlich.">
-<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.1b.3 – Korrektur 1: Autoren-Nachprüfung</title>
+<meta name="description" content="Erfolgreich abgeschlossene Autorenabnahme für PROTEINLABOR V0.1b.3 Korrektur 1 am 01.12.2026; alle fünf Prüfgruppen als Browseranleitung erhalten.">
+<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.1b.3 – Korrektur 1: abgeschlossene Autorenabnahme</title>
 <style>{style}</style></head><body><div class="page">
-<header><p class="kicker">PROTEINLABOR · V0.1b.3 · Korrektur 1 · Autorenabnahme offen</p>
-<p><strong>Die fünf gezielten Nachprüfungen stehen direkt auf dieser Seite.</strong></p>
-<p>Du brauchst keine Testdateien herunterzuladen. Lade in der Prüffassung den vorbereiteten Referenzkomplex über Station 5. Diese Anleitung ergänzt die bereits bestandenen Punkte der ursprünglichen V0.1b.3-Abnahme.</p>
-<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Korrektur 1 öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
-<p class="small">Prüffassung und Anleitung am besten in zwei Tabs nebeneinander öffnen. Erwartete Dauer: etwa 10–15 Minuten.</p>
+<header><p class="kicker">PROTEINLABOR · V0.1b.3 · Korrektur 1 · Vom Autor freigegeben</p>
+<p><strong>Alle fünf Nachprüfgruppen am 01.12.2026 erfolgreich abgenommen.</strong></p>
+<p>Die reale Autorenprüfung einschließlich PNG-Export ist abgeschlossen. Diese Anleitung bleibt mit ihren fünf unveränderten Gruppen für einen erneuten Durchlauf erhalten. Testdateien sind nicht erforderlich.</p>
+<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Abgenommene C1-Fassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+<p class="small">Der feste Link bewahrt die geprüfte Datei einschließlich ihrer damaligen Prüffassungskennung. Für einen erneuten Durchlauf App und Anleitung in zwei Tabs öffnen; Dauer: etwa 10–15 Minuten.</p>
 <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span>{navigation}</nav></header>
 <main>{body}</main><footer>Quelle: <a href="../V0.1b.3_KORREKTUR1_ABNAHME.md">V0.1b.3_KORREKTUR1_ABNAHME.md</a>. Alle fünf Nachprüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
 </div></body></html>'''

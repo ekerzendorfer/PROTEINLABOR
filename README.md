@@ -4,53 +4,54 @@ Browseranwendung für den Chemie- und Biologieunterricht. Vorhandene Werkzeuge
 werden in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten
 weiterentwickelt.
 
-## In Vorbereitung: V0.1b.3 · Korrektur 1 – Autorenabnahme offen
+## Aktueller freigegebener Stand: V0.1b.3 einschließlich Korrektur 1
 
-Die nächste kleine Revision betrifft ausschließlich die fachliche Auswahl und
-Bedienung des experimentellen **3HS4-Referenzkomplexes in Station 5**.
-Der Entwicklungsstand liegt getrennt auf `review/proteinlabor-v0.1b.3`;
-die veröffentlichte Startdatei bleibt bei der freigegebenen V0.1b.2.
+**Autorenfreigabe am 01.12.2026: „Korrektur 1: 1–5 bestanden, V0.1b.3 freigegeben.“**
+Die fünf gezielten Nachprüfgruppen einschließlich realer Moleküldarstellung
+und PNG-Export sind abgeschlossen. Die Startdatei übernimmt diesen abgenommenen
+Code; gegenüber der eingefrorenen C1-Abnahmefassung ändern sich nur Seitentitel
+und Versionskennzeichnung.
 
-- **[V0.1b.3 · Korrektur 1 öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/b6a600ebf3b8f2263dd2c27bd485adbe1c34656d/versions/v0.1b.3-c1/index.html)**
-- **[Geführte Nachprüfung direkt im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/review/proteinlabor-v0.1b.3/docs/downloads/V0.1b.3_KORREKTUR1_ABNAHME.html)** – fünf kurze Gruppen,
-  keine Testdateien erforderlich.
-- [Nachprüfung im Repository](docs/V0.1b.3_KORREKTUR1_ABNAHME.md)
+- **[PROTEINLABOR V0.1b.3 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
+- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.1b.3_KORREKTUR1_ABNAHME.html) – fünf kurze Gruppen,
+  als Anleitung für einen erneuten Durchlauf erhalten.
+- [Abnahmearchiv im Repository](docs/V0.1b.3_KORREKTUR1_ABNAHME.md)
 - [Korrekturprotokoll und Prüfgrenzen](docs/V0.1b.3_KORREKTUR1_PRUEFUNG.md)
-- [Ursprüngliche acht Prüfgruppen](docs/V0.1b.3_ABNAHME.md)
+- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.1b.3.md)
 - [Fachnachweis: AZM A701, Zn A301 und P00918↔3HS4](docs/v0.1b.3/SCIENCE.md)
+- [Unveränderte C1-Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/b6a600ebf3b8f2263dd2c27bd485adbe1c34656d/versions/v0.1b.3-c1/index.html)
 
-Der Kandidat verwendet eine eindeutige aktive AZM-Instanz für Gesamtansicht,
-Bindungstasche, Kontakte und Zoom. Zink wird sichtbar dargestellt; O/N-Abstände
-und dokumentierte Zn-Koordination bleiben getrennte Aussagen. Eine eigene
-Positionsanzeige nennt sowohl die CA2-Sequenzposition als auch die passende
-3HS4-Restkennung. Die größere Oberflächenüberarbeitung bleibt ein eigener Schritt.
+Die eingefrorene C1-Datei behält ihre damalige Kennzeichnung
+„Prüffassung – Autorenabnahme offen“. Sie dokumentiert unverändert den vom Autor
+getesteten Code; die Freigabe ist hier und im Prüfprotokoll vermerkt.
 
-Die Autorenprüfung bestätigte die ursprünglichen Gruppen 1, 3, 4, 5, 6, 7 und 8.
-Gruppe 2 zeigte einen wirkungslosen Protein-Stilwechsel. Korrektur 1 behebt
-die Zustands- und Überlagerungsursachen, färbt Zink violett, verbessert die
-Abstandslinien und stellt Referenzansicht und Steuerung in Station 5 nebeneinander.
-Die Referenzrest-Markierung ist zur Unterscheidung orange. Rowan wurde entfernt.
-Die ursprüngliche Prüffassung und ihre Nachweise bleiben erhalten.
+## Was V0.1b.3 ergänzt
 
-**Eine Übernahme von V0.1b.3 auf `main` erfolgt erst nach Autorenfreigabe.**
+- **Eindeutiger experimenteller Referenzkontext:** In Station 5 gehören
+  Proteinkette A, aktives Acetazolamid **AZM A701** und **Zn A301** aus 3HS4
+  zusammen. Gesamtansicht, Bindungstasche, Kontakte und Zoom verwenden dieselbe
+  Auswahl; AZM A702 und A703 werden nicht als zusätzliche Taschen einbezogen.
+- **Wirksame Protein-Darstellung:** Cartoon, Cartoon + Stick und Ball&Stick
+  wirken auf die gesamte Kette oder die gewählte Tasche. Kontaktmarkierungen
+  erhalten den gewählten Grundstil; ein Stilwechsel erhält Blickrichtung und Zoom.
+- **Unterscheidbare Farben und Linien:** Zink und seine vier dokumentierten
+  Koordinationsverbindungen sind violett; neun geometrische O/N-Atompaare
+  erscheinen petrolfarben und gestrichelt. Die O/N-Nähe ist kein Nachweis
+  von Wasserstoffbrücken.
+- **Nachvollziehbares Positionsmapping:** Die kuratierte Zuordnung nennt sowohl
+  die Position in P00918 als auch die 3HS4-Restkennung. Die vollständige
+  CA2-Referenz hat 260 Aminosäuren; 257 Reste sind in 3HS4 modelliert.
+  Positionen 1–3 haben keine Koordinaten. Markierte Referenzreste sind orange.
+- **Steuerung bei der Ansicht:** In Station 5 stehen Molekülansicht und
+  Bedienelemente bei breiten Fenstern nebeneinander, bei schmalen untereinander.
+  ProteinsPlus und RCSB bleiben optionale Links; Rowan ist entfernt.
 
-## Aktueller Stand: V0.1b.2
-
-**V0.1b.2 einschließlich Kamerakorrektur 1 wurde am 1. Dezember 2026 vom Autor
-freigegeben:** „Kamerakorrektur und Punkt 9 bestanden, V0.1b.2 freigegeben.“
-Die neun Gruppen der geführten Autorenabnahme sind damit abgeschlossen.
-Die Startdatei `index.html` auf `main` übernimmt diesen abgenommenen Stand.
-
-- **[PROTEINLABOR V0.1b.2 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
-- [Abnahmeanleitung im Browser und vollständiges ZIP-Paket](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.1b.2_ABNAHME.html)
-- [Geführter Durchlauf: neun Prüfgruppen](docs/V0.1b.2_ABNAHME.md)
-- [Prüfprotokoll, Autorenfreigabe und Grenzen](docs/V0.1b.2_PRUEFUNG.md)
-- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.1b.2.md)
-- [Unveränderte abgenommene Fassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/a5372e2bc24037adcc65be8979c6a4f53371bd9d/versions/v0.1b.2/index.html)
-
-Die eingefrorene Abnahmefassung behält ihre damalige Kennzeichnung als
-„Prüffassung“. Die veröffentlichte Startdatei unterscheidet sich ausschließlich
-durch den Seitentitel und die Versionskennzeichnung „Vom Autor freigegeben“.
+Bei der ursprünglichen V0.1b.3-Prüfung bestanden die Gruppen 1, 3, 4, 5, 6, 7
+und 8. Gruppe 2 zeigte damals einen wirkungslosen Protein-Stilwechsel.
+Korrektur 1 behob dessen Zustands- und Überlagerungsursachen; die anschließende
+Autorenprüfung bestätigte alle fünf Nachprüfgruppen. Die
+[ursprüngliche Abnahmeanleitung](docs/V0.1b.3_ABNAHME.md) und ihre Nachweise
+bleiben als historische Unterlagen erhalten.
 
 ## In wenigen Schritten beginnen
 
@@ -76,11 +77,15 @@ durch den Seitentitel und die Versionskennzeichnung „Vom Autor freigegeben“.
 7. Zum gemeinsamen Betrachten **Links steuert rechts** oder **Rechts steuert
    links** wählen. Beide Modelle werden zunächst eingepasst. Danach folgen
    Drehung und relative Vergrößerung; jede Struktur behält ihre eigene Zentrierung.
+8. In Station 5 **Komplex laden (3HS4: CA2 + Acetazolamid)** wählen, um die
+   experimentelle Referenz zu untersuchen. Gesamtansicht und Bindungstasche,
+   Protein-Darstellung, geometrische O/N-Abstände, dokumentierte Zn-Koordination
+   und Referenzposition sind dort getrennt bedienbar.
 
 Der direkte [ColabFold-Zugang](https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb)
 bleibt eine freiwillige externe Vertiefung. Es erfolgt kein automatischer Upload.
 
-## Was V0.1b.2 ergänzt
+## Erhaltene Funktionen aus V0.1b.2
 
 - **Vollständiger Rollentausch:** Sequenzen und zugehörige Daten bleiben zusammen;
   ein zweiter Tausch stellt die ursprünglichen Rollen wieder her.
@@ -109,20 +114,25 @@ Speicherbereich und übernimmt keine fremden oder mehrdeutigen Alt-Schlüssel.
 
 ## Prüfstand und Autorenabnahme
 
-Der eingefrorene Kandidat hat SHA-256
-`a02d3475a342cf5624f13b60c438fc0c0bca446831e81537623a45bd1ef73a63`.
-Die [Appregression](tests/v0.1b.2/camera-revision-results.json) besteht
-**45/45 Gruppen**: 11 Sequenz-, 13 Import-, 12 Zustands- und 9 Kameragruppen.
-Die Kameratests verwenden die tatsächlichen Methoden des gepinnten
-3Dmol-3.0.0-Builds; DOM und WebGL-Zeichnung sind im Prüfstand simuliert.
-Der [Freigabecheck](docs/v0.1b.2/release-check.json) prüft zusätzlich die
-veröffentlichte Startdatei und den unveränderten Erhalt der Archive.
+Der eingefrorene C1-Kandidat hat SHA-256
+`9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417`.
+Die [automatisierte Appprüfung](tests/v0.1b.3-c1/results.json) besteht
+**62/62 Gruppen**: 10 Referenz-, Zuordnungs- und Zustandsgruppen,
+7 Geometrie-, Farb- und Viewer-Gruppen sowie 45 unveränderte historische
+Sequenz-, Import-, Zustands- und Kameragruppen. Die gezielten Prüfungen
+erzeugen Geometrie mit dem tatsächlichen gepinnten 3Dmol-3.0.0-Build.
+GPU-Rasterung und PNG-Bildqualität sind damit nicht automatisch bestätigt.
+Weitere überlappende Diagnosen werden nicht zur Gesamtzahl addiert.
+Der [Freigabevergleich](docs/v0.1b.3/release-check.json) bestätigt die Übernahme
+des geprüften Codes mit genau zwei Textänderungen (Seitentitel und Versionsbadge)
+sowie den unveränderten Erhalt aller fünf Versionsarchive.
 
-Die ergänzenden Fach- und Reviewprüfungen stehen im
-[Prüfprotokoll](docs/V0.1b.2_PRUEFUNG.md). Ihre teilweise überlappenden Fallzahlen
-werden nicht zu einer Gesamtzahl unabhängiger Funktionen addiert.
-**Der Autor hat die sichtbare Bedienung, die Kamerakorrektur und Punkt 9
-abschließend geprüft und V0.1b.2 freigegeben.**
+**Die reale Autorenprüfung ist ein eigener Nachweis:** Am 01.12.2026 bestätigte
+der Autor alle fünf C1-Gruppen, einschließlich sichtbarer Protein-Stile,
+Farben und Linien, Referenzmarkierung, geöffnetem PNG sowie erneutem Laden
+und schmalem Fenster. Die automatische Prüfung und die ergänzenden
+Browserprüfungen mit ihren Grenzen sind im
+[Korrekturprotokoll](docs/V0.1b.3_KORREKTUR1_PRUEFUNG.md) dokumentiert.
 
 ## Modellgrenzen und nächste Schritte
 
@@ -133,16 +143,33 @@ keinen Strukturfit aus. O/N-Abstandslinien belegen für sich keine Wasserstoffbr
 Das H64P-Beispiel verspricht keinen sichtbaren Helixknick oder bestimmten
 Funktionseffekt.
 
-Die eindeutige CA2-/AZM-/Zn-Auswahl, Kontakte und das kuratierte
-3HS4-Positionsmapping sind für **V0.1b.3** vorgesehen. Die schülerfreundlichere
-Oberflächenführung folgt gesondert in **V0.2a**. Hubname, Architektur und
+Das Positionsmapping gilt für die bekannte Referenz P00918↔3HS4. Es ist kein
+allgemeines Sequenzalignment und überträgt eigene Mutationen nicht automatisch
+auf eine vorhergesagte Struktur. Der experimentelle Referenzkomplex bleibt
+von der eingegebenen Sequenz und der Vergleichsvariante getrennt.
+
+Eine zusätzliche Proteindimmung ist ein eigener Entwicklungsschritt und gehört
+nicht zu diesem freigegebenen Stand. Die schülerfreundlichere Oberflächenführung folgt
+gesondert in **V0.2a**. Hubname, Architektur und
 Forschungswege werden mit dem Autor abgestimmt. Die
 [Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md) bleibt die Grundlage
 für diese kleinen Entwicklungsschritte.
 
+## Historischer freigegebener Stand: V0.1b.2
+
+V0.1b.2 einschließlich Kamerakorrektur 1 wurde am 01.12.2026 freigegeben:
+„Kamerakorrektur und Punkt 9 bestanden, V0.1b.2 freigegeben.“ Die damaligen neun
+Abnahmegruppen und 45/45 App-Testgruppen sind dokumentiert; ihre Nachweise
+bleiben unverändert erhalten.
+
+- [V0.1b.2 am festen Archivlink öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/a5372e2bc24037adcc65be8979c6a4f53371bd9d/versions/v0.1b.2/index.html)
+- [Abnahmeanleitung im Browser und vollständiges ZIP-Paket](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.1b.2_ABNAHME.html)
+- [Prüfprotokoll und Autorenfreigabe](docs/V0.1b.2_PRUEFUNG.md)
+- [Damals erstellte Übergabe für den Artikelchat](docs/ARTIKELCHAT_UEBERGABE_V0.1b.2.md)
+
 ## Lokal verwenden und frühere Stände
 
-`index.html` und `versions/v0.1b.2/index.html` sind jeweils eigenständige
+`index.html` und `versions/v0.1b.3-c1/index.html` sind jeweils eigenständige
 HTML-Dateien. Im Repository kann ein lokaler HTTP-Server gestartet werden:
 
 ```bash
@@ -152,10 +179,12 @@ python -m http.server 8000
 Danach `http://localhost:8000/` öffnen. Die 3D-Darstellung benötigt die extern
 geladene 3Dmol-Bibliothek und WebGL. Sequenz, Mutation und FASTA führen keine
 externe Berechnung aus und bleiben ohne WebGL benutzbar. Reproduzierbare
-Testaufrufe stehen unter [tests/v0.1b.2/README.md](tests/v0.1b.2/README.md).
+Testaufrufe stehen unter [tests/v0.1b.3-c1/README.md](tests/v0.1b.3-c1/README.md).
 
 Das [Original](versions/original-f537b61/index.html), die
-[V0.1b.1-Abnahmefassung](versions/v0.1b.1/index.html) und die
-[V0.1b.2-Abnahmefassung](versions/v0.1b.2/index.html) bleiben unverändert erhalten.
+[V0.1b.1-Abnahmefassung](versions/v0.1b.1/index.html), die
+[V0.1b.2-Abnahmefassung](versions/v0.1b.2/index.html), die
+[ursprüngliche V0.1b.3-Prüffassung](versions/v0.1b.3/index.html) und die
+[abgenommene C1-Fassung](versions/v0.1b.3-c1/index.html) bleiben unverändert erhalten.
 Weitere Änderungen werden erneut separat vorbereitet und vor Veröffentlichung
 vom Autor abgenommen.
