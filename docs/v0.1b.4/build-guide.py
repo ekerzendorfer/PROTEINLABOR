@@ -106,14 +106,14 @@ blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;backgro
 """
 result = f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Kurze Autorenabnahme für den Proteinfarbregler in PROTEINLABOR V0.1b.4: drei Prüfgruppen, etwa fünf Minuten, keine Testdateien erforderlich.">
-<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.1b.4 – Proteinfarben: Autorenabnahme</title>
+<meta name="description" content="Erfolgreich abgeschlossene Autorenabnahme für PROTEINLABOR V0.1b.4 am 01.12.2026: alle drei Prüfgruppen für den Proteinfarbregler als Browseranleitung erhalten.">
+<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.1b.4 – Proteinfarben: abgeschlossene Autorenabnahme</title>
 <style>{style}</style></head><body><div class="page">
-<header><p class="kicker">PROTEINLABOR · V0.1b.4 · Proteinfarben · Autorenabnahme offen</p>
-<p><strong>Drei kurze Prüfgruppen für den neuen Farbregler.</strong></p>
-<p>Der Regler hellt das Protein auf; AZM, Zink und Abstandslinien behalten ihre Farben. Prüfe die kleine Erweiterung direkt in Station 5. Die veröffentlichte Anwendung bleibt V0.1b.3, bis du diese Prüffassung freigibst.</p>
-<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">V0.1b.4-Prüffassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
-<p class="small">App und Anleitung am besten in zwei Tabs öffnen. Dauer: etwa fünf Minuten. Keine Testdateien erforderlich.</p>
+<header><p class="kicker">PROTEINLABOR · V0.1b.4 · Proteinfarben · Vom Autor freigegeben</p>
+<p><strong>Alle drei Abnahmegruppen am 01.12.2026 erfolgreich bestanden.</strong></p>
+<p>Die reale Autorenprüfung einschließlich Reglerbedienung und PNG-Export ist abgeschlossen. Diese Anleitung bleibt mit ihren drei unveränderten Gruppen für einen erneuten Durchlauf erhalten.</p>
+<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Abgenommene V0.1b.4-Fassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+<p class="small">Der feste Link bewahrt die geprüfte Datei mit ihrer damaligen Prüffassungskennung. Für einen erneuten Durchlauf App und Anleitung in zwei Tabs öffnen; Dauer: etwa fünf Minuten, keine Testdateien erforderlich.</p>
 <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span>{navigation}</nav></header>
 <main>{body}</main><footer>Quelle: <a href="../V0.1b.4_ABNAHME.md">V0.1b.4_ABNAHME.md</a>. Alle drei Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
 </div></body></html>'''

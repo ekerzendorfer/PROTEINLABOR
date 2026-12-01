@@ -1,11 +1,14 @@
 # Änderungsprotokoll
 
-## V0.1b.4 – separate Prüffassung, 01.12.2026
+## V0.1b.4 – freigegeben, 01.12.2026
 
-Kleiner Folgeauftrag nach der Freigabe von V0.1b.3: Das Protein soll sich in
-Ball&Stick farblich zurücknehmen lassen, damit AZM leichter zu unterscheiden ist.
-Prüffassung unter `versions/v0.1b.4/index.html`; die freigegebene Startdatei
-und sämtliche bisherigen Versionen bleiben unverändert.
+Autorenfreigabe am 01.12.2026: **„1–3 bestanden, V0.1b.4 freigegeben.“**
+Die Startdatei übernimmt die geprüfte Fassung aus `versions/v0.1b.4/index.html`;
+geändert werden ausschließlich Seitentitel und Versionskennzeichnung.
+Die Abnahmefassung und sämtliche früheren Versionen bleiben unverändert.
+
+Der kleine Folgeauftrag nach V0.1b.3 lässt Proteinfarben zurücknehmen,
+damit AZM leichter zu unterscheiden ist.
 
 - Regler **Proteinfarben zurücknehmen**, 0–80 % in Schritten von 5 %, Standard 0 %.
 - Gleichmäßige Aufhellung sämtlicher sichtbarer Proteinfarben in allen drei
@@ -16,22 +19,27 @@ und sämtliche bisherigen Versionen bleiben unverändert.
 - PNG verwendet die aktuelle Aufhellung; die Bildlegende nennt einen aktiven Wert.
 - Weiterhin deckende Darstellung: keine Alpha-Transparenz und keine Freilegung
   räumlich verdeckter Ligandenatome. Ein eigener Speicherbereich trennt die Prüffassung.
-- Drei geführte Abnahmegruppen, reproduzierbare Farb-/Geometrieprüfungen und
-  unabhängige Codeprüfung. **Autorenfreigabe noch offen; `main` bleibt V0.1b.3.**
+- 8/8 gezielte CPU-Prüfgruppen bestanden: Farb-/Geometrievergleiche,
+  unveränderte geschützte Darstellungen, Zustandswechsel und Fehlerbehandlung.
+- Davon getrennt: alle drei realen Autoren-Abnahmegruppen bestanden, einschließlich
+  Reglerbedienung, Kameraerhalt, Stilen und Markierungen, geöffnetem PNG,
+  Farbreset, erneutem Laden und schmalem Fenster.
+- Abgeschlossene Browseranleitung und Übergabe für den Artikelchat hinterlegt;
+  weitere Oberflächenänderungen bleiben ein eigener Folgeschritt.
 
 Einzelheiten: [Abnahme](docs/V0.1b.4_ABNAHME.md),
 [Prüfprotokoll](docs/V0.1b.4_PRUEFUNG.md).
 
-## V0.1b.3 einschließlich Korrektur 1 – freigegeben, 01.12.2026
+## V0.1b.3 einschließlich Korrektur 1 – freigegeben, 01.12.2026 (historisch)
 
 Autorenfreigabe am 01.12.2026: **„Korrektur 1: 1–5 bestanden, V0.1b.3 freigegeben.“**
-Die Startdatei übernimmt die geprüfte C1-Fassung; gegenüber
+Die Startdatei übernahm damals die geprüfte C1-Fassung; gegenüber
 `versions/v0.1b.3-c1/index.html` ändern sich nur Seitentitel und Versionsbadge.
 Die Abnahmefassung und alle früheren Versionen bleiben unverändert erhalten.
 
 Anlass der Korrektur war die damalige Autorenrückmeldung: ursprüngliche Gruppen
 1, 3, 4, 5, 6, 7 und 8 bestanden; Gruppe 2 zeigte keinen wirksamen
-Darstellungswechsel. Alle fünf gezielten Nachprüfgruppen sind jetzt bestanden.
+Darstellungswechsel. Alle fünf gezielten Nachprüfgruppen wurden anschließend bestanden.
 
 - Protein-Darstellung wirkt sofort auf die aktuelle Proteinmenge in Gesamt-
   und Taschenansicht, ohne Modus- oder Kamerasprung.
