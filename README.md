@@ -28,6 +28,7 @@ Die nächste Revision liegt auf dem separaten Review-Zweig vor. **V0.1b.2 ist
 noch nicht freigegeben; die veröffentlichte Startdatei bleibt V0.1b.1.**
 
 - **[Prüffassung V0.1b.2 öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/f9d67fc3e20485d988b4142b4e8ce627d74419c5/versions/v0.1b.2/index.html)**
+- **[Abnahmeanleitung im Browser lesen und alle Testdateien herunterladen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/39a0530ba845c0b525afb4a81d81aea96d683bf2/docs/downloads/V0.1b.2_ABNAHME.html)** – vollständige Anleitung und gemeinsames ZIP-Paket mit allen sechs Testdateien; unabhängig vom Chat-Dateidownload.
 - [Geführte Abnahme: neun Prüfgruppen mit kleinen Importdateien](docs/V0.1b.2_ABNAHME.md)
 - [Prüfprotokoll, Nachweise und Grenzen](docs/V0.1b.2_PRUEFUNG.md)
 
