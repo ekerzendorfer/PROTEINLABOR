@@ -1,5 +1,27 @@
 # Änderungsprotokoll
 
+## V0.2a.1-D1 – Darstellungsrevision, Prüffassung vom 02.12.2026
+
+**Autorenabnahme offen.** Separate Versionsdatei; die Startdatei bleibt bei
+der freigegebenen V0.2a.1.
+
+- Die linke Referenzkarte nutzt im zweispaltigen Layout die Höhe der rechten
+  Steuerung. Der Molekülrahmen füllt den verfügbaren Platz über Legende und
+  Referenzdaten; aufklappbare Informationen bleiben im normalen Dokumentfluss.
+- Bis 900 Pixel Fensterbreite bleiben die vorhandenen einspaltigen Regeln
+  mit 400 beziehungsweise 340 Pixeln Rahmenhöhe erhalten.
+- Referenzrest hellgrün (`#65a30d`) statt orange; sichtbare Legende,
+  Mapping-Rückmeldung und PNG-Label passen zur Farbe. Die vorhandene
+  Proteinaufhellung gilt weiterhin auch für den markierten Proteinrest.
+- Eigene Versionskennzeichnung und eigener Speicherpräfix. Fachliche
+  Auswahlen, Kameralogik, Aufhellungsberechnung und Resize-Verhalten unverändert.
+- Gezielte Farb-, Zustands- und Parentprüfungen sowie echte Browsermessungen
+  des Layouts. Molekülpixel, GPU-Resize und PNG-Inhalt bleiben Teil der
+  separaten Autorenabnahme.
+
+Einzelheiten: [drei Abnahmegruppen](docs/V0.2a.1-D1_ABNAHME.md),
+[Prüfprotokoll](docs/V0.2a.1-D1_PRUEFUNG.md).
+
 ## V0.2a.1 – freigegeben, 02.12.2026
 
 Autorenfreigabe am 02.12.2026: **„1–5 bestanden, V0.2a.1 freigegeben.“**

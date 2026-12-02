@@ -1,0 +1,158 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-02T11:17:46.300Z",
+  "finishedAt": "2026-12-02T11:17:58.943Z",
+  "node": "v24.22.3",
+  "exitCode": 0,
+  "error": null,
+  "sources": {
+    "app": {
+      "path": "versions/v0.2a.1-d1/index.html",
+      "sha256": "de86643f7f94157c5eeb70f23ca482250028605a1ed55fb40ebb8e1fed3050ba"
+    },
+    "parent": {
+      "path": "versions/v0.2a.1/index.html",
+      "sha256": "8e40156b6ffbaa386bc9f1350138b78f41701ab3c4dfb10fe77126de15d664a0"
+    },
+    "renderer": {
+      "path": "3Dmol-3.0.0-pinned.js",
+      "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+    },
+    "fixture": {
+      "path": "tests/v0.1b.3/fixtures/3HS4.pdb",
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+    }
+  },
+  "counts": {
+    "tests": 6,
+    "suites": 0,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "name": "without a marker, all six mode/style combinations preserve the parent geometry, colors, shapes and camera; only approved script literals differ",
+      "status": "PASS"
+    },
+    {
+      "name": "H94 is the approved green in all three representations at 0/45/80 percent, including its coordinating donor N; unrelated atom styles match the parent",
+      "status": "PASS"
+    },
+    {
+      "name": "all visible protein layers fade uniformly while AZM, Zn, connection bodies, model identity and camera remain unchanged in full and pocket modes",
+      "status": "PASS"
+    },
+    {
+      "name": "mapping, sequence provenance, both models, marker, fade, source and camera survive navigation without rebuilding or refitting",
+      "status": "PASS"
+    },
+    {
+      "name": "clearing the marker preserves the camera and restores the unmarked parent appearance; remapping keeps the parent’s explicit residue fit",
+      "status": "PASS"
+    },
+    {
+      "name": "Reset, defaults and a new reference clear the marker and fade and restore the unmarked default scene",
+      "status": "PASS"
+    }
+  ],
+  "markerEvidence": [
+    {
+      "style": "cartoon",
+      "percent": 0,
+      "atomCount": 10,
+      "markerVertices": 204,
+      "donorVertices": 4,
+      "color": "#65a30d"
+    },
+    {
+      "style": "cartoon",
+      "percent": 45,
+      "atomCount": 10,
+      "markerVertices": 204,
+      "donorVertices": 4,
+      "color": "#aacc7a"
+    },
+    {
+      "style": "cartoon",
+      "percent": 80,
+      "atomCount": 10,
+      "markerVertices": 204,
+      "donorVertices": 4,
+      "color": "#e0edcf"
+    },
+    {
+      "style": "both",
+      "percent": 0,
+      "atomCount": 10,
+      "markerVertices": 292,
+      "donorVertices": 4,
+      "color": "#65a30d"
+    },
+    {
+      "style": "both",
+      "percent": 45,
+      "atomCount": 10,
+      "markerVertices": 292,
+      "donorVertices": 4,
+      "color": "#aacc7a"
+    },
+    {
+      "style": "both",
+      "percent": 80,
+      "atomCount": 10,
+      "markerVertices": 292,
+      "donorVertices": 4,
+      "color": "#e0edcf"
+    },
+    {
+      "style": "stick",
+      "percent": 0,
+      "atomCount": 10,
+      "markerVertices": 128,
+      "donorVertices": 4,
+      "color": "#65a30d"
+    },
+    {
+      "style": "stick",
+      "percent": 45,
+      "atomCount": 10,
+      "markerVertices": 128,
+      "donorVertices": 4,
+      "color": "#aacc7a"
+    },
+    {
+      "style": "stick",
+      "percent": 80,
+      "atomCount": 10,
+      "markerVertices": 128,
+      "donorVertices": 4,
+      "color": "#e0edcf"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "historicalFilesUnchanged": true,
+  "historicalFileCount": 70,
+  "scope": {
+    "marker": "#65a30d",
+    "markerRGB": {
+      "0": "#65a30d",
+      "45": "#aacc7a",
+      "80": "#e0edcf"
+    },
+    "namespace": "chemki.proteinlab.v02a1d1.",
+    "unchangedParentComparison": "Full and pocket × three styles without a marker; marked D1 comparisons preserve all non-H94 atom styles and molecular geometry.",
+    "fading": "Full and pocket × three styles at 45/80 percent, compared vertex-by-vertex against that D1 scene at zero.",
+    "protected": "AZM A701, Zn A301, connection geometry/colors/materials, model identity, global palette, mapping, sources and cameras.",
+    "historicalSuites": "No broad 81-group rerun; historical helpers are reused unchanged."
+  },
+  "limits": [
+    "Actual pinned CPU render traversal, molecular geometry, RGB arrays, atom styles, materials, model identity and camera methods are checked.",
+    "DOM ancestry/visibility and input events are simulated; no real CSS dimensions, desktop column heights or mobile layout are measured here.",
+    "Resize is a stubbed boundary; GPU pixels, actual WebGL resize, native input gestures and real PNG image/label pixels remain browser checks.",
+    "The reference PNG label is checked as renderer label input. Text sprites, storage, transport, clipboard and PNG bytes are simulated.",
+    "Clearing the reference retains the camera; explicitly showing a reference position performs the unchanged parent residue fit."
+  ]
+}

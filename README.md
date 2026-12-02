@@ -119,10 +119,20 @@ Kennzeichnungsänderungen an der Startdatei und sieben unveränderte Versionsarc
 
 ## Nächste Schritte
 
-Die gewünschte größere Referenzansicht und hellgrüne Restmarkierung werden
-als separate **V0.2a.1-D1-Prüffassung** vorbereitet und benötigen eine eigene
-Autorenfreigabe. Danach folgt der geführte CA2-Lernweg als **V0.2a.2**.
-Diese Erweiterungen gehören noch nicht zum hier freigegebenen Stand.
+Die gewünschte größere Referenzansicht und hellgrüne Restmarkierung stehen als
+separate **V0.2a.1-D1-Prüffassung** bereit. Die Startdatei bleibt bei der oben
+freigegebenen V0.2a.1. D1 benötigt eine eigene Autorenfreigabe.
+
+- [D1 am festen Codecommit öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/aae8d6a610f48ba2513db94e2c286bb129954ffe/versions/v0.2a.1-d1/index.html)
+- [Drei Abnahmegruppen mit genauen Bedienschritten](docs/V0.2a.1-D1_ABNAHME.md)
+- [Vollständige Browseranleitung](docs/downloads/V0.2a.1-D1_ABNAHME.html)
+- [D1-Prüfprotokoll und Grenzen](docs/V0.2a.1-D1_PRUEFUNG.md)
+
+Im breiten Fenster nutzt die Referenzkarte die Höhe der rechten Steuerung;
+der Molekülrahmen füllt den Platz oberhalb von Legende und Referenzdaten.
+In schmalen Fenstern bleiben die bisherigen begrenzten Höhen erhalten.
+Die hellgrüne Markierung wird weiterhin mit dem übrigen Protein aufgehellt.
+Danach folgt der geführte CA2-Lernweg als **V0.2a.2**.
 Hubname, Architektur und Forschungswege bleiben mit dem Autor abzustimmen.
 COX-LAB wird separat bearbeitet.
 
