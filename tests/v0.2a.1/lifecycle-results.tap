@@ -1,0 +1,77 @@
+TAP version 13
+# V0.2a.1 lifecycle sources: {"app":"8e40156b6ffbaa386bc9f1350138b78f41701ab3c4dfb10fe77126de15d664a0","build":"a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"}
+# Subtest: entry requires an explicit area; real ancestor panels, navigation ARIA and focus select only one area without creating empty viewers
+ok 1 - entry requires an explicit area; real ancestor panels, navigation ARIA and focus select only one area without creating empty viewers
+  ---
+  duration_ms: 16.832274
+  type: 'test'
+  ...
+# Subtest: a late hidden import is retained without an error, rendered once on opening, and never constructs a zero-sized viewer
+ok 2 - a late hidden import is retained without an error, rendered once on opening, and never constructs a zero-sized viewer
+  ---
+  duration_ms: 38.629031
+  type: 'test'
+  ...
+# Subtest: navigation preserves sequence provenance, sources, models, marked residues, raw overlay and both cameras without refitting
+ok 3 - navigation preserves sequence provenance, sources, models, marked residues, raw overlay and both cameras without refitting
+  ---
+  duration_ms: 61.808311
+  type: 'test'
+  ...
+# Subtest: a reference completed while hidden is built once directly with its final curated AZM and Zn representation
+ok 4 - a reference completed while hidden is built once directly with its final curated AZM and Zn representation
+  ---
+  duration_ms: 275.594721
+  type: 'test'
+  ...
+# Subtest: reference navigation preserves fade, marker, connection geometry and camera; the comparison context link restores the actual scene
+ok 5 - reference navigation preserves fade, marker, connection geometry and camera; the comparison context link restores the actual scene
+  ---
+  duration_ms: 455.252218
+  type: 'test'
+  ...
+# Subtest: reset and replacement invalidate deferred work, while navigation alone never invalidates a current request
+ok 6 - reset and replacement invalidate deferred work, while navigation alone never invalidates a current request
+  ---
+  duration_ms: 33.980401
+  type: 'test'
+  ...
+# Subtest: camera sync pauses while the comparison is hidden and resumes its existing relative zoom without a new fit or interval
+ok 7 - camera sync pauses while the comparison is hidden and resumes its existing relative zoom without a new fit or interval
+  ---
+  duration_ms: 28.176298
+  type: 'test'
+  ...
+# Subtest: PNG controls follow the visible scene and context, with independent comparison and reference export routes
+ok 8 - PNG controls follow the visible scene and context, with independent comparison and reference export routes
+  ---
+  duration_ms: 155.303856
+  type: 'test'
+  ...
+# Subtest: resize and render failures retain validated sources and disable only the affected scene and exports
+ok 9 - resize and render failures retain validated sources and disable only the affected scene and exports
+  ---
+  duration_ms: 16.791307
+  type: 'test'
+  ...
+# Subtest: sequence validation, mutation and FASTA copying remain available without any WebGL library
+ok 10 - sequence validation, mutation and FASTA copying remain available without any WebGL library
+  ---
+  duration_ms: 8.242379
+  type: 'test'
+  ...
+# Subtest: the pinned clear/show path submits an empty scene after hidden Reset or sequence invalidation, so a model is not merely removed from an internal array
+ok 11 - the pinned clear/show path submits an empty scene after hidden Reset or sequence invalidation, so a model is not merely removed from an internal array
+  ---
+  duration_ms: 24.113716
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1334.082752

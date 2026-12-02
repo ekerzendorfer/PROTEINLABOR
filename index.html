@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.1b.4</title>
+  <title>PROTEINLABOR V0.2a.1</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -67,6 +67,16 @@
     .translationDetails { margin: 8px 0; font-size: 13px; line-height: 1.5; }
     .translationDetails dd { margin: 0 0 8px; overflow-wrap: anywhere; }
     .translationDetails dt { font-weight: 650; }
+    .workAreaNav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:16px 0 10px; }
+    .workAreaNav button { text-align:left; padding:14px; background:#f6f9fb; line-height:1.45; }
+    .workAreaNav button span { display:block; margin-top:5px; font-size:12px; font-weight:400; color:#52616c; }
+    .workAreaNav [aria-pressed="true"] { background:#e4edf3; border-color:#607d91; }
+    .workArea > h2, .workArea > .card > h2 { margin-top:0; }
+    .workAreaIntro { padding:18px; border:var(--b); border-radius:14px; background:#fafcfd; margin:12px 0; }
+    .workAreaIntro h2 { margin-top:0; }
+    .workspaceSettings summary { cursor:pointer; font-weight:650; }
+    .workspaceSettings[open] summary { margin-bottom:12px; }
+    .workArea .card > h3 { margin:0 0 12px; font-size:15px; }
     .complexWorkspace { display:grid; grid-template-columns:minmax(0, 1.65fr) minmax(310px, 1fr); gap:18px; margin-top:14px; align-items:start; }
     .complexScene { min-width:0; position:sticky; top:12px; padding:12px; border:var(--b); border-radius:14px; background:#fff; }
     .complexControls { min-width:0; display:grid; gap:12px; }
@@ -99,6 +109,7 @@
       .viewer { height: 360px; }
       #complexViewerHost > .viewer { height:340px; }
       .complexActions { grid-template-columns:1fr; }
+      .workAreaNav { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -106,16 +117,29 @@
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.1b.4 · Vom Autor freigegeben</span>
-    <span class="pill">Sequenz → Mutation → Struktur untersuchen</span><br/>
-    Einstieg: vollständige CA2-Referenz (UniProt P00918) oder kurzes synthetisches DNA-Beispiel.
+    <span class="pill">V0.2a.1 · Vom Autor freigegeben</span>
+    <span class="pill">Sequenz, Struktur und Funktion untersuchen</span><br/>
+    Wähle den Bereich für deine Frage. Du kannst jederzeit wechseln; dein Arbeitsstand bleibt dabei erhalten.
   </div>
   <div id="storageNotice" class="feedback warn" role="status" aria-live="polite"></div>
+  <nav class="workAreaNav" aria-label="Arbeitsbereich auswählen">
+    <button id="navSequence" aria-pressed="false" aria-controls="workAreaSequence">Sequenz &amp; Mutation<span>Was ändere ich an der Aminosäuresequenz?</span></button>
+    <button id="navComparison" aria-pressed="false" aria-controls="workAreaComparison">Strukturvergleich<span>Welche Strukturen sind geladen und was lässt sich vergleichen?</span></button>
+    <button id="navFunction" aria-pressed="false" aria-controls="workAreaFunction">Struktur &amp; Funktion<span>Wie sind Protein, Acetazolamid und Zink angeordnet?</span></button>
+  </nav>
+  <div id="workAreaStatus" class="feedback" role="status" aria-live="polite">Noch kein Arbeitsbereich ausgewählt.</div>
+  <section id="workAreaIntro" class="workAreaIntro" aria-labelledby="entryHeading">
+    <h2 id="entryHeading">Womit möchtest du beginnen?</h2>
+    <p>Für eine erste Molekülbetrachtung wähle <b>Struktur &amp; Funktion</b>. Dort kannst du den geprüften CA2-Komplex laden, ohne vorher eine Sequenz einzugeben.</p>
+    <p><b>Sequenz &amp; Mutation</b> enthält die vollständige CA2-Referenz, DNA-Übersetzung und eigene Sequenzen. Unter <b>Strukturvergleich</b> kannst du eigene Strukturdateien oder PDB-Einträge untersuchen.</p>
+    <div class="hint">Eine Sequenzänderung berechnet keine neue Faltung. ColabFold bleibt eine freiwillige externe Vertiefung im Sequenzbereich.</div>
+  </section>
 
   <div class="grid cards">
 
     <!-- Station 0 -->
-    <div class="card span12">
+    <details class="card span12 workspaceSettings">
+      <summary>Arbeitsstand und zusätzliche Erklärungen</summary>
       <div class="row">
         <div>
           <label for="mode">Modus</label>
@@ -145,11 +169,15 @@
         <b>SEK1:</b> Bauplan → Aminosäurekette → 3D-Struktur → Wirkung / Medikament.<br/>
         <span id="sek2hint" style="display:none;"><b>SEK2:</b> aktives Zentrum & Bindung vergleichen (WT vs Mutante).</span>
       </div>
-    </div>
+    </details>
 
+    <section id="workAreaSequence" class="workArea span12" aria-labelledby="headingSequence" hidden>
+      <h2 id="headingSequence" tabindex="-1">Sequenz &amp; Mutation</h2>
+      <p class="hint">Was ändere ich an der Aminosäuresequenz? Prüfe eine Ausgangssequenz und erzeuge bei Bedarf eine Punktmutation. Strukturen werden separat geladen.</p>
+      <div class="grid cards">
     <!-- Station 1 -->
     <div class="card span6">
-      <h2>Station 1 – Genetischer Code → Primärstruktur</h2>
+      <h3>DNA und Proteinsequenz</h3>
 
       <label for="dna">Codierende DNA, 5′ → 3′ (A, C, G, T)</label>
       <textarea id="dna" placeholder="ATG... (A,C,G,T)"></textarea>
@@ -182,7 +210,7 @@
 
     <!-- Station 2 -->
     <div class="card span6">
-      <h2>Station 2 – FASTA → ColabFold</h2>
+      <h3>FASTA und freiwillige Weiterarbeit</h3>
 
       <label for="fastaWT">FASTA des Ausgangsproteins (genau ein Eintrag)</label>
       <textarea id="fastaWT" placeholder=">Meine_Sequenz&#10;ACDE..."></textarea>
@@ -204,7 +232,7 @@
 
     <!-- Station 3 -->
     <div class="card span12">
-      <h2>Station 3 – Eine Aminosäure verändern</h2>
+      <h3>Eine Aminosäure verändern</h3>
 
       <div class="row">
         <div>
@@ -246,10 +274,13 @@
         <span id="sek2note3" style="display:none;"><span class="pill">SEK2</span> Fokus: Bindung / aktives Zentrum.</span>
       </div>
     </div>
+      </div>
+    </section>
 
     <!-- Station 4 -->
-    <div class="card span12">
-      <h2>Station 4 – Strukturen untersuchen</h2>
+    <section id="workAreaComparison" class="card span12 workArea" aria-labelledby="headingComparison" hidden>
+      <h2 id="headingComparison" tabindex="-1">Strukturvergleich</h2>
+      <p class="hint">Welche Strukturen sind geladen und was lässt sich vergleichen? Die Datenkarten zeigen Quelle, Kette und Zuordnung. Der Bereichswechsel verändert keine Daten.</p>
       <div id="viewerNotice" class="feedback" role="status" aria-live="polite">Strukturquelle und Sequenzzuordnung werden getrennt geprüft. Nur eine vollständig gleiche modellierte Kettensequenz wird bestätigt; fehlende Reste werden hier nicht ergänzt. Eine neue Sequenz berechnet keine Faltung.</div>
 
       <div class="toolbar">
@@ -330,7 +361,8 @@
           <div id="modelDataWT" class="source" style="white-space:pre-line;overflow-wrap:anywhere;" role="status" aria-live="polite"></div>
           <div id="modelStatusWT" class="feedback" role="status" aria-live="polite">Ausgangsstruktur noch nicht geladen.</div>
           <div id="viewerWTHome"><div id="viewerWT" class="viewer"></div></div>
-          <div id="complexMovedNotice" class="feedback" hidden>Die Referenzansicht steht bei <a href="#station5">Station 5</a> direkt neben ihren Bedienelementen.</div>
+          <div id="complexMovedNotice" class="feedback" hidden>Die eigenständige Referenzansicht steht im Arbeitsbereich <a id="showFunctionFromComparison" href="#station5">Struktur &amp; Funktion</a>. Für ein anderes Ausgangsmodell das Feld „Ausgangsstruktur“ verwenden.</div>
+          <button id="btnShotWT" style="margin-top:8px;" disabled>Ausgangsstruktur als PNG</button>
         </div>
         <div class="card" style="padding:10px;">
           <div class="small"><b>Struktur der Vergleichsvariante</b></div>
@@ -338,17 +370,20 @@
           <div id="modelDataMut" class="source" style="white-space:pre-line;overflow-wrap:anywhere;" role="status" aria-live="polite"></div>
           <div id="modelStatusMut" class="feedback" role="status" aria-live="polite">Vergleichsstruktur noch nicht geladen.</div>
           <div id="viewerMut" class="viewer"></div>
+          <button id="btnShotMut" style="margin-top:8px;" disabled>Vergleichsstruktur als PNG</button>
         </div>
       </div>
 
       <div class="hint">
         Gemeinsame Anzeige verwendet unveränderte Rohkoordinaten, ohne Strukturfit. Kamerakopplung richtet Moleküle nicht geometrisch aus. PDB-Restnummern können von Sequenzpositionen abweichen.
       </div>
-    </div>
+    </section>
 
     <!-- Station 5: reference viewer and controls stay together. -->
+    <section id="workAreaFunction" class="workArea span12" aria-labelledby="headingFunction" hidden>
     <div class="card span12" id="station5">
-      <h2>Station 5 – Experimentellen CA2-Komplex untersuchen</h2>
+      <h2 id="headingFunction" tabindex="-1">Struktur &amp; Funktion</h2>
+      <p class="hint">Wie sind Protein, Acetazolamid und Zink angeordnet? Untersuche den geprüften experimentellen CA2-Komplex. Ein vorheriger Sequenz- oder ColabFold-Schritt ist dafür nicht nötig.</p>
       <div class="hint">Experimentelle Röntgenstruktur 3HS4: Proteinkette A, zinkgebundenes Acetazolamid AZM A701 und Zn A301. Die Kennungen sind PDB-Autorenkennungen. Diese eigenständige Referenz wird nicht automatisch einer eingegebenen Sequenz zugeordnet.</div>
       <div class="row" style="margin-top:12px;">
         <button id="btnLoadComplex">Komplex laden (3HS4: CA2 + Acetazolamid)</button>
@@ -418,10 +453,6 @@
           <section class="controlGroup" aria-labelledby="screenshotHeading">
             <h3 id="screenshotHeading">Bild exportieren</h3>
             <button id="btnShotPocket">Screenshot Pocket (PNG)</button>
-            <div class="complexActions" style="margin-top:8px;">
-              <button id="btnShotWT">Screenshot links (PNG)</button>
-              <button id="btnShotMut">Screenshot rechts (PNG)</button>
-            </div>
             <div class="hint">Exportiert die aktuelle 3D-Ansicht für ein Arbeitsblatt. Textkarten außerhalb der 3D-Ansicht sind nicht Teil des PNG.</div>
           </section>
           <details class="complexExternal">
@@ -436,6 +467,7 @@
       </div>
       <div class="hint"><b>SEK1:</b> „Medikament sitzt in Tasche“: eine experimentell bestimmte Anordnung untersuchen.<br/><span id="sek2note5" style="display:none;"><b>SEK2:</b> Geometrische Nachbarschaft und dokumentierte Koordination unterscheiden; eine Mutation berechnet hier keine neue 3D-Struktur.</span></div>
     </div>
+    </section>
 
   </div>
 
@@ -462,7 +494,7 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v01b4.";
+const STORAGE_PREFIX = "chemki.proteinlab.v02a1.";
 const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut"]);
 const memoryStore = new Map();
 function storageUnavailable() {
@@ -604,23 +636,39 @@ let syncTimer = null;
 let wtRaw = null, wtFmt = null;
 let mutRaw = null, mutFmt = null;
 
-function ensureViewers() {
+function viewerFor(side) { return side === 'wt' ? vWT : vMut; }
+function viewerContainer(side) { return document.getElementById(side === 'wt' ? 'viewerWT' : 'viewerMut'); }
+function isDrawableContainer(container) {
+  if (!container?.isConnected || typeof container.getBoundingClientRect !== 'function') return false;
+  const box = container.getBoundingClientRect();
+  return Number.isFinite(box.width) && Number.isFinite(box.height) && box.width > 0 && box.height > 0;
+}
+function isViewerVisible(side) { return isDrawableContainer(viewerContainer(side)); }
+function ensureViewer(side) {
+  if (!['wt','mut'].includes(side)) throw new Error('Unbekannte Strukturansicht.');
+  const container = viewerContainer(side);
+  if (!isDrawableContainer(container)) return null;
+  let viewer = viewerFor(side);
   try {
-    if (typeof $3Dmol === "undefined") throw new Error("3D-Bibliothek noch nicht verfügbar");
-    if (!vWT) vWT = $3Dmol.createViewer(document.getElementById("viewerWT"), { backgroundColor: "#ffffff" });
-    if (!vMut) vMut = $3Dmol.createViewer(document.getElementById("viewerMut"), { backgroundColor: "#ffffff" });
-    if (!vWT || !vMut || typeof vWT.render !== "function" || typeof vMut.render !== "function") throw new Error("Kein nutzbarer 3D-Viewer");
-    feedback("viewerNotice", "Strukturquelle und Sequenzzuordnung werden getrennt geprüft. Nur eine vollständig gleiche modellierte Kettensequenz wird bestätigt; fehlende Reste werden hier nicht ergänzt. Eine neue Sequenz berechnet keine Faltung.");
+    if (!viewer) {
+      if (typeof $3Dmol === 'undefined') throw new Error('3D-Bibliothek noch nicht verfügbar');
+      viewer = $3Dmol.createViewer(container, {backgroundColor:'#ffffff'});
+    }
+    if (!viewer || typeof viewer.render !== 'function') throw new Error('Kein nutzbarer 3D-Viewer');
+    if (side === 'wt') vWT = viewer; else vMut = viewer;
+    return viewer;
   } catch (_) {
-    vWT = vMut = null;
-    structureRendered.wt = structureRendered.mut = false;
-    document.getElementById("viewerWT").replaceChildren?.();
-    document.getElementById("viewerMut").replaceChildren?.();
-    const message = "3D ist derzeit nicht verfügbar. Bitte Netzwerk und WebGL-Unterstützung des Browsers prüfen. Sequenz, Mutation und FASTA funktionieren weiterhin.";
-    feedback("viewerNotice", message, "warn");
+    if (side === 'wt') vWT = null; else vMut = null;
+    structureRendered[side] = false; renderDeferred[side] = false;
+    container.replaceChildren?.();
+    const message = '3D ist für die ' + (side === 'wt' ? 'linke' : 'rechte') + ' Ansicht derzeit nicht verfügbar. Bitte Netzwerk und WebGL-Unterstützung des Browsers prüfen. Sequenz, Mutation und FASTA funktionieren weiterhin.';
+    feedback('modelStatus' + sideSuffix(side), message, 'warn');
     refreshControls();
     throw new Error(message);
   }
+}
+function ensureViewers() {
+  for (const side of ['wt','mut']) if (structureRecords[side] && isViewerVisible(side)) ensureViewer(side);
 }
 
 function colorSpecFromUI() {
@@ -702,6 +750,8 @@ function setupSync() {
     if (!validDistance(sourceDistance) || !validDistance(targetDistance)) throw new Error("Ungültiger Kameraabstand.");
     const update = () => {
       try {
+        // Navigation pauses camera updates without replacing the coupling or fitting again.
+        if (activeWorkArea !== 'comparison' || !isViewerVisible('wt') || !isViewerVisible('mut')) return true;
         const from = source.getView(), to = target.getView();
         const distance = source.getPerceivedDistance();
         const scaledDistance = targetDistance * (distance / sourceDistance);
@@ -1024,6 +1074,38 @@ function clearManualCopy(side) {
 /* V0.1b.2: sequence roles and validated structure records are kept together. */
 const structureRecords = { wt: null, mut: null };
 const structureRendered = { wt: false, mut: false };
+const renderDeferred = { wt: false, mut: false };
+let activeWorkArea = null;
+const WORK_AREAS = {
+  sequence: {panel:'workAreaSequence',button:'navSequence',heading:'headingSequence',name:'Sequenz & Mutation'},
+  comparison: {panel:'workAreaComparison',button:'navComparison',heading:'headingComparison',name:'Strukturvergleich'},
+  function: {panel:'workAreaFunction',button:'navFunction',heading:'headingFunction',name:'Struktur & Funktion'}
+};
+function selectWorkArea(area, {focus=true}={}) {
+  if (!Object.hasOwn(WORK_AREAS, area)) throw new Error('Bitte einen der drei Arbeitsbereiche wählen.');
+  activeWorkArea = area;
+  for (const [key, config] of Object.entries(WORK_AREAS)) {
+    el(config.panel).hidden = key !== area;
+    el(config.button).setAttribute('aria-pressed', String(key === area));
+  }
+  el('workAreaIntro').hidden = true;
+  feedback('workAreaStatus', WORK_AREAS[area].name + ' geöffnet. Der Bereichswechsel erhält deinen Arbeitsstand.');
+  syncReferenceLayout();
+  // Measuring after showing the panel resolves layout before a canvas is created/resized.
+  for (const side of ['wt','mut']) {
+    if (!structureRecords[side] || !isViewerVisible(side)) continue;
+    if (renderDeferred[side]) renderStructure(side);
+    else if (structureRendered[side] && viewerFor(side)) {
+      try { viewerFor(side).resize(); }
+      catch (error) { failStructureDisplay(side, error); }
+    }
+  }
+  refreshControls();
+  if (focus) {
+    const heading = el(WORK_AREAS[area].heading);
+    heading.focus({preventScroll:true}); heading.scrollIntoView?.({block:'start'});
+  }
+}
 const sideSuffix = side => side === 'wt' ? 'WT' : 'Mut';
 const sideSequence = side => side === 'wt' ? baseRecord?.seq : (mutantRecord && baseRecord && mutantRecord.baseSeq === baseRecord.seq ? mutantRecord.seq : null);
 const inComplexContext = () => structureRecords.wt?.context === 'complex';
@@ -1089,34 +1171,60 @@ function stopComparisonView(preserveComplex = false) {
   for (const viewer of (preserveComplex ? [vMut] : [vWT, vMut])) { try { viewer?.removeAllShapes(); viewer?.removeAllLabels(); } catch (_) {} }
 }
 function clearViewer(viewer) {
-  try { viewer?.clear(); viewer?.removeAllShapes(); viewer?.removeAllLabels(); viewer?.render(); } catch (_) {}
+  try {
+    viewer?.clear(); viewer?.removeAllShapes(); viewer?.removeAllLabels();
+    if (isDrawableContainer(viewer?.getContainer?.())) viewer.render();
+  } catch (_) {}
+}
+function failStructureDisplay(side, error) {
+  structureRendered[side] = false; renderDeferred[side] = false;
+  clearViewer(viewerFor(side));
+  const message = 'Strukturdaten geprüft; 3D-Anzeige derzeit nicht verfügbar. ' + (error?.message || String(error)) + ' Bitte die Struktur erneut laden.';
+  feedback('modelStatus' + sideSuffix(side), message, 'warn');
+  if (side === 'wt' && inComplexContext()) feedback('complexStatus', message, 'warn');
+  feedback('workAreaStatus', message, 'warn');
+  refreshControls();
 }
 function renderStructure(side) {
-  structureRendered[side] = false;
+  structureRendered[side] = false; renderDeferred[side] = false;
   const record = structureRecords[side];
-  let viewer = side === 'wt' ? vWT : vMut;
+  let viewer = viewerFor(side);
   if (!record) {
     clearViewer(viewer);
     feedback('modelStatus' + sideSuffix(side), side === 'wt' ? 'Ausgangsstruktur noch nicht geladen.' : 'Struktur der Vergleichsvariante noch nicht geladen.');
     return true;
   }
+  if (!isViewerVisible(side)) {
+    renderDeferred[side] = true;
+    const areaName = record.context === 'complex' ? 'Struktur & Funktion' : 'Strukturvergleich';
+    const message = 'Quelle geprüft; die 3D-Darstellung folgt beim Öffnen von „' + areaName + '“.';
+    feedback('modelStatus' + sideSuffix(side), message);
+    if (record.context === 'complex') feedback('complexStatus', message);
+    return null;
+  }
   try {
-    ensureViewers(); viewer = side === 'wt' ? vWT : vMut;
+    viewer = ensureViewer(side);
+    if (!viewer) throw new Error('Der sichtbare Anzeigebereich konnte nicht vermessen werden.');
     // Re-measure after a container move on every load, including a retry after failure.
     // A resize failure follows the same failed-render path as a drawing failure.
     if (typeof viewer.resize === 'function') viewer.resize();
     viewer.clear(); viewer.removeAllShapes(); viewer.removeAllLabels();
     viewer.addModel(record.text, record.format, record.reference ? COMPLEX_PARSE_OPTIONS : undefined);
-    viewer.setStyle({}, {});
-    const chain = record.inspection.chains[record.selectedChain];
-    viewer.setStyle(chain ? {chain: chain.id} : {}, styleObjFromUI());
-    viewer.zoomTo(chain ? {chain: chain.id} : {}); viewer.render();
+    if (side === 'wt' && record.context === 'complex' && record.reference) {
+      // Immediate and deferred imports share exactly the same reference end state.
+      renderComplexView({refit:true});
+    } else {
+      viewer.setStyle({}, {});
+      const chain = record.inspection.chains[record.selectedChain];
+      viewer.setStyle(chain ? {chain: chain.id} : {}, styleObjFromUI());
+      viewer.zoomTo(chain ? {chain: chain.id} : {}); viewer.render();
+    }
     structureRendered[side] = true;
     feedback('modelStatus' + sideSuffix(side), 'Struktur separat angezeigt. ' + associationFor(side).message, associationFor(side).status === 'exact' ? 'ok' : 'warn');
+    if (record.context === 'complex') complexFeedback('3HS4 geladen: AZM A701 und Zn A301 sind eindeutig geprüft. Gesamtansicht bereit.');
     return true;
   } catch (error) {
-    clearViewer(viewer);
-    feedback('modelStatus' + sideSuffix(side), 'Strukturdaten geprüft; 3D-Anzeige derzeit nicht verfügbar. ' + error.message, 'warn');
+    failStructureDisplay(side, error);
     return false;
   }
 }
@@ -1127,8 +1235,8 @@ function renderPair() {
 }
 function clearStructures(scope = 'all') {
   const hadOverlay = overlayActive, preserveComplex = scope !== 'all' && inComplexContext();
-  if (scope === 'all') { structureEpoch.wt++; structureRecords.wt = null; structureRendered.wt = false; clearViewer(vWT); feedback('modelStatusWT', 'Ausgangsstruktur noch nicht geladen.'); }
-  structureEpoch.mut++; structureRecords.mut = null; structureRendered.mut = false; clearViewer(vMut);
+  if (scope === 'all') { structureEpoch.wt++; structureRecords.wt = null; structureRendered.wt = false; renderDeferred.wt = false; clearViewer(vWT); feedback('modelStatusWT', 'Ausgangsstruktur noch nicht geladen.'); }
+  structureEpoch.mut++; structureRecords.mut = null; structureRendered.mut = false; renderDeferred.mut = false; clearViewer(vMut);
   feedback('modelStatusMut', 'Struktur der Vergleichsvariante noch nicht geladen.');
   stopComparisonView(preserveComplex); alignRawSlots(); updateStructureCards();
   if (hadOverlay && structureRecords.wt) renderStructure('wt');
@@ -1157,10 +1265,10 @@ function refreshControls() {
   el('btnOverlay').disabled = !pair;
   el('sync').disabled = !pair;
   ['style', 'color', 'hlResi', 'btnHighlight'].forEach(id => el(id).disabled = complex || !(structureRecords.wt || structureRecords.mut));
-  el('btnShotWT').disabled = !structureRecords.wt || !structureRendered.wt;
-  el('btnShotMut').disabled = !structureRecords.mut || !structureRendered.mut;
-  el('btnShotPocket').disabled = !complex || !structureRendered.wt;
-  const complexReady = complex && !!structureRecords.wt.reference && structureRendered.wt;
+  el('btnShotWT').disabled = complex || !structureRecords.wt || !structureRendered.wt || !isViewerVisible('wt');
+  el('btnShotMut').disabled = !structureRecords.mut || !structureRendered.mut || !isViewerVisible('mut');
+  el('btnShotPocket').disabled = !complex || !structureRendered.wt || !isViewerVisible('wt');
+  const complexReady = complex && !!structureRecords.wt.reference && structureRendered.wt && isViewerVisible('wt');
   ['btnShowPocket', 'btnShowFullComplex', 'btnZoomLigand', 'btnToggleContacts', 'btnToggleHBonds', 'btnToggleCoordination', 'btnClearDrawings', 'pocketRadius', 'pocketStyle', 'proteinFade', 'btnResetProteinFade', 'referencePos', 'btnMapReference', 'btnClearReference'].forEach(id => el(id).disabled = !complexReady);
   el('btnExitComplex').disabled = !complex;
 }
@@ -1286,7 +1394,7 @@ function chooseChain(side) {
 }
 function exitComplex() {
   if (!inComplexContext()) return;
-  structureEpoch.wt++; structureRecords.wt = null; structureRendered.wt = false; stopComparisonView(); alignRawSlots(); clearViewer(vWT);
+  structureEpoch.wt++; structureRecords.wt = null; structureRendered.wt = false; renderDeferred.wt = false; stopComparisonView(); alignRawSlots(); clearViewer(vWT);
   updateStructureCards(); feedback('modelStatusWT', 'Komplexansicht beendet. Für das Ausgangsprotein bei Bedarf eine Struktur laden.');
   refreshControls(); setStatus('Sequenzvergleich wieder aktiv. Die rechte Strukturquelle und beide Sequenzen bleiben erhalten.');
 }
@@ -1589,7 +1697,8 @@ function updateComplexButtons() {
   }
 }
 function ensureComplexModel() {
-  const ref=activeComplexReference(); ensureViewers();
+  const ref=activeComplexReference();
+  if (!ensureViewer('wt')) throw new Error('Bitte den Arbeitsbereich „Struktur & Funktion“ öffnen.');
   if (!vWT.getModel?.(0)) {
     vWT.clear(); vWT.addModel(structureRecords.wt.text,structureRecords.wt.format,COMPLEX_PARSE_OPTIONS);
   }
@@ -1601,7 +1710,7 @@ function performComplexDrawing(action) {
   try {return action();}
   catch(error) {
     if(inComplexContext()) {
-      structureRendered.wt=false; clearViewer(vWT);
+      structureRendered.wt=false; renderDeferred.wt=false; clearViewer(vWT);
       feedback('modelStatusWT','Die geprüfte Referenzquelle bleibt erhalten; ihre 3D-Anzeige ist fehlgeschlagen. Bitte 3HS4 erneut laden. '+error.message,'warn');
       el('complexInfo').textContent+='\n3D-Anzeige derzeit nicht verfügbar; bitte den Referenzkomplex erneut laden.';
       refreshControls();
@@ -1722,11 +1831,7 @@ function wireComplexUI() {
       loaded.reference=validate3HS4Reference(loaded);if(!isCurrent())return;
       el('fileWT').value='';el('pdbWT').value='';
       const displayed=installStructure('wt',loaded,'complex');
-      if(displayed) {
-        try {renderComplexView({refit:true});}
-        catch(error) {structureRendered.wt=false;clearViewer(vWT);feedback('modelStatusWT','Referenzdaten geprüft; ihre 3D-Darstellung ist fehlgeschlagen: '+error.message,'warn');complexFailure('Referenzanzeige',error);refreshControls();return;}
-        complexFeedback('3HS4 geladen: AZM A701 und Zn A301 sind eindeutig geprüft. Gesamtansicht bereit.');
-      } else feedback('complexStatus','Referenzdaten geprüft; 3D ist derzeit nicht verfügbar.','warn');
+      if(displayed===null) feedback('complexStatus','Referenzdaten geprüft. Die 3D-Darstellung folgt beim Öffnen von „Struktur & Funktion“.');
     } catch(error) {
       if(!isCurrent())return;
       const message='Referenzimport nicht übernommen: '+error.message+(structureRecords.wt?' Die zuvor gültige Strukturquelle bleibt erhalten.':'');
@@ -1765,7 +1870,10 @@ function wireComplexUI() {
   });
   el('btnClearReference').addEventListener('click',()=>{try{changeComplexView({referencePosition:null});el('referencePos').value='';feedback('referenceMappingStatus','Referenzmarkierung entfernt. Die Kamera bleibt erhalten.');complexFeedback('Referenzmarkierung entfernt.');}catch(error){complexFailure('Markierung entfernen',error);}});
   for(const [id,side,name]of [['btnShotWT','wt','Ausgangsstruktur.png'],['btnShotMut','mut','Vergleichsstruktur.png'],['btnShotPocket','wt','3HS4_AZM_A701.png']]) el(id).addEventListener('click',async()=>{
-    try{ensureViewers();await screenshotViewer(side==='wt'?vWT:vMut,side==='wt'&&inComplexContext()?'3HS4_AZM_A701.png':name);setStatus('PNG der aktuellen Ansicht gespeichert.','ok');}catch(error){feedback(inComplexContext()?'complexStatus':'viewerNotice','PNG-Export: '+error.message,'warn');setStatus('PNG-Export nicht abgeschlossen.','warn');}
+    try{
+      if(!structureRecords[side] || !structureRendered[side] || !isViewerVisible(side) || (id==='btnShotWT'&&inComplexContext()) || (id==='btnShotPocket'&&!inComplexContext())) throw new Error('Bitte zuerst die passende, geladene Ansicht im zugehörigen Arbeitsbereich öffnen.');
+      await screenshotViewer(ensureViewer(side),name);setStatus('PNG der aktuellen Ansicht gespeichert.','ok');
+    }catch(error){feedback(inComplexContext()?'complexStatus':'viewerNotice','PNG-Export: '+error.message,'warn');setStatus('PNG-Export nicht abgeschlossen.','warn');}
   });
   el('btnOpenProteinsPlus').addEventListener('click',()=>window.open('https://proteins.plus/','_blank'));
   el('btnOpenRCSB').addEventListener('click',()=>window.open('https://www.rcsb.org/structure/3HS4','_blank'));
@@ -1773,6 +1881,8 @@ function wireComplexUI() {
 
 
 document.addEventListener("DOMContentLoaded", () => {
+  for (const [area, config] of Object.entries(WORK_AREAS)) el(config.button).addEventListener('click', () => selectWorkArea(area));
+  el('showFunctionFromComparison').addEventListener('click', event => {event.preventDefault();selectWorkArea('function');});
   el("mode").addEventListener("change", setModeUI);
   el("btnLoadDefaults").addEventListener("click", loadDefaults);
   el("btnResetAll").addEventListener("click", () => {

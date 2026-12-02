@@ -1,0 +1,523 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-01T18:28:37.295Z",
+  "node": "v24.22.3",
+  "sources": {
+    "app": {
+      "path": "versions/v0.2a.1/index.html",
+      "sha256": "8e40156b6ffbaa386bc9f1350138b78f41701ab3c4dfb10fe77126de15d664a0"
+    },
+    "baseline": {
+      "path": "versions/v0.1b.3-c1/index.html",
+      "sha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417"
+    },
+    "parser": {
+      "path": "3Dmol-3.0.0-pinned.js",
+      "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+    },
+    "reference": {
+      "path": "tests/v0.1b.3/fixtures/3HS4.pdb",
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+    }
+  },
+  "suites": [
+    {
+      "name": "lifecycle",
+      "status": "PASS",
+      "expected": 11,
+      "exitCode": 0,
+      "error": null,
+      "counts": {
+        "tests": 11,
+        "suites": 0,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        {
+          "name": "entry requires an explicit area; real ancestor panels, navigation ARIA and focus select only one area without creating empty viewers",
+          "status": "PASS"
+        },
+        {
+          "name": "a late hidden import is retained without an error, rendered once on opening, and never constructs a zero-sized viewer",
+          "status": "PASS"
+        },
+        {
+          "name": "navigation preserves sequence provenance, sources, models, marked residues, raw overlay and both cameras without refitting",
+          "status": "PASS"
+        },
+        {
+          "name": "a reference completed while hidden is built once directly with its final curated AZM and Zn representation",
+          "status": "PASS"
+        },
+        {
+          "name": "reference navigation preserves fade, marker, connection geometry and camera; the comparison context link restores the actual scene",
+          "status": "PASS"
+        },
+        {
+          "name": "reset and replacement invalidate deferred work, while navigation alone never invalidates a current request",
+          "status": "PASS"
+        },
+        {
+          "name": "camera sync pauses while the comparison is hidden and resumes its existing relative zoom without a new fit or interval",
+          "status": "PASS"
+        },
+        {
+          "name": "PNG controls follow the visible scene and context, with independent comparison and reference export routes",
+          "status": "PASS"
+        },
+        {
+          "name": "resize and render failures retain validated sources and disable only the affected scene and exports",
+          "status": "PASS"
+        },
+        {
+          "name": "sequence validation, mutation and FASTA copying remain available without any WebGL library",
+          "status": "PASS"
+        },
+        {
+          "name": "the pinned clear/show path submits an empty scene after hidden Reset or sequence invalidation, so a model is not merely removed from an internal array",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "continuity",
+      "status": "PASS",
+      "expected": 10,
+      "exitCode": 0,
+      "error": null,
+      "counts": {
+        "tests": 10,
+        "suites": 0,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        {
+          "name": "curated reference shows one A701 ligand and visible A301 zinc with exact final styles",
+          "status": "PASS"
+        },
+        {
+          "name": "full and pocket modes select the same A701 reference, with independently known 6- and 4-Angstrom residues",
+          "status": "PASS"
+        },
+        {
+          "name": "invalid radius input keeps the last valid scene and reports a useful error in both modes",
+          "status": "PASS"
+        },
+        {
+          "name": "missing or altered curated identities are rejected before replacing the current valid source",
+          "status": "PASS"
+        },
+        {
+          "name": "reference mapping is context-specific and reports missing, normal, numbering-gap and terminal positions",
+          "status": "PASS"
+        },
+        {
+          "name": "right-side import and chain choice preserve the complete left reference state",
+          "status": "PASS"
+        },
+        {
+          "name": "exit, left replacement, defaults and Reset clear reference state, shapes and context-only controls",
+          "status": "PASS"
+        },
+        {
+          "name": "late reference loads cannot override reset, edited source or a newer left import",
+          "status": "PASS"
+        },
+        {
+          "name": "failed reference redraw keeps the validated source but disables all drawing-dependent exports",
+          "status": "PASS"
+        },
+        {
+          "name": "PNG handlers export the current selected reference without changing molecular data, overlays or view",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "geometry",
+      "status": "PASS",
+      "expected": 7,
+      "exitCode": 0,
+      "error": null,
+      "counts": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        {
+          "name": "all three representations build distinct full-view geometry while mode, ligand and camera stay unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "all three pocket representations remain distinct with overlays and obey both normal and empty radius boundaries",
+          "status": "PASS"
+        },
+        {
+          "name": "contact highlighting changes actual geometry/color buffers and ON/OFF/ON restores each selected representation",
+          "status": "PASS"
+        },
+        {
+          "name": "nine dashed O/N pairs and four Zn cylinders are real independent mesh families with exact scientific endpoints",
+          "status": "PASS"
+        },
+        {
+          "name": "violet zinc and orange mapped residues reach actual render color buffers in every protein representation",
+          "status": "PASS"
+        },
+        {
+          "name": "the existing viewer DOM node moves beside reference controls and returns without duplication or extra viewers",
+          "status": "PASS"
+        },
+        {
+          "name": "a container resize failure disables reference exports and a new load retries resize even at the same DOM parent",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "legacy",
+      "status": "PASS",
+      "expected": 45,
+      "exitCode": 0,
+      "error": null,
+      "counts": {
+        "tests": 45,
+        "suites": 0,
+        "pass": 45,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        {
+          "name": "64 standard codons are independently mapped; stops are not residues",
+          "status": "PASS"
+        },
+        {
+          "name": "DNA case/whitespace normalization and stop metadata preserve the chosen sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "the first stop terminates translation and retains downstream input",
+          "status": "PASS"
+        },
+        {
+          "name": "untranslated terminal bases are explicit, not deleted",
+          "status": "PASS"
+        },
+        {
+          "name": "invalid DNA is rejected everywhere, including after stop",
+          "status": "PASS"
+        },
+        {
+          "name": "protein normalization accepts only the 20 canonical residues",
+          "status": "PASS"
+        },
+        {
+          "name": "FASTA requires exactly one nonempty record with one nonempty header",
+          "status": "PASS"
+        },
+        {
+          "name": "FASTA export roundtrips fully and cannot inject a second record",
+          "status": "PASS"
+        },
+        {
+          "name": "a valid point mutation changes exactly one residue without changing length",
+          "status": "PASS"
+        },
+        {
+          "name": "mutation positions must be integral and within the actual sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "mutation source, target and sequence are validated rather than silently repaired",
+          "status": "PASS"
+        },
+        {
+          "name": "real pinned camera API proves full-view copying loses the translated fixture centre",
+          "status": "PASS"
+        },
+        {
+          "name": "wt_to_mut: rotation and relative zoom preserve the follower's own fitted centre",
+          "status": "PASS"
+        },
+        {
+          "name": "mut_to_wt: rotation and relative zoom preserve the follower's own fitted centre",
+          "status": "PASS"
+        },
+        {
+          "name": "differently sized structures retain their individual zoom scale",
+          "status": "PASS"
+        },
+        {
+          "name": "activation repairs an off-centre view and coupling off preserves the current views",
+          "status": "PASS"
+        },
+        {
+          "name": "changing the driving side refits safely and keeps exactly one live interval",
+          "status": "PASS"
+        },
+        {
+          "name": "raw overlay stops coupling and enabling coupling restores two separately fitted models",
+          "status": "PASS"
+        },
+        {
+          "name": "swapping, replacement import and CA2 restart cancel the old camera interval",
+          "status": "PASS"
+        },
+        {
+          "name": "an invalid source camera cannot poison the follower or silently keep coupling active",
+          "status": "PASS"
+        },
+        {
+          "name": "real PDB/mmCIF inspection preserves four explicit residues and source data without requiring a viewer",
+          "status": "PASS"
+        },
+        {
+          "name": "empty/noncoordinate/nonprotein/invalid-coordinate files are rejected instead of becoming successful empty models",
+          "status": "PASS"
+        },
+        {
+          "name": "size and filename policy reject early and independently check the actual UTF-8 payload",
+          "status": "PASS"
+        },
+        {
+          "name": "multiple or unfinished models and CIF blocks are rejected before parser flattening can hide them",
+          "status": "PASS"
+        },
+        {
+          "name": "PDB insertion codes remain separate residues; unsupported mmCIF insertion codes are explicitly rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "missing CA, CA-only traces and alternative locations preserve residue counts with limitations made explicit",
+          "status": "PASS"
+        },
+        {
+          "name": "unknown and modified residues are represented as X and prevent exact canonical matching",
+          "status": "PASS"
+        },
+        {
+          "name": "exact, unmatched, unassigned and ambiguous chain states depend on full explicit chain identity",
+          "status": "PASS"
+        },
+        {
+          "name": "failed imports keep the prior record/model/source intact and the new selected filename does not relabel old data",
+          "status": "PASS"
+        },
+        {
+          "name": "the latest file request wins and late network bodies/errors cannot overwrite a source edit",
+          "status": "PASS"
+        },
+        {
+          "name": "PDB source metadata is normalized and preserved while invalid IDs fail before network use",
+          "status": "PASS"
+        },
+        {
+          "name": "normal PDB residues are actually highlighted in the real parsed atom model",
+          "status": "PASS"
+        },
+        {
+          "name": "renderer failure keeps validated data but disables drawing-dependent exports until a successful rerender",
+          "status": "PASS"
+        },
+        {
+          "name": "sequence-only swap preserves both records and headers, reverses direction, and roundtrips",
+          "status": "PASS"
+        },
+        {
+          "name": "DNA provenance and exact original DNA input return with a double swap",
+          "status": "PASS"
+        },
+        {
+          "name": "structures, selected chains, source metadata, raw data and models follow the swapped sequences",
+          "status": "PASS"
+        },
+        {
+          "name": "one-sided structures clear obsolete import errors from the empty side after swap and reverse swap",
+          "status": "PASS"
+        },
+        {
+          "name": "explicit chain selection changes assignment and survives role swaps as structure metadata",
+          "status": "PASS"
+        },
+        {
+          "name": "a swapped mutation base restores only itself and its validated inverse choice, never old outputs or models",
+          "status": "PASS"
+        },
+        {
+          "name": "corrupt mutation provenance cannot be restored as a trusted mutation; b.1 and generic storage stay separate",
+          "status": "PASS"
+        },
+        {
+          "name": "defaults and Reset clear structures, inputs, render controls and mutant; Reset preserves unrelated storage",
+          "status": "PASS"
+        },
+        {
+          "name": "complex context blocks swap/pair controls; leaving it keeps both sequences and the right structure",
+          "status": "PASS"
+        },
+        {
+          "name": "late clipboard responses after swap cannot restore feedback or copy fallback for the former role",
+          "status": "PASS"
+        },
+        {
+          "name": "creating a new inverse mutation after swap keeps the current left structure and removes the former right structure",
+          "status": "PASS"
+        },
+        {
+          "name": "file responses after swap, defaults, Reset or source edit cannot replace the state established meanwhile",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "name": "fade",
+      "status": "PASS",
+      "expected": 8,
+      "exitCode": 0,
+      "error": null,
+      "counts": {
+        "tests": 8,
+        "suites": 0,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "cases": [
+        {
+          "name": "zero percent exactly preserves C1 geometry/color buffers and styles in every mode/style with and without overlays",
+          "status": "PASS"
+        },
+        {
+          "name": "all actual protein vertex colors whiten uniformly at 5/40/80 percent; ligand, zinc, geometry, shapes and camera remain unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "range placement, native attributes and input events synchronize percentage output without changing sequence data",
+          "status": "PASS"
+        },
+        {
+          "name": "a retained fade applies to subsequently enabled contacts/marker/donor atoms and survives representation/mode changes",
+          "status": "PASS"
+        },
+        {
+          "name": "invalid values preserve the last valid state and geometry rather than silently clamping or corrupting the range",
+          "status": "PASS"
+        },
+        {
+          "name": "reset, exit, a new reference and a replacement comparison source restore zero with correct enabled state",
+          "status": "PASS"
+        },
+        {
+          "name": "renderer failure rolls back the percentage, disables the controls, and a successful reference reload restores zero",
+          "status": "PASS"
+        },
+        {
+          "name": "an empty two-angstrom pocket changes no molecular color or geometry when the fade moves to eighty percent",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "historicalAdaptations": [
+    "Only the new tests/v0.2a.1 directory is written; every earlier test and report is hash-checked before/after.",
+    "All suites execute the V0.2a.1 application via PROTEINLAB_HTML. Only the B4 zero-percent oracle intentionally loads its fixed C1 baseline.",
+    "The historical harness receives DOM ancestry and simulated hidden/positive box dimensions before boot. Its UI adapter selects the actual panel owning a control; after a sequence action it returns to the preceding 3D panel for historical immediate model assertions.",
+    "The historical storage namespace expectation becomes chemki.proteinlab.v02a1.",
+    "Exactly two PNG expectations are changed in memory: the comparison WT export is disabled for a reference; the reference export uses btnShotPocket. Both routes and visibility are independently tested in the new lifecycle suite."
+  ],
+  "limits": [
+    "Actual pinned GLModel parsing/styles/cache, GLViewer render traversal/camera transforms and GLShape geometry run on CPU; RGB arrays, geometry and material state are checked.",
+    "The new harness reconstructs actual DOM parentage, move operations, hidden ancestors and positive/zero boxes. It does not execute CSS layout or real browser focus/accessibility behavior.",
+    "Viewer resize is a recorded boundary with injected errors; real GPU/canvas resize behavior and pixel output remain live-browser checks.",
+    "The focused hidden-clear case runs the pinned clear/removeAllModels/removeAllSurfaces/show path through renderer.render and confirms an empty final scene submission. It does not claim a GPU pixel comparison.",
+    "Transport, storage, clipboard, timers, labels and PNG bytes are simulated. No live RCSB request, browser process, native slider gesture or real PNG image is tested."
+  ],
+  "finishedAt": "2026-12-01T18:29:01.123Z",
+  "sourcesUnchanged": true,
+  "historicalFilesUnchanged": true,
+  "historicalFileCount": 59,
+  "historicalSourceHashes": {
+    "tests/core.test.cjs": "fe4385936019e98dac85eec7d802fbe5d5174885dd191ca4a89b01fcf627f48c",
+    "tests/load-app.cjs": "75e6ca06335af30d1c72451d36e2c00033bfc4d8170b41752605e78aa26531c2",
+    "tests/v0.1b.2/README.md": "b7b0199924f22da2de8237fea767075827b556d0bc967530439004ecc3438b6f",
+    "tests/v0.1b.2/camera-before.tap": "2e107c924ee4b639c6dc920549e569df3fc56122f0beb9011116ad7d7e8738ed",
+    "tests/v0.1b.2/camera-revision-results.json": "3c2b2316e57eb8a364353ab6e9197d34c64ec0ea138073915d819a969ec5f0c2",
+    "tests/v0.1b.2/camera-revision-results.tap": "e37a1196ec1a7104c2068ea67d41adae8c543569b3a7e18a51b9f48830909e3d",
+    "tests/v0.1b.2/camera.test.cjs": "caf5223f8321420c4ab4cb7818efd7924e591d5c3177f38826a99e2301e1a007",
+    "tests/v0.1b.2/fixtures/keine-struktur.pdb": "48803e43124b014eb12e37a78b7cb38181507edcb914208e5f688519daa0cb98",
+    "tests/v0.1b.2/fixtures/probe-acde.cif": "0e6fb0576293b186aa3eae2b0da8ce22f5ac9ea17b757c13cbf780318dc5c36b",
+    "tests/v0.1b.2/fixtures/probe-acde.pdb": "1e895fb7a9f38871f293f365b43dba19749f15497ea661e928f4c04a524424d5",
+    "tests/v0.1b.2/fixtures/probe-apde.pdb": "158bb1be633a0d2bc8db1dea6135fcaa7006280f3ccae0db9aaae0a9f11e05a9",
+    "tests/v0.1b.2/fixtures/zwei-ketten-acde.pdb": "17d2784182eede3320054208fbc4c8ee85d1ab42326a926d71fd0a4059c0e04a",
+    "tests/v0.1b.2/fixtures/zwei-modelle.pdb": "9b10561aa84226a6b09158c7693dec59089174944c2c3fec0e82fa9a2eb058e6",
+    "tests/v0.1b.2/fixtures.cjs": "2125e1ff7c28e5f851e2c5c28767316da3e1d98c15e5e2eb46718a61dcfde42b",
+    "tests/v0.1b.2/harness.cjs": "313964f5143fe4b1dba3e9f2df57780c932d89c45a4ff8e809dcf621da54a237",
+    "tests/v0.1b.2/imports.test.cjs": "a15ebf6634d05a7e37a71821c2b5d959c99d8bc9b16fb2019ab99bddc7de1f3a",
+    "tests/v0.1b.2/results.json": "308de7f60693ce3ef18e7d654016c5ab6ef3d7123757848de95e80c8519be26e",
+    "tests/v0.1b.2/results.tap": "7c5479105f24e1ec2f7b17a52082b8c527e0c8363b44475d70b6a1add39ecba7",
+    "tests/v0.1b.2/state.test.cjs": "d27c560b611bdcd75c0093de41e5b3086b5089650d4deb162f02fa0d0e577d04",
+    "tests/v0.1b.2/support.cjs": "e212d683a55a37a45e0bc09afe33d7996b60ecc2127c8b23c152cc04185cacca",
+    "tests/v0.1b.3/README.md": "96f2694382714d48e2f77ac3579b05ce8bd3bf1d45235144d9e1e4bc19c8cdcc",
+    "tests/v0.1b.3/compare.cjs": "dea17121b0fb2a3de4f71a312765cac226bbb601c4cb34fbe7aff47b9b2addc0",
+    "tests/v0.1b.3/comparison-results.json": "cfc63e691d5a0d7e645dfe9c1646aea7ce8b79192779a28984b93114a174ead8",
+    "tests/v0.1b.3/fixtures/3HS4.pdb": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb",
+    "tests/v0.1b.3/fixtures/SOURCES.md": "5912b7c6cc29c0f0a8051e12ffe7ab5f45081f089231ba7c24bd70a6dfc35e5a",
+    "tests/v0.1b.3/fixtures/expected-geometry.json": "f55c7bf2433bfc15c074d3951df67bad1e8538421e16bbc01ba19cf311def454",
+    "tests/v0.1b.3/fixtures/expected-mapping.json": "08349c341ea82031e55a92511492791a766c594001cb723e3b50e1e5a1413a1b",
+    "tests/v0.1b.3/legacy-preload.cjs": "853b4d6ed3d76ab41e962f3b9d7b76e0dca4a4c4d1783071d8ee944947d22b05",
+    "tests/v0.1b.3/legacy-results.tap": "12903f2bbd50e213c749aa1b1886b8732ee895dfbdf2c93c54de36c0404f39db",
+    "tests/v0.1b.3/negative-control-b2.tap": "43277cf8238a2aa9d6b971ee257ef6af979f6cf3fb402d7fe71b2b72d70e58a5",
+    "tests/v0.1b.3/positive-control-b3.tap": "436120078c147c40d68704258e96f1ffd97cc94ab695eb48f4e285d9d7f49c80",
+    "tests/v0.1b.3/reference-results.tap": "64de8d54952bce9035af2f67c7b1ba8d96811f9a8ae76ba7d4c3073748339e19",
+    "tests/v0.1b.3/reference.test.cjs": "172b79d580e9bbb4d55e7cfc3695060cdb27ef5982063b5b29d05fa8fb0bf18b",
+    "tests/v0.1b.3/regression-controls.cjs": "9758f1eadde9d4c60026583c2156b7c6a37d0729817ba5d89418b0a0b41499c5",
+    "tests/v0.1b.3/results.json": "323a5b1940d5eaf198d7c5b3bc605a6d0dd89453cb8a2d505456015535c3e10f",
+    "tests/v0.1b.3/run.cjs": "955c9b27a28eee38b536fe8a04b74597aa160bfcb480a9dbff4a00f236d90296",
+    "tests/v0.1b.3/support.cjs": "a950d08f2f97994d72c9646433300a7d8da3a25dbb16df2ca64be701d636f8d0",
+    "tests/v0.1b.3-c1/README.md": "9edc07e73994cf4b72781a716c42716c45cad3de2477129848ace4e4e31e5e73",
+    "tests/v0.1b.3-c1/compare-diagnostics.cjs": "448784bf0aadde8e2ed0bb0979c25f5144cfdf3f7030afb5b81ca9904c7040be",
+    "tests/v0.1b.3-c1/continuity-results.tap": "610291be11591a45e1438208fa91d504dcf1c2e353b9314f66e4d90dac05783c",
+    "tests/v0.1b.3-c1/continuity.test.cjs": "933888b31e2d7e81000791bccc297649528072fac016d9f593c7e1d6bebc175a",
+    "tests/v0.1b.3-c1/geometry-comparison.json": "332bfa04ba5fa91272bb9fcf1b2d32a8ed80dc27bc5158bc4da2fcd5a5d56fbc",
+    "tests/v0.1b.3-c1/geometry-diagnostic-b3.json": "e02923d26e17afc0b3c77bc0f3fbe58e662b9a0f22a1589313a66c8ecbac2acd",
+    "tests/v0.1b.3-c1/geometry-diagnostic-c1.json": "bb4f94d58e948976ca4b424d0963621171df306781c4b323fc8d76073f5d0b14",
+    "tests/v0.1b.3-c1/geometry-diagnostic.cjs": "5dfbdfa366b310c70d907e52e4b540ab00be9581fbdea989795ad0aaced8cc40",
+    "tests/v0.1b.3-c1/geometry-results.tap": "bded18fe65126fcf49cd5cd160fa49eb97c6b8df8c5c2318e78daaa4a49dab37",
+    "tests/v0.1b.3-c1/geometry-support.cjs": "05362d16f66f6385cea5c1d87ce7bdc9307390f537c85f7d4e142e33412b695c",
+    "tests/v0.1b.3-c1/geometry.test.cjs": "170a9723af5ccffc2a550bd1fce570158915f82923e4f09ac220ba395b93a1b3",
+    "tests/v0.1b.3-c1/legacy-preload.cjs": "c729a4282b3a4b1e021b2f61753ae0153d3b320a2d9d04a1f5feb38e13058629",
+    "tests/v0.1b.3-c1/legacy-results.tap": "874f119b651f9dfc7e5a466a296f374149991f02ab1ffcd7205ca426742455f9",
+    "tests/v0.1b.3-c1/results.json": "b401a32aa4fa019dfe38c6ed41641c9de3ce286929185196642e5d189b1e8ab1",
+    "tests/v0.1b.3-c1/run.cjs": "9218544484fe6fd1caea87d294a0795dc6d16c921efe450d77592cee2108e6c1",
+    "tests/v0.1b.3-c1/support.cjs": "3178ebaee6ce8ce2be01ba5b25502270e0d1d87cb6b3c436521da8e71b837bc4",
+    "tests/v0.1b.4/README.md": "6fef657993befbeb42900a16085f319199e58cadabbbef213cf2fe491477d26c",
+    "tests/v0.1b.4/fade.test.cjs": "96712315f1d75617c5de256b08a82ecdbd51f59c6bf720d8d36ae2c0eb044e6e",
+    "tests/v0.1b.4/results.json": "030bd9d564c3614f5ef98f333bc91f50ed4fc66b11381aba1f56f08e76885585",
+    "tests/v0.1b.4/results.tap": "70031d7cab0334917071e4e63a455c4fa5ef9d51ba042a9a0c260bed37e97f87",
+    "tests/v0.1b.4/run.cjs": "ed5852b7b2d082b2c87112e31b1c4a63c0c0b1edcb3daff6f39b9652289582d4",
+    "tests/v0.1b.4/support.cjs": "10e6b5f3c3c935ea46d2a86c6712ec4901958ba3072256bcb505cecdbe47757f"
+  },
+  "counts": {
+    "tests": 81,
+    "pass": 81,
+    "fail": 0
+  }
+}
