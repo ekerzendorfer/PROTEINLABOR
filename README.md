@@ -23,6 +23,36 @@ Die eingefrorene Datei behält ihre damalige Kennzeichnung
 „Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
 die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
 
+## Separate Prüffassung: V0.2a.2 – geführter CA2-Lernweg
+
+**Vorbereitet am 02.12.2026; Autorenabnahme offen.** Der neue optionale Weg
+führt im Bereich **Struktur & Funktion** durch **Orientieren → Vermuten →
+Untersuchen → Begründen**. Er verwendet den vorhandenen geprüften CA2-Komplex;
+eine eigene Sequenz oder ein ColabFold-Lauf sind nicht erforderlich.
+
+- **[V0.2a.2-Prüffassung am festen Codecommit öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/9c67135f77326c7c31a9e56227134cc8fd52aa3f/versions/v0.2a.2/index.html)**
+- **[Vollständige Abnahme direkt im Browser lesen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/7ea4b72ac93587f1d118a7a4b7f240736d0dbc7c/docs/downloads/V0.2a.2_ABNAHME.html)**
+- [Fünf Abnahmegruppen mit Bedienschritten und Sollanzeigen](docs/V0.2a.2_ABNAHME.md)
+- [Prüfprotokoll](docs/V0.2a.2_PRUEFUNG.md) und [fachlicher Rahmen mit Primärquellen](docs/v0.2a.2/LEARNING_SCIENCE.md)
+
+Die Lernführung bietet drei eigene Notizfelder und eine kopierbare
+Zusammenstellung. Die Texte werden nicht automatisch als richtig oder falsch
+bewertet. Weiter/Zurück, Einklappen und Bereichswechsel erhalten die Ansicht.
+Nur ausdrücklich benannte Schaltflächen stellen eine Übersicht oder die
+Tasche mit His94 und Zn-Koordination ein. Die große D1-Molekülfläche bleibt
+erhalten; die Lernkarte liegt oberhalb des Arbeitsbereichs.
+
+Notizen und Lernschritt werden nach Möglichkeit in diesem Browser gespeichert.
+Nach einem Neuladen muss die Struktur bewusst erneut geladen werden. Meldet
+die App gesperrten dauerhaften Speicher, müssen Notizen vor dem Neuladen
+kopiert werden. **Lernweg neu beginnen** setzt nur die Lernführung zurück.
+
+**6/6 gezielte technische Prüfgruppen bestanden.** Reale Browserprüfungen
+bestätigen Textdurchlauf, Speicherung, Notizenkopie und responsive Anordnung.
+Der Testbrowser besitzt keinen WebGL-Kontext; tatsächliche Molekülpixel werden
+damit nicht bestätigt. Die **fünf Autorenprüfgruppen sind noch offen**.
+`index.html` und `main` bleiben bis zur Freigabe auf V0.2a.1-D1.
+
 ## Drei Arbeitsbereiche
 
 Beim Einstieg wird ein Bereich bewusst ausgewählt. Die anderen Bereiche bleiben
@@ -127,10 +157,9 @@ Die Basis V0.2a.1 wurde zuvor mit **81/81 technischen CPU-Prüfgruppen** und
 
 ## Nächste Schritte
 
-Als nächster eigener Schritt folgt der geführte CA2-Lernweg in **V0.2a.2**:
-Einstieg über Struktur & Funktion, vorbereiteten Komplex laden, eine Vermutung
-formulieren, eine konkrete Stelle untersuchen und Beobachtungen begründen.
-Dieser Lernweg wird separat vorbereitet und vom Autor abgenommen.
+Der geführte CA2-Lernweg ist als **V0.2a.2** zur getrennten Autorenabnahme
+vorbereitet. Erst danach wird er als Startdatei übernommen. Weiterführende
+Vergleichsbeispiele aus der Erstanalyse bleiben ein eigener Versionsschritt.
 Hubname, Architektur und Forschungswege bleiben mit dem Autor abzustimmen.
 COX-LAB wird separat bearbeitet.
 

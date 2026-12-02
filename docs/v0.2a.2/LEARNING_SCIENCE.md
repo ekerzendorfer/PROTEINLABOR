@@ -95,6 +95,7 @@ offizielle Textendpunkt war lesbar.
    humane Referenz und Zn-Bindungsstelle 94; abgerufen als Eintragversion 280
    vom 04.11.2026.
 
-Der nächste Prüfschritt ist die technische Umsetzung dieser begrenzten
-Lernführung und eine separate Autorenabnahme. Diese Notiz verändert weder
-die freigegebene D1-App noch ihre Fachselektoren oder Daten.
+Die anschließende technische Umsetzung und die noch offene, separate
+Autorenabnahme sind im [V0.2a.2-Prüfprotokoll](../V0.2a.2_PRUEFUNG.md)
+dokumentiert. Dieser Rahmen verändert weder die freigegebene D1-App noch
+ihre Fachselektoren oder Daten.
