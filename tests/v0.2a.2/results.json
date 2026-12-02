@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-02T11:53:25.699Z",
+  "finishedAt": "2026-12-02T11:53:28.142Z",
+  "node": "v24.22.3",
+  "exitCode": 0,
+  "error": null,
+  "sources": {
+    "app": {
+      "path": "versions/v0.2a.2/index.html",
+      "sha256": "07cf946ba7be1e677fc2ce429f7e0f59676727458ee9845446cb4eef92919269"
+    },
+    "parent": {
+      "path": "versions/v0.2a.1-d1/index.html",
+      "sha256": "de86643f7f94157c5eeb70f23ca482250028605a1ed55fb40ebb8e1fed3050ba"
+    },
+    "renderer": {
+      "path": "3Dmol-3.0.0-pinned.js",
+      "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+    },
+    "fixture": {
+      "path": "tests/v0.1b.3/fixtures/3HS4.pdb",
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+    }
+  },
+  "counts": {
+    "tests": 6,
+    "suites": 0,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cases": [
+    {
+      "name": "learning is opt-in; task navigation changes no sources, requests, models or camera, and molecular functions plus D1 layout remain unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "notes, task position, both models and molecular state survive task changes, collapse and work-area roundtrips without refitting",
+      "status": "PASS"
+    },
+    {
+      "name": "explicit learning presets match real D1 CPU geometry, colors, connections and fit while synchronizing fields and preserving data",
+      "status": "PASS"
+    },
+    {
+      "name": "missing or unavailable 3D is never treated as a scene; hidden completion and late responses obey existing lifecycle and reset guards",
+      "status": "PASS"
+    },
+    {
+      "name": "guide-only restart preserves molecular work; reference reload, exit and imports preserve notes, while explicit whole-workspace resets clear them",
+      "status": "PASS"
+    },
+    {
+      "name": "validated notes persist without a scene; malformed storage, storage failures, literal text and clipboard races have safe visible fallbacks",
+      "status": "PASS"
+    }
+  ],
+  "markerEvidence": [
+    {
+      "percent": 45,
+      "atomCount": 10,
+      "markerVertices": 84,
+      "donorVertices": 4,
+      "color": "#aacc7a"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "historicalFilesUnchanged": true,
+  "historicalFileCount": 77,
+  "scope": {
+    "unchangedCore": "34 selected scientific, renderer, camera, lifecycle, import and sequence functions are byte-identical to approved D1; the complete D1 desktop-height CSS block is retained.",
+    "navigation": "Learning opt-in, previous/next, collapse and work-area roundtrips preserve sources, requests, models, real geometry, connection bodies and camera state without refit.",
+    "explicitViews": "Investigation and overview match the actual D1 CPU geometry, atom styles, protected colors, connection bodies and camera fit obtained through existing controls. The input fields remain synchronized.",
+    "lifecycle": "Missing source, unavailable WebGL construction, hidden load completion and late response after reset are separately exercised.",
+    "notes": "Local state, schema-checked restoration, length bounds, literal text, clipboard success/fallback and stale response guards. Reference exit/reload/import preserve notes; explicit guide/workspace resets have distinct scopes.",
+    "namespace": "chemki.proteinlab.v02a2.",
+    "storageKey": "learning",
+    "storageSchema": 1,
+    "historicalSuites": "No broad 81-group rerun. Existing helpers are reused unchanged; this directory layout.html belongs to separate browser QA and is neither executed nor modified by this suite."
+  },
+  "limits": [
+    "Actual pinned CPU render traversal, molecular geometry, RGB arrays, atom styles, materials, model identity and camera methods are checked.",
+    "DOM ancestry, element visibility, input events, localStorage, transport, clipboard and text sprites are simulated. No real CSS heights or mobile layout are measured here.",
+    "WebGL-unavailable behavior is tested by a deliberately failing viewer constructor. Actual GPU creation, resizing, pixels and native input gestures remain real-browser checks.",
+    "Clipboard tickets suppress obsolete success/fallback UI; the platform cannot cancel an already requested clipboard write. Clipboard permission and OS behavior are not tested.",
+    "No real PNG image/label pixels or pedagogical correctness of individual student answers are asserted."
+  ]
+}
