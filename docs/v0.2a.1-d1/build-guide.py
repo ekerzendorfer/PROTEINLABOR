@@ -109,11 +109,11 @@ result = f'''<!doctype html>
 <meta name="description" content="Autorenabnahme für PROTEINLABOR V0.2a.1-D1: drei kurze Prüfgruppen zur größeren Referenzfläche und hellgrünen Restmarkierung; vollständig im Browser lesbar.">
 <meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2a.1-D1 – Ansicht und Restmarkierung: Autorenabnahme</title>
 <style>{style}</style></head><body><div class="page">
-<header><p class="kicker">PROTEINLABOR · V0.2a.1-D1 · Ansicht und Restmarkierung · Autorenabnahme offen</p>
-<p><strong>Drei kurze Gruppen für Größe, Farbe und Bildexport.</strong></p>
-<p>Prüfe die höhere Referenzfläche im breiten Fenster und die hellgrüne Restmarkierung einschließlich Aufhellung und PNG. Die freigegebene V0.2a.1 bleibt unverändert; diese Darstellungsrevision benötigt eine eigene Abnahme.</p>
-<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">V0.2a.1-D1-Prüffassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
-<p class="small">App und Anleitung am besten in zwei Tabs öffnen. Die drei Gruppen der Reihe nach durchspielen; etwa 5–8 Minuten. Keine Testdateien erforderlich.</p>
+<header><p class="kicker">PROTEINLABOR · V0.2a.1-D1 · Ansicht und Restmarkierung · Vom Autor freigegeben</p>
+<p><strong>Drei Abnahmegruppen bestanden – Freigabe vom 02.12.2026.</strong></p>
+<p>Der Autor hat die höhere Referenzfläche und die hellgrüne Restmarkierung einschließlich Aufhellung, PNG und schmalem Fenster abgenommen. Die vollständige Anleitung bleibt als Abnahmearchiv erhalten; der Versionslink bewahrt exakt den geprüften Code.</p>
+<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Abgenommene D1-Fassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+<p class="small">Zur Nachvollziehbarkeit: App und Anleitung lassen sich in zwei Tabs öffnen. Der ursprüngliche Durchlauf umfasst drei Gruppen und etwa 5–8 Minuten; keine Testdateien erforderlich.</p>
 <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span>{navigation}</nav></header>
 <main>{body}</main><footer>Quelle: <a href="../V0.2a.1-D1_ABNAHME.md">V0.2a.1-D1_ABNAHME.md</a>. Alle drei Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
 </div></body></html>'''
