@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-02",
+  "author_acceptance": "1–3 bestanden, V0.2a.1-D1 freigegeben.",
+  "source_code_commit": "aae8d6a610f48ba2513db94e2c286bb129954ffe",
+  "source_path": "versions/v0.2a.1-d1/index.html",
+  "source_sha256": "de86643f7f94157c5eeb70f23ca482250028605a1ed55fb40ebb8e1fed3050ba",
+  "released_root_sha256": "7abc13fa058965a74973b7c06c493652b93f951247a29078e6d143e2f1c246da",
+  "only_changes": [
+    {
+      "from": "<title>PROTEINLABOR V0.2a.1-D1 – Größere Referenzansicht · Prüffassung</title>",
+      "to": "<title>PROTEINLABOR V0.2a.1-D1</title>"
+    },
+    {
+      "from": "V0.2a.1-D1 · Ansicht &amp; Restmarkierung · Prüffassung – Autorenabnahme offen",
+      "to": "V0.2a.1-D1 · Vom Autor freigegeben"
+    }
+  ],
+  "inline_script_byte_equal": true,
+  "technical_groups_passed": 6,
+  "author_visual_groups_passed": 3,
+  "guided_ca2_learning_route_included": false,
+  "archives": [
+    {
+      "path": "versions/original-f537b61/index.html",
+      "sha256": "3a084e85540e187860b0cf6ee137faed33751ba3bae6a83a5a15bf859415b2eb",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.1/index.html",
+      "sha256": "52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.2/index.html",
+      "sha256": "a02d3475a342cf5624f13b60c438fc0c0bca446831e81537623a45bd1ef73a63",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.3/index.html",
+      "sha256": "26732a6e115d3e8af5d7997566f053a072e725e05c8d998c4ffbe5b6985c58b0",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.3-c1/index.html",
+      "sha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.4/index.html",
+      "sha256": "87cbbe1b0d7a510fedaf5ec4e2f9940cdec9afde7931ce675f85ad64f7abb00a",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.1/index.html",
+      "sha256": "8e40156b6ffbaa386bc9f1350138b78f41701ab3c4dfb10fe77126de15d664a0",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.1-d1/index.html",
+      "sha256": "de86643f7f94157c5eeb70f23ca482250028605a1ed55fb40ebb8e1fed3050ba",
+      "unchanged": true
+    }
+  ]
+}

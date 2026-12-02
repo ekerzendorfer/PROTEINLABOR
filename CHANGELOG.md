@@ -1,6 +1,34 @@
 # Änderungsprotokoll
 
-## V0.2a.1 – freigegeben, 02.12.2026
+## V0.2a.1-D1 – Darstellungsrevision, freigegeben am 02.12.2026
+
+**Autorenfreigabe: „1–3 bestanden, V0.2a.1-D1 freigegeben.“**
+Die Startdatei übernimmt die geprüfte D1-Fassung mit ausschließlich angepasstem
+Seitentitel und Versionskennzeichnung. Die abgenommene Versionsdatei bleibt
+als unverändertes Archiv erhalten.
+
+- Die linke Referenzkarte nutzt im zweispaltigen Layout die Höhe der rechten
+  Steuerung. Der Molekülrahmen füllt den verfügbaren Platz über Legende und
+  Referenzdaten; aufklappbare Informationen bleiben im normalen Dokumentfluss.
+- Bis 900 Pixel Fensterbreite bleiben die vorhandenen einspaltigen Regeln
+  mit 400 beziehungsweise 340 Pixeln Rahmenhöhe erhalten.
+- Referenzrest hellgrün (`#65a30d`) statt orange; sichtbare Legende,
+  Mapping-Rückmeldung und PNG-Label passen zur Farbe. Die vorhandene
+  Proteinaufhellung gilt weiterhin auch für den markierten Proteinrest.
+- Eigene Versionskennzeichnung und eigener Speicherpräfix. Fachliche
+  Auswahlen, Kameralogik, Aufhellungsberechnung und Resize-Verhalten unverändert.
+- 6/6 gezielte technische CPU-Prüfgruppen bestanden; echte Browsermessungen
+  bestätigen das Layout bei sechs Fensterbreiten und geöffneten Details.
+- Davon getrennt: alle drei realen Autorenprüfgruppen bestanden, einschließlich
+  höherer Molekülfläche, hellgrüner Markierung, Aufhellung, PNG, Bereichswechsel
+  und schmalem Fenster. Die Anpassungen in Darstellung und Fensterhöhe wurden
+  vom Autor ausdrücklich bestätigt.
+- Geführter CA2-Lernweg folgt separat als V0.2a.2.
+
+Einzelheiten: [drei Abnahmegruppen](docs/V0.2a.1-D1_ABNAHME.md),
+[Prüfprotokoll](docs/V0.2a.1-D1_PRUEFUNG.md).
+
+## V0.2a.1 – freigegeben, 02.12.2026 (historisch)
 
 Autorenfreigabe am 02.12.2026: **„1–5 bestanden, V0.2a.1 freigegeben.“**
 Die Startdatei übernimmt die am 01.12.2026 vorbereitete und anschließend
@@ -25,9 +53,9 @@ unveränderten Archiv ändern sich nur Seitentitel und Versionskennzeichnung.
 - Vollständige Browseranleitung als Abnahmearchiv erhalten; Artikelübergabe
   zur Weitergabe durch den Autor hinterlegt.
 
-Die gewünschte größere Referenzansicht und hellgrüne Restmarkierung werden
-separat als V0.2a.1-D1 vorbereitet und erneut abgenommen. Sie gehören nicht
-zu dieser Freigabe. Der geführte CA2-Lernweg folgt danach in V0.2a.2.
+Die größere Referenzansicht und hellgrüne Restmarkierung wurden anschließend
+separat als V0.2a.1-D1 vorbereitet und abgenommen. Sie gehörten nicht zu dieser
+V0.2a.1-Freigabe. Der geführte CA2-Lernweg folgt danach in V0.2a.2.
 
 Einzelheiten: [Abnahme](docs/V0.2a.1_ABNAHME.md),
 [Prüfprotokoll](docs/V0.2a.1_PRUEFUNG.md).

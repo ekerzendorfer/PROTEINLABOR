@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.2a.1</title>
+  <title>PROTEINLABOR V0.2a.1-D1</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -97,6 +97,18 @@
     .complexLegend { font-size:12px; line-height:1.55; margin:9px 0 6px; }
     .complexExternal { margin-top:12px; }
     .complexExternal summary, .complexScene summary { cursor:pointer; font-size:13px; }
+    /* Let the reference view use the control column's height on wide screens.
+       Absolute children keep canvas pixel sizes out of intrinsic grid sizing. */
+    @media (min-width: 901px) {
+      .complexWorkspace { align-items:stretch; }
+      .complexScene { position:static; display:flex; flex-direction:column; }
+      .complexControls { align-self:start; }
+      #complexViewerHost { position:relative; flex:1 1 0; min-height:320px; }
+      #complexViewerHost > .viewer, #complexViewerPlaceholder {
+        position:absolute; inset:0; width:100%; height:100%; min-height:0; box-sizing:border-box;
+      }
+      .complexScene > .complexLegend, .complexScene > details { flex:0 0 auto; }
+    }
     @media (max-width: 900px) {
       .complexWorkspace { grid-template-columns:1fr; }
       .complexScene { position:static; }
@@ -117,7 +129,7 @@
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.2a.1 · Vom Autor freigegeben</span>
+    <span class="pill">V0.2a.1-D1 · Vom Autor freigegeben</span>
     <span class="pill">Sequenz, Struktur und Funktion untersuchen</span><br/>
     Wähle den Bereich für deine Frage. Du kannst jederzeit wechseln; dein Arbeitsstand bleibt dabei erhalten.
   </div>
@@ -394,7 +406,7 @@
           <div id="complexViewerHost">
             <div id="complexViewerPlaceholder" class="complexPlaceholder">Zuerst den Referenzkomplex laden.<br/>Hier erscheint die 3D-Ansicht direkt neben den Bedienelementen.</div>
           </div>
-          <div class="complexLegend">AZM: Kugeln und Stäbchen in Elementfarben · <b>Zn: violett</b> · <b>Referenzrest: orange</b>.<br/>Petrol, gestrichelt: geometrische O/N-Nähe. Violett, durchgezogen: dokumentierte Zn-Koordination. Kein automatischer Wasserstoffbrückennachweis.</div>
+          <div class="complexLegend">AZM: Kugeln und Stäbchen in Elementfarben · <b>Zn: violett</b> · <b>Referenzrest: hellgrün</b>.<br/>Petrol, gestrichelt: geometrische O/N-Nähe. Violett, durchgezogen: dokumentierte Zn-Koordination. Kein automatischer Wasserstoffbrückennachweis.</div>
           <details>
             <summary>Referenzdaten und aktuelle Auswahl</summary>
             <div id="complexInfo" class="source" style="white-space:pre-line;" role="status" aria-live="polite">Noch kein geprüfter Referenzkomplex geladen.</div>
@@ -494,7 +506,7 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v02a1.";
+const STORAGE_PREFIX = "chemki.proteinlab.v02a1d1.";
 const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut"]);
 const memoryStore = new Map();
 function storageUnavailable() {
@@ -1723,7 +1735,7 @@ function drawComplexView({refit=false}={}) {
   const ref=ensureComplexModel(), state=complexViewState, byIndex=new Map(ref.atoms.map(a=>[a.index,a]));
   const selection=indices=>({model:0,index:indices});
   const paint=(indices,style)=>{if(indices.length)vWT.setStyle(selection(indices),style);};
-  const colors={zinc:'#7c3aed',on:'#0f766e',reference:'#c65a0a',contact:'#475569'};
+  const colors={zinc:'#7c3aed',on:'#0f766e',reference:'#65a30d',contact:'#475569'};
   // Color fading keeps all representations opaque and avoids shared-model alpha.
   // Copy the Jmol map: global element colors, AZM and Zn must remain unchanged.
   const fadedPalette=state.proteinFade===0?null:Object.fromEntries(Object.entries($3Dmol.elementColors.Jmol).map(([element,hex])=>[element,blendProteinHexWithWhite(hex,state.proteinFade)]));
@@ -1776,7 +1788,7 @@ function drawComplexView({refit=false}={}) {
     const labels=['3HS4 · AZM A701 · Zn A301 (violett)'];
     if(state.coordination) labels.push('Violett, durchgezogen: Zn-Koordination ('+ref.coordination.length+')');
     if(state.onContacts) labels.push('Petrol, gestrichelt: O/N-Nähe ('+ref.onPairs.length+')','Kein H-Brückennachweis');
-    if(mapped) labels.push(`Orange: P00918 ${mapped.letter}${mapped.sequencePosition} → A ${mapped.resn}${mapped.resi}`);
+    if(mapped) labels.push(`Hellgrün: P00918 ${mapped.letter}${mapped.sequencePosition} → A ${mapped.resn}${mapped.resi}`);
     if(state.proteinFade>0) labels.push('Proteinfarben aufgehellt: '+state.proteinFade+' %');
     labels.forEach((text,i)=>vWT.addLabel(text,{useScreen:true,position:{x:8,y:8+i*18,z:0},fontSize:12,fontColor:'#1f2937',backgroundColor:'white',backgroundOpacity:.85}));
   }
@@ -1864,7 +1876,7 @@ function wireComplexUI() {
       const outside=complexViewState.mode==='pocket' && !complexPocketResidues(complexViewState.radius).some(r=>r.resi===mapped.resi);
       changeComplexView({referencePosition:mapped.sequencePosition,...outside?{mode:'full'}:{}});
       performComplexDrawing(()=>{vWT.zoomTo({model:0,index:mapped.atomIndices});vWT.render();});
-      feedback('referenceMappingStatus',`P00918 ${mapped.resn} ${mapped.sequencePosition} (${mapped.letter}) → 3HS4 Kette A, PDB-Rest ${mapped.resn} ${mapped.resi}. Orange markiert und herangezoomt.${outside?' Dafür wurde die Pocket-Ansicht verlassen.':''} „Gesamtansicht“ zeigt wieder den ganzen Komplex.`,'ok');
+      feedback('referenceMappingStatus',`P00918 ${mapped.resn} ${mapped.sequencePosition} (${mapped.letter}) → 3HS4 Kette A, PDB-Rest ${mapped.resn} ${mapped.resi}. Hellgrün markiert und herangezoomt.${outside?' Dafür wurde die Pocket-Ansicht verlassen.':''} „Gesamtansicht“ zeigt wieder den ganzen Komplex.`,'ok');
       complexFeedback('Geprüften Referenzrest markiert und herangezoomt. Diese Zuordnung gilt nicht automatisch für deine Eingabesequenz.');
     }catch(error){feedback('referenceMappingStatus',error.message,'warn');complexFailure('Referenzzuordnung',error);}
   });
