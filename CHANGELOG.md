@@ -1,10 +1,11 @@
 # Änderungsprotokoll
 
-## V0.2a.1 – Prüffassung, 01.12.2026
+## V0.2a.1 – freigegeben, 02.12.2026
 
-Separater Kandidat auf `review/proteinlabor-v0.2a.1` und unter
-`versions/v0.2a.1/index.html`. Autorenabnahme offen; `index.html` und `main`
-bleiben beim freigegebenen Stand V0.1b.4.
+Autorenfreigabe am 02.12.2026: **„1–5 bestanden, V0.2a.1 freigegeben.“**
+Die Startdatei übernimmt die am 01.12.2026 vorbereitete und anschließend
+abgenommene Fassung aus `versions/v0.2a.1/index.html`. Gegenüber diesem
+unveränderten Archiv ändern sich nur Seitentitel und Versionskennzeichnung.
 
 - Drei tatsächlich getrennte Arbeitsbereiche mit Leitfragen und ausdrücklicher
   Einstiegsauswahl: Sequenz & Mutation, Strukturvergleich, Struktur & Funktion.
@@ -16,17 +17,26 @@ bleiben beim freigegebenen Stand V0.1b.4.
   erzeugt. Verborgen fertig geladene Quellen erhalten einen aufgeschobenen
   Darstellungszustand; beide Referenz-Ladewege verwenden denselben Endaufbau.
 - Eigener Speicherbereich; Sequenz-, Import- und Referenzberechnungen unverändert.
-- Fünf geführte Autorenprüfgruppen; eine vollständige Browseranleitung ist
-  ohne Dateidownload verfügbar. Der geführte CA2-Lernweg folgt in V0.2a.2.
+- 81/81 technische CPU-Prüfgruppen bestanden; die bestehenden Fach-, Import-,
+  Referenz-, Kamera- und Farbprüfungen laufen gegen die V0.2a.1-Datei.
+- Davon getrennt: alle fünf realen Autorenprüfgruppen bestanden, einschließlich
+  sichtbarem Zustanderhalt, Vergleichs- und Referenz-PNGs, kleinem Fenster,
+  Tastaturbedienung und abschließendem Reset.
+- Vollständige Browseranleitung als Abnahmearchiv erhalten; Artikelübergabe
+  zur Weitergabe durch den Autor hinterlegt.
+
+Die gewünschte größere Referenzansicht und hellgrüne Restmarkierung werden
+separat als V0.2a.1-D1 vorbereitet und erneut abgenommen. Sie gehören nicht
+zu dieser Freigabe. Der geführte CA2-Lernweg folgt danach in V0.2a.2.
 
 Einzelheiten: [Abnahme](docs/V0.2a.1_ABNAHME.md),
 [Prüfprotokoll](docs/V0.2a.1_PRUEFUNG.md).
 
-## V0.1b.4 – freigegeben, 01.12.2026
+## V0.1b.4 – freigegeben, 01.12.2026 (historisch)
 
 Autorenfreigabe am 01.12.2026: **„1–3 bestanden, V0.1b.4 freigegeben.“**
-Die Startdatei übernimmt die geprüfte Fassung aus `versions/v0.1b.4/index.html`;
-geändert werden ausschließlich Seitentitel und Versionskennzeichnung.
+Die Startdatei übernahm damals die geprüfte Fassung aus `versions/v0.1b.4/index.html`;
+geändert wurden ausschließlich Seitentitel und Versionskennzeichnung.
 Die Abnahmefassung und sämtliche früheren Versionen bleiben unverändert.
 
 Der kleine Folgeauftrag nach V0.1b.3 lässt Proteinfarben zurücknehmen,
