@@ -1,9 +1,10 @@
 # Änderungsprotokoll
 
-## V0.2b.1 – geprüftes CA2/H94N-Strukturpaar, Prüffassung vom 05.12.2026
+## V0.2b.1 – geprüftes CA2/H94N-Strukturpaar, freigegeben am 05.12.2026
 
-**Autorenabnahme offen.** Der öffentliche Stand und die Startdatei bleiben
-V0.2a.4. Diese Revision wird vor einer Übernahme auf `main` gesondert geprüft.
+**Autorenfreigabe: „1–4 bestanden, V0.2b.1 freigegeben.“**
+Die öffentliche Startdatei übernimmt den abgenommenen Code mit ausschließlich
+geändertem Titel und Versionshinweis; das Versionsarchiv bleibt bytegleich.
 
 - Fachlich kuratiertes experimentelles Paar: 3HS4 ohne H94N und 2H4N mit
   H94N, jeweils Proteinkette A, ein ausgewähltes AZM und das aktive Zink.
@@ -37,10 +38,15 @@ V0.2a.4. Diese Revision wird vor einer Übernahme auf `main` gesondert geprüft.
   Warnmeldungen.
 - Onlineprüfung der Anleitung bestanden: vier vollständige Prüfgruppen,
   vier aktive, unmarkierte Kontrollkästchen, funktionierende Sprungmarken
-  und korrekter Link zur endgültigen App. Der reale 3D-Durchlauf und die
-  Autorenabnahme sind noch offen.
+  und korrekter Link zur endgültigen App.
+- Der Autor hat anschließend alle vier realen Prüfgruppen bestanden: beide
+  Molekülansichten, Markierung, Darstellungs-/Kamerabedienung und Kontextwechsel
+  mit erhaltenen Sequenzen und Notizen. Der historische Cloud-WebGL-Befund
+  bleibt als eigener Nachweis erhalten. PNG war kein eigener Abnahmepunkt.
+- V0.2b.2 mit starrer Cα-Ausrichtung und RMSD ist als nächster separater
+  Entwicklungsschritt beauftragt; keine vorweggenommene Funktionsfreigabe.
 
-Einzelheiten: [feste Prüffassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/bd1e798ad76e4300070f465a976c5f9196ccc0ac/versions/v0.2b.1/index.html),
+Einzelheiten: [feste abgenommene Codefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/bd1e798ad76e4300070f465a976c5f9196ccc0ac/versions/v0.2b.1/index.html),
 [Prüfprotokoll](docs/V0.2b.1_PRUEFUNG.md),
 [Browsernachweis](docs/v0.2b.1/browser-check.json),
 [Fachprüfung und Reproduktion](docs/v0.2b.1/curation/README.md).

@@ -3,74 +3,62 @@
 Browseranwendung für den Chemie- und Biologieunterricht. Die Entwicklung erfolgt
 in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten.
 
-## Aktueller freigegebener Stand: V0.2a.4 – AZM als Molekül und Arzneistoff
+## Aktueller freigegebener Stand: V0.2b.1 – CA2 und H94N vergleichen
 
-**Autorenfreigabe am 05.12.2026: „1–4 bestanden, V0.2a.4 freigegeben.“**
-Alle vier realen Prüfgruppen sind abgeschlossen, einschließlich der
-Übernahme in MOLLAB-PRO und der dort gesondert ausgelösten 3D-Erzeugung.
-Die Startdatei übernimmt den geprüften Code mit ausschließlich angepasstem
-Seitentitel und Versionskennzeichnung.
+**Autorenfreigabe am 05.12.2026: „1–4 bestanden, V0.2b.1 freigegeben.“**
+Alle vier Prüfgruppen sind abgeschlossen: beide realen Molekülansichten,
+HIS94/ASN94-Markierung, Darstellungs- und Kamerabedienung sowie Kontextwechsel
+bei erhaltenen eigenen Sequenzen und Lernnotizen. Die öffentliche Startdatei
+übernimmt exakt den abgenommenen Code mit angepasstem Titel und Versionshinweis.
 
-- **[PROTEINLABOR V0.2a.4 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
-- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2a.4_ABNAHME.html)
-- [Abnahmearchiv](docs/V0.2a.4_ABNAHME.md) und [Prüfprotokoll mit Freigabe](docs/V0.2a.4_PRUEFUNG.md)
-- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2a.4.md)
-- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4ba1d2cdb7495aa4df4346588f61eefa3231e2e2/versions/v0.2a.4/index.html)
+- **[PROTEINLABOR V0.2b.1 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
+- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2b.1_ABNAHME.html)
+- [Abnahmearchiv](docs/V0.2b.1_ABNAHME.md), [Prüfprotokoll mit Freigabe](docs/V0.2b.1_PRUEFUNG.md) und [Fachprüfung der Quelldaten](docs/v0.2b.1/curation/README.md)
+- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2b.1.md)
+- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/bd1e798ad76e4300070f465a976c5f9196ccc0ac/versions/v0.2b.1/index.html)
 
-Schritt 1 enthält einen kurzen medizinischen Einstieg mit dem Beispiel
-Bergkrankheit. Schritt 2 erklärt das einzelne AZM-Molekül: genaue
-Strukturzeichnung, funktionelle Gruppen, Polarität, pH-abhängige Ladung und
-mögliche Kontakte. Eine eigene Vermutung bleibt offen; die konkrete
-AZM–CA2-Erklärung folgt in Schritt 4.
+Im Bereich **Strukturvergleich** lädt **Geprüftes CA2/H94N-Paar laden** die
+experimentellen Quellen **3HS4 mit Histidin 94** und **2H4N mit Asparagin 94**.
+Beide Quellen werden gegen feste Prüfsummen und Restzuordnungen geprüft und
+anschließend gemeinsam übernommen. Angezeigt werden die Proteinkette A,
+genau ein ausgewähltes AZM und das aktive Zink. Eigene Sequenzen und
+Lernnotizen bleiben von diesem Referenzbeispiel unabhängig.
 
-Der neutrale SMILES lässt sich separat kopieren oder mit dem vorhandenen
-Übergabelink in MOLLAB-PRO öffnen. Dessen 3D-Modell wird dort ausdrücklich
-erzeugt und ist keine automatisch experimentelle Bindelage in CA2.
-Die vom Autor bestätigte vollständige Übernahme ist im Prüfbericht getrennt
-von der früheren WebGL-Grenze des entfernten Testbrowsers dokumentiert.
+**Position 94 in beiden Strukturen zeigen** markiert die Reste hellgrün und
+zentriert ihre Umgebung mit AZM und Zn. Stil- und Farbwechsel erhalten die
+Markierung und die lokalen Kameras. **Gesamtansichten wiederherstellen**
+beendet die Kopplung, entfernt die Markierung und passt die Proteine ein.
+Kamerakopplung überträgt Drehung und relativen Zoom; ein Strukturfit und eine
+RMSD-Berechnung gehören noch nicht zu diesem freigegebenen Schritt.
+
+**13/13 gezielte technische Tests**, Datenkuratierung und Umfangsprüfung
+sind bestanden. Die [Browserbelege](docs/v0.2b.1/browser-check.json) behalten
+die damalige WebGL-Grenze des entfernten Prüfbrowsers ausdrücklich bei.
+Davon getrennt bestätigt die nun bestandene Autorenabnahme den realen
+3D-Durchlauf auf dem eingesetzten Gerät. Ein zusätzlicher PNG-Test war kein
+Punkt der vier Abnahmegruppen und wird durch die Freigabe nicht nachträglich
+behauptet.
 
 Die eingefrorene Abnahmefassung behält ihre damalige Kennzeichnung
 „Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
 die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
 
-## Separate Prüffassung: V0.2b.1 – CA2 und H94N vergleichen
+## Nächster beauftragter Schritt: V0.2b.2
 
-**V0.2b.1 ist zur Prüfung vorbereitet; die Autorenabnahme ist noch offen.**
-Der öffentliche Einstieg bleibt beim oben freigegebenen Stand V0.2a.4.
+Als eigene kleine Revision wird die starre Ausrichtung des geprüften Paars
+an gemeinsamen Cα-Atomen mit verständlich erklärtem RMSD vorbereitet.
+Die neue Funktion erhält eine separate Prüffassung und Autorenabnahme.
+Sie ist nicht Bestandteil der V0.2b.1-Freigabe.
 
-- [Feste V0.2b.1-Prüffassung öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/bd1e798ad76e4300070f465a976c5f9196ccc0ac/versions/v0.2b.1/index.html)
-- [Geführte Autorenabnahme im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/review/proteinlabor-v0.2b.1/docs/downloads/V0.2b.1_ABNAHME.html)
-- [Prüfprotokoll](docs/V0.2b.1_PRUEFUNG.md) und [Fachprüfung der Quelldaten](docs/v0.2b.1/curation/README.md)
+## Vorheriger freigegebener Schritt: V0.2a.4 – AZM kennenlernen
 
-Im Strukturvergleich lädt eine bewusste Aktion das experimentelle Paar
-**3HS4 mit Histidin 94** und **2H4N mit Asparagin 94**. Beide Quellen werden
-vor der gemeinsamen Übernahme gegen festgeschriebene Prüfsummen und
-Restzuordnungen geprüft. Angezeigt werden die Proteinkette A, genau ein AZM
-und das ausgewählte aktive Zink; zusätzliche Komponenten bleiben ausgeblendet.
-Eigene Sequenzen und Lernnotizen werden dem Referenzpaar nicht zugeordnet.
+Der medizinische Einstieg mit dem Beispiel Bergkrankheit, das genaue
+AZM-Molekülporträt sowie SMILES-Kopieren und die Übergabe an MOLLAB-PRO
+bleiben im bisherigen CA2-Lernweg enthalten. Die vollständige Übernahme
+und dort gesondert ausgelöste 3D-Erzeugung wurden vom Autor bestätigt.
 
-Position 94 lässt sich auf beiden Seiten hellgrün markieren und zusammen mit
-AZM und Zn betrachten. Stil- und Farbwechsel erhalten die Markierung und die
-lokalen Kameras. Die vorhandene Kamerakopplung bleibt getrennt von einem
-Strukturfit; gemeinsame Rohansicht und Rollentausch sind für diese kuratierten
-Quellen gesperrt. Eine Aktivität oder Bindungsstärke wird nicht aus dem Bild
-berechnet.
-
-**13/13 gezielte technische Tests** und die reproduzierbare Datenkuratierung
-bestehen. Die Tests verwenden echte 3Dmol-Parser-, Kamera- und CPU-Geometrie-
-funktionen sowie Web Crypto; DOM, Transport und GPU-Ausgabe sind simuliert.
-Die [Umfangsprüfung](docs/v0.2b.1/scope-check.json) bestätigt 201 unveränderte
-geschützte Dateien einschließlich der öffentlichen V0.2a.4-Startdatei.
-Der [Browsernachweis](docs/v0.2b.1/browser-check.json) bestätigt für die
-endgültige Fassung das Laden beider fixierter Quellen, die Datenkarten und
-das Layout bei vier Fensterbreiten ohne horizontalen Überlauf. Navigation,
-AZM-Inhalte und Notizerhalt wurden auf der Vorfassung `447a714` geprüft;
-der betreffende Lernweg und sein JavaScript sind unverändert übernommen.
-Die Autorenanleitung ist online mit allen vier Prüfgruppen erreichbar und
-verlinkt die endgültige App. Die 3D-Initialisierung scheitert im entfernten
-Prüfbrowser; Status und deaktivierte 3D-Werkzeuge weisen dies aus. Der reale
-3D-Durchlauf und die Autorenabnahme sind noch ausstehend. Eine Übernahme als
-Startdatei auf `main` erfolgt erst nach Autorenfreigabe.
+- [V0.2a.4 unverändert öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4ba1d2cdb7495aa4df4346588f61eefa3231e2e2/versions/v0.2a.4/index.html)
+- [Abnahmearchiv V0.2a.4](docs/V0.2a.4_ABNAHME.md) und [Prüfprotokoll](docs/V0.2a.4_PRUEFUNG.md)
 
 ## Fachwissen direkt im Lernweg
 

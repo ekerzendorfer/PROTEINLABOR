@@ -19,7 +19,8 @@ from urllib.parse import urlsplit
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "docs/V0.2b.1_ABNAHME.md"
 TARGET = REPO / "docs/downloads/V0.2b.1_ABNAHME.html"
-DOC_ROOT = "https://github.com/ekerzendorfer/PROTEINLABOR/blob/review/proteinlabor-v0.2b.1/"
+DOC_ROOT = "https://github.com/ekerzendorfer/PROTEINLABOR/blob/main/"
+PUBLIC_URL = "https://ekerzendorfer.github.io/PROTEINLABOR/"
 
 
 def pandoc(content: str, source: str, target: str) -> str:
@@ -91,7 +92,7 @@ navigation = "".join(
     for number, title in groups
 )
 source_sha = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
-app_action = f'<a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">V0.2b.1-Prüffassung öffnen</a>' 
+app_action = f'<a class="primary" href="{PUBLIC_URL}" target="_blank" rel="noopener noreferrer">PROTEINLABOR öffnen</a><a href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Feste abgenommene Codefassung öffnen</a>'
 style = """
 :root{font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20333e;background:#edf2f5;color-scheme:light}
 *{box-sizing:border-box}body{margin:0}.page{max-width:980px;margin:32px auto;padding:0 24px}
@@ -109,16 +110,16 @@ blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;backgro
 """
 result = f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Offene Autorenabnahme für PROTEINLABOR V0.2b.1: vier ausführliche Prüfgruppen zum experimentellen CA2/H94N-Vergleich, zur Kamerakopplung und zum Erhalt der Lernarbeit. Vollständige Browseranleitung; kein Download nötig.">
-<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2b.1 – CA2 und H94N vergleichen · Autorenabnahme offen</title>
+<meta name="description" content="Abgeschlossene Autorenabnahme für PROTEINLABOR V0.2b.1 am 05.12.2026: vier unverändert archivierte Prüfgruppen zum experimentellen CA2/H94N-Vergleich, zur Kamerakopplung und zum Erhalt der Lernarbeit. Vollständiges Browserarchiv; kein Download nötig.">
+<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2b.1 – CA2 und H94N vergleichen · Autorenabnahme abgeschlossen</title>
 <style>{style}</style></head><body><div class="page">
-<header><p class="kicker">PROTEINLABOR · V0.2b.1 · CA2 und H94N vergleichen · Prüffassung</p>
-<p><strong>Autorenabnahme offen.</strong> Vier Gruppen mit genauer Bedienfolge und erwarteten Ergebnissen.</p>
-<p>Geprüft werden das bewusste Laden des Referenzpaars 3HS4/2H4N, Position 94 mit AZM und Zink, Darstellung und Kamerakopplung sowie der Kontextwechsel zum bestehenden AZM-Lernweg. Diese Anleitung bestätigt keine bereits bestandene visuelle Prüfung.</p>
+<header><p class="kicker">PROTEINLABOR · V0.2b.1 · CA2 und H94N vergleichen · Vom Autor freigegeben</p>
+<p><strong>Alle vier Autorenprüfgruppen am 05.12.2026 bestanden.</strong> „1–4 bestanden, V0.2b.1 freigegeben.“</p>
+<p>Die reale Autorenprüfung bestätigt beide Molekülansichten, Restmarkierung, Stil- und Farbwechsel, Kamerakopplung sowie Kontextwechsel und Notizerhalt. Die vier ursprünglichen Anweisungsgruppen bleiben unverändert als Archiv erhalten. Ein PNG-Test gehörte nicht zu dieser Abnahme.</p>
 <div class="actions">{app_action}<button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
-<p class="small">Vollständig im Browser lesbar. Für den Durchlauf App und Anleitung in zwei Tabs öffnen; etwa 10–15 Minuten. Der veröffentlichte Stand bleibt bis zur Freigabe V0.2a.4.</p>
+<p class="small">Vollständig im Browser lesbar. Für einen erneuten Durchlauf App und Anleitung in zwei Tabs öffnen; etwa 10–15 Minuten. Der feste Codeversionslink erhält die geprüfte Datei mit ihrer damaligen Prüffassungskennung. Die leeren Kontrollkästchen bleiben als Teil der ursprünglichen Vorlage erhalten.</p>
 <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span>{navigation}</nav></header>
-<main>{body}</main><footer>Quelle: <a href="{DOC_ROOT}docs/V0.2b.1_ABNAHME.md" target="_blank" rel="noopener noreferrer">V0.2b.1_ABNAHME.md im Reviewbranch</a>. Alle vier Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
+<main>{body}</main><footer>Quelle: <a href="{DOC_ROOT}docs/V0.2b.1_ABNAHME.md" target="_blank" rel="noopener noreferrer">V0.2b.1_ABNAHME.md im Repository</a>. Alle vier Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
 </div></body></html>'''
 TARGET.parent.mkdir(parents=True, exist_ok=True)
 TARGET.write_text(result)
