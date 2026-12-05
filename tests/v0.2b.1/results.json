@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "node": "v24.22.3",
+  "exitCode": 0,
+  "error": null,
+  "sources": [
+    {
+      "path": "versions/v0.2b.1/index.html",
+      "sha256": "9f2cec14279a98b444e5705a9af1cd1d73205000846967d6d357c29ee219b92b"
+    },
+    {
+      "path": "../protein-audit/3Dmol-3.0.0-pinned.js",
+      "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+    },
+    {
+      "path": "data/ca2-h94n-v1/manifest.json",
+      "sha256": "cc11edacab452001979e63669ef7c204302b0706bf1ff522b587f3660ce37c86"
+    },
+    {
+      "path": "data/ca2-h94n-v1/3HS4.pdb",
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+    },
+    {
+      "path": "data/ca2-h94n-v1/2H4N.pdb",
+      "sha256": "7ed9d71f2028945818e2cea210d3da2713859c8fd2924ba3f46885e32bba6067"
+    },
+    {
+      "path": "tests/v0.2b.1/support.cjs",
+      "sha256": "248a2077179182c4ea854495cb7d626c8cfb5857b65cec3945f6f7d82200ac93"
+    },
+    {
+      "path": "tests/v0.2b.1/pair-risk.test.cjs",
+      "sha256": "324ab9cff3c3b18a123d74abc58e937e120bf7c7664bc37873d036625032b4ac"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "counts": {
+    "tests": 13,
+    "suites": 0,
+    "pass": 13,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "groups": [
+    {
+      "status": "PASS",
+      "name": "the immutable prepared pair commits together and preserves independent sequence work and learning notes"
+    },
+    {
+      "status": "PASS",
+      "name": "failed source downloads, changed bytes and unavailable integrity checking preserve a previous complex scene"
+    },
+    {
+      "status": "PASS",
+      "name": "the pure curator verifies the true H94N sequence and the skipped author number without weakening generic sequence assignment"
+    },
+    {
+      "status": "PASS",
+      "name": "actual geometry excludes extra components; reviewed residue 94 and local cameras survive style and color changes"
+    },
+    {
+      "status": "PASS",
+      "name": "camera coupling uses the curated fit, navigation preserves it, and overlay, swap and chain changes are guarded"
+    },
+    {
+      "status": "PASS",
+      "name": "late pair responses cannot override a reset, new input, manual import or independent complex load"
+    },
+    {
+      "status": "PASS",
+      "name": "the newest request wins in both directions, including when a newer pair request fails"
+    },
+    {
+      "status": "PASS",
+      "name": "hidden completion preserves navigation and defers both viewers; one unavailable viewer never becomes a fully visible pair"
+    }
+  ],
+  "scope": {
+    "sources": "Embedded manifest equality, byte counts, SHA-256 integrity and immutable data URLs; original PDB text retained.",
+    "transaction": "Both source records commit together; download/hash failures retain prior scenes, metadata, source records and cameras.",
+    "curation": "Real 3Dmol parsing, fixed atom groups, 257 residues per structure, HIS94/ASN94, author numbering 125/127/261 and semantic negative controls.",
+    "geometry": "Actual CPU render traversal and sphere centres/RGB arrays exclude additional AZM, zinc, glycerol and water.",
+    "interaction": "Curated camera-fit selections, both coupling directions, area navigation, guarded overlay/swap/chain controls, independent sequence and note state.",
+    "lifecycle": "Late responses after reset, source/sequence changes, imports and complex loading; repeated competing pair requests; hidden completion and one-viewer WebGL construction failure."
+  },
+  "limits": [
+    "DOM, focus, network responses, localStorage and viewport/GPU output are simulated; hashing uses actual Node Web Crypto.",
+    "The pinned 3Dmol model parser, render traversal, generated CPU geometry and camera methods are exercised, without a new broad renderer regression suite.",
+    "Real-browser CORS, network availability, GPU pixels, device gestures, physical viewport layout and PNG export are separate browser/author checks.",
+    "No structure fitting, RMSD calculation, enzyme activity or binding-affinity prediction is implemented or validated by these tests.",
+    "Historical suites and application files are reused without modification; these tests do not replace their accepted evidence."
+  ]
+}
