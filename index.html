@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.2a.3</title>
+  <title>PROTEINLABOR V0.2a.4</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -144,6 +144,38 @@
     .ca2ScienceSources ol { padding-left:20px; margin:8px 0 0; }
     .ca2ScienceSources li { margin:5px 0; scroll-margin-top:15px; overflow-wrap:anywhere; }
     @media (max-width:760px) { .ca2ScienceFigures { grid-template-columns:1fr; } .ca2ScienceContent { padding:0 12px 14px; } }
+    /* V0.2a.4 AZM additions start: local teaching cards and molecule tools. */
+    .azmMedical, #azmPortrait { grid-column:1 / -1; min-width:0; border:1px solid #bdd1d9; border-radius:12px; background:white; }
+    .azmMedical { padding:14px 18px; }
+    .azmMedical h5, .azmPortraitBody h5 { font-size:16px; line-height:1.4; margin:0 0 7px; color:#204e5e; }
+    .azmMedical p, .azmPortraitBody p { font-size:15px; line-height:1.6; }
+    .azmMedical .azmSources, .azmPortraitBody .hint { font-size:13px; }
+    .azmMedical a, .azmPortraitBody a { color:#075d75; text-underline-offset:2px; }
+    #azmPortrait { margin-top:0; }
+    #azmPortrait > summary { padding:13px 15px; font-weight:650; color:#204e5e; }
+    .azmPortraitBody { padding:0 18px 18px; }
+    .azmPortraitGrid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; align-items:start; }
+    .azmPortraitGrid > * { min-width:0; }
+    .azmPortraitBody h5:not(:first-child) { margin-top:17px; }
+    .azmStructure { margin:0; padding:10px; border:1px solid #d5e4eb; border-radius:9px; background:#fff; }
+    .azmStructure svg { display:block; width:100%; max-width:560px; height:auto; margin:0 auto; }
+    .azmStructure figcaption { color:#435d69; font-size:13px; line-height:1.5; }
+    .azmGroupLegend { display:flex; flex-wrap:wrap; gap:7px; margin:6px 0 10px; }
+    .azmGroupLegend span { border:1px solid #b5c5ce; border-radius:5px; padding:3px 7px; color:#20333e; font-size:13px; }
+    .azmAcetamide { background:#DCEEFF; } .azmRing { background:#E9E0FA; } .azmSulfonamide { background:#FFE8C7; }
+    .azmQuestion { padding:10px 12px; background:#edf6f8; border-left:3px solid #207c91; }
+    .azmTools { margin-top:16px; padding:14px; border:1px solid #c9dce4; border-radius:9px; background:#f6fafb; }
+    #azmSmiles { width:100%; min-width:0; box-sizing:border-box; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; color:#20333e; background:white; }
+    .azmToolActions { display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin-top:10px; }
+    .azmToolActions > button, .azmToolActions > a { flex:1 1 210px; width:auto; box-sizing:border-box; }
+    .azmToolActions > a { display:flex; align-items:center; justify-content:center; padding:9px 12px; border:1px solid #17677f; border-radius:8px; background:#17677f; color:white; text-decoration:none; text-align:center; font-size:14px; font-weight:600; }
+    .azmToolActions > a:hover { background:#125469; }
+    .azmToolActions > a:focus-visible { outline:3px solid #a855f7; outline-offset:3px; }
+    .azmSources { color:#435d69; line-height:1.5; }
+    .azmSources p, .azmSources li { font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
+    .azmSources ul { margin:8px 0 0; padding-left:20px; }
+    @media (max-width:760px) { .azmPortraitGrid { grid-template-columns:1fr; gap:14px; } .azmMedical, .azmPortraitBody { padding:12px; } .azmStructure { padding:6px; } .azmTools { padding:10px; } }
+    /* V0.2a.4 AZM additions end. */
     /* Let the reference view use the control column's height on wide screens.
        Absolute children keep canvas pixel sizes out of intrinsic grid sizing. */
     @media (min-width: 901px) {
@@ -176,7 +208,7 @@
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.2a.3 · Vom Autor freigegeben</span>
+    <span class="pill">V0.2a.4 · Vom Autor freigegeben</span>
     <span class="pill">Sequenz, Struktur und Funktion untersuchen</span><br/>
     Wähle den Bereich für deine Frage. Du kannst jederzeit wechseln; dein Arbeitsstand bleibt dabei erhalten.
   </div>
@@ -452,6 +484,15 @@
         <div id="ca2GuidePanel" class="ca2GuideBody" hidden>
           <h4 id="guideStepTitle" tabindex="-1">1. Orientieren</h4>
           <div id="guideStep0" class="ca2GuideStep">
+            <!-- V0.2a.4 medicine start -->
+            <section id="azmMedicine" class="azmMedical" aria-labelledby="azmMedicineHeading">
+              <h5 id="azmMedicineHeading">Warum ist AZM medizinisch interessant?</h5>
+              <p><b>Acetazolamid (AZM)</b> ist ein verschreibungspflichtiger Arzneistoff. Er wird unter anderem bei erhöhtem Augeninnendruck und ergänzend bei bestimmten Formen der Epilepsie eingesetzt.</p>
+              <p>Ein anschauliches Beispiel ist die <b>Vorbeugung der akuten Bergkrankheit</b>: In großer Höhe erschwert der geringere Sauerstoffpartialdruck die Sauerstoffaufnahme. AZM kann die Anpassung des Körpers beschleunigen. Dazu fördert es in den Nieren die Ausscheidung von Hydrogencarbonat; die leichte Ansäuerung des Blutes regt die Atmung an.</p>
+              <p>Die Wirkung hängt mit der <b>Hemmung von Carbonanhydrasen</b> zusammen. Unser CA2-Modell zeigt einen molekularen Angriffspunkt; die medizinische Wirkung entsteht im Zusammenspiel mehrerer Organe.</p>
+              <p class="azmSources">Zum Weiterlesen: <a href="https://www.gesundheit.gv.at/krankheiten/gehirn-nerven/hoehenkrankheit.html" target="_blank" rel="noopener noreferrer">Österreichisches Gesundheitsportal: Höhenkrankheit</a> · Fachquellen: <a href="https://medikamente.basg.gv.at/documents/8366__DOTC_FACH_INFO.pdf" target="_blank" rel="noopener noreferrer">BASG: Diamox</a> und <a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html" target="_blank" rel="noopener noreferrer">CDC: Anpassung an große Höhen</a>.</p>
+            </section>
+            <!-- V0.2a.4 medicine end -->
             <div>
               <p>CA2 beschleunigt die reversible Reaktion <b>CO₂ + H₂O ⇌ HCO₃⁻ + H⁺</b>. Hier untersuchst du eine experimentell bestimmte Struktur mit dem Hemmstoff Acetazolamid (AZM).</p>
               <p>Klicke unten auf <b>Komplex laden (3HS4: CA2 + Acetazolamid)</b>. Finde das Protein, AZM und das violette Zinkion. Drehe den Komplex, um seine räumliche Anordnung zu erkennen.</p>
@@ -463,8 +504,107 @@
             </div>
           </div>
           <div id="guideStep1" class="ca2GuideStep" hidden>
-            <div><p>Wo könnte AZM die Arbeit des Enzyms beeinflussen? Formuliere eine kurze Vermutung zur räumlichen Anordnung, bevor du die Bindungsumgebung genauer untersuchst.</p><p class="hint">Eine Vermutung darf sich später ändern. Du brauchst weder eine eigene Sequenz noch einen ColabFold-Lauf.</p></div>
+            <div><p>Wo könnte AZM die Arbeit des Enzyms beeinflussen? Formuliere eine kurze Vermutung zur räumlichen Anordnung, bevor du die Bindungsumgebung genauer untersuchst.</p><p class="hint">Nutze dazu auch das Molekülporträt darunter. Eine Vermutung darf sich später ändern. Du brauchst weder eine eigene Sequenz noch einen ColabFold-Lauf.</p></div>
             <div><label for="guideHypothesis">Meine Vermutung</label><textarea id="guideHypothesis" maxlength="2000" placeholder="Ich vermute, dass …"></textarea></div>
+            <!-- V0.2a.4 portrait start -->
+            <details id="azmPortrait" open><summary>AZM als Molekül kennenlernen<span class="ca2ScienceTeaser">Aufbau, Polarität und mögliche Kontakte · etwa 2 Minuten</span></summary>
+              <article class="azmPortraitBody" aria-label="Das einzelne Acetazolamid-Molekül untersuchen">
+                <div class="azmPortraitGrid">
+                  <figure class="azmStructure">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" baseProfile="full" xml:space="preserve" width="560" height="250" viewBox="0 0 560 250" style="display:block;width:100%;height:auto;max-width:560px" preserveAspectRatio="xMidYMid meet" role="img" focusable="false" aria-labelledby="azm-neutral-v024-title azm-neutral-v024-desc" lang="de">
+
+<title id="azm-neutral-v024-title">Acetazolamid (AZM): neutrale Struktur mit drei markierten Gruppen</title><desc id="azm-neutral-v024-desc">Exakte zweidimensionale Strukturformel von Acetazolamid, C4H6N4O3S2, Gesamtladung null, ohne Stereozentren. Ein aromatischer 1,3,4-Thiadiazolring aus zwei Kohlenstoff-, zwei Stickstoff- und einem Schwefelatom ist hellviolett markiert. Er trägt rechts eine hellblaue Acetamidgruppe, Ring–NH–C(=O)–CH3, und links eine hellorange Sulfonamidgruppe, Ring–S(=O)2–NH2. NH, NH2 und CH3 sind sichtbar beschriftet; unbeschriftete Ecken sind Kohlenstoffatome. Die Pastellfarben unterscheiden Strukturgruppen und zeigen weder elektrische Ladungen noch ein berechnetes elektrostatisches Potential.</desc><rect style="opacity:1.0;fill:#FFFFFF;stroke:none" width="560.0" height="250.0" x="0.0" y="0.0"> </rect>
+<path class="bond-0 atom-0 atom-1" d="M 412.4,140.8 L 469.9,143.5 L 468.5,174.7 L 410.9,172.1 L 402.6,156.0 Z" style="fill:#DCEEFF;fill-rule:evenodd;fill-opacity:1;stroke:#DCEEFF;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-1 atom-1 atom-2" d="M 384.6,155.2 L 402.6,156.0 L 410.9,172.1 L 379.9,220.6 L 353.5,203.7 Z" style="fill:#DCEEFF;fill-rule:evenodd;fill-opacity:1;stroke:#DCEEFF;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-2 atom-1 atom-3" d="M 385.9,89.7 L 412.4,140.8 L 402.6,156.0 L 384.6,155.2 L 358.1,104.1 Z" style="fill:#DCEEFF;fill-rule:evenodd;fill-opacity:1;stroke:#DCEEFF;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-4 atom-4 atom-5" d="M 275.6,20.1 L 324.8,94.7 L 286.2,92.9 L 262.0,56.3 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-12 atom-4 atom-8" d="M 286.2,92.9 L 324.8,94.7 L 269.0,164.5 L 258.7,127.2 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-5 atom-5 atom-6" d="M 275.6,20.1 L 262.0,56.3 L 219.7,67.9 L 189.5,43.8 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-6 atom-6 atom-7" d="M 189.5,43.8 L 219.7,67.9 L 217.7,111.8 L 185.4,133.0 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-7 atom-7 atom-8" d="M 217.7,111.8 L 258.7,127.2 L 269.0,164.5 L 185.4,133.0 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-9 atom-9 atom-10" d="M 122.3,94.8 L 169.5,223.3 L 145.9,159.0 L 124.2,154.6 L 96.2,112.0 Z" style="fill:#FFE8C7;fill-rule:evenodd;fill-opacity:1;stroke:#FFE8C7;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-10 atom-9 atom-11" d="M 145.9,159.0 L 195.6,206.1 L 169.5,223.3 L 169.5,223.3 L 141.4,180.7 Z" style="fill:#FFE8C7;fill-rule:evenodd;fill-opacity:1;stroke:#FFE8C7;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-11 atom-9 atom-12" d="M 124.2,154.6 L 145.9,159.0 L 141.4,180.7 L 98.8,208.7 L 81.6,182.6 Z" style="fill:#FFE8C7;fill-rule:evenodd;fill-opacity:1;stroke:#FFE8C7;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<ellipse cx="484.0" cy="164.0" rx="31.4" ry="20.6" class="atom-0" style="fill:#DCEEFF;fill-rule:evenodd;stroke:#DCEEFF;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="402.6" cy="156.0" rx="15.1" ry="15.1" class="atom-1" style="fill:#DCEEFF;fill-rule:evenodd;stroke:#DCEEFF;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="366.7" cy="212.3" rx="15.1" ry="15.1" class="atom-2" style="fill:#DCEEFF;fill-rule:evenodd;stroke:#DCEEFF;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="381.3" cy="96.9" rx="23.5" ry="15.1" class="atom-3" style="fill:#DCEEFF;fill-rule:evenodd;stroke:#DCEEFF;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="305.5" cy="93.8" rx="15.1" ry="15.1" class="atom-4" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="268.8" cy="38.2" rx="15.1" ry="15.1" class="atom-5" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="204.6" cy="55.8" rx="15.1" ry="15.1" class="atom-6" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="201.5" cy="122.4" rx="15.1" ry="15.1" class="atom-7" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="263.9" cy="146.1" rx="15.1" ry="15.1" class="atom-8" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="145.9" cy="159.3" rx="15.1" ry="15.1" class="atom-9" style="fill:#FFE8C7;fill-rule:evenodd;stroke:#FFE8C7;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="109.2" cy="103.5" rx="15.1" ry="15.1" class="atom-10" style="fill:#FFE8C7;fill-rule:evenodd;stroke:#FFE8C7;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="182.5" cy="214.8" rx="15.1" ry="15.1" class="atom-11" style="fill:#FFE8C7;fill-rule:evenodd;stroke:#FFE8C7;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="75.4" cy="200.4" rx="31.2" ry="20.3" class="atom-12" style="fill:#FFE8C7;fill-rule:evenodd;stroke:#FFE8C7;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-0 atom-0 atom-1" d="M 453.8,158.4 L 402.6,156.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-1 atom-1 atom-2" d="M 400.0,150.9 L 373.8,191.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-1 atom-1 atom-2" d="M 408.4,156.3 L 382.2,197.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-2 atom-1 atom-3" d="M 402.6,156.0 L 381.1,114.4" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-3 atom-3 atom-4" d="M 356.8,96.2 L 305.5,93.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-4 atom-4 atom-5" d="M 305.5,93.8 L 280.4,55.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-4 atom-4 atom-5" d="M 293.1,93.2 L 272.0,61.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-5 atom-5 atom-6" d="M 253.6,42.4 L 219.8,51.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-6 atom-6 atom-7" d="M 203.8,73.4 L 201.5,122.4" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-6 atom-6 atom-7" d="M 213.8,73.8 L 211.8,115.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-7 atom-7 atom-8" d="M 201.5,122.4 L 249.8,140.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-8 atom-7 atom-9" d="M 201.5,122.4 L 160.0,149.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-9 atom-9 atom-10" d="M 138.5,138.8 L 125.2,118.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-9 atom-9 atom-10" d="M 130.2,144.3 L 116.9,124.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-10 atom-9 atom-11" d="M 153.6,179.8 L 166.7,199.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-10 atom-9 atom-11" d="M 161.9,174.3 L 175.1,194.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-11 atom-9 atom-12" d="M 131.8,168.3 L 105.5,185.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-12 atom-8 atom-4" d="M 277.9,128.4 L 305.5,93.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path d="M 405.2,156.2 L 402.6,156.0 L 401.6,154.0" style="fill:none;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="atom-0" d="M 461.8 159.2 Q 461.8 154.4, 464.0 151.9 Q 466.3 149.4, 470.5 149.4 Q 474.4 149.4, 476.6 152.2 L 474.8 153.7 Q 473.2 151.6, 470.5 151.6 Q 467.6 151.6, 466.1 153.6 Q 464.6 155.5, 464.6 159.2 Q 464.6 163.0, 466.1 164.9 Q 467.7 166.8, 470.8 166.8 Q 472.9 166.8, 475.4 165.6 L 476.1 167.6 Q 475.1 168.3, 473.6 168.6 Q 472.1 169.0, 470.4 169.0 Q 466.3 169.0, 464.0 166.5 Q 461.8 163.9, 461.8 159.2 " fill="#000000" />
+<path class="atom-0" d="M 479.1 149.6 L 481.6 149.6 L 481.6 157.8 L 491.4 157.8 L 491.4 149.6 L 494.0 149.6 L 494.0 168.8 L 491.4 168.8 L 491.4 159.9 L 481.6 159.9 L 481.6 168.8 L 479.1 168.8 L 479.1 149.6 " fill="#000000" />
+<path class="atom-0" d="M 503.8 171.7 Q 505.0 172.0, 505.6 172.8 Q 506.2 173.6, 506.2 174.9 Q 506.2 175.9, 505.7 176.8 Q 505.1 177.6, 504.2 178.1 Q 503.2 178.5, 501.9 178.5 Q 500.5 178.5, 499.5 178.0 Q 498.5 177.6, 497.7 176.6 L 498.7 175.6 Q 499.5 176.4, 500.2 176.8 Q 500.8 177.1, 501.9 177.1 Q 503.0 177.1, 503.7 176.5 Q 504.4 175.8, 504.4 174.8 Q 504.4 173.6, 503.7 173.0 Q 503.0 172.4, 501.4 172.4 L 500.5 172.4 L 500.5 171.1 L 501.3 171.1 Q 502.7 171.1, 503.4 170.5 Q 504.2 169.9, 504.2 168.8 Q 504.2 168.0, 503.6 167.5 Q 502.9 167.0, 501.9 167.0 Q 500.9 167.0, 500.2 167.4 Q 499.6 167.7, 499.1 168.7 L 497.8 168.0 Q 498.3 167.0, 499.3 166.3 Q 500.4 165.6, 501.9 165.6 Q 503.8 165.6, 504.9 166.4 Q 505.9 167.3, 505.9 168.8 Q 505.9 169.8, 505.4 170.5 Q 504.8 171.3, 503.8 171.7 " fill="#000000" />
+<path class="atom-2" d="M 357.9 212.2 Q 357.9 207.6, 360.2 205.0 Q 362.5 202.5, 366.7 202.5 Q 370.9 202.5, 373.2 205.0 Q 375.5 207.6, 375.5 212.2 Q 375.5 216.8, 373.2 219.5 Q 370.9 222.1, 366.7 222.1 Q 362.5 222.1, 360.2 219.5 Q 357.9 216.9, 357.9 212.2 M 366.7 219.9 Q 369.6 219.9, 371.2 218.0 Q 372.8 216.0, 372.8 212.2 Q 372.8 208.4, 371.2 206.6 Q 369.6 204.6, 366.7 204.6 Q 363.8 204.6, 362.2 206.5 Q 360.6 208.4, 360.6 212.2 Q 360.6 216.1, 362.2 218.0 Q 363.8 219.9, 366.7 219.9 " fill="#000000" />
+<path class="atom-3" d="M 367.8 87.3 L 374.0 97.4 Q 374.7 98.4, 375.7 100.2 Q 376.7 102.1, 376.7 102.2 L 376.7 87.3 L 379.3 87.3 L 379.3 106.4 L 376.6 106.4 L 369.9 95.4 Q 369.1 94.1, 368.3 92.6 Q 367.5 91.1, 367.2 90.6 L 367.2 106.4 L 364.8 106.4 L 364.8 87.3 L 367.8 87.3 " fill="#000000" />
+<path class="atom-3" d="M 383.0 87.3 L 385.6 87.3 L 385.6 95.4 L 395.3 95.4 L 395.3 87.3 L 397.9 87.3 L 397.9 106.4 L 395.3 106.4 L 395.3 97.6 L 385.6 97.6 L 385.6 106.4 L 383.0 106.4 L 383.0 87.3 " fill="#000000" />
+<path class="atom-5" d="M 264.6 28.6 L 270.9 38.7 Q 271.5 39.7, 272.5 41.5 Q 273.5 43.4, 273.5 43.5 L 273.5 28.6 L 276.1 28.6 L 276.1 47.7 L 273.4 47.7 L 266.7 36.7 Q 265.9 35.4, 265.1 33.9 Q 264.3 32.4, 264.0 31.9 L 264.0 47.7 L 261.6 47.7 L 261.6 28.6 L 264.6 28.6 " fill="#000000" />
+<path class="atom-6" d="M 200.3 46.3 L 206.6 56.4 Q 207.2 57.4, 208.2 59.2 Q 209.2 61.0, 209.3 61.1 L 209.3 46.3 L 211.8 46.3 L 211.8 65.4 L 209.2 65.4 L 202.5 54.3 Q 201.7 53.0, 200.9 51.5 Q 200.1 50.1, 199.8 49.6 L 199.8 65.4 L 197.3 65.4 L 197.3 46.3 L 200.3 46.3 " fill="#000000" />
+<path class="atom-8" d="M 258.5 152.4 Q 258.7 152.5, 259.6 152.9 Q 260.5 153.3, 261.4 153.5 Q 262.4 153.7, 263.4 153.7 Q 265.2 153.7, 266.3 152.8 Q 267.3 152.0, 267.3 150.4 Q 267.3 149.4, 266.8 148.7 Q 266.3 148.1, 265.5 147.7 Q 264.6 147.4, 263.3 147.0 Q 261.6 146.4, 260.6 146.0 Q 259.6 145.5, 258.8 144.5 Q 258.1 143.4, 258.1 141.7 Q 258.1 139.3, 259.8 137.8 Q 261.4 136.3, 264.6 136.3 Q 266.9 136.3, 269.4 137.4 L 268.7 139.5 Q 266.5 138.5, 264.7 138.5 Q 262.9 138.5, 261.8 139.3 Q 260.8 140.1, 260.8 141.4 Q 260.8 142.4, 261.4 143.0 Q 261.9 143.6, 262.6 144.0 Q 263.4 144.3, 264.7 144.7 Q 266.5 145.3, 267.5 145.8 Q 268.5 146.4, 269.2 147.5 Q 270.0 148.6, 270.0 150.4 Q 270.0 153.1, 268.2 154.5 Q 266.5 155.9, 263.5 155.9 Q 261.8 155.9, 260.5 155.5 Q 259.2 155.2, 257.7 154.5 L 258.5 152.4 " fill="#000000" />
+<path class="atom-9" d="M 140.5 165.6 Q 140.7 165.7, 141.6 166.0 Q 142.5 166.4, 143.4 166.7 Q 144.4 166.9, 145.4 166.9 Q 147.2 166.9, 148.3 166.0 Q 149.3 165.1, 149.3 163.6 Q 149.3 162.5, 148.8 161.9 Q 148.3 161.2, 147.5 160.9 Q 146.7 160.5, 145.3 160.1 Q 143.6 159.6, 142.6 159.1 Q 141.6 158.6, 140.9 157.6 Q 140.2 156.6, 140.2 154.9 Q 140.2 152.5, 141.8 151.0 Q 143.4 149.5, 146.7 149.5 Q 148.9 149.5, 151.4 150.5 L 150.8 152.6 Q 148.5 151.7, 146.7 151.7 Q 144.9 151.7, 143.9 152.5 Q 142.8 153.2, 142.9 154.5 Q 142.9 155.6, 143.4 156.2 Q 143.9 156.8, 144.7 157.2 Q 145.4 157.5, 146.7 157.9 Q 148.5 158.5, 149.5 159.0 Q 150.5 159.5, 151.2 160.6 Q 152.0 161.7, 152.0 163.6 Q 152.0 166.2, 150.2 167.7 Q 148.5 169.1, 145.5 169.1 Q 143.8 169.1, 142.5 168.7 Q 141.3 168.3, 139.7 167.7 L 140.5 165.6 " fill="#000000" />
+<path class="atom-10" d="M 100.5 103.4 Q 100.5 98.8, 102.7 96.3 Q 105.0 93.7, 109.2 93.7 Q 113.5 93.7, 115.7 96.3 Q 118.0 98.8, 118.0 103.4 Q 118.0 108.1, 115.7 110.7 Q 113.4 113.3, 109.2 113.3 Q 105.0 113.3, 102.7 110.7 Q 100.5 108.1, 100.5 103.4 M 109.2 111.2 Q 112.1 111.2, 113.7 109.2 Q 115.3 107.3, 115.3 103.4 Q 115.3 99.7, 113.7 97.8 Q 112.1 95.9, 109.2 95.9 Q 106.3 95.9, 104.7 97.8 Q 103.2 99.7, 103.2 103.4 Q 103.2 107.3, 104.7 109.2 Q 106.3 111.2, 109.2 111.2 " fill="#000000" />
+<path class="atom-11" d="M 173.7 214.7 Q 173.7 210.1, 176.0 207.6 Q 178.3 205.0, 182.5 205.0 Q 186.8 205.0, 189.0 207.6 Q 191.3 210.1, 191.3 214.7 Q 191.3 219.4, 189.0 222.0 Q 186.7 224.6, 182.5 224.6 Q 178.3 224.6, 176.0 222.0 Q 173.7 219.4, 173.7 214.7 M 182.5 222.5 Q 185.4 222.5, 187.0 220.5 Q 188.6 218.5, 188.6 214.7 Q 188.6 211.0, 187.0 209.1 Q 185.4 207.2, 182.5 207.2 Q 179.6 207.2, 178.0 209.0 Q 176.4 210.9, 176.4 214.7 Q 176.4 218.6, 178.0 220.5 Q 179.6 222.5, 182.5 222.5 " fill="#000000" />
+<path class="atom-12" d="M 53.3 186.1 L 55.9 186.1 L 55.9 194.2 L 65.7 194.2 L 65.7 186.1 L 68.3 186.1 L 68.3 205.2 L 65.7 205.2 L 65.7 196.4 L 55.9 196.4 L 55.9 205.2 L 53.3 205.2 L 53.3 186.1 " fill="#000000" />
+<path class="atom-12" d="M 72.0 204.6 Q 72.5 203.4, 73.6 202.7 Q 74.7 202.0, 76.2 202.0 Q 78.2 202.0, 79.2 203.1 Q 80.3 204.1, 80.3 205.9 Q 80.3 207.8, 78.9 209.5 Q 77.5 211.3, 74.7 213.4 L 80.5 213.4 L 80.5 214.8 L 72.0 214.8 L 72.0 213.6 Q 74.4 211.9, 75.7 210.7 Q 77.2 209.4, 77.8 208.3 Q 78.5 207.2, 78.5 206.0 Q 78.5 204.8, 77.9 204.1 Q 77.3 203.4, 76.2 203.4 Q 75.2 203.4, 74.6 203.9 Q 73.9 204.3, 73.4 205.2 L 72.0 204.6 " fill="#000000" />
+<path class="atom-12" d="M 86.0 186.1 L 92.3 196.2 Q 92.9 197.2, 93.9 199.0 Q 94.9 200.8, 94.9 201.0 L 94.9 186.1 L 97.5 186.1 L 97.5 205.2 L 94.9 205.2 L 88.1 194.2 Q 87.4 192.9, 86.5 191.4 Q 85.7 189.9, 85.5 189.4 L 85.5 205.2 L 83.0 205.2 L 83.0 186.1 L 86.0 186.1 " fill="#000000" />
+</svg>
+                    <div class="azmGroupLegend" aria-label="Farbige Strukturgruppen"><span class="azmAcetamide">Acetamid</span><span class="azmRing">Thiadiazolring</span><span class="azmSulfonamide">Sulfonamid</span></div>
+                    <figcaption><b>Neutrale Molekülform · C₄H₆N₄O₃S₂.</b> Die Farben unterscheiden Strukturgruppen; sie zeigen keine berechnete Ladungsverteilung. Unbeschriftete Ecken stehen für Kohlenstoff. CH₃, NH und NH₂ sind ausdrücklich beschriftet.</figcaption>
+                  </figure>
+                  <div>
+                    <h5>Wie ist AZM aufgebaut?</h5>
+                    <p>Das Grundgerüst ist ein <b>aromatischer Fünfring</b> aus zwei Kohlenstoff-, zwei Stickstoff- und einem Schwefelatom: der <b>1,3,4-Thiadiazolring</b>. Daran sitzen eine <b>Acetamidgruppe</b> (–NH–C(=O)–CH₃) und eine <b>Sulfonamidgruppe</b> (–S(=O)₂–NH₂). Die beiden Schwefelatome gehören also zu unterschiedlichen Strukturteilen.</p>
+                    <h5>Wo sind polare Kontaktstellen?</h5>
+                    <p>Die sauerstoffhaltigen Gruppen sind stark polar. Sauerstoff- und geeignete Ringstickstoffatome können <b>Wasserstoffbrücken annehmen</b>; N–H-Gruppen können sie <b>spenden</b>. Das eröffnet Kontakte zu Wasser und zu polaren Molekülgruppen. Die kleine CH₃-Gruppe ist vergleichsweise unpolar. Wie stark ein bestimmter Partner bindet, hängt auch von Form, Ladung und räumlicher Anordnung ab.</p>
+                  </div>
+                </div>
+                <h5>Welche Rolle spielen Ladung und Reaktionsmöglichkeiten?</h5>
+                <p><b>Neutral heißt nicht unpolar:</b> Die gezeichnete Form hat insgesamt keine Ladung, enthält aber polare Bindungen. Abhängig vom pH-Wert kann die Sulfonamidgruppe ein Proton (H⁺) abgeben. Dadurch ändern sich Ladung und mögliche Kontakte, auch zu Metallionen. Amid- und Sulfonamid-Stickstoff verhalten sich anders als ein freies Amin. Aus Polarität allein folgt keine allgemeine „hohe Reaktivität“.</p>
+                <p class="hint">Polar bedeutet auch nicht automatisch gut wasserlöslich: Neutrales, kristallines AZM löst sich nur sehr wenig in Wasser. Die beschriebenen Kontaktmöglichkeiten sind eine chemische Deutung der Struktur, keine berechneten Bindungsstärken.</p>
+                <p class="azmQuestion"><b>Deine Vermutung:</b> Welche Bereiche von AZM könnten mit einer polaren Umgebung wechselwirken? Welche Rolle könnte seine räumliche Anordnung spielen?</p>
+                <section class="azmTools" aria-labelledby="azmToolsHeading">
+                  <h5 id="azmToolsHeading">Das einzelne Molekül weiter untersuchen</h5>
+                  <label for="azmSmiles">SMILES – neutrale Molekülform</label>
+                  <input id="azmSmiles" type="text" readonly spellcheck="false" value="CC(=O)Nc1nnc(s1)S(=O)(=O)N" aria-describedby="azmTransferHint"/>
+                  <div class="azmToolActions"><button id="btnCopyAZMSmiles">AZM-SMILES kopieren</button><a id="openAZMMolLab" href="https://ekerzendorfer.github.io/MOLLAB_PRO/?smiles=CC%28%3DO%29Nc1nnc%28s1%29S%28%3DO%29%28%3DO%29N&amp;name=Acetazolamid+%28AZM%29&amp;source=proteinlabor" target="_blank" rel="noopener noreferrer">AZM in MOLLAB-PRO öffnen</a></div>
+                  <div id="azmCopyStatus" class="feedback" role="status" aria-live="polite"></div>
+                  <p id="azmTransferHint" class="hint">MOLLAB-PRO öffnet in einem neuen Tab und übernimmt AZM als einzelnes Molekül. Dort kannst du mit „3D-Modell A erzeugen“ ein räumliches Modell erstellen. Es zeigt nicht automatisch die experimentelle Bindelage in CA2. Falls die automatische Übernahme ausbleibt, nutze den SMILES zum Einfügen. Deine Lernnotizen bleiben hier erhalten.</p>
+                </section>
+                <details class="azmSources"><summary>Quellen und Vertiefung zum Molekül</summary>
+                  <ul>
+                    <li><a href="https://www.rcsb.org/ligand/AZM" target="_blank" rel="noopener noreferrer">RCSB: AZM-Komponente</a> – Struktur, Summenformel und neutraler SMILES.</li>
+                    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3524527/" target="_blank" rel="noopener noreferrer">Fisher et al.: Protonierungszustände von AZM</a> – Originaluntersuchung mit Neutronenbeugung; vertiefende Fachlektüre.</li>
+                    <li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a03f35d-bfcb-77ff-e063-6294a90a4f06" target="_blank" rel="noopener noreferrer">DailyMed: Stoffbeschreibung von Acetazolamid</a> – schwach saurer Stoff und geringe Wasserlöslichkeit.</li>
+                  </ul>
+                </details>
+              </article>
+            </details>
+            <!-- V0.2a.4 portrait end -->
           </div>
           <div id="guideStep2" class="ca2GuideStep" hidden>
             <div>
@@ -658,7 +798,7 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v02a3.";
+const STORAGE_PREFIX = "chemki.proteinlab.v02a4.";
 const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut", "learning"]);
 const memoryStore = new Map();
 function storageUnavailable() {
@@ -2073,7 +2213,7 @@ function resetCA2Guide(active=false) {
 }
 function ca2GuideReport() {
   const note=key=>ca2GuideState[key].trim() || '(noch keine eigene Notiz)';
-  return ['PROTEINLABOR V0.2a.3 – CA2-Lernnotizen',
+  return ['PROTEINLABOR V0.2a.4 – CA2-Lernnotizen',
     'Referenzbeispiel: experimentelle Röntgenstruktur 3HS4, Proteinkette A, AZM A701, Zn A301.',
     'Eigene Einträge; keine automatische fachliche Bewertung.',
     '', 'MEINE VERMUTUNG',note('hypothesis'),'', 'MEINE BEOBACHTUNG',note('observation'),'',
@@ -2134,6 +2274,33 @@ function wireCA2Guide() {
     catch(_) {if(ticket!==ca2GuideCopyTicket)return;el('guideReport').value=text;el('guideReport').focus();el('guideReport').select();feedback('guideNoteStatus','Automatisches Kopieren ist nicht verfügbar. Der Text ist markiert: mit Strg+C / ⌘C kopieren.','warn');}
   });
 }
+
+/* V0.2a.4 AZM tools start: only explicit copy or external-link actions. */
+const AZM_SMILES = "CC(=O)Nc1nnc(s1)S(=O)(=O)N";
+let azmCopyTicket = 0;
+function wireAZMTools() {
+  const cancelCopy = () => {azmCopyTicket++;feedback('azmCopyStatus','');};
+  for(const id of ['btnGuidePrev','btnGuideNext','btnCA2Guide','navSequence','navComparison','navFunction','btnGuideReset','btnResetAll','btnLoadDefaults','openAZMMolLab'])el(id).addEventListener('click',cancelCopy);
+  for(const id of Object.values(CA2_GUIDE_FIELDS))el(id).addEventListener('input',cancelCopy);
+  el('btnCopyAZMSmiles').addEventListener('click',async()=>{
+    const ticket=++azmCopyTicket,startingFocus=document.activeElement;
+    const current=()=>ticket===azmCopyTicket && activeWorkArea==='function' && ca2GuideState.active && ca2GuideState.step===1;
+    feedback('azmCopyStatus','');
+    try {
+      await copyToClipboard(AZM_SMILES);
+      if(current())feedback('azmCopyStatus','SMILES von Acetazolamid kopiert.','ok');
+    } catch(_) {
+      if(!current())return;
+      if(document.activeElement===startingFocus || document.activeElement===el('btnCopyAZMSmiles')) {
+        el('azmSmiles').focus();el('azmSmiles').select();
+        feedback('azmCopyStatus','Automatisches Kopieren ist nicht verfügbar. Der SMILES ist markiert: mit Strg+C / ⌘C kopieren.','warn');
+      } else {
+        feedback('azmCopyStatus','Automatisches Kopieren ist nicht verfügbar. Markiere den SMILES im Feld und kopiere ihn mit Strg+C / ⌘C.','warn');
+      }
+    }
+  });
+}
+/* V0.2a.4 AZM tools end. */
 
 document.addEventListener("DOMContentLoaded", () => {
   for (const [area, config] of Object.entries(WORK_AREAS)) el(config.button).addEventListener('click', () => selectWorkArea(area));
@@ -2327,6 +2494,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Station 5: independent, validated reference context.
   wireComplexUI();
   wireCA2Guide();
+  wireAZMTools();
 
 
   // Boot

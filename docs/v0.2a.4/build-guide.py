@@ -19,7 +19,8 @@ from urllib.parse import urlsplit
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "docs/V0.2a.4_ABNAHME.md"
 TARGET = REPO / "docs/downloads/V0.2a.4_ABNAHME.html"
-DOC_ROOT = "https://github.com/ekerzendorfer/PROTEINLABOR/blob/review/proteinlabor-v0.2a.4/"
+DOC_ROOT = "https://github.com/ekerzendorfer/PROTEINLABOR/blob/main/"
+PUBLIC_URL = "https://ekerzendorfer.github.io/PROTEINLABOR/"
 
 
 def pandoc(content: str, source: str, target: str) -> str:
@@ -106,16 +107,16 @@ blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;backgro
 """
 result = f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Offene Autorenabnahme für PROTEINLABOR V0.2a.4: vier wortgleich erhaltene Prüfgruppen zum medizinischen Einstieg, zum AZM-Molekülporträt und zur Übergabe an MOLLAB-PRO. Vollständige Browseranleitung; kein Download nötig.">
-<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2a.4 – AZM: Molekül und Medizin · Autorenabnahme offen</title>
+<meta name="description" content="Abgeschlossene Autorenabnahme für PROTEINLABOR V0.2a.4 am 05.12.2026: vier wortgleich archivierte Prüfgruppen zum medizinischen Einstieg, zum AZM-Molekülporträt und zur Übergabe an MOLLAB-PRO. Vollständige Browseranleitung; kein Download nötig.">
+<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2a.4 – AZM: Molekül und Medizin · Autorenabnahme abgeschlossen</title>
 <style>{style}</style></head><body><div class="page">
-<header><p class="kicker">PROTEINLABOR · V0.2a.4 · AZM: Molekül und Medizin · Prüffassung</p>
-<p><strong>Autorenabnahme offen.</strong> Vier Prüfgruppen für die separate V0.2a.4-Fassung.</p>
-<p>Geprüft werden der medizinische Einstieg in Schritt 1, das AZM-Molekülporträt in Schritt 2, Kopieren und Übergabe an MOLLAB-PRO sowie der Erhalt des Arbeitsstands. Der veröffentlichte Stand auf main bleibt bis zur Freigabe V0.2a.3.</p>
-<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">V0.2a.4-Prüffassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
-<p class="small">Diese Anleitung ist vollständig im Browser lesbar. Für den Durchlauf App und Anleitung in zwei Tabs öffnen; etwa 5–8 Minuten. Der feste Versionslink führt zum zur Abnahme vorgelegten Code.</p>
+<header><p class="kicker">PROTEINLABOR · V0.2a.4 · AZM: Molekül und Medizin · Vom Autor freigegeben</p>
+<p><strong>Alle vier Autorenprüfgruppen am 05.12.2026 bestanden.</strong> „1–4 bestanden, V0.2a.4 freigegeben.“</p>
+<p>Abgenommen sind der medizinische Einstieg, das AZM-Molekülporträt, SMILES-Kopieren und der vollständige MOLLAB-PRO-Durchlauf sowie das schmale Layout und der Erhalt des Arbeitsstands. Die vier ursprünglichen Anweisungsgruppen bleiben unverändert als Archiv erhalten.</p>
+<div class="actions"><a class="primary" href="{PUBLIC_URL}" target="_blank" rel="noopener noreferrer">PROTEINLABOR öffnen</a><a href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Feste abgenommene Codefassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+<p class="small">Dieses Abnahmearchiv ist vollständig im Browser lesbar. Für einen erneuten Durchlauf App und Anleitung in zwei Tabs öffnen; etwa 5–8 Minuten. Der feste Codeversionslink erhält die geprüfte Datei mit ihrer damaligen Prüffassungskennung. Die leeren Kontrollkästchen bleiben als Teil der ursprünglichen Prüfvorlage erhalten.</p>
 <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span>{navigation}</nav></header>
-<main>{body}</main><footer>Quelle: <a href="{DOC_ROOT}docs/V0.2a.4_ABNAHME.md" target="_blank" rel="noopener noreferrer">V0.2a.4_ABNAHME.md im Reviewbranch</a>. Alle vier Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
+<main>{body}</main><footer>Quelle: <a href="{DOC_ROOT}docs/V0.2a.4_ABNAHME.md" target="_blank" rel="noopener noreferrer">V0.2a.4_ABNAHME.md im Repository</a>. Alle vier Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
 </div></body></html>'''
 TARGET.parent.mkdir(parents=True, exist_ok=True)
 TARGET.write_text(result)

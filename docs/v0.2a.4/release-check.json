@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "status": "PASS",
+  "author_statement": "1–4 bestanden, V0.2a.4 freigegeben.",
+  "author_comment": "So gelingt der Einstieg um vieles besser!",
+  "author_groups": {
+    "count": 4,
+    "date": "2026-12-05",
+    "passed": true,
+    "includes_real_mollab_import_and_explicit_3d_generation": true
+  },
+  "review_head_before_release": "fa3511fa00d894a059277662374be32cb8fd8af9",
+  "approved_code_commit": "4ba1d2cdb7495aa4df4346588f61eefa3231e2e2",
+  "approved_app_sha256": "6f4f5ea6b95f0c91f1d965d98036fea76093a49acb893dfa17b885d50c576277",
+  "released_index_sha256": "e2f64ef08b6434000e7700f263603af3c326c803852a20f3ceead408886f4947",
+  "complete_delta_verified": true,
+  "exact_replacements": [
+    {
+      "from": "<title>PROTEINLABOR V0.2a.4 – AZM: Molekül und Medizin · Prüffassung</title>",
+      "to": "<title>PROTEINLABOR V0.2a.4</title>"
+    },
+    {
+      "from": "V0.2a.4 · AZM: Molekül und Medizin · Prüffassung – Autorenabnahme offen",
+      "to": "V0.2a.4 · Vom Autor freigegeben"
+    }
+  ],
+  "inline_scripts_byte_equal": true,
+  "acceptance_groups_byte_equal": true,
+  "acceptance_groups_sha256": "9cc081ef342bb72f54fefd6332c125632bbf030be2bb6513bb87832084fc74e9",
+  "archives": [
+    {
+      "path": "versions/original-f537b61/index.html",
+      "sha256": "3a084e85540e187860b0cf6ee137faed33751ba3bae6a83a5a15bf859415b2eb",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.1/index.html",
+      "sha256": "52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.2/index.html",
+      "sha256": "a02d3475a342cf5624f13b60c438fc0c0bca446831e81537623a45bd1ef73a63",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.3/index.html",
+      "sha256": "26732a6e115d3e8af5d7997566f053a072e725e05c8d998c4ffbe5b6985c58b0",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.3-c1/index.html",
+      "sha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.4/index.html",
+      "sha256": "87cbbe1b0d7a510fedaf5ec4e2f9940cdec9afde7931ce675f85ad64f7abb00a",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.1/index.html",
+      "sha256": "8e40156b6ffbaa386bc9f1350138b78f41701ab3c4dfb10fe77126de15d664a0",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.1-d1/index.html",
+      "sha256": "de86643f7f94157c5eeb70f23ca482250028605a1ed55fb40ebb8e1fed3050ba",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.2/index.html",
+      "sha256": "07cf946ba7be1e677fc2ce429f7e0f59676727458ee9845446cb4eef92919269",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.3/index.html",
+      "sha256": "fb55abc8ece862ab1889d3d1e347bce1c3e9f1ba7b75d5959c8c15f1b0c18cfe",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.4/index.html",
+      "sha256": "6f4f5ea6b95f0c91f1d965d98036fea76093a49acb893dfa17b885d50c576277",
+      "unchanged": true
+    }
+  ],
+  "all_eleven_archives_unchanged": true,
+  "other_historical_docs_and_tests_unchanged": 183,
+  "new_cpu_suite_run": false,
+  "prior_evidence": [
+    "docs/v0.2a.4/scope-check.json",
+    "docs/v0.2a.4/browser-check.json",
+    "docs/v0.2a.4/azm-identity.json",
+    "tests/v0.2a.4/azm-tools.test.cjs"
+  ],
+  "scope_note": "Publication of the exact author-approved app with title/badge changes only. H94N V0.2b.1 is an authorized separate development step."
+}
