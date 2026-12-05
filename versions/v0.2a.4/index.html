@@ -1,0 +1,2510 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PROTEINLABOR V0.2a.4 – AZM: Molekül und Medizin · Prüffassung</title>
+
+  <!-- 3Dmol.js -->
+  <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
+
+  <style>
+    :root { --r: 16px; --b: 1px solid #ddd; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 18px; }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    h2 { font-size: 16px; margin: 18px 0 10px; }
+    .sub { opacity: .8; margin-bottom: 14px; line-height: 1.35; }
+    .grid { display: grid; gap: 12px; }
+    .cards { grid-template-columns: repeat(12, 1fr); }
+    .card { border: var(--b); border-radius: var(--r); padding: 14px; background: #fff; }
+    .span6 { grid-column: span 6; }
+    .span12 { grid-column: span 12; }
+    @media (max-width: 1100px) { .span6 { grid-column: span 12; } }
+
+    label { display:block; font-size:12px; opacity:.8; margin: 10px 0 6px; }
+    input, select, textarea, button {
+      width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #ccc; box-sizing: border-box;
+      font: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    button { cursor: pointer; font-weight: 650; font-size: 13px; padding: 8px 10px; }
+    .row { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .row4 { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 1100px) { .row4 { grid-template-columns: 1fr 1fr; } }
+
+    .hint { font-size: 12px; opacity: .75; margin-top: 6px; }
+    .pill { display:inline-block; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: var(--b); opacity: .85; margin-right: 6px; }
+    .ok { color: #0b6; }
+    .warn { color: #b60; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .divider { height: 1px; background: #eee; margin: 10px 0; }
+
+    .viewerWrap { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .viewer {
+      position: relative; /* wichtig gegen Canvas-Overlay */
+      width: 100%;
+      height: 600px;
+      border: var(--b);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    @media (max-width: 1100px) { .viewerWrap { grid-template-columns: 1fr; } .viewer { height: 480px; } }
+
+    .toolbar { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 10px; }
+    @media (max-width: 900px) { .toolbar { grid-template-columns: 1fr 1fr; } }
+
+    .small { font-size: 12px; opacity:.75; }
+    .feedback { font-size: 13px; line-height: 1.5; margin: 8px 0; padding: 9px 11px; background: #f2f6fa; border-left: 3px solid #53758e; overflow-wrap: anywhere; }
+    .feedback:empty { display: none; }
+    .feedback.warn { color: #804500; background: #fff5df; border-color: #b76c00; }
+    .feedback.ok { color: #175e42; background: #edf8f1; border-color: #277650; }
+    .source { margin: 8px 0; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+    button:disabled { cursor: not-allowed; opacity: .5; }
+    :focus-visible { outline: 3px solid #226aa1; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    .card, .row > *, .row3 > *, .row4 > *, .toolbar > * { min-width: 0; }
+    .translationDetails { margin: 8px 0; font-size: 13px; line-height: 1.5; }
+    .translationDetails dd { margin: 0 0 8px; overflow-wrap: anywhere; }
+    .translationDetails dt { font-weight: 650; }
+    .workAreaNav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:16px 0 10px; }
+    .workAreaNav button { text-align:left; padding:14px; background:#f6f9fb; line-height:1.45; }
+    .workAreaNav button span { display:block; margin-top:5px; font-size:12px; font-weight:400; color:#52616c; }
+    .workAreaNav [aria-pressed="true"] { background:#e4edf3; border-color:#607d91; }
+    .workArea > h2, .workArea > .card > h2 { margin-top:0; }
+    .workAreaIntro { padding:18px; border:var(--b); border-radius:14px; background:#fafcfd; margin:12px 0; }
+    .workAreaIntro h2 { margin-top:0; }
+    .workspaceSettings summary { cursor:pointer; font-weight:650; }
+    .workspaceSettings[open] summary { margin-bottom:12px; }
+    .workArea .card > h3 { margin:0 0 12px; font-size:15px; }
+    .complexWorkspace { display:grid; grid-template-columns:minmax(0, 1.65fr) minmax(310px, 1fr); gap:18px; margin-top:14px; align-items:start; }
+    .complexScene { min-width:0; position:sticky; top:12px; padding:12px; border:var(--b); border-radius:14px; background:#fff; }
+    .complexControls { min-width:0; display:grid; gap:12px; }
+    .complexControls h3 { margin:0 0 8px; font-size:15px; }
+    .complexControls label { margin-top:6px; }
+    .controlGroup { min-width:0; padding:12px; border:var(--b); border-radius:12px; background:#fafcfd; }
+    .complexActions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+    .complexActions > * { min-width:0; }
+    .proteinFadeHeading, .proteinFadeScale { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+    .proteinFadeHeading { margin-top:12px; }
+    .proteinFadeHeading label { margin:0; }
+    #proteinFadeValue { font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    #proteinFade { height:32px; padding:6px 0; border:0; accent-color:#607d91; }
+    .proteinFadeScale { font-size:11px; color:#52616c; }
+    .complexControls [aria-pressed="true"] { background:#e4edf3; border-color:#607d91; }
+    #complexViewerHost > .viewer { height:min(62vh,600px); min-height:320px; }
+    .complexPlaceholder { display:grid; align-content:center; min-height:320px; text-align:center; color:#52616c; background:#f4f7f9; border-radius:12px; padding:20px; }
+    .complexLegend { font-size:12px; line-height:1.55; margin:9px 0 6px; }
+    .complexExternal { margin-top:12px; }
+    .complexExternal summary, .complexScene summary { cursor:pointer; font-size:13px; }
+    .ca2Guide { margin-top:14px; padding:14px; border:1px solid #b8d2dc; border-radius:10px; background:#f4f9fb; }
+    .ca2GuideTop, .ca2GuideNavigation { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .ca2GuideTop h3, .ca2Guide h4 { margin:0 0 6px; }
+    .ca2GuideTop button { width:auto; }
+    .ca2Guide p { margin:8px 0; line-height:1.5; }
+    .ca2GuideBody { margin-top:12px; border-top:1px solid #d5e4eb; padding-top:12px; }
+    .ca2GuideStep { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; align-items:start; }
+    .ca2GuideStep > div { min-width:0; }
+    .ca2Guide textarea { min-height:84px; font:inherit; line-height:1.45; }
+    .ca2Guide textarea[readonly] { min-height:200px; font-size:13px; }
+    .ca2GuideNavigation { margin-top:12px; }
+    .ca2GuideNavigation button { width:auto; min-width:110px; }
+    .ca2Guide details { margin-top:10px; }
+    .ca2Guide summary { cursor:pointer; }
+    @media (max-width: 700px) { .ca2GuideStep { grid-template-columns:1fr; gap:8px; } .ca2GuideTop button { width:100%; } }
+    /* V0.2a.3: self-contained school explanation; no viewer or state changes. */
+    #guideScience { grid-column:1 / -1; min-width:0; margin-top:0; border:1px solid #bdd1d9; border-radius:12px; background:white; }
+    #guideScience > summary { padding:13px 15px; font-weight:650; color:#204e5e; }
+    .ca2ScienceTeaser { display:block; margin:4px 0 0 18px; font-size:13px; font-weight:400; color:#45616d; line-height:1.45; }
+    .ca2ScienceContent { max-width:980px; margin:0 auto; padding:0 18px 18px; color:#20333e; }
+    .ca2ScienceContent h5 { margin:20px 0 7px; font-size:16px; line-height:1.4; }
+    .ca2ScienceContent p { font-size:15px; line-height:1.6; }
+    .ca2ScienceLead { border-left:3px solid #207c91; padding-left:12px; }
+    .ca2ScienceEquation { margin:14px 0; padding:12px; border-radius:8px; background:#edf6f8; text-align:center; }
+    .ca2ScienceEquation p { margin:4px 0; font-size:clamp(15px,2.1vw,20px); font-weight:650; }
+    .ca2ScienceEquation span { font-size:12px; color:#45616d; }
+    .ca2ScienceFigures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:16px 0 8px; }
+    .ca2ScienceFigures figure { min-width:0; margin:0; padding:12px; border:1px solid #cad9df; border-radius:10px; background:#fcfdfe; }
+    .ca2ScienceFigures h6 { font-size:15px; line-height:1.4; margin:0; }
+    .ca2ScienceFigures h6 span { display:block; margin-top:3px; color:#526772; font-weight:400; font-size:13px; }
+    .ca2ScienceFigures svg { display:block; width:100%; max-width:370px; height:auto; margin:10px auto 0; overflow:visible; }
+    .ca2ScienceFigures figcaption, .ca2ScienceCaption { font-size:13px !important; line-height:1.5; color:#435d69; }
+    .ca2ScienceFigures svg text { font-family:system-ui,-apple-system,Segoe UI,sans-serif; text-anchor:middle; }
+    .ca2ScienceFigures .znBond { stroke:#7c3aed; stroke-width:3; stroke-linecap:round; }
+    .ca2ScienceFigures .hisBox { fill:#edf2f5; stroke:#9aafb9; }
+    .ca2ScienceFigures .hisSelected { fill:#e7f2ce; stroke:#65a30d; }
+    .ca2ScienceFigures .hisText { fill:#20333e; font-size:17px; }
+    .ca2ScienceSource { font-size:12px; white-space:nowrap; }
+    .ca2ScienceContent a { color:#075d75; text-underline-offset:2px; }
+    #guideResearch { border-top:1px solid #d5e4eb; border-bottom:1px solid #d5e4eb; padding:11px 0; margin:18px 0; }
+    #guideResearch > summary { font-weight:650; color:#204e5e; }
+    .ca2ScienceLimit { padding:12px 14px; background:#f4f7f9; border-radius:8px; }
+    .ca2ScienceSources { margin-top:16px; padding-top:12px; border-top:1px solid #d5e4eb; }
+    .ca2ScienceSources p, .ca2ScienceSources li { font-size:12px; line-height:1.6; }
+    .ca2ScienceSources ol { padding-left:20px; margin:8px 0 0; }
+    .ca2ScienceSources li { margin:5px 0; scroll-margin-top:15px; overflow-wrap:anywhere; }
+    @media (max-width:760px) { .ca2ScienceFigures { grid-template-columns:1fr; } .ca2ScienceContent { padding:0 12px 14px; } }
+    /* V0.2a.4 AZM additions start: local teaching cards and molecule tools. */
+    .azmMedical, #azmPortrait { grid-column:1 / -1; min-width:0; border:1px solid #bdd1d9; border-radius:12px; background:white; }
+    .azmMedical { padding:14px 18px; }
+    .azmMedical h5, .azmPortraitBody h5 { font-size:16px; line-height:1.4; margin:0 0 7px; color:#204e5e; }
+    .azmMedical p, .azmPortraitBody p { font-size:15px; line-height:1.6; }
+    .azmMedical .azmSources, .azmPortraitBody .hint { font-size:13px; }
+    .azmMedical a, .azmPortraitBody a { color:#075d75; text-underline-offset:2px; }
+    #azmPortrait { margin-top:0; }
+    #azmPortrait > summary { padding:13px 15px; font-weight:650; color:#204e5e; }
+    .azmPortraitBody { padding:0 18px 18px; }
+    .azmPortraitGrid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; align-items:start; }
+    .azmPortraitGrid > * { min-width:0; }
+    .azmPortraitBody h5:not(:first-child) { margin-top:17px; }
+    .azmStructure { margin:0; padding:10px; border:1px solid #d5e4eb; border-radius:9px; background:#fff; }
+    .azmStructure svg { display:block; width:100%; max-width:560px; height:auto; margin:0 auto; }
+    .azmStructure figcaption { color:#435d69; font-size:13px; line-height:1.5; }
+    .azmGroupLegend { display:flex; flex-wrap:wrap; gap:7px; margin:6px 0 10px; }
+    .azmGroupLegend span { border:1px solid #b5c5ce; border-radius:5px; padding:3px 7px; color:#20333e; font-size:13px; }
+    .azmAcetamide { background:#DCEEFF; } .azmRing { background:#E9E0FA; } .azmSulfonamide { background:#FFE8C7; }
+    .azmQuestion { padding:10px 12px; background:#edf6f8; border-left:3px solid #207c91; }
+    .azmTools { margin-top:16px; padding:14px; border:1px solid #c9dce4; border-radius:9px; background:#f6fafb; }
+    #azmSmiles { width:100%; min-width:0; box-sizing:border-box; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; color:#20333e; background:white; }
+    .azmToolActions { display:flex; flex-wrap:wrap; align-items:stretch; gap:10px; margin-top:10px; }
+    .azmToolActions > button, .azmToolActions > a { flex:1 1 210px; width:auto; box-sizing:border-box; }
+    .azmToolActions > a { display:flex; align-items:center; justify-content:center; padding:9px 12px; border:1px solid #17677f; border-radius:8px; background:#17677f; color:white; text-decoration:none; text-align:center; font-size:14px; font-weight:600; }
+    .azmToolActions > a:hover { background:#125469; }
+    .azmToolActions > a:focus-visible { outline:3px solid #a855f7; outline-offset:3px; }
+    .azmSources { color:#435d69; line-height:1.5; }
+    .azmSources p, .azmSources li { font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
+    .azmSources ul { margin:8px 0 0; padding-left:20px; }
+    @media (max-width:760px) { .azmPortraitGrid { grid-template-columns:1fr; gap:14px; } .azmMedical, .azmPortraitBody { padding:12px; } .azmStructure { padding:6px; } .azmTools { padding:10px; } }
+    /* V0.2a.4 AZM additions end. */
+    /* Let the reference view use the control column's height on wide screens.
+       Absolute children keep canvas pixel sizes out of intrinsic grid sizing. */
+    @media (min-width: 901px) {
+      .complexWorkspace { align-items:stretch; }
+      .complexScene { position:static; display:flex; flex-direction:column; }
+      .complexControls { align-self:start; }
+      #complexViewerHost { position:relative; flex:1 1 0; min-height:320px; }
+      #complexViewerHost > .viewer, #complexViewerPlaceholder {
+        position:absolute; inset:0; width:100%; height:100%; min-height:0; box-sizing:border-box;
+      }
+      .complexScene > .complexLegend, .complexScene > details { flex:0 0 auto; }
+    }
+    @media (max-width: 900px) {
+      .complexWorkspace { grid-template-columns:1fr; }
+      .complexScene { position:static; }
+      #complexViewerHost > .viewer { height:400px; min-height:280px; }
+    }
+    @media (max-width: 640px) {
+      body { margin: 10px; }
+      .row, .row3, .row4, .toolbar { grid-template-columns: 1fr; }
+      .card { padding: 11px; }
+      .viewer { height: 360px; }
+      #complexViewerHost > .viewer { height:340px; }
+      .complexActions { grid-template-columns:1fr; }
+      .workAreaNav { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>PROTEINLABOR – CHEMIE mit KI</h1>
+  <div class="sub">
+    <span class="pill">V0.2a.4 · AZM: Molekül und Medizin · Prüffassung – Autorenabnahme offen</span>
+    <span class="pill">Sequenz, Struktur und Funktion untersuchen</span><br/>
+    Wähle den Bereich für deine Frage. Du kannst jederzeit wechseln; dein Arbeitsstand bleibt dabei erhalten.
+  </div>
+  <div id="storageNotice" class="feedback warn" role="status" aria-live="polite"></div>
+  <nav class="workAreaNav" aria-label="Arbeitsbereich auswählen">
+    <button id="navSequence" aria-pressed="false" aria-controls="workAreaSequence">Sequenz &amp; Mutation<span>Was ändere ich an der Aminosäuresequenz?</span></button>
+    <button id="navComparison" aria-pressed="false" aria-controls="workAreaComparison">Strukturvergleich<span>Welche Strukturen sind geladen und was lässt sich vergleichen?</span></button>
+    <button id="navFunction" aria-pressed="false" aria-controls="workAreaFunction">Struktur &amp; Funktion<span>Wie sind Protein, Acetazolamid und Zink angeordnet?</span></button>
+  </nav>
+  <div id="workAreaStatus" class="feedback" role="status" aria-live="polite">Noch kein Arbeitsbereich ausgewählt.</div>
+  <section id="workAreaIntro" class="workAreaIntro" aria-labelledby="entryHeading">
+    <h2 id="entryHeading">Womit möchtest du beginnen?</h2>
+    <p>Für eine erste Molekülbetrachtung wähle <b>Struktur &amp; Funktion</b>. Dort kannst du den geprüften CA2-Komplex laden, ohne vorher eine Sequenz einzugeben.</p>
+    <p><b>Sequenz &amp; Mutation</b> enthält die vollständige CA2-Referenz, DNA-Übersetzung und eigene Sequenzen. Unter <b>Strukturvergleich</b> kannst du eigene Strukturdateien oder PDB-Einträge untersuchen.</p>
+    <div class="hint">Eine Sequenzänderung berechnet keine neue Faltung. ColabFold bleibt eine freiwillige externe Vertiefung im Sequenzbereich.</div>
+  </section>
+
+  <div class="grid cards">
+
+    <!-- Station 0 -->
+    <details class="card span12 workspaceSettings">
+      <summary>Arbeitsstand und zusätzliche Erklärungen</summary>
+      <div class="row">
+        <div>
+          <label for="mode">Modus</label>
+          <select id="mode">
+            <option value="sek1">Grundhinweise</option>
+            <option value="sek2">Zusatzhinweise zu Struktur und Funktion</option>
+          </select>
+          <div class="hint">Schaltet zusätzliche Erklärungstexte ein. Die verfügbaren Werkzeuge bleiben gleich.</div>
+        </div>
+        <div>
+          <label for="project">Vorbereitetes Referenzbeispiel</label>
+          <select id="project">
+            <option value="ca2">Carbonanhydrase II (CA2, Human)</option>
+          </select>
+          <div class="hint">Später erweiterbar (Lysozym, Beta-Lactamase, …).</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <button id="btnLoadDefaults">CA2-Beispiel neu beginnen</button>
+        <button id="btnResetAll">Diesen Arbeitsstand zurücksetzen</button>
+      </div>
+
+      <div class="hint" id="modeHint">
+        <b>SEK1:</b> Bauplan → Aminosäurekette → 3D-Struktur → Wirkung / Medikament.<br/>
+        <span id="sek2hint" style="display:none;"><b>SEK2:</b> aktives Zentrum & Bindung vergleichen (WT vs Mutante).</span>
+      </div>
+    </details>
+
+    <section id="workAreaSequence" class="workArea span12" aria-labelledby="headingSequence" hidden>
+      <h2 id="headingSequence" tabindex="-1">Sequenz &amp; Mutation</h2>
+      <p class="hint">Was ändere ich an der Aminosäuresequenz? Prüfe eine Ausgangssequenz und erzeuge bei Bedarf eine Punktmutation. Strukturen werden separat geladen.</p>
+      <div class="grid cards">
+    <!-- Station 1 -->
+    <div class="card span6">
+      <h3>DNA und Proteinsequenz</h3>
+
+      <label for="dna">Codierende DNA, 5′ → 3′ (A, C, G, T)</label>
+      <textarea id="dna" placeholder="ATG... (A,C,G,T)"></textarea>
+      <div class="hint">Fragmentübersetzung ab Base 1, ohne Startpflicht. Leerraum und Kleinschreibung sind erlaubt. Ungültige Zeichen bleiben sichtbar; der erste Stop beendet die Übersetzung.</div>
+
+      <div class="row4">
+        <button id="btnDNAExample">DNA-Beispiel einsetzen</button>
+        <button id="btnTranslate">DNA → Protein übersetzen</button>
+        <button id="btnUseWT">Vollständige CA2-Referenz laden</button>
+        <button id="btnClearDNA">DNA leeren</button>
+      </div>
+      <div class="hint">Synthetisches Beispiel mit künstlichem Stop: 39 Basen → <span class="mono">MSHHWGYGKHNG</span> (12 Aminosäuren des CA2-Anfangs) + TAA. Dies ist keine natürliche Gensequenz und kein vollständiges Protein.</div>
+      <div id="dnaStatus" class="feedback" role="status" aria-live="polite"></div>
+      <dl id="translationDetails" class="translationDetails" hidden>
+        <dt>Normalisierte DNA (5′ → 3′)</dt><dd id="normalizedDNA" class="mono"></dd>
+        <dt>Erster Stop</dt><dd id="stopInfo"></dd>
+        <dt>Nach dem Stop nicht übersetzt</dt><dd id="afterStop" class="mono"></dd>
+        <dt>Unvollständiges Endcodon ohne vorherigen Stop</dt><dd id="remainder" class="mono"></dd>
+      </dl>
+
+      <label for="protein">Proteinsequenz (Ein-Buchstaben-Code)</label>
+      <textarea id="protein" placeholder="MSHHWG..."></textarea>
+      <div id="sequenceSource" class="source"></div>
+      <div id="sequenceStatus" class="feedback" role="status" aria-live="polite"></div>
+      <div class="hint">
+        Eigene Proteinsequenzen sind erlaubt. Dieser Modus verwendet die 20 kanonischen Aminosäuren; andere Zeichen werden mit Position gemeldet. Änderungen entwerten bisherige Folgeergebnisse sofort.
+      </div>
+      <div class="hint">Fachliche Grundlagen: <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi#SG1" target="_blank" rel="noopener noreferrer">NCBI Standardcode 1</a> · <a href="https://www.uniprot.org/uniprotkb/P00918/entry" target="_blank" rel="noopener noreferrer">CA2-Referenz P00918</a>.</div>
+    </div>
+
+    <!-- Station 2 -->
+    <div class="card span6">
+      <h3>FASTA und freiwillige Weiterarbeit</h3>
+
+      <label for="fastaWT">FASTA des Ausgangsproteins (genau ein Eintrag)</label>
+      <textarea id="fastaWT" placeholder=">Meine_Sequenz&#10;ACDE..."></textarea>
+      <button id="btnUseFASTA">Eingefügtes FASTA prüfen & übernehmen</button>
+
+      <div class="row4">
+        <button id="btnMakeFASTA">Protein prüfen & FASTA erstellen</button>
+        <button id="btnCopyWT" disabled>Ausgangs-FASTA kopieren</button>
+        <button id="btnCopyWTSeq" disabled>Nur Sequenz kopieren</button>
+        <button id="btnOpenColab">ColabFold öffnen</button>
+      </div>
+
+      <div class="hint">
+        FASTA enthält einen Header mit &gt; und die Sequenz. ColabFold ist eine freiwillige externe Vertiefung; dort <b>nur die Sequenz</b> einfügen. Es wird nichts automatisch übertragen. Kurze Übungsfragmente sind keine vollständigen CA2-Proteine.
+      </div>
+      <div id="fastaStatus" class="feedback" role="status" aria-live="polite"></div>
+      <div id="manualCopyWT" hidden><label for="copyFallbackWT">Zum manuellen Kopieren markieren (Strg+C / ⌘C)</label><textarea id="copyFallbackWT" readonly></textarea></div>
+    </div>
+
+    <!-- Station 3 -->
+    <div class="card span12">
+      <h3>Eine Aminosäure verändern</h3>
+
+      <div class="row">
+        <div>
+          <label for="mutPreset">Mutation auswählen</label>
+          <select id="mutPreset">
+            <option value="H64P">CA2 H64P: Histidin 64 → Prolin</option>
+            <option value="H94N">CA2 H94N: Histidin 94 → Asparagin</option>
+            <option value="custom">Eigene Punktmutation</option>
+          </select>
+          <div class="hint" id="mutInfo"></div>
+        </div>
+
+        <div>
+          <div class="hint">Eigene Punktmutation: „Eigene Punktmutation“ auswählen, dann Position und Zielrest eingeben.</div>
+          <div class="row3">
+            <div><label for="mutPos">Position (ab 1)</label><input id="mutPos" type="number" min="1" step="1" placeholder="z.B. 64" disabled /></div>
+            <div><label for="mutFrom">Ausgangsrest (optional)</label><input id="mutFrom" class="mono" type="text" maxlength="1" placeholder="z.B. H" disabled /></div>
+            <div><label for="mutTo">Zielrest</label><input id="mutTo" class="mono" type="text" maxlength="1" placeholder="z.B. P" disabled /></div>
+          </div>
+          <div class="hint">Es gilt ausschließlich die gewählte Mutation. Ein Austausch gegen denselben Rest ist keine Punktmutation.</div>
+        </div>
+      </div>
+
+      <div class="row4">
+        <button id="btnApplyMutation" disabled>Mutantensequenz erzeugen</button>
+        <button id="btnCopyMut" disabled>Mutanten-FASTA kopieren</button>
+        <button id="btnCopyMutSeq" disabled>Nur Mutantensequenz kopieren</button>
+        <button id="btnSwapWTMut" disabled>Ausgangsprotein ↔ Vergleichsvariante tauschen</button>
+      </div>
+
+      <div id="swapHint" class="hint"></div>
+      <label for="fastaMut">FASTA der Vergleichsvariante (Ausgabe)</label>
+      <textarea id="fastaMut" readonly placeholder="Hier erscheint die geprüfte Punktmutation."></textarea>
+      <div id="mutationStatus" class="feedback" role="status" aria-live="polite"></div>
+      <div id="manualCopyMut" hidden><label for="copyFallbackMut">Zum manuellen Kopieren markieren (Strg+C / ⌘C)</label><textarea id="copyFallbackMut" readonly></textarea></div>
+
+      <div class="hint">
+        <span class="pill">SEK1</span> Fokus: „1 Buchstabe ändert möglicherweise Struktur/Funktion“.
+        <span id="sek2note3" style="display:none;"><span class="pill">SEK2</span> Fokus: Bindung / aktives Zentrum.</span>
+      </div>
+    </div>
+      </div>
+    </section>
+
+    <!-- Station 4 -->
+    <section id="workAreaComparison" class="card span12 workArea" aria-labelledby="headingComparison" hidden>
+      <h2 id="headingComparison" tabindex="-1">Strukturvergleich</h2>
+      <p class="hint">Welche Strukturen sind geladen und was lässt sich vergleichen? Die Datenkarten zeigen Quelle, Kette und Zuordnung. Der Bereichswechsel verändert keine Daten.</p>
+      <div id="viewerNotice" class="feedback" role="status" aria-live="polite">Strukturquelle und Sequenzzuordnung werden getrennt geprüft. Nur eine vollständig gleiche modellierte Kettensequenz wird bestätigt; fehlende Reste werden hier nicht ergänzt. Eine neue Sequenz berechnet keine Faltung.</div>
+
+      <div class="toolbar">
+        <div>
+          <label for="style">Darstellung</label>
+          <select id="style">
+            <option value="cartoon">Cartoon (Ribbon)</option>
+            <option value="stick">Stick</option>
+            <option value="sphere">Sphere (CPK)</option>
+            <option value="line">Line</option>
+          </select>
+        </div>
+        <div>
+          <label for="color">Färbung</label>
+          <select id="color">
+            <option value="spectrum">Spectrum</option>
+            <option value="chain">Chain</option>
+            <option value="residue" disabled>Residue (derzeit nicht verfügbar)</option>
+            <option value="bfactor" disabled>B-Faktor (derzeit nicht verfügbar)</option>
+            <option value="white">Weiß</option>
+          </select>
+        </div>
+        <div>
+          <label for="hlResi">Restnummer der Struktur (gewählte Kette)</label>
+          <input id="hlResi" type="number" step="1" placeholder="64" />
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button id="btnHighlight">Rest markieren</button>
+        </div>
+        <div>
+          <label>&nbsp;</label>
+          <button id="btnOverlay" disabled>Rohstrukturen gemeinsam anzeigen</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <div>
+          <label for="pdbWT">Ausgangsstruktur: PDB-ID</label>
+          <div class="row3">
+            <input id="pdbWT" class="mono" type="text" placeholder="PDB-ID (z.B. 3HS4)" />
+            <input id="fileWT" type="file" aria-label="Datei der Ausgangsstruktur" accept=".pdb,.cif,.mmcif,.ent" />
+            <button id="btnLoadWT">Ausgangsstruktur laden</button>
+          </div>
+          <div class="hint">Alternativ eine lokale Strukturdatei wählen. 3HS4 enthält nicht alle Reste der vollständigen CA2-Sequenz; ein gültiger Import bestätigt daher noch keine vollständige Zuordnung.</div>
+        </div>
+        <div>
+          <label for="pdbMut">Vergleichsstruktur: PDB-ID</label>
+          <div class="row3">
+            <input id="pdbMut" class="mono" type="text" placeholder="PDB-ID (oder leer)" />
+            <input id="fileMut" type="file" aria-label="Datei der Vergleichsstruktur" accept=".pdb,.cif,.mmcif,.ent" />
+            <button id="btnLoadMut">Vergleichsstruktur laden</button>
+          </div>
+          <div class="hint">Eine Vorhersagedatei kann hier eingelesen werden. Dateiname und B-Faktor-Feld allein belegen weder Herkunft noch Vorhersagequalität.</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <div>
+          <label for="sync">Ansichten koppeln (Kamera)</label>
+          <select id="sync">
+            <option value="off">Aus</option>
+            <option value="wt_to_mut">Links steuert rechts</option>
+            <option value="mut_to_wt">Rechts steuert links</option>
+          </select>
+          <div class="hint">Beim Einschalten werden beide Strukturen eingepasst. Danach gemeinsam drehen und relativ zoomen; jede Struktur behält ihre eigene Zentrierung. Kein Strukturfit.</div>
+        </div>
+        <div>
+          <label>Status</label>
+          <div id="status" class="feedback" role="status" aria-live="polite">bereit</div>
+        </div>
+      </div>
+
+      <div class="viewerWrap" style="margin-top:12px;">
+        <div class="card" style="padding:10px;">
+          <div class="small"><b>Ausgangsstruktur / Referenzansicht</b></div>
+          <label for="chainWT">Kette der Ausgangsstruktur</label><select id="chainWT" disabled></select>
+          <div id="modelDataWT" class="source" style="white-space:pre-line;overflow-wrap:anywhere;" role="status" aria-live="polite"></div>
+          <div id="modelStatusWT" class="feedback" role="status" aria-live="polite">Ausgangsstruktur noch nicht geladen.</div>
+          <div id="viewerWTHome"><div id="viewerWT" class="viewer"></div></div>
+          <div id="complexMovedNotice" class="feedback" hidden>Die eigenständige Referenzansicht steht im Arbeitsbereich <a id="showFunctionFromComparison" href="#station5">Struktur &amp; Funktion</a>. Für ein anderes Ausgangsmodell das Feld „Ausgangsstruktur“ verwenden.</div>
+          <button id="btnShotWT" style="margin-top:8px;" disabled>Ausgangsstruktur als PNG</button>
+        </div>
+        <div class="card" style="padding:10px;">
+          <div class="small"><b>Struktur der Vergleichsvariante</b></div>
+          <label for="chainMut">Kette der Vergleichsstruktur</label><select id="chainMut" disabled></select>
+          <div id="modelDataMut" class="source" style="white-space:pre-line;overflow-wrap:anywhere;" role="status" aria-live="polite"></div>
+          <div id="modelStatusMut" class="feedback" role="status" aria-live="polite">Vergleichsstruktur noch nicht geladen.</div>
+          <div id="viewerMut" class="viewer"></div>
+          <button id="btnShotMut" style="margin-top:8px;" disabled>Vergleichsstruktur als PNG</button>
+        </div>
+      </div>
+
+      <div class="hint">
+        Gemeinsame Anzeige verwendet unveränderte Rohkoordinaten, ohne Strukturfit. Kamerakopplung richtet Moleküle nicht geometrisch aus. PDB-Restnummern können von Sequenzpositionen abweichen.
+      </div>
+    </section>
+
+    <!-- Station 5: reference viewer and controls stay together. -->
+    <section id="workAreaFunction" class="workArea span12" aria-labelledby="headingFunction" hidden>
+    <div class="card span12" id="station5">
+      <h2 id="headingFunction" tabindex="-1">Struktur &amp; Funktion</h2>
+      <p class="hint">Wie sind Protein, Acetazolamid und Zink angeordnet? Untersuche den geprüften experimentellen CA2-Komplex. Ein vorheriger Sequenz- oder ColabFold-Schritt ist dafür nicht nötig.</p>
+      <div class="hint">Experimentelle Röntgenstruktur 3HS4: Proteinkette A, zinkgebundenes Acetazolamid AZM A701 und Zn A301. Die Kennungen sind PDB-Autorenkennungen. Diese eigenständige Referenz wird nicht automatisch einer eingegebenen Sequenz zugeordnet.</div>
+      <section id="ca2Guide" class="ca2Guide" aria-labelledby="ca2GuideHeading">
+        <div class="ca2GuideTop">
+          <div><h3 id="ca2GuideHeading">CA2 verstehen: Wie bindet ein Hemmstoff?</h3><span class="small">Optionaler Lernweg · vier Schritte · eigene Vermutung, Beobachtung und Begründung</span></div>
+          <button id="btnCA2Guide" aria-expanded="false" aria-controls="ca2GuidePanel">CA2-Lernweg starten</button>
+        </div>
+        <div id="ca2GuidePanel" class="ca2GuideBody" hidden>
+          <h4 id="guideStepTitle" tabindex="-1">1. Orientieren</h4>
+          <div id="guideStep0" class="ca2GuideStep">
+            <!-- V0.2a.4 medicine start -->
+            <section id="azmMedicine" class="azmMedical" aria-labelledby="azmMedicineHeading">
+              <h5 id="azmMedicineHeading">Warum ist AZM medizinisch interessant?</h5>
+              <p><b>Acetazolamid (AZM)</b> ist ein verschreibungspflichtiger Arzneistoff. Er wird unter anderem bei erhöhtem Augeninnendruck und ergänzend bei bestimmten Formen der Epilepsie eingesetzt.</p>
+              <p>Ein anschauliches Beispiel ist die <b>Vorbeugung der akuten Bergkrankheit</b>: In großer Höhe erschwert der geringere Sauerstoffpartialdruck die Sauerstoffaufnahme. AZM kann die Anpassung des Körpers beschleunigen. Dazu fördert es in den Nieren die Ausscheidung von Hydrogencarbonat; die leichte Ansäuerung des Blutes regt die Atmung an.</p>
+              <p>Die Wirkung hängt mit der <b>Hemmung von Carbonanhydrasen</b> zusammen. Unser CA2-Modell zeigt einen molekularen Angriffspunkt; die medizinische Wirkung entsteht im Zusammenspiel mehrerer Organe.</p>
+              <p class="azmSources">Zum Weiterlesen: <a href="https://www.gesundheit.gv.at/krankheiten/gehirn-nerven/hoehenkrankheit.html" target="_blank" rel="noopener noreferrer">Österreichisches Gesundheitsportal: Höhenkrankheit</a> · Fachquellen: <a href="https://medikamente.basg.gv.at/documents/8366__DOTC_FACH_INFO.pdf" target="_blank" rel="noopener noreferrer">BASG: Diamox</a> und <a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html" target="_blank" rel="noopener noreferrer">CDC: Anpassung an große Höhen</a>.</p>
+            </section>
+            <!-- V0.2a.4 medicine end -->
+            <div>
+              <p>CA2 beschleunigt die reversible Reaktion <b>CO₂ + H₂O ⇌ HCO₃⁻ + H⁺</b>. Hier untersuchst du eine experimentell bestimmte Struktur mit dem Hemmstoff Acetazolamid (AZM).</p>
+              <p>Klicke unten auf <b>Komplex laden (3HS4: CA2 + Acetazolamid)</b>. Finde das Protein, AZM und das violette Zinkion. Drehe den Komplex, um seine räumliche Anordnung zu erkennen.</p>
+            </div>
+            <div>
+              <button id="btnGuideOverview" disabled>Übersicht für den Lernweg einstellen</button>
+              <p class="hint">Stellt bewusst Gesamtansicht, Cartoon und 0 % Aufhellung ohne Markierung oder Abstandslinien ein und passt den Komplex neu ein.</p>
+              <p class="hint">Quelle: <a href="https://www.rcsb.org/structure/3HS4" target="_blank" rel="noopener noreferrer">RCSB 3HS4</a> · humane CA2, Röntgenstruktur. Das Laden ersetzt die linke Vergleichsstruktur. Eigene Sequenzen und die rechte Vergleichsstruktur bleiben erhalten.</p>
+            </div>
+          </div>
+          <div id="guideStep1" class="ca2GuideStep" hidden>
+            <div><p>Wo könnte AZM die Arbeit des Enzyms beeinflussen? Formuliere eine kurze Vermutung zur räumlichen Anordnung, bevor du die Bindungsumgebung genauer untersuchst.</p><p class="hint">Nutze dazu auch das Molekülporträt darunter. Eine Vermutung darf sich später ändern. Du brauchst weder eine eigene Sequenz noch einen ColabFold-Lauf.</p></div>
+            <div><label for="guideHypothesis">Meine Vermutung</label><textarea id="guideHypothesis" maxlength="2000" placeholder="Ich vermute, dass …"></textarea></div>
+            <!-- V0.2a.4 portrait start -->
+            <details id="azmPortrait" open><summary>AZM als Molekül kennenlernen<span class="ca2ScienceTeaser">Aufbau, Polarität und mögliche Kontakte · etwa 2 Minuten</span></summary>
+              <article class="azmPortraitBody" aria-label="Das einzelne Acetazolamid-Molekül untersuchen">
+                <div class="azmPortraitGrid">
+                  <figure class="azmStructure">
+                    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" baseProfile="full" xml:space="preserve" width="560" height="250" viewBox="0 0 560 250" style="display:block;width:100%;height:auto;max-width:560px" preserveAspectRatio="xMidYMid meet" role="img" focusable="false" aria-labelledby="azm-neutral-v024-title azm-neutral-v024-desc" lang="de">
+
+<title id="azm-neutral-v024-title">Acetazolamid (AZM): neutrale Struktur mit drei markierten Gruppen</title><desc id="azm-neutral-v024-desc">Exakte zweidimensionale Strukturformel von Acetazolamid, C4H6N4O3S2, Gesamtladung null, ohne Stereozentren. Ein aromatischer 1,3,4-Thiadiazolring aus zwei Kohlenstoff-, zwei Stickstoff- und einem Schwefelatom ist hellviolett markiert. Er trägt rechts eine hellblaue Acetamidgruppe, Ring–NH–C(=O)–CH3, und links eine hellorange Sulfonamidgruppe, Ring–S(=O)2–NH2. NH, NH2 und CH3 sind sichtbar beschriftet; unbeschriftete Ecken sind Kohlenstoffatome. Die Pastellfarben unterscheiden Strukturgruppen und zeigen weder elektrische Ladungen noch ein berechnetes elektrostatisches Potential.</desc><rect style="opacity:1.0;fill:#FFFFFF;stroke:none" width="560.0" height="250.0" x="0.0" y="0.0"> </rect>
+<path class="bond-0 atom-0 atom-1" d="M 412.4,140.8 L 469.9,143.5 L 468.5,174.7 L 410.9,172.1 L 402.6,156.0 Z" style="fill:#DCEEFF;fill-rule:evenodd;fill-opacity:1;stroke:#DCEEFF;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-1 atom-1 atom-2" d="M 384.6,155.2 L 402.6,156.0 L 410.9,172.1 L 379.9,220.6 L 353.5,203.7 Z" style="fill:#DCEEFF;fill-rule:evenodd;fill-opacity:1;stroke:#DCEEFF;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-2 atom-1 atom-3" d="M 385.9,89.7 L 412.4,140.8 L 402.6,156.0 L 384.6,155.2 L 358.1,104.1 Z" style="fill:#DCEEFF;fill-rule:evenodd;fill-opacity:1;stroke:#DCEEFF;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-4 atom-4 atom-5" d="M 275.6,20.1 L 324.8,94.7 L 286.2,92.9 L 262.0,56.3 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-12 atom-4 atom-8" d="M 286.2,92.9 L 324.8,94.7 L 269.0,164.5 L 258.7,127.2 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-5 atom-5 atom-6" d="M 275.6,20.1 L 262.0,56.3 L 219.7,67.9 L 189.5,43.8 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-6 atom-6 atom-7" d="M 189.5,43.8 L 219.7,67.9 L 217.7,111.8 L 185.4,133.0 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-7 atom-7 atom-8" d="M 217.7,111.8 L 258.7,127.2 L 269.0,164.5 L 185.4,133.0 Z" style="fill:#E9E0FA;fill-rule:evenodd;fill-opacity:1;stroke:#E9E0FA;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-9 atom-9 atom-10" d="M 122.3,94.8 L 169.5,223.3 L 145.9,159.0 L 124.2,154.6 L 96.2,112.0 Z" style="fill:#FFE8C7;fill-rule:evenodd;fill-opacity:1;stroke:#FFE8C7;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-10 atom-9 atom-11" d="M 145.9,159.0 L 195.6,206.1 L 169.5,223.3 L 169.5,223.3 L 141.4,180.7 Z" style="fill:#FFE8C7;fill-rule:evenodd;fill-opacity:1;stroke:#FFE8C7;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="bond-11 atom-9 atom-12" d="M 124.2,154.6 L 145.9,159.0 L 141.4,180.7 L 98.8,208.7 L 81.6,182.6 Z" style="fill:#FFE8C7;fill-rule:evenodd;fill-opacity:1;stroke:#FFE8C7;stroke-width:0.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<ellipse cx="484.0" cy="164.0" rx="31.4" ry="20.6" class="atom-0" style="fill:#DCEEFF;fill-rule:evenodd;stroke:#DCEEFF;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="402.6" cy="156.0" rx="15.1" ry="15.1" class="atom-1" style="fill:#DCEEFF;fill-rule:evenodd;stroke:#DCEEFF;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="366.7" cy="212.3" rx="15.1" ry="15.1" class="atom-2" style="fill:#DCEEFF;fill-rule:evenodd;stroke:#DCEEFF;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="381.3" cy="96.9" rx="23.5" ry="15.1" class="atom-3" style="fill:#DCEEFF;fill-rule:evenodd;stroke:#DCEEFF;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="305.5" cy="93.8" rx="15.1" ry="15.1" class="atom-4" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="268.8" cy="38.2" rx="15.1" ry="15.1" class="atom-5" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="204.6" cy="55.8" rx="15.1" ry="15.1" class="atom-6" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="201.5" cy="122.4" rx="15.1" ry="15.1" class="atom-7" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="263.9" cy="146.1" rx="15.1" ry="15.1" class="atom-8" style="fill:#E9E0FA;fill-rule:evenodd;stroke:#E9E0FA;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="145.9" cy="159.3" rx="15.1" ry="15.1" class="atom-9" style="fill:#FFE8C7;fill-rule:evenodd;stroke:#FFE8C7;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="109.2" cy="103.5" rx="15.1" ry="15.1" class="atom-10" style="fill:#FFE8C7;fill-rule:evenodd;stroke:#FFE8C7;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="182.5" cy="214.8" rx="15.1" ry="15.1" class="atom-11" style="fill:#FFE8C7;fill-rule:evenodd;stroke:#FFE8C7;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<ellipse cx="75.4" cy="200.4" rx="31.2" ry="20.3" class="atom-12" style="fill:#FFE8C7;fill-rule:evenodd;stroke:#FFE8C7;stroke-width:1.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-0 atom-0 atom-1" d="M 453.8,158.4 L 402.6,156.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-1 atom-1 atom-2" d="M 400.0,150.9 L 373.8,191.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-1 atom-1 atom-2" d="M 408.4,156.3 L 382.2,197.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-2 atom-1 atom-3" d="M 402.6,156.0 L 381.1,114.4" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-3 atom-3 atom-4" d="M 356.8,96.2 L 305.5,93.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-4 atom-4 atom-5" d="M 305.5,93.8 L 280.4,55.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-4 atom-4 atom-5" d="M 293.1,93.2 L 272.0,61.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-5 atom-5 atom-6" d="M 253.6,42.4 L 219.8,51.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-6 atom-6 atom-7" d="M 203.8,73.4 L 201.5,122.4" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-6 atom-6 atom-7" d="M 213.8,73.8 L 211.8,115.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-7 atom-7 atom-8" d="M 201.5,122.4 L 249.8,140.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-8 atom-7 atom-9" d="M 201.5,122.4 L 160.0,149.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-9 atom-9 atom-10" d="M 138.5,138.8 L 125.2,118.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-9 atom-9 atom-10" d="M 130.2,144.3 L 116.9,124.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-10 atom-9 atom-11" d="M 153.6,179.8 L 166.7,199.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-10 atom-9 atom-11" d="M 161.9,174.3 L 175.1,194.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-11 atom-9 atom-12" d="M 131.8,168.3 L 105.5,185.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path class="bond-12 atom-8 atom-4" d="M 277.9,128.4 L 305.5,93.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+<path d="M 405.2,156.2 L 402.6,156.0 L 401.6,154.0" style="fill:none;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+<path class="atom-0" d="M 461.8 159.2 Q 461.8 154.4, 464.0 151.9 Q 466.3 149.4, 470.5 149.4 Q 474.4 149.4, 476.6 152.2 L 474.8 153.7 Q 473.2 151.6, 470.5 151.6 Q 467.6 151.6, 466.1 153.6 Q 464.6 155.5, 464.6 159.2 Q 464.6 163.0, 466.1 164.9 Q 467.7 166.8, 470.8 166.8 Q 472.9 166.8, 475.4 165.6 L 476.1 167.6 Q 475.1 168.3, 473.6 168.6 Q 472.1 169.0, 470.4 169.0 Q 466.3 169.0, 464.0 166.5 Q 461.8 163.9, 461.8 159.2 " fill="#000000" />
+<path class="atom-0" d="M 479.1 149.6 L 481.6 149.6 L 481.6 157.8 L 491.4 157.8 L 491.4 149.6 L 494.0 149.6 L 494.0 168.8 L 491.4 168.8 L 491.4 159.9 L 481.6 159.9 L 481.6 168.8 L 479.1 168.8 L 479.1 149.6 " fill="#000000" />
+<path class="atom-0" d="M 503.8 171.7 Q 505.0 172.0, 505.6 172.8 Q 506.2 173.6, 506.2 174.9 Q 506.2 175.9, 505.7 176.8 Q 505.1 177.6, 504.2 178.1 Q 503.2 178.5, 501.9 178.5 Q 500.5 178.5, 499.5 178.0 Q 498.5 177.6, 497.7 176.6 L 498.7 175.6 Q 499.5 176.4, 500.2 176.8 Q 500.8 177.1, 501.9 177.1 Q 503.0 177.1, 503.7 176.5 Q 504.4 175.8, 504.4 174.8 Q 504.4 173.6, 503.7 173.0 Q 503.0 172.4, 501.4 172.4 L 500.5 172.4 L 500.5 171.1 L 501.3 171.1 Q 502.7 171.1, 503.4 170.5 Q 504.2 169.9, 504.2 168.8 Q 504.2 168.0, 503.6 167.5 Q 502.9 167.0, 501.9 167.0 Q 500.9 167.0, 500.2 167.4 Q 499.6 167.7, 499.1 168.7 L 497.8 168.0 Q 498.3 167.0, 499.3 166.3 Q 500.4 165.6, 501.9 165.6 Q 503.8 165.6, 504.9 166.4 Q 505.9 167.3, 505.9 168.8 Q 505.9 169.8, 505.4 170.5 Q 504.8 171.3, 503.8 171.7 " fill="#000000" />
+<path class="atom-2" d="M 357.9 212.2 Q 357.9 207.6, 360.2 205.0 Q 362.5 202.5, 366.7 202.5 Q 370.9 202.5, 373.2 205.0 Q 375.5 207.6, 375.5 212.2 Q 375.5 216.8, 373.2 219.5 Q 370.9 222.1, 366.7 222.1 Q 362.5 222.1, 360.2 219.5 Q 357.9 216.9, 357.9 212.2 M 366.7 219.9 Q 369.6 219.9, 371.2 218.0 Q 372.8 216.0, 372.8 212.2 Q 372.8 208.4, 371.2 206.6 Q 369.6 204.6, 366.7 204.6 Q 363.8 204.6, 362.2 206.5 Q 360.6 208.4, 360.6 212.2 Q 360.6 216.1, 362.2 218.0 Q 363.8 219.9, 366.7 219.9 " fill="#000000" />
+<path class="atom-3" d="M 367.8 87.3 L 374.0 97.4 Q 374.7 98.4, 375.7 100.2 Q 376.7 102.1, 376.7 102.2 L 376.7 87.3 L 379.3 87.3 L 379.3 106.4 L 376.6 106.4 L 369.9 95.4 Q 369.1 94.1, 368.3 92.6 Q 367.5 91.1, 367.2 90.6 L 367.2 106.4 L 364.8 106.4 L 364.8 87.3 L 367.8 87.3 " fill="#000000" />
+<path class="atom-3" d="M 383.0 87.3 L 385.6 87.3 L 385.6 95.4 L 395.3 95.4 L 395.3 87.3 L 397.9 87.3 L 397.9 106.4 L 395.3 106.4 L 395.3 97.6 L 385.6 97.6 L 385.6 106.4 L 383.0 106.4 L 383.0 87.3 " fill="#000000" />
+<path class="atom-5" d="M 264.6 28.6 L 270.9 38.7 Q 271.5 39.7, 272.5 41.5 Q 273.5 43.4, 273.5 43.5 L 273.5 28.6 L 276.1 28.6 L 276.1 47.7 L 273.4 47.7 L 266.7 36.7 Q 265.9 35.4, 265.1 33.9 Q 264.3 32.4, 264.0 31.9 L 264.0 47.7 L 261.6 47.7 L 261.6 28.6 L 264.6 28.6 " fill="#000000" />
+<path class="atom-6" d="M 200.3 46.3 L 206.6 56.4 Q 207.2 57.4, 208.2 59.2 Q 209.2 61.0, 209.3 61.1 L 209.3 46.3 L 211.8 46.3 L 211.8 65.4 L 209.2 65.4 L 202.5 54.3 Q 201.7 53.0, 200.9 51.5 Q 200.1 50.1, 199.8 49.6 L 199.8 65.4 L 197.3 65.4 L 197.3 46.3 L 200.3 46.3 " fill="#000000" />
+<path class="atom-8" d="M 258.5 152.4 Q 258.7 152.5, 259.6 152.9 Q 260.5 153.3, 261.4 153.5 Q 262.4 153.7, 263.4 153.7 Q 265.2 153.7, 266.3 152.8 Q 267.3 152.0, 267.3 150.4 Q 267.3 149.4, 266.8 148.7 Q 266.3 148.1, 265.5 147.7 Q 264.6 147.4, 263.3 147.0 Q 261.6 146.4, 260.6 146.0 Q 259.6 145.5, 258.8 144.5 Q 258.1 143.4, 258.1 141.7 Q 258.1 139.3, 259.8 137.8 Q 261.4 136.3, 264.6 136.3 Q 266.9 136.3, 269.4 137.4 L 268.7 139.5 Q 266.5 138.5, 264.7 138.5 Q 262.9 138.5, 261.8 139.3 Q 260.8 140.1, 260.8 141.4 Q 260.8 142.4, 261.4 143.0 Q 261.9 143.6, 262.6 144.0 Q 263.4 144.3, 264.7 144.7 Q 266.5 145.3, 267.5 145.8 Q 268.5 146.4, 269.2 147.5 Q 270.0 148.6, 270.0 150.4 Q 270.0 153.1, 268.2 154.5 Q 266.5 155.9, 263.5 155.9 Q 261.8 155.9, 260.5 155.5 Q 259.2 155.2, 257.7 154.5 L 258.5 152.4 " fill="#000000" />
+<path class="atom-9" d="M 140.5 165.6 Q 140.7 165.7, 141.6 166.0 Q 142.5 166.4, 143.4 166.7 Q 144.4 166.9, 145.4 166.9 Q 147.2 166.9, 148.3 166.0 Q 149.3 165.1, 149.3 163.6 Q 149.3 162.5, 148.8 161.9 Q 148.3 161.2, 147.5 160.9 Q 146.7 160.5, 145.3 160.1 Q 143.6 159.6, 142.6 159.1 Q 141.6 158.6, 140.9 157.6 Q 140.2 156.6, 140.2 154.9 Q 140.2 152.5, 141.8 151.0 Q 143.4 149.5, 146.7 149.5 Q 148.9 149.5, 151.4 150.5 L 150.8 152.6 Q 148.5 151.7, 146.7 151.7 Q 144.9 151.7, 143.9 152.5 Q 142.8 153.2, 142.9 154.5 Q 142.9 155.6, 143.4 156.2 Q 143.9 156.8, 144.7 157.2 Q 145.4 157.5, 146.7 157.9 Q 148.5 158.5, 149.5 159.0 Q 150.5 159.5, 151.2 160.6 Q 152.0 161.7, 152.0 163.6 Q 152.0 166.2, 150.2 167.7 Q 148.5 169.1, 145.5 169.1 Q 143.8 169.1, 142.5 168.7 Q 141.3 168.3, 139.7 167.7 L 140.5 165.6 " fill="#000000" />
+<path class="atom-10" d="M 100.5 103.4 Q 100.5 98.8, 102.7 96.3 Q 105.0 93.7, 109.2 93.7 Q 113.5 93.7, 115.7 96.3 Q 118.0 98.8, 118.0 103.4 Q 118.0 108.1, 115.7 110.7 Q 113.4 113.3, 109.2 113.3 Q 105.0 113.3, 102.7 110.7 Q 100.5 108.1, 100.5 103.4 M 109.2 111.2 Q 112.1 111.2, 113.7 109.2 Q 115.3 107.3, 115.3 103.4 Q 115.3 99.7, 113.7 97.8 Q 112.1 95.9, 109.2 95.9 Q 106.3 95.9, 104.7 97.8 Q 103.2 99.7, 103.2 103.4 Q 103.2 107.3, 104.7 109.2 Q 106.3 111.2, 109.2 111.2 " fill="#000000" />
+<path class="atom-11" d="M 173.7 214.7 Q 173.7 210.1, 176.0 207.6 Q 178.3 205.0, 182.5 205.0 Q 186.8 205.0, 189.0 207.6 Q 191.3 210.1, 191.3 214.7 Q 191.3 219.4, 189.0 222.0 Q 186.7 224.6, 182.5 224.6 Q 178.3 224.6, 176.0 222.0 Q 173.7 219.4, 173.7 214.7 M 182.5 222.5 Q 185.4 222.5, 187.0 220.5 Q 188.6 218.5, 188.6 214.7 Q 188.6 211.0, 187.0 209.1 Q 185.4 207.2, 182.5 207.2 Q 179.6 207.2, 178.0 209.0 Q 176.4 210.9, 176.4 214.7 Q 176.4 218.6, 178.0 220.5 Q 179.6 222.5, 182.5 222.5 " fill="#000000" />
+<path class="atom-12" d="M 53.3 186.1 L 55.9 186.1 L 55.9 194.2 L 65.7 194.2 L 65.7 186.1 L 68.3 186.1 L 68.3 205.2 L 65.7 205.2 L 65.7 196.4 L 55.9 196.4 L 55.9 205.2 L 53.3 205.2 L 53.3 186.1 " fill="#000000" />
+<path class="atom-12" d="M 72.0 204.6 Q 72.5 203.4, 73.6 202.7 Q 74.7 202.0, 76.2 202.0 Q 78.2 202.0, 79.2 203.1 Q 80.3 204.1, 80.3 205.9 Q 80.3 207.8, 78.9 209.5 Q 77.5 211.3, 74.7 213.4 L 80.5 213.4 L 80.5 214.8 L 72.0 214.8 L 72.0 213.6 Q 74.4 211.9, 75.7 210.7 Q 77.2 209.4, 77.8 208.3 Q 78.5 207.2, 78.5 206.0 Q 78.5 204.8, 77.9 204.1 Q 77.3 203.4, 76.2 203.4 Q 75.2 203.4, 74.6 203.9 Q 73.9 204.3, 73.4 205.2 L 72.0 204.6 " fill="#000000" />
+<path class="atom-12" d="M 86.0 186.1 L 92.3 196.2 Q 92.9 197.2, 93.9 199.0 Q 94.9 200.8, 94.9 201.0 L 94.9 186.1 L 97.5 186.1 L 97.5 205.2 L 94.9 205.2 L 88.1 194.2 Q 87.4 192.9, 86.5 191.4 Q 85.7 189.9, 85.5 189.4 L 85.5 205.2 L 83.0 205.2 L 83.0 186.1 L 86.0 186.1 " fill="#000000" />
+</svg>
+                    <div class="azmGroupLegend" aria-label="Farbige Strukturgruppen"><span class="azmAcetamide">Acetamid</span><span class="azmRing">Thiadiazolring</span><span class="azmSulfonamide">Sulfonamid</span></div>
+                    <figcaption><b>Neutrale Molekülform · C₄H₆N₄O₃S₂.</b> Die Farben unterscheiden Strukturgruppen; sie zeigen keine berechnete Ladungsverteilung. Unbeschriftete Ecken stehen für Kohlenstoff. CH₃, NH und NH₂ sind ausdrücklich beschriftet.</figcaption>
+                  </figure>
+                  <div>
+                    <h5>Wie ist AZM aufgebaut?</h5>
+                    <p>Das Grundgerüst ist ein <b>aromatischer Fünfring</b> aus zwei Kohlenstoff-, zwei Stickstoff- und einem Schwefelatom: der <b>1,3,4-Thiadiazolring</b>. Daran sitzen eine <b>Acetamidgruppe</b> (–NH–C(=O)–CH₃) und eine <b>Sulfonamidgruppe</b> (–S(=O)₂–NH₂). Die beiden Schwefelatome gehören also zu unterschiedlichen Strukturteilen.</p>
+                    <h5>Wo sind polare Kontaktstellen?</h5>
+                    <p>Die sauerstoffhaltigen Gruppen sind stark polar. Sauerstoff- und geeignete Ringstickstoffatome können <b>Wasserstoffbrücken annehmen</b>; N–H-Gruppen können sie <b>spenden</b>. Das eröffnet Kontakte zu Wasser und zu polaren Molekülgruppen. Die kleine CH₃-Gruppe ist vergleichsweise unpolar. Wie stark ein bestimmter Partner bindet, hängt auch von Form, Ladung und räumlicher Anordnung ab.</p>
+                  </div>
+                </div>
+                <h5>Welche Rolle spielen Ladung und Reaktionsmöglichkeiten?</h5>
+                <p><b>Neutral heißt nicht unpolar:</b> Die gezeichnete Form hat insgesamt keine Ladung, enthält aber polare Bindungen. Abhängig vom pH-Wert kann die Sulfonamidgruppe ein Proton (H⁺) abgeben. Dadurch ändern sich Ladung und mögliche Kontakte, auch zu Metallionen. Amid- und Sulfonamid-Stickstoff verhalten sich anders als ein freies Amin. Aus Polarität allein folgt keine allgemeine „hohe Reaktivität“.</p>
+                <p class="hint">Polar bedeutet auch nicht automatisch gut wasserlöslich: Neutrales, kristallines AZM löst sich nur sehr wenig in Wasser. Die beschriebenen Kontaktmöglichkeiten sind eine chemische Deutung der Struktur, keine berechneten Bindungsstärken.</p>
+                <p class="azmQuestion"><b>Deine Vermutung:</b> Welche Bereiche von AZM könnten mit einer polaren Umgebung wechselwirken? Welche Rolle könnte seine räumliche Anordnung spielen?</p>
+                <section class="azmTools" aria-labelledby="azmToolsHeading">
+                  <h5 id="azmToolsHeading">Das einzelne Molekül weiter untersuchen</h5>
+                  <label for="azmSmiles">SMILES – neutrale Molekülform</label>
+                  <input id="azmSmiles" type="text" readonly spellcheck="false" value="CC(=O)Nc1nnc(s1)S(=O)(=O)N" aria-describedby="azmTransferHint"/>
+                  <div class="azmToolActions"><button id="btnCopyAZMSmiles">AZM-SMILES kopieren</button><a id="openAZMMolLab" href="https://ekerzendorfer.github.io/MOLLAB_PRO/?smiles=CC%28%3DO%29Nc1nnc%28s1%29S%28%3DO%29%28%3DO%29N&amp;name=Acetazolamid+%28AZM%29&amp;source=proteinlabor" target="_blank" rel="noopener noreferrer">AZM in MOLLAB-PRO öffnen</a></div>
+                  <div id="azmCopyStatus" class="feedback" role="status" aria-live="polite"></div>
+                  <p id="azmTransferHint" class="hint">MOLLAB-PRO öffnet in einem neuen Tab und übernimmt AZM als einzelnes Molekül. Dort kannst du mit „3D-Modell A erzeugen“ ein räumliches Modell erstellen. Es zeigt nicht automatisch die experimentelle Bindelage in CA2. Falls die automatische Übernahme ausbleibt, nutze den SMILES zum Einfügen. Deine Lernnotizen bleiben hier erhalten.</p>
+                </section>
+                <details class="azmSources"><summary>Quellen und Vertiefung zum Molekül</summary>
+                  <ul>
+                    <li><a href="https://www.rcsb.org/ligand/AZM" target="_blank" rel="noopener noreferrer">RCSB: AZM-Komponente</a> – Struktur, Summenformel und neutraler SMILES.</li>
+                    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3524527/" target="_blank" rel="noopener noreferrer">Fisher et al.: Protonierungszustände von AZM</a> – Originaluntersuchung mit Neutronenbeugung; vertiefende Fachlektüre.</li>
+                    <li><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4a03f35d-bfcb-77ff-e063-6294a90a4f06" target="_blank" rel="noopener noreferrer">DailyMed: Stoffbeschreibung von Acetazolamid</a> – schwach saurer Stoff und geringe Wasserlöslichkeit.</li>
+                  </ul>
+                </details>
+              </article>
+            </details>
+            <!-- V0.2a.4 portrait end -->
+          </div>
+          <div id="guideStep2" class="ca2GuideStep" hidden>
+            <div>
+              <p>Welche Teile sind über die violetten Linien mit dem Zink verbunden? Halte zunächst fest, was du siehst und was die Legende aussagt.</p>
+              <button id="btnGuideInvestigate" disabled>Tasche mit His94 und Zink zeigen</button>
+              <p class="hint">Stellt bewusst die 6-Å-Umgebung von AZM, Cartoon + Stick, 45 % Aufhellung, His94 hellgrün und die dokumentierte Zn-Koordination ein. Die Tasche wird neu eingepasst. Danach kannst du frei drehen, zoomen und Werkzeuge ändern.</p>
+            </div>
+            <div><label for="guideObservation">Meine Beobachtung</label><textarea id="guideObservation" maxlength="2000" placeholder="In der dargestellten Anordnung erkenne ich …"></textarea><p class="hint">His94 bedeutet Histidin an Referenzposition 94. Violette Linien zeigen dokumentierte Koordination. Optionale petrolfarbene O/N-Linien zeigen nur geometrische Nähe.</p></div>
+          </div>
+          <div id="guideStep3" class="ca2GuideStep" hidden>
+            <div>
+              <p>Vergleiche deine Vermutung mit deiner Beobachtung. Begründe, wie AZM die Enzymfunktion beeinflussen kann, und nenne eine Aussage, die dieses Bild allein nicht erlaubt.</p>
+              <p class="hint">Die Fachbegleitung unter deinem Notizfeld erklärt die Zusammenhänge direkt hier – mit einer Skizze und einem freiwilligen Forscherblick.</p>
+            </div>
+            <div><label for="guideExplanation">Meine Begründung und ihre Grenze</label><textarea id="guideExplanation" maxlength="2000" placeholder="Meine Beobachtung stützt …; aus dem Bild allein folgt jedoch nicht …"></textarea><p class="hint">Die App bewertet deine Texte nicht als richtig oder falsch. Besprich deine Begründung und die Aussagegrenze im Unterricht.</p></div>
+            <details id="guideScience"><summary>Fachwissen zum Gegenprüfen<span class="ca2ScienceTeaser">Wie ein kleines Molekül ein Enzym bremsen kann · kurz erklärt, mit Skizze · etwa 3 Minuten</span></summary>
+              <article class="ca2ScienceContent" aria-label="CA2 und Acetazolamid verständlich erklärt">
+                <h5>Was hat das mit deiner Atmung zu tun?</h5>
+                <p class="ca2ScienceLead">In deinen Zellen entsteht CO₂. Das Blut bringt es zur Lunge; dabei wird es zu einem großen Teil als <b>Hydrogencarbonat</b> transportiert. Carbonanhydrasen in roten Blutkörperchen beschleunigen die Umwandlung. Eine davon ist die menschliche <b>Carbonanhydrase II – CA2</b>. <a class="ca2ScienceSource" href="#ca2Source1" aria-label="Quelle 1: CO2-Umwandlung in roten Blutkörperchen">[1]</a></p>
+                <div class="ca2ScienceEquation"><span>Die Gesamtreaktion von CA2</span><p>CO₂ + H₂O ⇌ HCO₃⁻ + H⁺</p></div>
+                <p>HCO₃⁻ heißt Hydrogencarbonat. H⁺ steht hier für ein Proton in wässriger Lösung. Der Doppelpfeil bedeutet: Beide Richtungen sind möglich. CA2 beschleunigt die Reaktion, wird dabei nicht verbraucht und verschiebt das Gleichgewicht nicht.</p>
+                <h5>Zink macht Wasser reaktionsbereit</h5>
+                <p>Im <b>aktiven Zentrum</b>, der Reaktionsstelle des Enzyms, binden drei Histidinreste ein <b>Zn²⁺-Ion</b>: His94, His96 und His119. Ein „Rest“ ist hier ein eingebauter Aminosäurebaustein. Jeder bindet über ein Stickstoffatom an das Metallion; das nennt man <b>Koordination</b>.</p>
+                <p>Ohne Hemmstoff bindet außerdem Wasser an Zn. Dadurch kann es leichter ein Proton abgeben. Das gebundene OH⁻ reagiert mit CO₂ in einer benachbarten Tasche zu Hydrogencarbonat. CO₂ bindet dabei nicht direkt an Zn. <a class="ca2ScienceSource" href="#ca2Source2" aria-label="Quelle 2: Reaktionsstelle und CO2-Lage">[2]</a></p>
+                <div class="ca2ScienceFigures">
+                  <figure><h6>Ohne Hemmstoff<span>Mechanismusschema</span></h6>
+                    <svg viewBox="0 0 330 230" role="img" aria-labelledby="science-water-title science-water-desc" xmlns="http://www.w3.org/2000/svg">
+                    <title id="science-water-title">Ohne Hemmstoff: schematische Bindungspartner des Zinks</title><desc id="science-water-desc">Drei Histidinreste binden über Stickstoff an Zink. Als weiterer Partner bindet ein Sauerstoffatom von Wasser beziehungsweise Hydroxid. Dies ist Mechanismuswissen, kein zweiter Zustand aus 3HS4. Flache Skizze ohne maßstäbliche räumliche Geometrie.</desc>
+                    <g class="znBond"><line x1="132" y1="105" x2="94" y2="67"/><line x1="132" y1="139" x2="95" y2="175"/><line x1="158" y1="99" x2="179" y2="43"/><line x1="174" y1="122" x2="254" y2="122"/></g>
+                    <rect class="hisSelected" x="25" y="33" width="94" height="34" rx="8"/><text class="hisText" x="72" y="56">His94</text>
+                    <rect class="hisBox" x="25" y="175" width="94" height="34" rx="8"/><text class="hisText" x="72" y="198">His96</text>
+                    <rect class="hisBox" x="143" y="9" width="94" height="34" rx="8"/><text class="hisText" x="190" y="32">His119</text>
+                    <circle cx="272" cy="122" r="18" fill="#c73636"/><text x="272" y="128" font-size="19" fill="white">O</text><text x="272" y="164" font-size="16" fill="#20333e">H₂O / OH⁻</text>
+                    <circle cx="150" cy="122" r="24" fill="#7c3aed"/><text x="150" y="129" font-size="21" font-weight="650" fill="white">Zn²⁺</text>
+                  </svg>
+                    <figcaption>Wasser beziehungsweise Hydroxid bindet über <b>O</b>. Die beiden Formeln bezeichnen unterschiedliche Protonierungszustände an demselben Platz.</figcaption>
+                  </figure>
+                  <figure><h6>Mit AZM<span>Referenz 3HS4</span></h6>
+                    <svg viewBox="0 0 330 230" role="img" aria-labelledby="science-azm-title science-azm-desc" xmlns="http://www.w3.org/2000/svg">
+                    <title id="science-azm-title">AZM am Zink: Zuordnung der Bindungspartner wie in 3HS4</title><desc id="science-azm-desc">Drei Histidinreste binden über Stickstoff an Zink. Als weiterer Partner bindet das Stickstoffatom der Sulfonamidgruppe von AZM; an diesem Platz ist kein Wasser gezeichnet. Flache Skizze ohne maßstäbliche räumliche Geometrie.</desc>
+                    <rect x="233" y="76" width="78" height="98" rx="13" fill="#e6f4f5" stroke="#42808c"/><g class="znBond"><line x1="132" y1="105" x2="94" y2="67"/><line x1="132" y1="139" x2="95" y2="175"/><line x1="158" y1="99" x2="179" y2="43"/><line x1="174" y1="122" x2="254" y2="122"/></g>
+                    <rect class="hisSelected" x="25" y="33" width="94" height="34" rx="8"/><text class="hisText" x="72" y="56">His94</text>
+                    <rect class="hisBox" x="25" y="175" width="94" height="34" rx="8"/><text class="hisText" x="72" y="198">His96</text>
+                    <rect class="hisBox" x="143" y="9" width="94" height="34" rx="8"/><text class="hisText" x="190" y="32">His119</text>
+                    <text x="272" y="97" font-size="16" fill="#204e5e">AZM</text><circle cx="272" cy="122" r="18" fill="#2455c7"/><text x="272" y="128" font-size="19" fill="white">N</text>
+                    <circle cx="150" cy="122" r="24" fill="#7c3aed"/><text x="150" y="129" font-size="21" font-weight="650" fill="white">Zn²⁺</text>
+                  </svg>
+                    <figcaption>Der Hemmstoff bindet über das <b>N seiner Sulfonamidgruppe</b>. AZM ist nur als beschrifteter Molekülteil vereinfacht dargestellt.</figcaption>
+                  </figure>
+                </div>
+                <p class="ca2ScienceCaption"><b>Bindungspartner schematisch.</b> Das reale Zentrum ist räumlich; Winkel und Größen sind hier nicht maßstabsgetreu. Links: zusätzliches Mechanismuswissen. Rechts: Zuordnung wie im 3HS4-Komplex. Keine zeitliche Aufnahme des Bindungsvorgangs. His94 ist wie in der App grün hervorgehoben.</p>
+                <h5>Was verändert Acetazolamid?</h5>
+                <p><b>Acetazolamid (AZM)</b> bindet mit seinem Sulfonamid-Stickstoff an Zn und verdrängt das dort benötigte Wasser/Hydroxid. So beeinträchtigt es die Reaktionsstelle, ohne dafür das ganze Protein entfalten zu müssen. Diese Erklärung stammt aus der Literatur. In unserer Struktur siehst du den bereits gebundenen Zustand. <a class="ca2ScienceSource" href="#ca2Source3" aria-label="Quelle 3: Acetazolamid und die Originaluntersuchung">[3]</a></p>
+                <h5>Was wurde bei 3HS4 tatsächlich gemessen?</h5>
+                <p>Sippel und Mitarbeitende bestimmten 2009 die CA2–AZM-Struktur durch <b>Röntgenbeugung</b> mit 1,1 Å Auflösung. 1 Å entspricht 0,1 nm. Die Ansicht zeigt ein aus Messdaten abgeleitetes Atommodell, keine Filmaufnahme arbeitender Moleküle. Unsere Auswahl enthält Protein A, AZM A701 und Zn A301. <a class="ca2ScienceSource" href="#ca2Source4" aria-label="Quelle 4: Strukturdatensatz 3HS4">[4]</a></p>
+                <details id="guideResearch"><summary>Forscherblick: Was die Studie zusätzlich zeigte</summary>
+                  <p>Neben dem AZM im aktiven Zentrum fanden die Forschenden <b>Glycerol</b> in dessen Nachbarschaft und zwei weitere AZM-Moleküle an der Proteinoberfläche. Diese zusätzlichen Moleküle gehören nicht zur vereinfachten Lernansicht. Die Bindungsweise von AZM am Zink war bereits bekannt; die hochaufgelöste Struktur lieferte zusätzliche räumliche Einzelheiten. <a class="ca2ScienceSource" href="#ca2Source3" aria-label="Quelle 3: Zusätzliche Befunde der Studie">[3]</a></p>
+                  <p>Die Nachbarschaft von AZM und Glycerol brachte die Autoren auf eine Forschungsidee: Könnten veränderte Hemmstoffe diesen Platz nutzen und bestimmte Mitglieder der Carbonanhydrase-Familie gezielter ansprechen? Das ist ein Ansatz für weitere Untersuchungen. Ein neues, klinisch geprüftes Medikament wurde damit nicht nachgewiesen.</p>
+                </details>
+                <div class="ca2ScienceLimit"><p><b>Was bleibt offen?</b> Violette Linien zeigen dokumentierte Koordination. Optionale petrolfarbene O/N-Linien zeigen kurze Abstände, allein keinen Wasserstoffbrückennachweis. Das Bild liefert keine Hemmstärke, keine gemessene Enzymaktivität und keine berechnete Mutationswirkung.</p>
+                  <p>Welche deiner Beobachtungen stützt die Erklärung – und welche zusätzliche Messung wäre für eine weitergehende Aussage nötig?</p>
+                  <p><a href="#guideExplanation">Meine Begründung ergänzen</a></p>
+                </div>
+                <div class="ca2ScienceSources"><p><b>Quellen zum freiwilligen Weiterlesen</b> · Die Erklärung oben ist ohne diese englischen Originaltexte verständlich.</p>
+                  <ol>
+                    <li id="ca2Source1"><a href="https://pubmed.ncbi.nlm.nih.gov/6814190/" target="_blank" rel="noopener noreferrer">Wistrand (1981)</a>: CO₂-Umwandlung in menschlichen roten Blutkörperchen.</li>
+                    <li id="ca2Source2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2576554/" target="_blank" rel="noopener noreferrer">Domsic et al. (2008)</a>: CO₂ in der Reaktionsstelle.</li>
+                    <li id="ca2Source3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2765883/" target="_blank" rel="noopener noreferrer">Sippel et al. (2009)</a>: Originaluntersuchung von CA2 mit AZM.</li>
+                    <li id="ca2Source4"><a href="https://www.rcsb.org/structure/3HS4" target="_blank" rel="noopener noreferrer">RCSB PDB 3HS4</a>: experimenteller Strukturdatensatz. <a href="https://www.uniprot.org/uniprotkb/P00918/entry" target="_blank" rel="noopener noreferrer">UniProt P00918</a>: Referenzsequenz.</li>
+                  </ol>
+                </div>
+              </article>
+            </details>
+          </div>
+          <div class="ca2GuideNavigation"><button id="btnGuidePrev" disabled>Zurück</button><span id="guidePosition" class="small">Schritt 1 von 4 · Orientieren → Vermuten → Untersuchen → Begründen</span><button id="btnGuideNext">Weiter</button></div>
+          <div id="guideViewStatus" class="feedback" role="status" aria-live="polite"></div>
+          <p class="hint">Weiter/Zurück wechselt nur die Aufgabe. Die Ansicht bleibt erhalten. Lernschritt und Notizen werden nach Möglichkeit in diesem Browser gespeichert; nach einem Neuladen musst du die Struktur erneut laden.</p>
+          <details id="guideNotes"><summary>Meine Lernnotizen zusammenstellen</summary>
+            <label for="guideReport">Eigene Notizen zum Referenzbeispiel 3HS4</label><textarea id="guideReport" readonly></textarea>
+            <div class="row"><button id="btnGuideCopy" disabled>Lernnotizen kopieren</button><button id="btnGuideReset">Lernweg neu beginnen</button></div>
+            <div id="guideNoteStatus" class="feedback" role="status" aria-live="polite"></div>
+          </details>
+        </div>
+      </section>
+      <div class="row" style="margin-top:12px;">
+        <button id="btnLoadComplex">Komplex laden (3HS4: CA2 + Acetazolamid)</button>
+        <button id="btnExitComplex" disabled>Komplexansicht beenden</button>
+      </div>
+      <div class="complexWorkspace">
+        <section class="complexScene" aria-label="3D-Referenzansicht">
+          <div id="complexViewerHost">
+            <div id="complexViewerPlaceholder" class="complexPlaceholder">Zuerst den Referenzkomplex laden.<br/>Hier erscheint die 3D-Ansicht direkt neben den Bedienelementen.</div>
+          </div>
+          <div class="complexLegend">AZM: Kugeln und Stäbchen in Elementfarben · <b>Zn: violett</b> · <b>Referenzrest: hellgrün</b>.<br/>Petrol, gestrichelt: geometrische O/N-Nähe. Violett, durchgezogen: dokumentierte Zn-Koordination. Kein automatischer Wasserstoffbrückennachweis.</div>
+          <details>
+            <summary>Referenzdaten und aktuelle Auswahl</summary>
+            <div id="complexInfo" class="source" style="white-space:pre-line;" role="status" aria-live="polite">Noch kein geprüfter Referenzkomplex geladen.</div>
+          </details>
+        </section>
+        <div class="complexControls">
+          <section class="controlGroup" aria-labelledby="complexViewHeading">
+            <h3 id="complexViewHeading">Ansicht und Darstellung</h3>
+            <div id="complexModeStatus" class="small" role="status" aria-live="polite">Noch keine Referenzansicht geladen.</div>
+            <label for="pocketStyle">Protein-Darstellung</label>
+            <select id="pocketStyle">
+              <option value="cartoon" selected>Cartoon (Übersicht)</option>
+              <option value="both">Cartoon + Stick (Übergang)</option>
+              <option value="stick">Ball&amp;Stick (Interaktionen)</option>
+            </select>
+            <div class="hint">Wirkt sofort auf das Protein in der aktuellen Ansicht. AZM bleibt im Kugel-Stab-Modell; Zink bleibt als violette Kugel sichtbar.</div>
+            <div class="proteinFadeHeading">
+              <label for="proteinFade">Proteinfarben zurücknehmen</label>
+              <output id="proteinFadeValue" for="proteinFade">0 %</output>
+            </div>
+            <input id="proteinFade" type="range" min="0" max="80" step="5" value="0" aria-describedby="proteinFadeHint" aria-valuetext="0 Prozent – Originalfarben" disabled />
+            <div class="proteinFadeScale" aria-hidden="true"><span>Originalfarben</span><span>Blasser</span></div>
+            <div id="proteinFadeHint" class="hint">Hellt das gesamte sichtbare Protein auf, auch Markierungen. AZM, Zink und Abstandslinien behalten ihre kräftigen Farben. Verdeckte Atome erkennst du durch Drehen der Ansicht.</div>
+            <button id="btnResetProteinFade" style="margin-top:8px;" disabled>Proteinfarben zurücksetzen</button>
+            <label for="pocketRadius">Bindungstasche (Radius in Å)</label>
+            <input id="pocketRadius" type="number" min="2" max="15" step="0.5" value="6" />
+            <div class="complexActions" style="margin-top:8px;">
+              <button id="btnShowPocket">Bindungstasche um AZM A701</button>
+              <button id="btnShowFullComplex">Zurück zur Gesamtansicht</button>
+            </div>
+            <button id="btnZoomLigand" style="margin-top:8px;">Zoom auf AZM A701 &amp; Zn</button>
+            <div id="complexStatus" class="feedback" role="status" aria-live="polite">Zuerst den Referenzkomplex 3HS4 laden.</div>
+          </section>
+          <section class="controlGroup" aria-labelledby="referenceHeading">
+            <h3 id="referenceHeading">Referenzrest markieren</h3>
+            <label for="referencePos">Position in der Referenzsequenz P00918 (1–260)</label>
+            <input id="referencePos" type="number" min="1" max="260" step="1" placeholder="z. B. 126" disabled />
+            <div class="complexActions" style="margin-top:8px;">
+              <button id="btnMapReference" disabled>Referenzrest markieren &amp; zoomen</button>
+              <button id="btnClearReference" disabled>Referenzmarkierung entfernen</button>
+            </div>
+            <div id="referenceMappingStatus" class="feedback" role="status" aria-live="polite">Diese Zuordnung gilt ausschließlich für die geprüfte P00918-/3HS4-Referenz, unabhängig von deiner Eingabesequenz.</div>
+            <details><summary>Sequenzposition und PDB-Restnummer</summary><div class="hint">Die ersten drei Referenzreste besitzen hier keine Koordinaten. Ab P00918-Position 126 unterscheiden sich Sequenzposition und PDB-Restnummer. Es wird kein allgemeines Sequenzalignment berechnet.</div></details>
+          </section>
+          <section class="controlGroup" aria-labelledby="contactsHeading">
+            <h3 id="contactsHeading">Kontaktzone und Abstandslinien</h3>
+            <div class="complexActions">
+              <button id="btnToggleContacts" aria-pressed="false">Kontaktzone: aus</button>
+              <button id="btnToggleHBonds" aria-pressed="false">O/N-Kontakte: aus</button>
+              <button id="btnToggleCoordination" aria-pressed="false">Zn-Koordination: aus</button>
+              <button id="btnClearDrawings">Linien löschen</button>
+            </div>
+            <div class="hint">Kontaktzone ≤ 4 Å: dunkleres Band bzw. kräftigere Stäbchen, passend zur Protein-Darstellung. O/N-Abstände ≤ 3,5 Å: petrol und gestrichelt. Die vier dokumentierten Zn-Verbindungen: violett und durchgezogen. Wasser und Symmetrienachbarn werden nicht einbezogen.</div>
+            <details><summary>Welche Abstände werden angezeigt?</summary><div id="complexDistances" class="small" style="white-space:pre-line;overflow-wrap:anywhere;">Abstände werden nach dem Laden aus den gewählten Koordinaten berechnet.</div></details>
+          </section>
+          <section class="controlGroup" aria-labelledby="screenshotHeading">
+            <h3 id="screenshotHeading">Bild exportieren</h3>
+            <button id="btnShotPocket">Screenshot Pocket (PNG)</button>
+            <div class="hint">Exportiert die aktuelle 3D-Ansicht für ein Arbeitsblatt. Textkarten außerhalb der 3D-Ansicht sind nicht Teil des PNG.</div>
+          </section>
+          <details class="complexExternal">
+            <summary>Externe Werkzeuge und Strukturquelle</summary>
+            <div class="complexActions" style="margin-top:8px;">
+              <button id="btnOpenProteinsPlus">ProteinsPlus öffnen</button>
+              <button id="btnOpenRCSB">RCSB 3HS4 öffnen</button>
+            </div>
+            <div class="hint">Optionale externe Angebote; öffnen in einem neuen Tab.</div>
+          </details>
+        </div>
+      </div>
+      <div class="hint"><b>SEK1:</b> „Medikament sitzt in Tasche“: eine experimentell bestimmte Anordnung untersuchen.<br/><span id="sek2note5" style="display:none;"><b>SEK2:</b> Geometrische Nachbarschaft und dokumentierte Koordination unterscheiden; eine Mutation berechnet hier keine neue 3D-Struktur.</span></div>
+    </div>
+    </section>
+
+  </div>
+
+<script>
+/** =========================
+ *  Defaults
+ *  ========================= */
+const DEFAULTS = {
+  name: "CA2",
+  uniprot: "P00918",
+  // UniProt P00918, 260 AS; gegen die Referenz am 30.11.2026 geprüft.
+  seqWT:
+"MSHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFHFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK",
+  // Synthetischer CA2-Anfang: 12 AS MSHHWGYGKHNG + TAA, keine natürliche Gensequenz.
+  dnaExample:
+"ATG TCT CAT CAC TGG GGT TAT GGT AAA CAT AAT GGT TAA",
+  pdbComplex: "3HS4",
+  preset: {
+    H64P: { pos: 64, from: "H", to: "P", label: "H64P" },
+    H94N: { pos: 94, from: "H", to: "N", label: "H94N" }
+  }
+};
+
+/** =========================
+ *  localStorage helpers
+ *  ========================= */
+const STORAGE_PREFIX = "chemki.proteinlab.v02a4.";
+const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut", "learning"]);
+const memoryStore = new Map();
+function storageUnavailable() {
+  const el = document.getElementById("storageNotice");
+  if (el) el.textContent = "Dauerhaftes Speichern ist in diesem Browser nicht verfügbar. Du kannst weiterarbeiten; sichere wichtige Sequenzen vor dem Schließen durch Kopieren.";
+}
+const LS = {
+  get(k, fallback="") {
+    if (!STORAGE_KEYS.includes(k)) return fallback;
+    if (memoryStore.has(k)) return memoryStore.get(k);
+    try { return localStorage.getItem(STORAGE_PREFIX + k) ?? fallback; }
+    catch (_) { storageUnavailable(); return fallback; }
+  },
+  set(k, value) {
+    if (!STORAGE_KEYS.includes(k)) return;
+    const text = String(value);
+    memoryStore.set(k, text);
+    try { localStorage.setItem(STORAGE_PREFIX + k, text); }
+    catch (_) { storageUnavailable(); }
+  },
+  del(k) {
+    if (!STORAGE_KEYS.includes(k)) return;
+    memoryStore.delete(k);
+    try { localStorage.removeItem(STORAGE_PREFIX + k); }
+    catch (_) { storageUnavailable(); }
+  },
+  reset() { STORAGE_KEYS.forEach(k => LS.del(k)); }
+};
+
+function setStatus(msg, cls="") {
+  const el = document.getElementById("status");
+  el.textContent = msg;
+  el.className = "feedback " + cls;
+}
+
+function feedback(id, message, cls="") {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = message;
+  el.className = "feedback " + cls;
+}
+
+/** =========================
+ *  DNA -> Protein translate
+ *  ========================= */
+// Genetischer Standardcode, NCBI Translation Table 1. Fragmentmodus, Leserahmen 1.
+const CODON = Object.freeze({
+  TTT:"F",TTC:"F",TTA:"L",TTG:"L",TCT:"S",TCC:"S",TCA:"S",TCG:"S",TAT:"Y",TAC:"Y",TAA:"*",TAG:"*",
+  TGT:"C",TGC:"C",TGA:"*",TGG:"W",CTT:"L",CTC:"L",CTA:"L",CTG:"L",CCT:"P",CCC:"P",CCA:"P",CCG:"P",
+  CAT:"H",CAC:"H",CAA:"Q",CAG:"Q",CGT:"R",CGC:"R",CGA:"R",CGG:"R",ATT:"I",ATC:"I",ATA:"I",ATG:"M",
+  ACT:"T",ACC:"T",ACA:"T",ACG:"T",AAT:"N",AAC:"N",AAA:"K",AAG:"K",AGT:"S",AGC:"S",AGA:"R",AGG:"R",
+  GTT:"V",GTC:"V",GTA:"V",GTG:"V",GCT:"A",GCC:"A",GCA:"A",GCG:"A",GAT:"D",GAC:"D",GAA:"E",GAG:"E",
+  GGT:"G",GGC:"G",GGA:"G",GGG:"G"
+});
+
+function normalizeLetters(text, alphabet, name) {
+  const compact = Array.from(String(text ?? "")).filter(c => !/\s/u.test(c));
+  if (!compact.length) throw new Error(`${name}: Bitte eine Sequenz eingeben.`);
+  return compact.map((c, index) => {
+    // Prüfen vor Großschreibung: z.B. ß darf nicht zu zwei Serinen werden.
+    if (!/^[A-Za-z]$/.test(c) || !alphabet.includes(c.toUpperCase())) {
+      const extra = name === "DNA" && /u/i.test(c) ? " U gehört zu RNA; hier wird codierende DNA erwartet." : "";
+      throw new Error(`${name}: Ungültiges Zeichen „${c}“ an Position ${index + 1} (ohne Leerraum).${extra}`);
+    }
+    return c.toUpperCase();
+  }).join("");
+}
+
+function normalizeProtein(seq) {
+  return normalizeLetters(seq, "ACDEFGHIKLMNPQRSTVWY", "Protein");
+}
+
+function translateDNA(text) {
+  const dna = normalizeLetters(text, "ACGT", "DNA");
+  let seq = "";
+  for (let i=0; i+2<dna.length; i+=3) {
+    const codon = dna.slice(i, i+3);
+    if (CODON[codon] === "*") return {
+      dna, seq, stopCodon: codon, stopPosition: i+1, stopCodonNumber: i/3+1,
+      afterStop: dna.slice(i+3), remainder: ""
+    };
+    seq += CODON[codon];
+  }
+  return { dna, seq, stopCodon: null, stopPosition: null, stopCodonNumber: null,
+    afterStop: "", remainder: dna.slice(Math.floor(dna.length / 3) * 3) };
+}
+
+/** =========================
+ *  FASTA / Mutation
+ *  ========================= */
+function makeFASTA(header, seq) {
+  const s = normalizeProtein(seq);
+  const lines = [];
+  for (let i=0; i<s.length; i+=70) lines.push(s.slice(i,i+70));
+  // Header nur mit sicheren Zeichen (keine Klammern etc.)
+  const safeHeader = String(header || "Eigene_Sequenz").trim().replace(/[^A-Za-z0-9._-]/g, "_") || "Eigene_Sequenz";
+  return `>${safeHeader}\n${lines.join("\n")}`.trim();
+}
+
+function parseFASTA(text) {
+  const lines = String(text ?? "").trim().split(/\r\n|\n|\r/).map(s => s.trim());
+  if (!lines[0].startsWith(">")) throw new Error("FASTA: Der erste Eintrag muss mit > und einem Namen beginnen. Reine Sequenzen bitte im Protein-Feld eingeben.");
+  const header = lines[0].slice(1).trim();
+  if (!header) throw new Error("FASTA: Hinter > fehlt der Name.");
+  if (lines.slice(1).some(line => line.startsWith(">"))) throw new Error("FASTA: Bitte genau einen Eintrag verwenden. Mehrere Sequenzen werden nicht zusammengefügt.");
+  return { header, seq: normalizeProtein(lines.slice(1).join("\n")) };
+}
+
+function applyMutationToSeq(seq, pos1, fromAA, toAA) {
+  const s = normalizeProtein(seq);
+  const pos = Number(pos1);
+  if (!Number.isInteger(pos) || pos < 1 || pos > s.length) throw new Error(`Position: Bitte eine ganze Zahl von 1 bis ${s.length} eingeben.`);
+  const to = String(toAA ?? "").trim();
+  const from = String(fromAA ?? "").trim();
+  if (!/^[ACDEFGHIKLMNPQRSTVWY]$/i.test(to)) throw new Error("Zielrest: Bitte genau eine der 20 kanonischen Aminosäuren eingeben (z.B. P). Keine Stop-, Platzhalter- oder Sonderzeichen.");
+  if (from && !/^[ACDEFGHIKLMNPQRSTVWY]$/i.test(from)) throw new Error("Ausgangsrest: Bitte eine kanonische Aminosäure eingeben oder das Feld leer lassen.");
+  const i = pos - 1;
+  const current = s[i];
+  if (from && current !== from.toUpperCase()) {
+    throw new Error(`An Position ${pos} steht ${current}, nicht ${from.toUpperCase()}.`);
+  }
+  if (current === to.toUpperCase()) throw new Error(`An Position ${pos} steht bereits ${current}. Ein Austausch gegen denselben Rest ist keine Punktmutation.`);
+  const mutated = s.slice(0,i) + to.toUpperCase() + s.slice(i+1);
+  return { mutated, current };
+}
+
+async function copyToClipboard(text) {
+  if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") throw new Error("Zwischenablage nicht verfügbar.");
+  await navigator.clipboard.writeText(text);
+}
+
+/** =========================
+ *  3Dmol Dual Viewer
+ *  ========================= */
+let vWT = null, vMut = null;
+let syncTimer = null;
+
+// Rohdaten-Speicher für Overlay
+let wtRaw = null, wtFmt = null;
+let mutRaw = null, mutFmt = null;
+
+function viewerFor(side) { return side === 'wt' ? vWT : vMut; }
+function viewerContainer(side) { return document.getElementById(side === 'wt' ? 'viewerWT' : 'viewerMut'); }
+function isDrawableContainer(container) {
+  if (!container?.isConnected || typeof container.getBoundingClientRect !== 'function') return false;
+  const box = container.getBoundingClientRect();
+  return Number.isFinite(box.width) && Number.isFinite(box.height) && box.width > 0 && box.height > 0;
+}
+function isViewerVisible(side) { return isDrawableContainer(viewerContainer(side)); }
+function ensureViewer(side) {
+  if (!['wt','mut'].includes(side)) throw new Error('Unbekannte Strukturansicht.');
+  const container = viewerContainer(side);
+  if (!isDrawableContainer(container)) return null;
+  let viewer = viewerFor(side);
+  try {
+    if (!viewer) {
+      if (typeof $3Dmol === 'undefined') throw new Error('3D-Bibliothek noch nicht verfügbar');
+      viewer = $3Dmol.createViewer(container, {backgroundColor:'#ffffff'});
+    }
+    if (!viewer || typeof viewer.render !== 'function') throw new Error('Kein nutzbarer 3D-Viewer');
+    if (side === 'wt') vWT = viewer; else vMut = viewer;
+    return viewer;
+  } catch (_) {
+    if (side === 'wt') vWT = null; else vMut = null;
+    structureRendered[side] = false; renderDeferred[side] = false;
+    container.replaceChildren?.();
+    const message = '3D ist für die ' + (side === 'wt' ? 'linke' : 'rechte') + ' Ansicht derzeit nicht verfügbar. Bitte Netzwerk und WebGL-Unterstützung des Browsers prüfen. Sequenz, Mutation und FASTA funktionieren weiterhin.';
+    feedback('modelStatus' + sideSuffix(side), message, 'warn');
+    refreshControls();
+    throw new Error(message);
+  }
+}
+function ensureViewers() {
+  for (const side of ['wt','mut']) if (structureRecords[side] && isViewerVisible(side)) ensureViewer(side);
+}
+
+function colorSpecFromUI() {
+  const c = document.getElementById("color").value;
+  return (
+    c === "spectrum" ? { color: "spectrum" } :
+    c === "chain"    ? { colorscheme: "chain" } :
+    c === "residue"  ? { colorscheme: "residue" } :
+    c === "bfactor"  ? { colorscheme: "bfactor" } :
+                       { color: "white" }
+  );
+}
+
+function styleObjFromUI() {
+  const style = document.getElementById("style").value;
+  const cs = colorSpecFromUI();
+  if (style === "cartoon") return { cartoon: { ...cs } };
+  if (style === "stick")   return { stick:   { ...cs } };
+  if (style === "sphere")  return { sphere:  { ...cs } };
+  return { line: { ...cs } };
+}
+
+function applyStyleBoth() {
+  if (inComplexContext()) return;
+  stopComparisonView(); renderPair(); updateStructureCards();
+}
+function highlightBoth(resi) {
+  if (String(resi).trim() === '') return;
+  if (inComplexContext()) throw new Error('Die Markierung gehört zum Sequenzvergleich. Zuerst die Komplexansicht beenden.');
+  const number = Number(resi);
+  if (!Number.isInteger(number)) throw new Error('Bitte eine ganze Restnummer aus der gewählten Strukturkette eingeben.');
+  let marked = 0;
+  for (const side of ['wt','mut']) {
+    const record = structureRecords[side], viewer = side === 'wt' ? vWT : vMut;
+    if (!record || !viewer) continue;
+    const chain = record.inspection.chains[record.selectedChain];
+    if (!chain) throw new Error('Bitte zuerst die Kette der geladenen Struktur auswählen.');
+    const residues = chain.residues.filter(r => Number(r.resi) === number);
+    if (residues.length > 1) throw new Error('Diese Restnummer hat mehrere Insertionscodes. Eine eindeutige Markierung ist hier noch nicht verfügbar.');
+    if (residues.length === 1) {
+      const sel = {chain: chain.id, resi: number};
+      if (residues[0].icode) sel.icode = residues[0].icode;
+      if (!viewer.selectedAtoms(sel).length) throw new Error('Der Strukturrest konnte im angezeigten Modell nicht eindeutig ausgewählt werden.');
+      viewer.setStyle(sel, {stick:{color:'magenta'}, sphere:{scale:0.35,color:'magenta'}}); viewer.render(); marked++;
+    }
+  }
+  if (!marked) throw new Error('Diese Restnummer ist in den gewählten Ketten nicht vorhanden. Sie ist keine automatisch zugeordnete Sequenzposition.');
+}
+
+function setupSync() {
+  if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+  const mode = document.getElementById("sync").value;
+  if (mode === "off") return;
+  const stop = error => {
+    if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+    document.getElementById("sync").value = "off";
+    if (error) setStatus("Kamerakopplung beendet: " + error.message + " Beide Strukturen können weiterhin einzeln bedient werden.", "warn");
+  };
+  if (!["wt_to_mut", "mut_to_wt"].includes(mode) || inComplexContext() ||
+      !structureRecords.wt || !structureRecords.mut || !structureRendered.wt || !structureRendered.mut) {
+    stop(); return;
+  }
+  const validView = view => Array.isArray(view) && view.length === 8 && view.every(Number.isFinite);
+  const validDistance = distance => Number.isFinite(distance) && distance > 0;
+  try {
+    // A raw-coordinate overlay has a different centre and scale. Restore the
+    // separate models before establishing a new camera comparison.
+    if (overlayActive) { overlayActive = false; renderPair(); }
+    if (!structureRendered.wt || !structureRendered.mut) throw new Error("Eine 3D-Ansicht ist nicht verfügbar.");
+    for (const [side, viewer] of [["wt", vWT], ["mut", vMut]]) {
+      const record = structureRecords[side];
+      const chain = record.inspection.chains[record.selectedChain];
+      viewer.zoomTo(chain ? {chain: chain.id} : {});
+    }
+    const source = mode === "wt_to_mut" ? vWT : vMut;
+    const target = mode === "wt_to_mut" ? vMut : vWT;
+    const sourceDistance = source.getPerceivedDistance();
+    const targetDistance = target.getPerceivedDistance();
+    if (!validDistance(sourceDistance) || !validDistance(targetDistance)) throw new Error("Ungültiger Kameraabstand.");
+    const update = () => {
+      try {
+        // Navigation pauses camera updates without replacing the coupling or fitting again.
+        if (activeWorkArea !== 'comparison' || !isViewerVisible('wt') || !isViewerVisible('mut')) return true;
+        const from = source.getView(), to = target.getView();
+        const distance = source.getPerceivedDistance();
+        const scaledDistance = targetDistance * (distance / sourceDistance);
+        if (!validView(from) || !validView(to) || !validDistance(distance) || !validDistance(scaledDistance)) {
+          throw new Error("Ungültige Kamerawerte.");
+        }
+        // getView()[0..2] is the model-specific translation, not a shared
+        // camera centre. Retain it and the target's own clipping planes.
+        target.setPerceivedDistance(Math.max(1, scaledDistance));
+        to[3] = target.getView()[3];
+        for (let i = 4; i < 8; i++) to[i] = from[i];
+        target.setView(to, true); // setView redraws; do not rebuild both scenes.
+        return true;
+      } catch (error) { stop(error); return false; }
+    };
+    if (update()) syncTimer = setInterval(update, 220);
+  } catch (error) { stop(error); }
+}
+
+/* PROTEINLABOR V0.1b.2: conservative, synchronous structure inspection.
+   Browser integration: insert this script after loading 3Dmol and call
+   inspectStructureText(text, 'pdb' | 'cif' | 'mmcif'). No viewer is mutated.
+   This checks file/sequence semantics, not experimental or folding quality. */
+(function () {
+  "use strict";
+  const LIMIT = 10 * 1024 * 1024;
+  const AA = Object.freeze(Object.assign(Object.create(null), { ALA:"A", ARG:"R", ASN:"N", ASP:"D", CYS:"C",
+    GLN:"Q", GLU:"E", GLY:"G", HIS:"H", ILE:"I", LEU:"L", LYS:"K",
+    MET:"M", PHE:"F", PRO:"P", SER:"S", THR:"T", TRP:"W", TYR:"Y", VAL:"V" }));
+  const MODIFIED = new Set(["UNK", "MSE", "SEP", "TPO", "PTR", "HYP", "CSO",
+    "CSD", "CME", "KCX", "MLY", "M3L", "FME", "PCA", "HIC", "DAL",
+    "DAR", "DSG", "DAS", "DCY", "DGN", "DGL", "DHI", "DIL", "DLE",
+    "DLY", "DME", "DPN", "DPR", "DSN", "DTH", "DTR", "DTY", "DVA"]);
+  const NONPROTEIN = new Set(["A", "C", "G", "U", "I", "T", "N", "DA", "DC",
+    "DG", "DT", "DI", "DU", "DN", "HOH", "WAT", "DOD", "H2O"]);
+  const NUMBER = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+  const missing = value => value == null || value === "" || value === "." || value === "?";
+  const keyOf = (chain, resi, icode) => JSON.stringify([chain, Number(resi), icode || ""]);
+  function fail(message) { throw new Error("Strukturimport: " + message); }
+  function numeric(value, location) {
+    const text = String(value == null ? "" : value).trim();
+    if (!NUMBER.test(text) || !Number.isFinite(Number(text))) {
+      fail(location + " enthält keine endliche numerische Koordinate.");
+    }
+    return Number(text);
+  }
+  function residueNumber(value, location) {
+    const text = String(value == null ? "" : value).trim();
+    if (!/^[+-]?\d+$/.test(text) || !Number.isSafeInteger(Number(text))) {
+      fail(location + ": Nichtganzzahlige oder fehlende Restkennungen werden in dieser Version nicht unterstützt.");
+    }
+    return Number(text);
+  }
+  function checkSize(text) {
+    let bytes = 0;
+    for (const c of text) {
+      const n = c.codePointAt(0);
+      bytes += n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4;
+      if (bytes > LIMIT) fail("Die Datei ist größer als 10 MiB.");
+    }
+    if (!text.trim()) fail("Die Datei ist leer.");
+  }
+
+  function readPDB(text) {
+    const atoms = [], methods = [];
+    let modelCount = 0, inModel = false, endedModel = false, endSeen = false;
+    const lines = text.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i], record = line.slice(0, 6).trim(), where = "PDB-Zeile " + (i + 1);
+      if (record === "MODEL") {
+        if (++modelCount > 1 || atoms.length || inModel || endedModel || endSeen) {
+          fail("Mehrere oder uneindeutig begrenzte PDB-Modelle werden noch nicht unterstützt. Bitte genau ein Modell verwenden.");
+        }
+        const id = line.slice(10, 14).trim();
+        if (!/^\d+$/.test(id) || Number(id) < 1) fail(where + ": ungültige MODEL-Kennung.");
+        inModel = true;
+      } else if (record === "ENDMDL") {
+        if (!inModel || endedModel) fail(where + ": ENDMDL ohne eindeutiges MODEL.");
+        inModel = false; endedModel = true;
+      } else if (record === "END") {
+        endSeen = true;
+      } else if (record === "EXPDTA") {
+        methods.push(line.slice(10).trim());
+      } else if (record === "ATOM" || record === "HETATM") {
+        if (endSeen || (modelCount && !inModel)) fail(where + ": Atom außerhalb des einzigen Modells.");
+        if (line.length < 54) fail(where + ": unvollständiger Koordinatensatz.");
+        const resi = residueNumber(line.slice(22, 26), where), icode = line.slice(26, 27).trim();
+        if (icode && !/^[A-Za-z0-9]$/.test(icode)) fail(where + ": nicht unterstützter Insertionscode.");
+        const atom = line.slice(12, 16).trim(), resn = line.slice(17, 20).trim();
+        if (!atom || !resn) fail(where + ": Atom- oder Restname fehlt.");
+        atoms.push({ record, atom, resn, chain: line.slice(21, 22).trim(), resi, icode,
+          alt: line.slice(16, 17).trim(), elem: line.slice(76, 78).trim(),
+          x: numeric(line.slice(30, 38), where + " / x"),
+          y: numeric(line.slice(38, 46), where + " / y"),
+          z: numeric(line.slice(46, 54), where + " / z") });
+      }
+    }
+    if (modelCount && (inModel || !endedModel)) fail("Das PDB-MODEL ist nicht mit ENDMDL abgeschlossen.");
+    return { atoms, method: methods.filter(Boolean).join(" ") || "unbekannt", warnings: [] };
+  }
+
+  // Tokenizer for CIF data files: quoted values, comments, and semicolon text
+  // fields are recognized. No regex-only interpretation of atom-site loops.
+  function* cifTokens(source) {
+    const text = source.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+    let i = 0;
+    while (i < text.length) {
+      if (/\s/.test(text[i])) { i++; continue; }
+      if (text[i] === "#") { while (i < text.length && text[i] !== "\n") i++; continue; }
+      if (text[i] === ";" && (i === 0 || text[i - 1] === "\n")) {
+        const start = ++i, closing = text.indexOf("\n;", start);
+        if (closing < 0) fail("Nicht abgeschlossenes CIF-Textfeld.");
+        const lineEnd = text.indexOf("\n", closing + 2);
+        const tail = text.slice(closing + 2, lineEnd < 0 ? text.length : lineEnd).trim();
+        if (tail && !tail.startsWith("#")) fail("Nicht unterstützter Text hinter einem CIF-Textabschluss.");
+        yield { value: text.slice(start, closing), quoted: true };
+        i = lineEnd < 0 ? text.length : lineEnd + 1; continue;
+      }
+      if (text[i] === "'" || text[i] === '"') {
+        const quote = text[i++], start = i;
+        while (i < text.length && !(text[i] === quote && (i + 1 === text.length || /\s/.test(text[i + 1])))) i++;
+        if (i >= text.length) fail("Nicht abgeschlossener zitierter CIF-Wert.");
+        yield { value: text.slice(start, i), quoted: true }; i++; continue;
+      }
+      const start = i;
+      while (i < text.length && !/\s/.test(text[i])) i++;
+      yield { value: text.slice(start, i), quoted: false };
+    }
+  }
+  function readCIF(text) {
+    const tokens = cifTokens(text), atoms = [], methods = [], models = new Set();
+    let look = tokens.next(), blocks = 0, atomLoops = 0;
+    const peek = () => look.done ? null : look.value;
+    const take = () => { const result = peek(); look = tokens.next(); return result; };
+    const control = token => token && !token.quoted && (/^_/.test(token.value)
+      || /^(?:loop_|stop_|global_|save_.*|data_.*)$/i.test(token.value));
+    function atomLoop(headers, row) {
+      const values = Object.create(null);
+      headers.forEach((name, i) => { values[name.slice(11)] = row[i]; });
+      const select = (author, label) => Object.prototype.hasOwnProperty.call(values, author) ? values[author] : values[label];
+      const record = String(values.group_pdb || "").toUpperCase();
+      if (record !== "ATOM" && record !== "HETATM") fail("CIF: atom_site.group_PDB muss ATOM oder HETATM sein.");
+      const location = "CIF-Atom " + (values.id || atoms.length + 1);
+      const model = Object.prototype.hasOwnProperty.call(values, "pdbx_pdb_model_num") ? values.pdbx_pdb_model_num : "1";
+      if (!/^\d+$/.test(model) || Number(model) < 1) fail(location + ": fehlende oder ungültige Modellnummer.");
+      models.add(model.replace(/^0+(?=\d)/, ""));
+      if (models.size > 1) fail("Mehrere CIF-Modelle werden noch nicht unterstützt. Bitte genau ein Modell verwenden.");
+      const insertion = values.pdbx_pdb_ins_code;
+      if (!missing(insertion)) fail("CIF mit Insertionscodes wird in dieser Version nicht unterstützt, weil der verwendete Parser diese Kennungen nicht sicher erhält. Bitte eine geeignete PDB-Datei verwenden.");
+      const chain = select("auth_asym_id", "label_asym_id"), atom = select("auth_atom_id", "label_atom_id"),
+        resn = select("auth_comp_id", "label_comp_id"), number = select("auth_seq_id", "label_seq_id");
+      if (missing(atom) || missing(resn) || missing(chain)) fail(location + ": Atom-, Rest- oder Kettenkennung fehlt.");
+      if (missing(values.type_symbol)) fail(location + ": Elementsymbol fehlt.");
+      // Non-polymers may lack label_seq_id. They still need coordinates but
+      // are not usable as protein residues. Numeric author IDs are preserved.
+      const resi = missing(number) && record === "HETATM" ? null : residueNumber(number, location);
+      const alt = values.label_alt_id;
+      atoms.push({ record, atom, resn, chain, resi, icode: "", alt: missing(alt) ? "" : alt,
+        elem: values.type_symbol, x: numeric(values.cartn_x, location + " / x"),
+        y: numeric(values.cartn_y, location + " / y"), z: numeric(values.cartn_z, location + " / z") });
+    }
+    while (peek()) {
+      const token = take(), word = token.value.toLowerCase();
+      if (!token.quoted && word.startsWith("data_")) {
+        if (++blocks > 1) fail("Mehrere CIF-Datenblöcke werden in dieser Version nicht unterstützt.");
+      } else if (!token.quoted && (word.startsWith("save_") || word === "global_")) {
+        fail("CIF-Saveframes und globale Datenblöcke werden hier nicht unterstützt.");
+      } else if (!token.quoted && word === "loop_") {
+        const headers = [];
+        while (peek() && !peek().quoted && peek().value.startsWith("_")) headers.push(take().value.toLowerCase());
+        if (!headers.length || new Set(headers).size !== headers.length) fail("CIF-Schleife ohne eindeutige Feldnamen.");
+        const isAtoms = headers.some(name => name.startsWith("_atom_site."));
+        if (isAtoms && (!headers.every(name => name.startsWith("_atom_site.")) || ++atomLoops > 1)) {
+          fail("Mehrere oder gemischte atom_site-Schleifen werden hier nicht unterstützt.");
+        }
+        let rows = 0;
+        while (peek() && !control(peek())) {
+          const row = [];
+          for (let i = 0; i < headers.length; i++) {
+            if (!peek() || control(peek())) fail("Unvollständige CIF-Schleifenzeile.");
+            row.push(take().value);
+          }
+          rows++;
+          if (isAtoms) atomLoop(headers, row);
+          const methodIndex = headers.indexOf("_exptl.method");
+          if (methodIndex >= 0 && !missing(row[methodIndex])) methods.push(row[methodIndex]);
+        }
+        if (isAtoms && !rows) fail("Die CIF-Atomliste ist leer.");
+      } else if (!token.quoted && word.startsWith("_")) {
+        if (!peek() || control(peek())) fail("CIF-Feld ohne Wert: " + token.value);
+        const value = take().value;
+        if (word.startsWith("_atom_site.")) fail("Einzelne atom_site-Felder außerhalb einer Schleife werden hier nicht unterstützt.");
+        if (word === "_exptl.method" && !missing(value)) methods.push(value);
+      } else if (!token.quoted && word === "stop_") {
+        // Explicit loop terminator, permitted by CIF syntax.
+      } else fail("Unerwarteter CIF-Inhalt außerhalb eines Feldes oder einer Schleife.");
+    }
+    if (blocks !== 1 || atomLoops !== 1) fail("CIF benötigt genau einen Datenblock mit einer atom_site-Schleife.");
+    return { atoms, method: [...new Set(methods)].join("; ") || "unbekannt", warnings: [] };
+  }
+
+  function buildChains(raw, parsed, format) {
+    const groups = new Map(), warnings = new Set(raw.warnings);
+    for (let index = 0; index < raw.atoms.length; index++) {
+      const atom = raw.atoms[index];
+      if (atom.resi === null) continue; // HETATM with no polymer residue ID.
+      const key = keyOf(atom.chain, atom.resi, atom.icode);
+      if (!groups.has(key)) groups.set(key, { key, id: atom.chain, resi: atom.resi, icode: atom.icode,
+        names: new Set(), records: new Set(), atoms: [], atomKeys: new Set() });
+      const group = groups.get(key), atomKey = JSON.stringify([atom.atom, atom.alt]);
+      if (group.atomKeys.has(atomKey)) fail("Doppeltes Atom „" + atom.atom + "“ in Kette „" + (atom.chain || "ohne Kennung")
+        + "“, Rest " + atom.resi + atom.icode + " ohne eindeutige Alternativlage. Die Datei ist nicht eindeutig prüfbar.");
+      group.atomKeys.add(atomKey); group.names.add(atom.resn); group.records.add(atom.record); group.atoms.push(atom);
+    }
+    const validElement = (a, symbol) => !a.elem || a.elem.toUpperCase() === symbol;
+    const has = (g, name, element) => g.atoms.some(a => a.atom === name && validElement(a, element));
+    const hasBackboneAtom = g => has(g, "N", "N") || has(g, "CA", "C") || has(g, "C", "C") || has(g, "O", "O");
+    const fullBackbone = g => has(g, "N", "N") && has(g, "CA", "C") && has(g, "C", "C");
+    const anchors = new Set();
+    for (const group of groups.values()) {
+      if (group.records.has("ATOM") && [...group.names].some(n => AA[n] || MODIFIED.has(n)) && hasBackboneAtom(group)) anchors.add(group.id);
+    }
+    if (!anchors.size) fail("Keine belegten Protein-/Peptidreste mit Backbone-Atomen gefunden. Wasser, Nukleinsäuren und reine Ligandendateien sind keine Proteinimporte; HETATM-only Polymere werden hier noch nicht unterstützt.");
+    const visible = new Set(parsed.map(a => keyOf(String(a.chain == null ? "" : a.chain).trim(), a.resi, String(a.icode || "").trim())));
+    const chains = new Map();
+    let represented = 0, withoutCA = 0, traceOnly = 0, hasOtherAlt = false;
+    for (const group of groups.values()) {
+      if (!anchors.has(group.id)) continue;
+      if (!chains.has(group.id)) chains.set(group.id, { id: group.id, sequence: "", residues: [], canonical: true });
+      const chain = chains.get(group.id), names = [...group.names];
+      if (names.every(n => NONPROTEIN.has(n))) {
+        if (group.records.has("ATOM")) {
+          chain.canonical = false;
+          warnings.add("Kette „" + (group.id || "ohne Kennung") + "“ enthält zusätzlich Nichtprotein-Polymerreste; keine vollständige Sequenzidentität bestätigt.");
+        }
+        continue;
+      }
+      const eligible = group.records.has("ATOM") || names.some(n => AA[n] || MODIFIED.has(n)) && hasBackboneAtom(group) || fullBackbone(group);
+      if (!eligible) continue; // Water/ions/non-peptide ligands do not enter a protein sequence.
+      const canonical = names.length === 1 && !!AA[names[0]] && !group.records.has("HETATM");
+      const letter = canonical ? AA[names[0]] : "X";
+      chain.residues.push({ resn: names.join("/"), resi: group.resi, icode: group.icode, letter });
+      chain.sequence += letter;
+      if (!canonical) {
+        chain.canonical = false;
+        warnings.add("Unbekannte, modifizierte oder nicht eindeutig als Polymer zugeordnete Reste bleiben als X erhalten; keine exakte kanonische Sequenzidentität bestätigt.");
+      }
+      if (!visible.has(group.key)) {
+        chain.canonical = false;
+        warnings.add("Mindestens ein Proteinrest wird von der Parserauswahl nicht dargestellt; die Sequenzzuordnung bleibt eingeschränkt.");
+      } else represented++;
+      if (!has(group, "CA", "C")) withoutCA++;
+      if (has(group, "CA", "C") && !has(group, "N", "N") && !has(group, "C", "C")) traceOnly++;
+      if (group.atoms.some(a => a.alt && a.alt !== "A")) hasOtherAlt = true;
+    }
+    const result = [...chains.values()].filter(chain => chain.residues.length);
+    if (!result.length || !represented) fail("Der Parser liefert keine darstellbaren Protein-/Peptidreste.");
+    if (withoutCA) warnings.add(withoutCA + " Proteinrest(e) ohne Cα-Atom wurden in der Restfolge erhalten; das Atommodell ist unvollständig.");
+    if (traceOnly) warnings.add(traceOnly + " Rest(e) enthalten Cα ohne N/C-Backbone; möglicherweise ein vereinfachtes Cα-Modell.");
+    if (hasOtherAlt) warnings.add(format === "pdb"
+      ? "PDB-Alternativlagen: Der Parser verwendet A und nicht alternativ bezeichnete Atome; die Restzählung verdoppelt keine Konformere."
+      : "CIF-Alternativlagen werden vom verwendeten Parser gemeinsam geladen; Konformere werden in der Restzählung nicht verdoppelt.");
+    if (result.length > 1) warnings.add(result.length + " Proteinketten werden getrennt geprüft und nicht zu einer Sequenz verbunden.");
+    return { chains: result, warnings: [...warnings] };
+  }
+
+  function inspectStructureText(text, format) {
+    if (typeof text !== "string") fail("Es wird Strukturtext erwartet.");
+    checkSize(text);
+    const normalized = String(format || "").toLowerCase();
+    if (!["pdb", "cif", "mmcif"].includes(normalized)) fail("Unterstützt werden PDB und der dokumentierte einmodellige mmCIF-Umfang.");
+    const actualFormat = normalized === "pdb" ? "pdb" : "cif";
+    const raw = actualFormat === "pdb" ? readPDB(text) : readCIF(text);
+    if (!raw.atoms.length) fail("Die Datei enthält keine Atomkoordinaten.");
+    if (typeof $3Dmol === "undefined" || typeof $3Dmol.GLModel !== "function") fail("Die 3Dmol-Bibliothek ist noch nicht verfügbar.");
+    let parsed;
+    try {
+      const model = new $3Dmol.GLModel(0, {});
+      model.addMolData(text, actualFormat, { multimodel: false, doAssembly: false, keepH: false, altLoc: "A" });
+      if (typeof model.getNumFrames === "function" && model.getNumFrames() > 1) fail("Mehrere Parsermodelle werden nicht unterstützt.");
+      parsed = model.selectedAtoms({});
+    } catch (error) {
+      if (error && String(error.message).startsWith("Strukturimport:")) throw error;
+      fail("Die Atomdaten konnten vom Strukturparser nicht gelesen werden.");
+    }
+    if (!Array.isArray(parsed) || !parsed.length) fail("Der Strukturparser liefert keine Atome.");
+    if (parsed.some(a => ![a.x, a.y, a.z].every(Number.isFinite))) fail("Der Strukturparser liefert ungültige Koordinaten.");
+    const result = buildChains(raw, parsed, actualFormat);
+    return { atomCount: parsed.length, format: actualFormat, chains: result.chains,
+      warnings: result.warnings, method: raw.method };
+  }
+  globalThis.inspectStructureText = inspectStructureText;
+})();
+
+
+/** =========================
+ *  UI helpers
+ *  ========================= */
+function setModeUI() {
+  const mode = document.getElementById("mode").value;
+  document.getElementById("sek2hint").style.display  = (mode === "sek2") ? "" : "none";
+  document.getElementById("sek2note3").style.display = (mode === "sek2") ? "" : "none";
+  document.getElementById("sek2note5").style.display = (mode === "sek2") ? "" : "none";
+}
+
+let baseRecord = null, mutantRecord = null;
+let baseRevision = 0, mutantRevision = 0;
+let draftKind = "protein", restoringWorkspace = false;
+let overlayActive = false;
+const structureEpoch = { wt: 0, mut: 0 };
+const copyTicket = { WT: 0, Mut: 0 };
+const el = id => document.getElementById(id);
+
+function clearManualCopy(side) {
+  copyTicket[side]++;
+  el("manualCopy" + side).hidden = true;
+  el("copyFallback" + side).value = "";
+}
+
+/* V0.1b.2: sequence roles and validated structure records are kept together. */
+const structureRecords = { wt: null, mut: null };
+const structureRendered = { wt: false, mut: false };
+const renderDeferred = { wt: false, mut: false };
+let activeWorkArea = null;
+const WORK_AREAS = {
+  sequence: {panel:'workAreaSequence',button:'navSequence',heading:'headingSequence',name:'Sequenz & Mutation'},
+  comparison: {panel:'workAreaComparison',button:'navComparison',heading:'headingComparison',name:'Strukturvergleich'},
+  function: {panel:'workAreaFunction',button:'navFunction',heading:'headingFunction',name:'Struktur & Funktion'}
+};
+function selectWorkArea(area, {focus=true}={}) {
+  if (!Object.hasOwn(WORK_AREAS, area)) throw new Error('Bitte einen der drei Arbeitsbereiche wählen.');
+  activeWorkArea = area;
+  for (const [key, config] of Object.entries(WORK_AREAS)) {
+    el(config.panel).hidden = key !== area;
+    el(config.button).setAttribute('aria-pressed', String(key === area));
+  }
+  el('workAreaIntro').hidden = true;
+  feedback('workAreaStatus', WORK_AREAS[area].name + ' geöffnet. Der Bereichswechsel erhält deinen Arbeitsstand.');
+  syncReferenceLayout();
+  // Measuring after showing the panel resolves layout before a canvas is created/resized.
+  for (const side of ['wt','mut']) {
+    if (!structureRecords[side] || !isViewerVisible(side)) continue;
+    if (renderDeferred[side]) renderStructure(side);
+    else if (structureRendered[side] && viewerFor(side)) {
+      try { viewerFor(side).resize(); }
+      catch (error) { failStructureDisplay(side, error); }
+    }
+  }
+  refreshControls();
+  if (focus) {
+    const heading = el(WORK_AREAS[area].heading);
+    heading.focus({preventScroll:true}); heading.scrollIntoView?.({block:'start'});
+  }
+}
+const sideSuffix = side => side === 'wt' ? 'WT' : 'Mut';
+const sideSequence = side => side === 'wt' ? baseRecord?.seq : (mutantRecord && baseRecord && mutantRecord.baseSeq === baseRecord.seq ? mutantRecord.seq : null);
+const inComplexContext = () => structureRecords.wt?.context === 'complex';
+
+function assessStructure(inspection, targetSeq, selectedChainIndex) {
+  const chain = Number.isInteger(selectedChainIndex) ? inspection.chains[selectedChainIndex] : null;
+  if (!chain) return { status: 'ambiguous', message: 'Mehrere Ketten: bitte eine Kette bewusst auswählen. Noch keine Sequenzzuordnung.' };
+  if (!targetSeq) return { status: 'unassigned', message: 'Keine geprüfte Sequenz für diese Seite. Die Struktur ist als eigene Quelle geladen.' };
+  if (chain.canonical && chain.sequence === targetSeq) {
+    return { status: 'exact', message: `Modellierte Restfolge vollständig gleich: ${chain.sequence.length} von ${targetSeq.length} Aminosäuren. Dies belegt die Sequenzübereinstimmung, nicht Herkunft oder Qualität des Modells.` };
+  }
+  return { status: 'unmatched', message: `Keine vollständige Sequenzzuordnung: ${chain.sequence.length} modellierte Reste, ${targetSeq.length} Aminosäuren in der Sequenz. Fehlende, abweichende oder nicht eindeutig bestimmbare Reste sind möglich; hier erfolgt kein Teilsequenz-Mapping.` };
+}
+function initialChain(inspection, seq) {
+  if (inspection.chains.length === 1) return 0;
+  const matches = inspection.chains.map((c, i) => c.canonical && c.sequence === seq ? i : -1).filter(i => i >= 0);
+  return matches.length === 1 ? matches[0] : null;
+}
+function associationFor(side) {
+  const record = structureRecords[side];
+  if (!record) return { status: 'unassigned', message: 'Noch keine Struktur geladen.' };
+  if (record.context === 'complex') return { status: 'reference', message: 'Eigenständiger experimenteller Referenzkomplex. Nicht der eingegebenen Sequenz oder ihrer Variante zugeordnet.' };
+  return assessStructure(record.inspection, sideSequence(side), record.selectedChain);
+}
+function updateStructureCard(side) {
+  const suffix = sideSuffix(side), record = structureRecords[side], select = el('chain' + suffix);
+  select.replaceChildren();
+  const empty = document.createElement('option'); empty.value = ''; empty.textContent = record ? 'Kette auswählen …' : 'Noch keine Struktur'; select.appendChild(empty);
+  if (!record) {
+    el('modelData' + suffix).textContent = 'Noch keine Strukturquelle geladen.';
+    select.value = ''; select.disabled = true;
+    return;
+  }
+  record.inspection.chains.forEach((chain, index) => {
+    const option = document.createElement('option'); option.value = String(index);
+    option.textContent = `${chain.id || '(ohne Kettenkennung)'} · ${chain.sequence.length} modellierte Reste`;
+    select.appendChild(option);
+  });
+  select.value = record.selectedChain === null ? '' : String(record.selectedChain);
+  select.disabled = record.context === 'complex';
+  const chain = record.inspection.chains[record.selectedChain];
+  const association = associationFor(side);
+  el('modelData' + suffix).textContent = [
+    `Quelle: ${record.source.name}`,
+    `${record.format === 'pdb' ? 'PDB' : 'mmCIF'} · ein Modell · ${record.inspection.atomCount} Atome · ${record.inspection.chains.length} Proteinkette(n)`,
+    `Strukturmethode laut Datei: ${record.inspection.method || 'nicht angegeben / nicht verifiziert'}`,
+    chain ? `Gewählte Kette: ${chain.id || '(ohne Kettenkennung)'} · ${chain.sequence.length} modellierte Reste` : 'Noch keine Kette gewählt.',
+    association.message,
+    ...(record.inspection.warnings || [])
+  ].join('\n');
+  el('modelData' + suffix).dataset.assignment = association.status;
+}
+function updateStructureCards() { updateStructureCard('wt'); updateStructureCard('mut'); }
+function alignRawSlots() {
+  wtRaw = structureRecords.wt?.text || null; wtFmt = structureRecords.wt?.format || null;
+  mutRaw = structureRecords.mut?.text || null; mutFmt = structureRecords.mut?.format || null;
+}
+function stopComparisonView(preserveComplex = false) {
+  if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+  el('sync').value = 'off'; overlayActive = false;
+  if (!preserveComplex) resetComplexViewState();
+  el('hlResi').value = '';
+  for (const viewer of (preserveComplex ? [vMut] : [vWT, vMut])) { try { viewer?.removeAllShapes(); viewer?.removeAllLabels(); } catch (_) {} }
+}
+function clearViewer(viewer) {
+  try {
+    viewer?.clear(); viewer?.removeAllShapes(); viewer?.removeAllLabels();
+    if (isDrawableContainer(viewer?.getContainer?.())) viewer.render();
+  } catch (_) {}
+}
+function failStructureDisplay(side, error) {
+  structureRendered[side] = false; renderDeferred[side] = false;
+  clearViewer(viewerFor(side));
+  const message = 'Strukturdaten geprüft; 3D-Anzeige derzeit nicht verfügbar. ' + (error?.message || String(error)) + ' Bitte die Struktur erneut laden.';
+  feedback('modelStatus' + sideSuffix(side), message, 'warn');
+  if (side === 'wt' && inComplexContext()) feedback('complexStatus', message, 'warn');
+  feedback('workAreaStatus', message, 'warn');
+  refreshControls();
+}
+function renderStructure(side) {
+  structureRendered[side] = false; renderDeferred[side] = false;
+  const record = structureRecords[side];
+  let viewer = viewerFor(side);
+  if (!record) {
+    clearViewer(viewer);
+    feedback('modelStatus' + sideSuffix(side), side === 'wt' ? 'Ausgangsstruktur noch nicht geladen.' : 'Struktur der Vergleichsvariante noch nicht geladen.');
+    return true;
+  }
+  if (!isViewerVisible(side)) {
+    renderDeferred[side] = true;
+    const areaName = record.context === 'complex' ? 'Struktur & Funktion' : 'Strukturvergleich';
+    const message = 'Quelle geprüft; die 3D-Darstellung folgt beim Öffnen von „' + areaName + '“.';
+    feedback('modelStatus' + sideSuffix(side), message);
+    if (record.context === 'complex') feedback('complexStatus', message);
+    return null;
+  }
+  try {
+    viewer = ensureViewer(side);
+    if (!viewer) throw new Error('Der sichtbare Anzeigebereich konnte nicht vermessen werden.');
+    // Re-measure after a container move on every load, including a retry after failure.
+    // A resize failure follows the same failed-render path as a drawing failure.
+    if (typeof viewer.resize === 'function') viewer.resize();
+    viewer.clear(); viewer.removeAllShapes(); viewer.removeAllLabels();
+    viewer.addModel(record.text, record.format, record.reference ? COMPLEX_PARSE_OPTIONS : undefined);
+    if (side === 'wt' && record.context === 'complex' && record.reference) {
+      // Immediate and deferred imports share exactly the same reference end state.
+      renderComplexView({refit:true});
+    } else {
+      viewer.setStyle({}, {});
+      const chain = record.inspection.chains[record.selectedChain];
+      viewer.setStyle(chain ? {chain: chain.id} : {}, styleObjFromUI());
+      viewer.zoomTo(chain ? {chain: chain.id} : {}); viewer.render();
+    }
+    structureRendered[side] = true;
+    feedback('modelStatus' + sideSuffix(side), 'Struktur separat angezeigt. ' + associationFor(side).message, associationFor(side).status === 'exact' ? 'ok' : 'warn');
+    if (record.context === 'complex') complexFeedback('3HS4 geladen: AZM A701 und Zn A301 sind eindeutig geprüft. Gesamtansicht bereit.');
+    return true;
+  } catch (error) {
+    failStructureDisplay(side, error);
+    return false;
+  }
+}
+function renderPair() {
+  if (inComplexContext()) renderStructure('mut');
+  else { renderStructure('wt'); renderStructure('mut'); }
+  refreshControls();
+}
+function clearStructures(scope = 'all') {
+  const hadOverlay = overlayActive, preserveComplex = scope !== 'all' && inComplexContext();
+  if (scope === 'all') { structureEpoch.wt++; structureRecords.wt = null; structureRendered.wt = false; renderDeferred.wt = false; clearViewer(vWT); feedback('modelStatusWT', 'Ausgangsstruktur noch nicht geladen.'); }
+  structureEpoch.mut++; structureRecords.mut = null; structureRendered.mut = false; renderDeferred.mut = false; clearViewer(vMut);
+  feedback('modelStatusMut', 'Struktur der Vergleichsvariante noch nicht geladen.');
+  stopComparisonView(preserveComplex); alignRawSlots(); updateStructureCards();
+  if (hadOverlay && structureRecords.wt) renderStructure('wt');
+  setStatus(structureRecords.wt ? 'Linke Strukturquelle bleibt erhalten. Für die Vergleichsvariante ist keine Struktur geladen.' : 'Keine aktuellen Strukturansichten. Strukturen bei Bedarf separat laden.');
+  refreshControls();
+}
+function syncReferenceLayout() {
+  const complex = inComplexContext(), container = el('viewerWT');
+  const target = el(complex ? 'complexViewerHost' : 'viewerWTHome');
+  el('complexViewerPlaceholder').hidden = complex;
+  el('complexMovedNotice').hidden = !complex;
+  if (container.parentElement === target) return;
+  target.appendChild(container);
+}
+function refreshControls() {
+  syncReferenceLayout();
+  el('btnTranslate').disabled = !el('dna').value.trim();
+  el('btnMakeFASTA').disabled = !el('protein').value.trim();
+  el('btnUseFASTA').disabled = !el('fastaWT').value.trim();
+  ['btnCopyWT', 'btnCopyWTSeq', 'btnApplyMutation'].forEach(id => el(id).disabled = !baseRecord);
+  ['btnCopyMut', 'btnCopyMutSeq'].forEach(id => el(id).disabled = !mutantRecord);
+  const complex = inComplexContext();
+  el('btnSwapWTMut').disabled = !baseRecord || !mutantRecord || complex;
+  el('swapHint').textContent = complex ? 'Der eigenständige Referenzkomplex wird nicht als Sequenzvariante getauscht. Zuerst „Komplexansicht beenden“ wählen.' : 'Tauscht beide Sequenzen samt FASTA, Herkunft und geladenen Strukturen. Die Mutationsrichtung wird umgekehrt.';
+  const pair = !!(structureRecords.wt && structureRecords.mut && !complex && structureRendered.wt && structureRendered.mut);
+  el('btnOverlay').disabled = !pair;
+  el('sync').disabled = !pair;
+  ['style', 'color', 'hlResi', 'btnHighlight'].forEach(id => el(id).disabled = complex || !(structureRecords.wt || structureRecords.mut));
+  el('btnShotWT').disabled = complex || !structureRecords.wt || !structureRendered.wt || !isViewerVisible('wt');
+  el('btnShotMut').disabled = !structureRecords.mut || !structureRendered.mut || !isViewerVisible('mut');
+  el('btnShotPocket').disabled = !complex || !structureRendered.wt || !isViewerVisible('wt');
+  const complexReady = complex && !!structureRecords.wt.reference && structureRendered.wt && isViewerVisible('wt');
+  ['btnShowPocket', 'btnShowFullComplex', 'btnZoomLigand', 'btnToggleContacts', 'btnToggleHBonds', 'btnToggleCoordination', 'btnClearDrawings', 'pocketRadius', 'pocketStyle', 'proteinFade', 'btnResetProteinFade', 'referencePos', 'btnMapReference', 'btnClearReference'].forEach(id => el(id).disabled = !complexReady);
+  el('btnExitComplex').disabled = !complex;
+  updateCA2GuideControls();
+}
+function persistWorkspace() {
+  if (restoringWorkspace) return;
+  LS.set('workspace', JSON.stringify({
+    schema: 2, draftKind, dna: el('dna').value, protein: el('protein').value, fastaWT: el('fastaWT').value,
+    base: baseRecord ? structuredRecord(baseRecord) : null,
+    preset: el('mutPreset').value, pos: el('mutPos').value, from: el('mutFrom').value, to: el('mutTo').value
+  }));
+}
+function structuredRecord(record) {
+  const result = { seq: record.seq, header: record.header, kind: record.kind, dnaText: record.dnaText || '' };
+  if (record.origin) result.origin = {...record.origin};
+  return result;
+}
+function mutationOriginValid(record) {
+  if (record.kind !== 'mutation') return true;
+  const o = record.origin;
+  if (!o || typeof o.parentHeader !== 'string' || typeof o.parentSeq !== 'string') return false;
+  try { return applyMutationToSeq(o.parentSeq, o.pos, o.from, o.to).mutated === record.seq; } catch (_) { return false; }
+}
+function mutationDifference(base, other) {
+  if (base.length !== other.length) throw new Error('Die beiden Sequenzen haben unterschiedliche Längen. Bitte die Variante neu erzeugen.');
+  const differences = [];
+  for (let i=0; i<base.length; i++) if (base[i] !== other[i]) differences.push(i);
+  if (differences.length !== 1) throw new Error('Der Tausch benötigt eine aktuelle Punktmutation mit genau einem Austausch.');
+  const i = differences[0]; return {pos: i+1, from: base[i], to: other[i], label: `${base[i]}${i+1}${other[i]}`};
+}
+function setMutationChoice(change) {
+  const preset = baseRecord.kind === 'reference' && baseRecord.seq === DEFAULTS.seqWT && DEFAULTS.preset[change.label] ? change.label : 'custom';
+  el('mutPreset').value = preset;
+  el('mutPos').value = String(change.pos); el('mutFrom').value = change.from; el('mutTo').value = change.to;
+  updateMutInfo();
+}
+function swapVariants() {
+  const oldBase = verifiedBase();
+  if (inComplexContext()) throw new Error('Bitte zuerst die eigenständige Komplexansicht beenden.');
+  if (!mutantRecord || mutantRecord.baseSeq !== oldBase.seq || parseFASTA(el('fastaMut').value).seq !== mutantRecord.seq || parseFASTA(el('fastaMut').value).header !== mutantRecord.header) throw new Error('Bitte zuerst eine aktuelle Punktmutation erzeugen.');
+  const oldVariant = structuredRecord(mutantRecord), oldStarting = structuredRecord(oldBase);
+  const reverse = mutationDifference(oldVariant.seq, oldStarting.seq);
+  baseRevision++; mutantRevision++; structureEpoch.wt++; structureEpoch.mut++;
+  clearManualCopy('WT'); clearManualCopy('Mut'); stopComparisonView();
+  baseRecord = oldVariant;
+  mutantRecord = {...oldStarting, baseSeq: oldVariant.seq, label: reverse.label};
+  [structureRecords.wt, structureRecords.mut] = [structureRecords.mut, structureRecords.wt];
+  alignRawSlots();
+  ['fileWT','fileMut','pdbWT','pdbMut'].forEach(id => el(id).value = '');
+  el('protein').value = baseRecord.seq; el('fastaWT').value = makeFASTA(baseRecord.header, baseRecord.seq);
+  el('fastaMut').value = makeFASTA(mutantRecord.header, mutantRecord.seq);
+  el('dna').value = baseRecord.kind === 'dna' ? baseRecord.dnaText : '';
+  draftKind = baseRecord.kind === 'dna' ? 'dna' : 'protein';
+  el('translationDetails').hidden = baseRecord.kind !== 'dna';
+  if (baseRecord.kind === 'dna') showTranslation(translateDNA(baseRecord.dnaText));
+  else feedback('dnaStatus', 'Die neue Ausgangssequenz stammt nicht aus der aktuell angezeigten DNA-Eingabe.');
+  showSource(); setMutationChoice(reverse);
+  feedback('sequenceStatus', `Rollen getauscht: ${baseRecord.header} ist jetzt die Ausgangssequenz (${baseRecord.seq.length} AS).`, 'ok');
+  feedback('fastaStatus', 'FASTA der neuen Ausgangssequenz ist bereit.', 'ok');
+  feedback('mutationStatus', `Vergleichsvariante: ${mutantRecord.header}. Aktuelle Änderungsrichtung ${reverse.label}; genau ein Rest verschieden. Die ursprünglichen FASTA-Namen bleiben erhalten.`, 'ok');
+  updateStructureCards(); renderPair(); refreshControls(); persistWorkspace();
+  setStatus('Sequenzen, Herkunft und Strukturquellen vollständig getauscht. Ansichten und Markierungen wurden zurückgesetzt.');
+}
+
+async function readStructureFile(file, isCurrent = () => true) {
+  if (file.size > 10 * 1024 * 1024) throw new Error('Die Strukturdatei ist größer als 10 MiB. Bitte einen kleineren einzelnen Datensatz verwenden.');
+  const name = file.name || 'Lokale Datei', lower = name.toLowerCase();
+  let format;
+  if (/\.(cif|mmcif)$/.test(lower)) format = 'cif';
+  else if (/\.(pdb|ent)$/.test(lower)) format = 'pdb';
+  else throw new Error('Bitte eine PDB-, ENT-, CIF- oder mmCIF-Datei auswählen. Eine Textdatei wird nicht automatisch als Struktur interpretiert.');
+  const text = await file.text(); if (!isCurrent()) return null;
+  return {text, format, source: {type: 'file', name, id: ''}, inspection: inspectStructureText(text, format)};
+}
+async function readStructurePDB(pdbId, isCurrent = () => true) {
+  const id = (pdbId || '').trim().toUpperCase();
+  if (!/^[1-9][A-Z0-9]{3}$/.test(id)) throw new Error('Bitte eine vierstellige PDB-ID eingeben, z.B. 3HS4.');
+  const response = await fetch(`https://files.rcsb.org/download/${id}.pdb`);
+  if (!isCurrent()) return null;
+  if (!response.ok) throw new Error('PDB-Download fehlgeschlagen: ' + response.status);
+  const text = await response.text(); if (!isCurrent()) return null;
+  return {text, format: 'pdb', source: {type: 'pdb', name: `RCSB/PDB ${id}`, id}, inspection: inspectStructureText(text, 'pdb')};
+}
+function installStructure(side, loaded, context = 'comparison') {
+  const record = {...loaded, context, selectedChain: initialChain(loaded.inspection, sideSequence(side))};
+  const hadOverlay = overlayActive;
+  stopComparisonView(side === 'mut' && inComplexContext()); structureRecords[side] = record; alignRawSlots(); updateStructureCards();
+  syncReferenceLayout();
+  if (hadOverlay && side === 'mut') renderStructure('wt');
+  const displayed = renderStructure(side);
+  if (displayed) feedback('modelStatus' + sideSuffix(side), 'Struktur geladen. ' + associationFor(side).message, associationFor(side).status === 'exact' ? 'ok' : 'warn');
+  refreshControls(); return displayed;
+}
+async function loadComparisonStructure(side) {
+  const suffix = sideSuffix(side), ticket = ++structureEpoch[side];
+  const isCurrent = () => ticket === structureEpoch[side];
+  feedback('modelStatus' + suffix, 'Struktur wird gelesen und geprüft …');
+  try {
+    const file = el('file' + suffix).files?.[0], id = el('pdb' + suffix).value.trim();
+    if (file && id) throw new Error('Bitte entweder eine Datei oder eine PDB-ID verwenden; die andere Eingabe leeren.');
+    const loaded = file ? await readStructureFile(file, isCurrent) : await readStructurePDB(id, isCurrent);
+    if (!loaded || !isCurrent()) return;
+    installStructure(side, loaded);
+    setStatus('Strukturdaten geprüft. Die Datenkarte nennt Quelle, Kette und den gesonderten Zuordnungsstatus.');
+  } catch (error) {
+    if (!isCurrent()) return;
+    feedback('modelStatus' + suffix, 'Import nicht übernommen: ' + error.message + (structureRecords[side] ? ' Die zuvor geladene Struktur bleibt erhalten; ihre Quelle steht in der Datenkarte.' : ''), 'warn');
+  }
+  refreshControls();
+}
+function structureInputChanged(side, inputKind) {
+  structureEpoch[side]++;
+  const suffix = sideSuffix(side);
+  el((inputKind === 'file' ? 'pdb' : 'file') + suffix).value = '';
+  feedback('modelStatus' + suffix, 'Neue Importquelle gewählt. Zum Übernehmen die Struktur laden.' + (structureRecords[side] ? ' Bisherige Datenkarte und Darstellung gehören noch zur zuvor geladenen Quelle.' : ''));
+}
+function chooseChain(side) {
+  const record = structureRecords[side]; if (!record || record.context !== 'comparison') return;
+  structureEpoch[side]++;
+  const value = el('chain' + sideSuffix(side)).value;
+  record.selectedChain = value === '' ? null : Number(value);
+  stopComparisonView(side === 'mut' && inComplexContext()); updateStructureCards(); renderPair();
+  refreshControls();
+}
+function exitComplex() {
+  if (!inComplexContext()) return;
+  structureEpoch.wt++; structureRecords.wt = null; structureRendered.wt = false; renderDeferred.wt = false; stopComparisonView(); alignRawSlots(); clearViewer(vWT);
+  updateStructureCards(); feedback('modelStatusWT', 'Komplexansicht beendet. Für das Ausgangsprotein bei Bedarf eine Struktur laden.');
+  refreshControls(); setStatus('Sequenzvergleich wieder aktiv. Die rechte Strukturquelle und beide Sequenzen bleiben erhalten.');
+}
+
+function invalidateMutant(message = "Mutation neu festlegen und erzeugen.") {
+  mutantRevision++;
+  mutantRecord = null;
+  el("fastaMut").value = "";
+  clearManualCopy("Mut");
+  clearStructures("mut");
+  feedback("mutationStatus", message);
+  refreshControls();
+}
+
+function invalidateBase(field, message) {
+  baseRevision++;
+  baseRecord = null;
+  draftKind = field;
+  if (field !== "dna") el("dna").value = "";
+  if (field !== "protein") el("protein").value = "";
+  if (field !== "fasta") el("fastaWT").value = "";
+  el("translationDetails").hidden = true;
+  clearManualCopy("WT");
+  invalidateMutant("Keine aktuelle Mutantensequenz. Zuerst die Ausgangssequenz prüfen.");
+  clearStructures();
+  el("sequenceSource").textContent = "Ausgangssequenz: ungeprüfte Eingabe. Bisherige Folgeergebnisse sind ungültig.";
+  feedback("dnaStatus", field === "dna" ? message : "");
+  feedback("sequenceStatus", message, "warn");
+  feedback("fastaStatus", "FASTA-Kopieren und Mutation werden nach erfolgreicher Prüfung freigegeben.");
+  refreshControls();
+  persistWorkspace();
+}
+
+function showSource() {
+  if (!baseRecord) return;
+  const names = {
+    reference: "CA2-Referenz · Homo sapiens · UniProt P00918",
+    dna: "Übersetztes DNA-Fragment · synthetische oder eigene Eingabe",
+    protein: "Eigene Proteinsequenz · keine automatische CA2-Zuordnung",
+    fasta: "Eigener FASTA-Import · keine automatische CA2-Zuordnung",
+    mutation: "Sequenz aus einer geprüften Punktmutation · keine automatische Strukturzuordnung"
+  };
+  el("sequenceSource").textContent = `${names[baseRecord.kind]} · ${baseRecord.seq.length} Aminosäuren · ${baseRecord.header}`;
+}
+
+function acceptBase(seq, meta) {
+  const clean = normalizeProtein(seq);
+  baseRevision++;
+  invalidateMutant("Noch keine Mutantensequenz. Eine Punktmutation auswählen und erzeugen.");
+  clearStructures();
+  clearManualCopy("WT");
+  const fasta = makeFASTA(meta.header, clean);
+  baseRecord = { seq: clean, header: parseFASTA(fasta).header, kind: meta.kind, dnaText: meta.kind === "dna" ? (meta.dnaText ?? el("dna").value) : "" };
+  if (meta.origin) baseRecord.origin = {...meta.origin};
+  draftKind = meta.kind === "dna" ? "dna" : (meta.kind === "fasta" ? "fasta" : "protein");
+  if (meta.kind !== "dna") {
+    el("dna").value = "";
+    el("translationDetails").hidden = true;
+    feedback("dnaStatus", "DNA ist ein eigener Einstieg. Das Beispiel kann bei Bedarf eingesetzt werden.");
+  }
+  el("protein").value = clean;
+  el("fastaWT").value = fasta;
+  showSource();
+  feedback("sequenceStatus", `Ausgangssequenz geprüft: ${clean.length} Aminosäuren. Eine zugehörige Struktur ist noch nicht geladen.`, "ok");
+  feedback("fastaStatus", "Ein FASTA-Eintrag aus der aktuellen Ausgangssequenz ist bereit.", "ok");
+  refreshControls();
+  persistWorkspace();
+}
+
+function verifiedBase() {
+  if (!baseRecord) throw new Error("Bitte zuerst die aktuelle DNA übersetzen oder Protein/FASTA prüfen und übernehmen.");
+  try {
+    if (normalizeProtein(el("protein").value) !== baseRecord.seq ||
+        parseFASTA(el("fastaWT").value).seq !== baseRecord.seq ||
+        parseFASTA(el("fastaWT").value).header !== baseRecord.header ||
+        (baseRecord.kind === "dna" && translateDNA(el("dna").value).seq !== baseRecord.seq)) {
+      throw new Error("Die Eingaben wurden verändert. Bitte die Ausgangssequenz erneut prüfen.");
+    }
+  } catch (error) {
+    invalidateBase("protein", error.message);
+    throw error;
+  }
+  return baseRecord;
+}
+
+function showTranslation(result) {
+  el("translationDetails").hidden = false;
+  el("normalizedDNA").textContent = result.dna;
+  el("stopInfo").textContent = result.stopCodon
+    ? `${result.stopCodon} · Codon ${result.stopCodonNumber} · Basen ${result.stopPosition}–${result.stopPosition + 2}`
+    : "Kein Stopcodon im Leserahmen.";
+  el("afterStop").textContent = result.afterStop ? `${result.afterStop} (${result.afterStop.length} Basen)` : "–";
+  el("remainder").textContent = result.remainder ? `${result.remainder} (${result.remainder.length} Basen)` : "–";
+  feedback("dnaStatus", `${result.seq.length} Aminosäuren übersetzt.${result.stopCodon ? " Am ersten Stop beendet." : " Fragment ohne Stopcodon."}${result.remainder ? " Unvollständiges Endcodon wird nicht übersetzt." : ""}${!result.seq ? " Kein Protein-/FASTA-Export möglich." : ""}`, result.seq ? "ok" : "warn");
+}
+
+function updateMutInfo() {
+  const preset = el("mutPreset").value;
+  ["mutPos", "mutFrom", "mutTo"].forEach(id => el(id).disabled = preset !== "custom");
+  el("mutInfo").textContent = preset === "H64P"
+    ? "CA2-Beispiel H64P: His64 ist am Protonentransfer beteiligt. Der Austausch erzeugt hier nur eine Sequenz; ein sichtbarer Helixknick oder eine bestimmte Funktionsänderung wird nicht vorausgesagt."
+    : preset === "H94N"
+    ? "CA2-Beispiel H94N: His94 koordiniert Zn. Ein Austausch kann Koordination und Aktivität verändern; daraus folgt kein sicherer vollständiger Funktionsverlust."
+    : "Eigene Punktmutation: ganze Position ab 1 und einen anderen kanonischen Zielrest angeben. Ein optionaler Ausgangsrest wird geprüft.";
+}
+
+function loadDefaults() {
+  el("mutPreset").value = "H64P";
+  ["mutPos", "mutFrom", "mutTo", "fileWT", "fileMut"].forEach(id => el(id).value = "");
+  el("pdbWT").value = "";
+  el("pdbMut").value = "";
+  el("hlResi").value = "";
+  el("style").value = "cartoon"; el("color").value = "spectrum";
+  el("pocketRadius").value = "6"; el("pocketStyle").value = "cartoon";
+  updateMutInfo();
+  acceptBase(DEFAULTS.seqWT, { kind: "reference", header: "CA2_P00918_WT" });
+  setStatus("CA2-Arbeitsstand bereit. Strukturen werden separat geladen.", "ok");
+}
+
+function restoreFromStorage() {
+  const text = LS.get("workspace", "");
+  if (!text) return false;
+  try {
+    const saved = JSON.parse(text);
+    if (saved.schema !== 2 || !["dna", "protein", "fasta"].includes(saved.draftKind)) throw new Error("Format unbekannt");
+    if (!["dna", "protein", "fastaWT", "preset", "pos", "from", "to"].every(k => typeof saved[k] === "string")) throw new Error("Unvollständiger Arbeitsstand");
+    restoringWorkspace = true;
+    el("dna").value = saved.dna;
+    el("protein").value = saved.protein;
+    el("fastaWT").value = saved.fastaWT;
+    let restored = false;
+    const record = saved.base;
+    if (record && ["reference", "dna", "protein", "fasta", "mutation"].includes(record.kind)) {
+      try {
+        const seq = normalizeProtein(saved.protein), fasta = parseFASTA(saved.fastaWT);
+        const sourceOK = record.kind === "dna" ? translateDNA(saved.dna).seq === seq
+          : saved.dna === "" && (record.kind !== "reference" || seq === DEFAULTS.seqWT);
+        if (seq === record.seq && fasta.seq === seq && fasta.header === record.header && sourceOK && mutationOriginValid(record)) {
+          acceptBase(seq, { kind: record.kind, header: record.header, dnaText: saved.dna, origin: record.origin });
+          if (record.kind === "dna") showTranslation(translateDNA(saved.dna));
+          restored = true;
+        }
+      } catch (_) {}
+    }
+    if (!restored) invalidateBase(saved.draftKind, "Gespeicherte Eingabe wiederhergestellt. Bitte prüfen; noch keine gültigen Folgeergebnisse.");
+    el("mutPreset").value = ["H64P", "H94N", "custom"].includes(saved.preset) ? saved.preset : "custom";
+    el("mutPos").value = saved.pos;
+    el("mutFrom").value = saved.from;
+    el("mutTo").value = saved.to;
+    el("pdbWT").value = "";
+    el("pdbMut").value = "";
+    updateMutInfo();
+    feedback("mutationStatus", "Mutationswahl wiederhergestellt. Die Mutantensequenz bei Bedarf neu erzeugen; Strukturen sind nicht gespeichert.");
+    refreshControls();
+    return true;
+  } catch (_) {
+    feedback("storageNotice", "Der gespeicherte Arbeitsstand konnte nicht gelesen werden. Die geprüfte CA2-Referenz wird eingesetzt.", "warn");
+    return false;
+  } finally { restoringWorkspace = false; }
+}
+
+async function copyResult(side, sequenceOnly) {
+  const statusId = side === "WT" ? "fastaStatus" : "mutationStatus";
+  clearManualCopy(side);
+  const ticket = ++copyTicket[side];
+  const beforeBase = baseRevision, beforeMutant = mutantRevision;
+  let text;
+  try {
+    const current = verifiedBase();
+    if (side === "Mut") {
+      if (!mutantRecord || mutantRecord.baseSeq !== current.seq ||
+          parseFASTA(el("fastaMut").value).seq !== mutantRecord.seq) throw new Error("Keine aktuelle, geprüfte Mutantensequenz. Bitte neu erzeugen.");
+      text = sequenceOnly ? mutantRecord.seq : makeFASTA(mutantRecord.header, mutantRecord.seq);
+    } else text = sequenceOnly ? current.seq : makeFASTA(current.header, current.seq);
+  } catch (error) {
+    if (side === "Mut") invalidateMutant(error.message);
+    feedback(statusId, error.message, "warn");
+    return;
+  }
+  try {
+    await copyToClipboard(text);
+    if (ticket !== copyTicket[side] || beforeBase !== baseRevision || (side === "Mut" && beforeMutant !== mutantRevision)) return;
+    clearManualCopy(side);
+    feedback(statusId, sequenceOnly ? "Nur die aktuelle Sequenz wurde kopiert." : "Der aktuelle FASTA-Eintrag wurde kopiert.", "ok");
+  } catch (_) {
+    if (ticket !== copyTicket[side] || beforeBase !== baseRevision || (side === "Mut" && beforeMutant !== mutantRevision)) return;
+    el("copyFallback" + side).value = text;
+    el("manualCopy" + side).hidden = false;
+    el("copyFallback" + side).focus();
+    el("copyFallback" + side).select();
+    feedback(statusId, "Automatisches Kopieren ist nicht verfügbar. Der vorbereitete Text ist markiert: mit Strg+C / ⌘C kopieren.", "warn");
+  }
+}
+
+/* V0.1b.3: the curated 3HS4 context is independent of sequence variants. */
+const COMPLEX_PARSE_OPTIONS = {multimodel:false, doAssembly:false, keepH:false, altLoc:'A'};
+const REFERENCE_AA_NAMES = {A:'ALA',C:'CYS',D:'ASP',E:'GLU',F:'PHE',G:'GLY',H:'HIS',I:'ILE',K:'LYS',L:'LEU',M:'MET',N:'ASN',P:'PRO',Q:'GLN',R:'ARG',S:'SER',T:'THR',V:'VAL',W:'TRP',Y:'TYR'};
+const complexViewState = {mode:'full', radius:6, style:'cartoon', proteinFade:0, contacts:false, onContacts:false, coordination:false, referencePosition:null};
+const complexAtomKey = a => [String(a.chain || '').trim(), a.resi, String(a.icode || '').trim(), a.resn, a.atom].join('|');
+const complexResidueKey = a => [String(a.chain || '').trim(), a.resi, String(a.icode || '').trim()].join('|');
+const complexDistance = (a,b) => Math.hypot(a.x-b.x, a.y-b.y, a.z-b.z);
+
+function validate3HS4Reference(loaded) {
+  const fail = message => { throw new Error('3HS4-Referenz nicht übernommen: ' + message); };
+  if (!loaded || loaded.format !== 'pdb' || loaded.source?.type !== 'pdb' || loaded.source?.id !== '3HS4') fail('Erwartet wird die ausdrücklich geladene RCSB/PDB-Quelle 3HS4.');
+  const inspection = loaded.inspection;
+  if (!inspection || inspection.chains.length !== 1) fail('Die erwartete einzelne Proteinkette A fehlt oder ist mehrdeutig.');
+  const chain = inspection.chains[0];
+  if (chain.id !== 'A' || !chain.canonical || chain.sequence !== DEFAULTS.seqWT.slice(3) || chain.residues.length !== 257) fail('Die modellierte Kette stimmt nicht mit der geprüften P00918-Referenzfolge 4–260 überein.');
+  chain.residues.forEach((residue, index) => {
+    const position = index + 4, expected = position <= 125 ? position : position + 1;
+    if (residue.resi !== expected || String(residue.icode || '').trim() || residue.letter !== DEFAULTS.seqWT[position-1] || residue.resn !== REFERENCE_AA_NAMES[residue.letter]) fail('Die geprüfte Restnummernzuordnung ist an P00918-Position ' + position + ' nicht erfüllt.');
+  });
+  const model = new $3Dmol.GLModel(0, {});
+  model.addMolData(loaded.text, 'pdb', COMPLEX_PARSE_OPTIONS);
+  const atoms = model.selectedAtoms({}).map(a => ({index:a.index, atom:a.atom, elem:a.elem, resn:a.resn, chain:String(a.chain || '').trim(), resi:a.resi, icode:String(a.icode || '').trim(), hetflag:!!a.hetflag, x:a.x, y:a.y, z:a.z}));
+  if (!atoms.length || atoms.some(a => !Number.isInteger(a.index) || ![a.x,a.y,a.z].every(Number.isFinite))) fail('Keine eindeutig indexierten, endlichen Koordinaten.');
+  const unique = new Set();
+  for (const atom of atoms) { const key = complexAtomKey(atom); if (unique.has(key)) fail('Mehrdeutige Atome in der ausgewählten Konformation.'); unique.add(key); }
+  const exact = (resn, resi) => atoms.filter(a => a.chain === 'A' && a.resi === resi && a.resn === resn && !a.icode);
+  const ligand = exact('AZM',701), zinc = exact('ZN',301);
+  const ligandNames = ['C1','C2','C3','C4','N1','N2','N3','N4','O1','O2','O3','S1','S2'];
+  if (ligand.length !== ligandNames.length || ligandNames.some(name => ligand.filter(a => a.atom === name && a.hetflag && a.elem.toUpperCase() === name[0]).length !== 1)) fail('AZM A701 ist nicht mit den 13 eindeutigen erwarteten Schweratomen vorhanden.');
+  if (zinc.length !== 1 || zinc[0].atom !== 'ZN' || zinc[0].elem.toUpperCase() !== 'ZN' || !zinc[0].hetflag) fail('Zink A301 ist nicht eindeutig vorhanden.');
+  const residues = chain.residues.map((r,index) => {
+    const group = atoms.filter(a => !a.hetflag && a.chain === 'A' && a.resi === r.resi && a.icode === String(r.icode || '').trim() && a.resn === r.resn);
+    if (!group.length) fail('Ein Referenzrest besitzt keine dargestellten Proteinatomkoordinaten.');
+    return {...r, chain:'A', sequencePosition:index+4, atomIndices:group.map(a=>a.index), minDistance:Math.min(...group.flatMap(a=>ligand.map(b=>complexDistance(a,b))))};
+  });
+  const proteinIndices = residues.flatMap(r=>r.atomIndices), proteinSet = new Set(proteinIndices);
+  const protein = atoms.filter(a=>proteinSet.has(a.index));
+  const partners = [{resn:'HIS',resi:94,atom:'NE2'},{resn:'HIS',resi:96,atom:'NE2'},{resn:'HIS',resi:119,atom:'ND1'},{resn:'AZM',resi:701,atom:'N1'}];
+  const linkKey = (a,b) => [complexAtomKey(a),complexAtomKey(b)].sort().join('~');
+  const links = new Set(loaded.text.split(/\r?\n/).filter(line=>line.startsWith('LINK  ')).filter(line=>line.slice(59,65).trim()==='1555' && line.slice(66,72).trim()==='1555').map(line=>linkKey(
+    {atom:line.slice(12,16).trim(),resn:line.slice(17,20).trim(),chain:line.slice(21,22).trim(),resi:Number(line.slice(22,26)),icode:line.slice(26,27).trim()},
+    {atom:line.slice(42,46).trim(),resn:line.slice(47,50).trim(),chain:line.slice(51,52).trim(),resi:Number(line.slice(52,56)),icode:line.slice(56,57).trim()}
+  )));
+  const coordination = partners.map(partner=>{
+    const matches = exact(partner.resn,partner.resi).filter(a=>a.atom===partner.atom && a.elem==='N');
+    if (matches.length !== 1 || !links.has(linkKey(zinc[0],matches[0]))) fail('Ein dokumentierter Zn-Koordinationspartner ist nicht eindeutig durch Koordinaten und LINK-Datensatz belegt.');
+    const distance = complexDistance(zinc[0],matches[0]);
+    if (distance < 1.5 || distance > 2.5) fail('Die Zn-Koordinationsgeometrie weicht vom geprüften Referenzkontext ab.');
+    return {from:zinc[0].index,to:matches[0].index,distance};
+  });
+  const onPairs = [];
+  for (const a of ligand.filter(a=>['O','N'].includes(a.elem))) for (const b of protein.filter(a=>['O','N'].includes(a.elem))) {
+    const distance = complexDistance(a,b);
+    if (distance <= 3.5) onPairs.push({from:a.index,to:b.index,distance});
+  }
+  onPairs.sort((a,b)=>a.from-b.from || a.to-b.to);
+  return {entry:'3HS4',accession:'P00918',chain:'A',atoms,residues,proteinIndices,ligandIndices:ligand.map(a=>a.index),zincIndex:zinc[0].index,coordination,onPairs};
+}
+
+function activeComplexReference() {
+  const record = structureRecords.wt;
+  if (!inComplexContext() || !record.reference) throw new Error('Bitte zuerst den geprüften 3HS4-Referenzkomplex laden.');
+  return record.reference;
+}
+function complexPocketResidues(radius) {
+  const number = Number(radius);
+  if (String(radius).trim() === '' || !Number.isFinite(number) || number < 2 || number > 15) throw new Error('Bitte einen Radius von 2 bis 15 Å eingeben. Die letzte gültige Ansicht bleibt erhalten.');
+  return activeComplexReference().residues.filter(residue=>residue.minDistance <= number);
+}
+function complexResidueMapping(position) {
+  const ref = activeComplexReference(), number = Number(position);
+  if (String(position).trim() === '' || !Number.isInteger(number) || number < 1 || number > DEFAULTS.seqWT.length) throw new Error('Bitte eine ganze P00918-Referenzposition von 1 bis 260 eingeben.');
+  const letter = DEFAULTS.seqWT[number-1], residue = ref.residues.find(r=>r.sequencePosition===number);
+  return {sequencePosition:number,letter,resn:REFERENCE_AA_NAMES[letter],chain:'A',resi:residue?.resi ?? null,authorResidue:residue?.resi ?? null,icode:residue?.icode || '',modeled:!!residue,atomIndices:residue ? [...residue.atomIndices] : []};
+}
+function resetComplexViewState() {
+  Object.assign(complexViewState,{mode:'full',radius:6,style:'cartoon',proteinFade:0,contacts:false,onContacts:false,coordination:false,referencePosition:null});
+  if (!el('complexInfo')) return;
+  el('pocketRadius').value='6'; el('pocketRadius').removeAttribute('aria-invalid'); el('pocketStyle').value='cartoon'; el('referencePos').value='';
+  el('complexInfo').textContent='Noch kein geprüfter Referenzkomplex geladen.';
+  el('complexModeStatus').textContent='Noch keine Referenzansicht geladen.';
+  el('complexDistances').textContent='Abstände werden nach dem Laden aus den gewählten Koordinaten berechnet.';
+  feedback('complexStatus','Zuerst den Referenzkomplex 3HS4 laden.');
+  feedback('referenceMappingStatus','Diese Zuordnung gilt ausschließlich für die geprüfte P00918-/3HS4-Referenz, unabhängig von deiner Eingabesequenz.');
+  updateComplexButtons();
+}
+function validateProteinFade(value) {
+  const number=Number(value);
+  if(String(value).trim()==='' || !Number.isInteger(number) || number<0 || number>80 || number%5!==0) throw new Error('Bitte die Proteinfarben in 5-%-Schritten von 0 bis 80 % einstellen.');
+  return number;
+}
+function blendProteinHexWithWhite(hex,percent) {
+  const blend=shift=>Math.round(((hex>>shift)&255)+(255-((hex>>shift)&255))*percent/100);
+  return (blend(16)<<16)|(blend(8)<<8)|blend(0);
+}
+function updateProteinFadeControl() {
+  const percent=complexViewState.proteinFade;
+  el('proteinFade').value=String(percent);
+  el('proteinFadeValue').textContent=percent+' %';
+  el('proteinFade').setAttribute('aria-valuetext',percent===0?'0 Prozent – Originalfarben':percent+' Prozent – Proteinfarben aufgehellt');
+}
+function updateComplexButtons() {
+  updateProteinFadeControl();
+  for (const [id,key,label] of [['btnToggleContacts','contacts','Kontaktzone'],['btnToggleHBonds','onContacts','O/N-Kontakte'],['btnToggleCoordination','coordination','Zn-Koordination']]) {
+    el(id).textContent=label+': '+(complexViewState[key]?'an':'aus'); el(id).setAttribute('aria-pressed',String(complexViewState[key]));
+  }
+}
+function ensureComplexModel() {
+  const ref=activeComplexReference();
+  if (!ensureViewer('wt')) throw new Error('Bitte den Arbeitsbereich „Struktur & Funktion“ öffnen.');
+  if (!vWT.getModel?.(0)) {
+    vWT.clear(); vWT.addModel(structureRecords.wt.text,structureRecords.wt.format,COMPLEX_PARSE_OPTIONS);
+  }
+  const displayed=vWT.selectedAtoms({model:0});
+  if (displayed.length !== ref.atoms.length || displayed.some((a,i)=>a.index!==ref.atoms[i].index || complexAtomKey(a)!==complexAtomKey(ref.atoms[i]) || a.x!==ref.atoms[i].x || a.y!==ref.atoms[i].y || a.z!==ref.atoms[i].z)) throw new Error('Die angezeigten Atome stimmen nicht mehr mit der geprüften Referenz überein. Bitte 3HS4 neu laden.');
+  return ref;
+}
+function performComplexDrawing(action) {
+  try {return action();}
+  catch(error) {
+    if(inComplexContext()) {
+      structureRendered.wt=false; renderDeferred.wt=false; clearViewer(vWT);
+      feedback('modelStatusWT','Die geprüfte Referenzquelle bleibt erhalten; ihre 3D-Anzeige ist fehlgeschlagen. Bitte 3HS4 erneut laden. '+error.message,'warn');
+      el('complexInfo').textContent+='\n3D-Anzeige derzeit nicht verfügbar; bitte den Referenzkomplex erneut laden.';
+      refreshControls();
+    }
+    throw error;
+  }
+}
+function renderComplexView(options={}) {return performComplexDrawing(()=>drawComplexView(options));}
+function drawComplexView({refit=false}={}) {
+  const ref=ensureComplexModel(), state=complexViewState, byIndex=new Map(ref.atoms.map(a=>[a.index,a]));
+  const selection=indices=>({model:0,index:indices});
+  const paint=(indices,style)=>{if(indices.length)vWT.setStyle(selection(indices),style);};
+  const colors={zinc:'#7c3aed',on:'#0f766e',reference:'#65a30d',contact:'#475569'};
+  // Color fading keeps all representations opaque and avoids shared-model alpha.
+  // Copy the Jmol map: global element colors, AZM and Zn must remain unchanged.
+  const fadedPalette=state.proteinFade===0?null:Object.fromEntries(Object.entries($3Dmol.elementColors.Jmol).map(([element,hex])=>[element,blendProteinHexWithWhite(hex,state.proteinFade)]));
+  const proteinColor=color=>state.proteinFade===0?color:'#'+blendProteinHexWithWhite(color==='lightgray'?0xd3d3d3:parseInt(color.slice(1),16),state.proteinFade).toString(16).padStart(6,'0');
+  const proteinElementColor=color=>color?{color:proteinColor(color)}:fadedPalette?{colorscheme:{prop:'elem',map:fadedPalette}}:{colorscheme:'Jmol'};
+  const proteinStyle=({emphasis=false,color=null}={})=>{
+    const elementColor=proteinElementColor(color);
+    const cartoon={cartoon:{color:proteinColor(color || (emphasis?colors.contact:'lightgray'))}};
+    const stick={stick:{radius:emphasis ? .23 : .16,...elementColor}};
+    if(state.style==='cartoon') return cartoon;
+    if(state.style==='both') return {...cartoon,...stick};
+    return {...stick,sphere:{scale:emphasis ? .28 : .22,...elementColor}};
+  };
+  const pocket=complexPocketResidues(state.radius), pocketIndices=pocket.flatMap(r=>r.atomIndices);
+  const contacts=complexPocketResidues(4), contactIndices=contacts.flatMap(r=>r.atomIndices), contactSet=new Set(contactIndices);
+  const mapped=state.referencePosition===null?null:complexResidueMapping(state.referencePosition);
+  const markedSet=new Set(mapped?.modeled?mapped.atomIndices:[]);
+  vWT.setStyle({},{}); vWT.removeAllShapes(); vWT.removeAllLabels();
+  // The chosen representation applies to the actual visible protein set in both modes.
+  paint(state.mode==='full'?ref.proteinIndices:pocketIndices,proteinStyle());
+  if(state.coordination) {
+    const partnerKeys=new Set(ref.coordination.map(pair=>complexResidueKey(byIndex.get(pair.to))));
+    paint(ref.residues.filter(r=>partnerKeys.has(complexResidueKey(r))).flatMap(r=>r.atomIndices),proteinStyle());
+  }
+  if(state.contacts) paint(contactIndices,proteinStyle({emphasis:true}));
+  if(mapped?.modeled) paint(mapped.atomIndices,proteinStyle({color:colors.reference}));
+  // Small donor-N spheres make the coordination endpoints visible without forcing sticks/cartoon.
+  if(state.coordination) for(const pair of ref.coordination) {
+    const atom=byIndex.get(pair.to);
+    if(atom.hetflag) continue;
+    const color=markedSet.has(atom.index)?colors.reference:null;
+    paint([atom.index],{...proteinStyle({emphasis:state.contacts&&contactSet.has(atom.index),color}),sphere:{scale:.24,...proteinElementColor(color)}});
+  }
+  // Ligand and zinc have their own representations, independent of the protein dropdown.
+  paint(ref.ligandIndices,{stick:{radius:.24,colorscheme:'Jmol'},sphere:{scale:.28,colorscheme:'Jmol'}});
+  paint([ref.zincIndex],{sphere:{radius:.65,color:colors.zinc}});
+  const drawConnections=(pairs,color,radius,dashes=1)=>{
+    const shape=vWT.addShape({color,opacity:1}), denominator=2*dashes-1;
+    for(const pair of pairs) {
+      const a=byIndex.get(pair.from),b=byIndex.get(pair.to);
+      const at=t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:a.z+(b.z-a.z)*t});
+      for(let i=0;i<dashes;i++) shape.addCylinder({start:at(2*i/denominator),end:at((2*i+1)/denominator),radius,color,fromCap:1,toCap:1});
+    }
+    shape.finalize();
+  };
+  // Mesh cylinders have a real width; native WebGL line width is often fixed to one pixel.
+  if(state.onContacts) drawConnections(ref.onPairs,colors.on,.045,5);
+  if(state.coordination) drawConnections(ref.coordination,colors.zinc,.065);
+  if(typeof vWT.addLabel==='function') {
+    const labels=['3HS4 · AZM A701 · Zn A301 (violett)'];
+    if(state.coordination) labels.push('Violett, durchgezogen: Zn-Koordination ('+ref.coordination.length+')');
+    if(state.onContacts) labels.push('Petrol, gestrichelt: O/N-Nähe ('+ref.onPairs.length+')','Kein H-Brückennachweis');
+    if(mapped) labels.push(`Hellgrün: P00918 ${mapped.letter}${mapped.sequencePosition} → A ${mapped.resn}${mapped.resi}`);
+    if(state.proteinFade>0) labels.push('Proteinfarben aufgehellt: '+state.proteinFade+' %');
+    labels.forEach((text,i)=>vWT.addLabel(text,{useScreen:true,position:{x:8,y:8+i*18,z:0},fontSize:12,fontColor:'#1f2937',backgroundColor:'white',backgroundOpacity:.85}));
+  }
+  if(refit) vWT.zoomTo(selection(state.mode==='full'?[...ref.proteinIndices,...ref.ligandIndices,ref.zincIndex]:[...pocketIndices,...ref.ligandIndices,ref.zincIndex]));
+  vWT.render();
+  const styleName={cartoon:'Cartoon',both:'Cartoon + Stick',stick:'Ball&Stick'}[state.style];
+  el('complexModeStatus').textContent=`${state.mode==='full'?'Gesamtansicht':'Bindungstasche'} · ${styleName}${state.mode==='pocket'?` · ${state.radius} Å · ${pocket.length} Proteinreste`:''}`;
+  el('complexInfo').textContent=`RCSB/PDB 3HS4 · experimenteller Referenzkomplex
+Gewählt: Proteinkette A, AZM A701, Zn A301 (PDB-Autorenkennungen). AZM A702/A703, Wasser und Glycerol werden hier ausgeblendet.
+Ansicht: ${state.mode==='full'?'Gesamtansicht':'Bindungstasche'} · Protein-Darstellung: ${styleName} · gültiger Radius ${state.radius} Å: ${pocket.length} Proteinreste · Kontaktzone ≤ 4 Å: ${contacts.length} Proteinreste.
+Nur geometrische Nachbarschaft in dieser Koordinatendatei; keine automatische Zuordnung zur eigenen Sequenz.`;
+  const describe=i=>{const a=byIndex.get(i);return `${a.resn} A${a.resi} ${a.atom}`;};
+  const rows=[];
+  if(state.coordination) rows.push('Violette, durchgezogene Linien: im PDB-LINK-Datensatz dokumentierte Zn-Koordination.',...ref.coordination.map(p=>`${describe(p.from)} — ${describe(p.to)}: ${p.distance.toFixed(2)} Å`));
+  if(state.onContacts) rows.push('Petrolfarbene, gestrichelte Linien: O/N-Abstände ≤ 3,5 Å, keine H-Brückenbestimmung.',...ref.onPairs.map(p=>`${describe(p.from)} — ${describe(p.to)}: ${p.distance.toFixed(2)} Å`));
+  el('complexDistances').textContent=rows.length?rows.join('\n'):'Keine Abstandslinien eingeschaltet. Zn-Koordination und O/N-Nähe lassen sich getrennt einschalten.';
+  updateComplexButtons();
+}
+function changeComplexView(patch,options) {
+  activeComplexReference();
+  if(Object.hasOwn(patch,'radius')) complexPocketResidues(patch.radius);
+  if(Object.hasOwn(patch,'style') && !['cartoon','both','stick'].includes(patch.style)) throw new Error('Bitte eine der angebotenen Pocket-Darstellungen wählen.');
+  if(Object.hasOwn(patch,'proteinFade')) patch={...patch,proteinFade:validateProteinFade(patch.proteinFade)};
+  const before={...complexViewState}; Object.assign(complexViewState,patch);
+  try {renderComplexView(options);} catch(error) {Object.assign(complexViewState,before);updateComplexButtons();throw error;}
+}
+function complexFeedback(message,kind='ok') {feedback('complexStatus',message,kind);setStatus(message,kind);}
+function complexFailure(where,error) {console.error(where,error);complexFeedback(where+': '+(error?.message || String(error)),'warn');}
+function readComplexRadius() {
+  const value=el('pocketRadius').value;
+  try {complexPocketResidues(value);el('pocketRadius').removeAttribute('aria-invalid');return Number(value);}
+  catch(error) {el('pocketRadius').setAttribute('aria-invalid','true');throw error;}
+}
+function downloadURI(uri,filename) {
+  const link=document.createElement('a');link.href=uri;link.download=filename;document.body.appendChild(link);link.click();link.remove();
+}
+async function screenshotViewer(viewer,filename) {
+  if(!viewer) throw new Error('Viewer ist nicht initialisiert.');
+  if(typeof viewer.pngURI==='function') {downloadURI(await viewer.pngURI(),filename);return;}
+  const canvas=viewer.getContainer?.()?.querySelector('canvas');
+  if(canvas?.toDataURL) {downloadURI(canvas.toDataURL('image/png'),filename);return;}
+  throw new Error('Screenshot ist in diesem Browser nicht verfügbar.');
+}
+
+function wireComplexUI() {
+  el('btnLoadComplex').addEventListener('click',async()=>{
+    const ticket=++structureEpoch.wt,isCurrent=()=>ticket===structureEpoch.wt;
+    feedback('modelStatusWT','Experimenteller Referenzkomplex 3HS4 wird geprüft …');
+    feedback('complexStatus','3HS4, AZM A701, Zn A301 und Referenzzuordnung werden geprüft …');
+    try {
+      const loaded=await readStructurePDB(DEFAULTS.pdbComplex,isCurrent);if(!loaded || !isCurrent()) return;
+      loaded.reference=validate3HS4Reference(loaded);if(!isCurrent())return;
+      el('fileWT').value='';el('pdbWT').value='';
+      const displayed=installStructure('wt',loaded,'complex');
+      if(displayed===null) feedback('complexStatus','Referenzdaten geprüft. Die 3D-Darstellung folgt beim Öffnen von „Struktur & Funktion“.');
+    } catch(error) {
+      if(!isCurrent())return;
+      const message='Referenzimport nicht übernommen: '+error.message+(structureRecords.wt?' Die zuvor gültige Strukturquelle bleibt erhalten.':'');
+      feedback('modelStatusWT',message,'warn');complexFeedback(message,'warn');
+    }
+    refreshControls();
+  });
+  el('btnShowPocket').addEventListener('click',()=>{try{changeComplexView({mode:'pocket',radius:readComplexRadius(),style:el('pocketStyle').value},{refit:true});complexFeedback(`Bindungstasche um AZM A701: ${complexPocketResidues(complexViewState.radius).length} Proteinreste innerhalb ${complexViewState.radius} Å.`);}catch(error){complexFailure('Bindungstasche',error);}});
+  el('btnShowFullComplex').addEventListener('click',()=>{try{changeComplexView({mode:'full'},{refit:true});complexFeedback('Gesamtansicht der Proteinkette A mit AZM A701 und Zn A301. Eingeschaltete Hervorhebungen bleiben erhalten.');}catch(error){complexFailure('Gesamtansicht',error);}});
+  el('pocketRadius').addEventListener('input',()=>{if(!inComplexContext())return;try{changeComplexView({radius:readComplexRadius()});complexFeedback(`Radius ${complexViewState.radius} Å übernommen. ${complexViewState.mode==='full'?'Gesamtansicht bleibt aktiv; „Bindungstasche“ zeigt den gewählten Bereich.':'Die Pocket-Ansicht ist aktualisiert; die Kamera bleibt erhalten.'}`);}catch(error){complexFailure('Radius',error);}});
+  el('pocketStyle').addEventListener('change',()=>{if(!inComplexContext())return;try{changeComplexView({style:el('pocketStyle').value});complexFeedback(`Protein-Darstellung aktualisiert. ${complexViewState.mode==='full'?'Gesamtansicht':'Bindungstasche'} und Kamera bleiben erhalten; AZM behält sein Kugel-Stab-Modell.`);}catch(error){complexFailure('Protein-Darstellung',error);}});
+  const applyProteinFade=value=>{
+    if(!inComplexContext())return;
+    try {
+      changeComplexView({proteinFade:value});
+      complexFeedback(complexViewState.proteinFade===0?'Originalfarben des Proteins wiederhergestellt. Blickrichtung und Zoom bleiben erhalten.':'Proteinfarben um '+complexViewState.proteinFade+' % aufgehellt. AZM, Zink und Abstandslinien behalten ihre Farben; Blickrichtung und Zoom bleiben erhalten.');
+    } catch(error) {updateProteinFadeControl();complexFailure('Proteinfarben',error);}
+  };
+  el('proteinFade').addEventListener('input',()=>applyProteinFade(el('proteinFade').value));
+  el('btnResetProteinFade').addEventListener('click',()=>applyProteinFade(0));
+  el('btnZoomLigand').addEventListener('click',()=>{try{performComplexDrawing(()=>{const ref=ensureComplexModel();vWT.zoomTo({model:0,index:[...ref.ligandIndices,ref.zincIndex]});vWT.render();});complexFeedback('Auf das gewählte AZM A701 und Zn A301 gezoomt.');}catch(error){complexFailure('Ligandenzoom',error);}});
+  for(const [id,key,label] of [['btnToggleContacts','contacts','Kontaktzone ≤ 4 Å'],['btnToggleHBonds','onContacts','Geometrische O/N-Kontakte ≤ 3,5 Å'],['btnToggleCoordination','coordination','Dokumentierte Zn-Koordination']]) el(id).addEventListener('click',()=>{
+    try{changeComplexView({[key]:!complexViewState[key]});const ref=activeComplexReference();complexFeedback(`${label}: ${complexViewState[key]?'AN':'AUS'}.`+(key==='onContacts'?` ${complexViewState[key]?ref.onPairs.length:0} petrolfarbene, gestrichelte Linien; kein Nachweis von Wasserstoffbrücken.`:key==='coordination'?` ${complexViewState[key]?ref.coordination.length:0} violette, durchgezogene Linien.`:''));}catch(error){complexFailure(label,error);}
+  });
+  el('btnClearDrawings').addEventListener('click',()=>{try{changeComplexView({onContacts:false,coordination:false});complexFeedback('Abstandslinien gelöscht: O/N-Kontakte und Zn-Koordination sind ausgeschaltet. Die Kontaktzone bleibt unverändert.');}catch(error){complexFailure('Linien löschen',error);}});
+  el('btnMapReference').addEventListener('click',()=>{
+    try {
+      const mapped=complexResidueMapping(el('referencePos').value);
+      if(!mapped.modeled) {changeComplexView({referencePosition:null});feedback('referenceMappingStatus',`P00918 ${mapped.resn} ${mapped.sequencePosition} (${mapped.letter}) → keine modellierten Koordinaten in 3HS4 Kette A. Die Positionen 1–3 fehlen; es wurde kein Strukturrest markiert.`,'warn');return;}
+      const outside=complexViewState.mode==='pocket' && !complexPocketResidues(complexViewState.radius).some(r=>r.resi===mapped.resi);
+      changeComplexView({referencePosition:mapped.sequencePosition,...outside?{mode:'full'}:{}});
+      performComplexDrawing(()=>{vWT.zoomTo({model:0,index:mapped.atomIndices});vWT.render();});
+      feedback('referenceMappingStatus',`P00918 ${mapped.resn} ${mapped.sequencePosition} (${mapped.letter}) → 3HS4 Kette A, PDB-Rest ${mapped.resn} ${mapped.resi}. Hellgrün markiert und herangezoomt.${outside?' Dafür wurde die Pocket-Ansicht verlassen.':''} „Gesamtansicht“ zeigt wieder den ganzen Komplex.`,'ok');
+      complexFeedback('Geprüften Referenzrest markiert und herangezoomt. Diese Zuordnung gilt nicht automatisch für deine Eingabesequenz.');
+    }catch(error){feedback('referenceMappingStatus',error.message,'warn');complexFailure('Referenzzuordnung',error);}
+  });
+  el('btnClearReference').addEventListener('click',()=>{try{changeComplexView({referencePosition:null});el('referencePos').value='';feedback('referenceMappingStatus','Referenzmarkierung entfernt. Die Kamera bleibt erhalten.');complexFeedback('Referenzmarkierung entfernt.');}catch(error){complexFailure('Markierung entfernen',error);}});
+  for(const [id,side,name]of [['btnShotWT','wt','Ausgangsstruktur.png'],['btnShotMut','mut','Vergleichsstruktur.png'],['btnShotPocket','wt','3HS4_AZM_A701.png']]) el(id).addEventListener('click',async()=>{
+    try{
+      if(!structureRecords[side] || !structureRendered[side] || !isViewerVisible(side) || (id==='btnShotWT'&&inComplexContext()) || (id==='btnShotPocket'&&!inComplexContext())) throw new Error('Bitte zuerst die passende, geladene Ansicht im zugehörigen Arbeitsbereich öffnen.');
+      await screenshotViewer(ensureViewer(side),name);setStatus('PNG der aktuellen Ansicht gespeichert.','ok');
+    }catch(error){feedback(inComplexContext()?'complexStatus':'viewerNotice','PNG-Export: '+error.message,'warn');setStatus('PNG-Export nicht abgeschlossen.','warn');}
+  });
+  el('btnOpenProteinsPlus').addEventListener('click',()=>window.open('https://proteins.plus/','_blank'));
+  el('btnOpenRCSB').addEventListener('click',()=>window.open('https://www.rcsb.org/structure/3HS4','_blank'));
+}
+
+
+/* V0.2a.3: learning navigation and notes never load or redraw a molecule. */
+const CA2_GUIDE_FIELDS = {hypothesis:'guideHypothesis',observation:'guideObservation',explanation:'guideExplanation'};
+const CA2_GUIDE_TITLES = ['Orientieren','Vermuten','Untersuchen','Begründen'];
+const ca2GuideState = {active:false,step:0,hypothesis:'',observation:'',explanation:''};
+let ca2GuideCopyTicket = 0;
+function saveCA2Guide() {LS.set('learning',JSON.stringify({schema:1,...ca2GuideState}));}
+function restoreCA2Guide() {
+  const saved=LS.get('learning','');
+  if(!saved) {renderCA2Guide();return;}
+  try {
+    const data=JSON.parse(saved);
+    if(data?.schema!==1 || typeof data.active!=='boolean' || !Number.isInteger(data.step) || data.step<0 || data.step>3 || Object.keys(CA2_GUIDE_FIELDS).some(key=>typeof data[key]!=='string'||data[key].length>2000)) throw new Error('Ungültige Lernnotizen.');
+    for(const key of ['active','step',...Object.keys(CA2_GUIDE_FIELDS)]) ca2GuideState[key]=data[key];
+    for(const [key,id] of Object.entries(CA2_GUIDE_FIELDS)) el(id).value=ca2GuideState[key];
+    feedback('guideNoteStatus','Lernnotizen wiederhergestellt. Die Struktur bei Bedarf erneut laden; die Texte bestätigen keine dargestellte oder geprüfte Szene.');
+  } catch(_) {feedback('guideNoteStatus','Gespeicherte Lernnotizen konnten nicht gelesen werden. Du kannst neue Notizen eingeben.','warn');}
+  renderCA2Guide();
+}
+function resetCA2Guide(active=false) {
+  ca2GuideCopyTicket++;
+  Object.assign(ca2GuideState,{active,step:0,hypothesis:'',observation:'',explanation:''});
+  for(const id of Object.values(CA2_GUIDE_FIELDS)) el(id).value='';
+  el('guideScience').open=false;el('guideNotes').open=false;
+  LS.del('learning');feedback('guideNoteStatus','');renderCA2Guide();
+  if(active)saveCA2Guide();
+}
+function ca2GuideReport() {
+  const note=key=>ca2GuideState[key].trim() || '(noch keine eigene Notiz)';
+  return ['PROTEINLABOR V0.2a.4 – CA2-Lernnotizen',
+    'Referenzbeispiel: experimentelle Röntgenstruktur 3HS4, Proteinkette A, AZM A701, Zn A301.',
+    'Eigene Einträge; keine automatische fachliche Bewertung.',
+    '', 'MEINE VERMUTUNG',note('hypothesis'),'', 'MEINE BEOBACHTUNG',note('observation'),'',
+    'MEINE BEGRÜNDUNG UND IHRE GRENZE',note('explanation'),'',
+    'Quellen zum Gegenprüfen:', 'https://www.rcsb.org/structure/3HS4',
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC2765883/'].join('\n');
+}
+function updateCA2GuideControls() {
+  if(!el('ca2Guide'))return;
+  const ready=inComplexContext() && !!structureRecords.wt?.reference && structureRendered.wt && isViewerVisible('wt');
+  el('btnGuideOverview').disabled=!ready;el('btnGuideInvestigate').disabled=!ready;
+  const message=ready?'Geprüfte 3HS4-Ansicht verfügbar. Die Lernansichten werden nur auf Knopfdruck eingestellt.':inComplexContext()?'Referenzquelle vorhanden; die 3D-Ansicht ist hier derzeit nicht sichtbar. Öffne „Struktur & Funktion“ oder lade bei einem Anzeigefehler den Komplex erneut. Texte und Notizen bleiben erreichbar.':'Für die Moleküluntersuchung den Referenzkomplex 3HS4 ausdrücklich laden. Deine Lernnotizen bleiben davon unabhängig erhalten.';
+  if(el('guideViewStatus').textContent!==message)feedback('guideViewStatus',message,ready?'ok':'');
+  el('guideReport').value=ca2GuideReport();
+  el('btnGuideCopy').disabled=!Object.keys(CA2_GUIDE_FIELDS).some(key=>ca2GuideState[key].trim());
+}
+function renderCA2Guide({focus=false}={}) {
+  el('ca2GuidePanel').hidden=!ca2GuideState.active;
+  el('btnCA2Guide').setAttribute('aria-expanded',String(ca2GuideState.active));
+  el('btnCA2Guide').textContent=ca2GuideState.active?'Lernweg einklappen – frei untersuchen':ca2GuideState.step || Object.keys(CA2_GUIDE_FIELDS).some(key=>ca2GuideState[key])?'CA2-Lernweg fortsetzen':'CA2-Lernweg starten';
+  for(let i=0;i<4;i++)el('guideStep'+i).hidden=i!==ca2GuideState.step;
+  el('guideStepTitle').textContent=(ca2GuideState.step+1)+'. '+CA2_GUIDE_TITLES[ca2GuideState.step];
+  el('guidePosition').textContent='Schritt '+(ca2GuideState.step+1)+' von 4 · Orientieren → Vermuten → Untersuchen → Begründen';
+  el('btnGuidePrev').disabled=ca2GuideState.step===0;el('btnGuideNext').disabled=ca2GuideState.step===3;
+  updateCA2GuideControls();
+  if(focus && ca2GuideState.active){el('guideStepTitle').focus({preventScroll:true});el('guideStepTitle').scrollIntoView?.({block:'nearest'});}
+}
+function moveCA2Guide(delta) {
+  ca2GuideState.step=Math.max(0,Math.min(3,ca2GuideState.step+delta));
+  saveCA2Guide();renderCA2Guide({focus:true});
+}
+function applyCA2GuideView(kind) {
+  try {
+    if(!inComplexContext() || !structureRecords.wt?.reference || !structureRendered.wt || !isViewerVisible('wt')) throw new Error('Bitte zuerst die geprüfte 3HS4-Ansicht in „Struktur & Funktion“ sichtbar laden.');
+    const investigate=kind==='investigate';
+    if(!investigate && kind!=='overview')throw new Error('Unbekannte Lernansicht.');
+    if(investigate && !complexResidueMapping(94).modeled)throw new Error('His94 ist in dieser Referenz nicht eindeutig modelliert.');
+    changeComplexView({mode:investigate?'pocket':'full',radius:6,style:investigate?'both':'cartoon',proteinFade:investigate?45:0,referencePosition:investigate?94:null,coordination:investigate,contacts:false,onContacts:false},{refit:true});
+    el('pocketRadius').value=String(complexViewState.radius);el('pocketRadius').removeAttribute('aria-invalid');el('pocketStyle').value=complexViewState.style;el('referencePos').value=investigate?'94':'';
+    feedback('referenceMappingStatus',investigate?'P00918 HIS 94 (H) → 3HS4 Kette A, PDB-Rest HIS 94. Hellgrün markiert; die 6-Å-Tasche ist eingepasst.':'Referenzmarkierung entfernt. Die Gesamtansicht für den Lernweg ist eingepasst.');
+    complexFeedback(investigate?'Lernansicht eingestellt: 6-Å-Tasche, His94 hellgrün, Zn-Koordination, Cartoon + Stick und 45 % Aufhellung. Drehe die Ansicht und notiere deine Beobachtung.':'Lernübersicht eingestellt: Gesamtansicht, Cartoon, Originalfarben, ohne Markierung und Abstandslinien.');
+  } catch(error) {complexFailure('Lernansicht',error);}
+  updateCA2GuideControls();
+}
+function wireCA2Guide() {
+  el('btnCA2Guide').addEventListener('click',()=>{ca2GuideState.active=!ca2GuideState.active;saveCA2Guide();renderCA2Guide({focus:true});});
+  el('btnGuidePrev').addEventListener('click',()=>moveCA2Guide(-1));el('btnGuideNext').addEventListener('click',()=>moveCA2Guide(1));
+  for(const [key,id] of Object.entries(CA2_GUIDE_FIELDS))el(id).addEventListener('input',()=>{ca2GuideCopyTicket++;ca2GuideState[key]=el(id).value.slice(0,2000);saveCA2Guide();feedback('guideNoteStatus','');updateCA2GuideControls();});
+  el('btnGuideOverview').addEventListener('click',()=>applyCA2GuideView('overview'));
+  el('btnGuideInvestigate').addEventListener('click',()=>applyCA2GuideView('investigate'));
+  el('btnGuideReset').addEventListener('click',()=>{
+    if(Object.keys(CA2_GUIDE_FIELDS).some(key=>ca2GuideState[key]) && !confirm('Diese drei Lernnotizen löschen und den Lernweg neu beginnen? Sequenzen und Molekülansicht bleiben erhalten.'))return;
+    resetCA2Guide(true);renderCA2Guide({focus:true});
+  });
+  el('btnGuideCopy').addEventListener('click',async()=>{
+    const ticket=++ca2GuideCopyTicket,text=ca2GuideReport();
+    try {await copyToClipboard(text);if(ticket===ca2GuideCopyTicket)feedback('guideNoteStatus','Eigene Lernnotizen kopiert. Sie wurden nicht automatisch fachlich bewertet.','ok');}
+    catch(_) {if(ticket!==ca2GuideCopyTicket)return;el('guideReport').value=text;el('guideReport').focus();el('guideReport').select();feedback('guideNoteStatus','Automatisches Kopieren ist nicht verfügbar. Der Text ist markiert: mit Strg+C / ⌘C kopieren.','warn');}
+  });
+}
+
+/* V0.2a.4 AZM tools start: only explicit copy or external-link actions. */
+const AZM_SMILES = "CC(=O)Nc1nnc(s1)S(=O)(=O)N";
+let azmCopyTicket = 0;
+function wireAZMTools() {
+  const cancelCopy = () => {azmCopyTicket++;feedback('azmCopyStatus','');};
+  for(const id of ['btnGuidePrev','btnGuideNext','btnCA2Guide','navSequence','navComparison','navFunction','btnGuideReset','btnResetAll','btnLoadDefaults','openAZMMolLab'])el(id).addEventListener('click',cancelCopy);
+  for(const id of Object.values(CA2_GUIDE_FIELDS))el(id).addEventListener('input',cancelCopy);
+  el('btnCopyAZMSmiles').addEventListener('click',async()=>{
+    const ticket=++azmCopyTicket,startingFocus=document.activeElement;
+    const current=()=>ticket===azmCopyTicket && activeWorkArea==='function' && ca2GuideState.active && ca2GuideState.step===1;
+    feedback('azmCopyStatus','');
+    try {
+      await copyToClipboard(AZM_SMILES);
+      if(current())feedback('azmCopyStatus','SMILES von Acetazolamid kopiert.','ok');
+    } catch(_) {
+      if(!current())return;
+      if(document.activeElement===startingFocus || document.activeElement===el('btnCopyAZMSmiles')) {
+        el('azmSmiles').focus();el('azmSmiles').select();
+        feedback('azmCopyStatus','Automatisches Kopieren ist nicht verfügbar. Der SMILES ist markiert: mit Strg+C / ⌘C kopieren.','warn');
+      } else {
+        feedback('azmCopyStatus','Automatisches Kopieren ist nicht verfügbar. Markiere den SMILES im Feld und kopiere ihn mit Strg+C / ⌘C.','warn');
+      }
+    }
+  });
+}
+/* V0.2a.4 AZM tools end. */
+
+document.addEventListener("DOMContentLoaded", () => {
+  for (const [area, config] of Object.entries(WORK_AREAS)) el(config.button).addEventListener('click', () => selectWorkArea(area));
+  el('showFunctionFromComparison').addEventListener('click', event => {event.preventDefault();selectWorkArea('function');});
+  el("mode").addEventListener("change", setModeUI);
+  el("btnLoadDefaults").addEventListener("click", () => {loadDefaults();resetCA2Guide();});
+  el("btnResetAll").addEventListener("click", () => {
+    if (!confirm("Diesen PROTEINLABOR-Arbeitsstand einschließlich Lernnotizen zurücksetzen? Andere Anwendungen und ihre gespeicherten Daten bleiben erhalten.")) return;
+    LS.reset();
+    loadDefaults();
+    resetCA2Guide();
+    feedback("sequenceStatus", "Dieser Arbeitsstand wurde zurückgesetzt. Die geprüfte CA2-Referenz ist bereit.", "ok");
+  });
+  el("dna").addEventListener("input", () => invalidateBase("dna", "DNA geändert. Bitte neu übersetzen; bisherige Ergebnisse sind ungültig."));
+  el("protein").addEventListener("input", () => invalidateBase("protein", "Proteinsequenz geändert. Mit „Protein prüfen & FASTA erstellen“ übernehmen."));
+  el("fastaWT").addEventListener("input", () => invalidateBase("fasta", "FASTA geändert. Mit „Eingefügtes FASTA prüfen & übernehmen“ bestätigen."));
+
+  el("btnDNAExample").addEventListener("click", () => {
+    el("dna").value = DEFAULTS.dnaExample;
+    invalidateBase("dna", "Synthetisches DNA-Beispiel eingesetzt. Erwartet: MSHHWGYGKHNG (12 AS) + TAA. Zum Prüfen „DNA → Protein übersetzen“ wählen.");
+  });
+  el("btnTranslate").addEventListener("click", () => {
+    invalidateBase("dna", "DNA wird geprüft.");
+    try {
+      const result = translateDNA(el("dna").value);
+      if (result.seq) acceptBase(result.seq, { kind: "dna", header: "DNA_Fragment" });
+      showTranslation(result);
+      if (!result.seq) feedback("sequenceStatus", "Vor dem ersten Stop bzw. aus den vorhandenen Basen entsteht keine Aminosäure. Es gibt keinen Protein-/FASTA-Export.", "warn");
+    } catch (error) {
+      feedback("dnaStatus", error.message, "warn");
+      feedback("sequenceStatus", "Keine Übersetzung freigegeben. Bitte die DNA-Eingabe korrigieren.", "warn");
+    }
+    refreshControls();
+    persistWorkspace();
+  });
+  el("btnUseWT").addEventListener("click", () => acceptBase(DEFAULTS.seqWT, { kind: "reference", header: "CA2_P00918_WT" }));
+  el("btnClearDNA").addEventListener("click", () => {
+    const usedDNA = el("dna").value !== "" || draftKind === "dna";
+    el("dna").value = "";
+    if (usedDNA) invalidateBase("dna", "DNA-Feld geleert. Eine neue DNA oder eine andere Ausgangssequenz wählen.");
+    refreshControls();
+    persistWorkspace();
+  });
+  el("btnMakeFASTA").addEventListener("click", () => {
+    try {
+      const seq = normalizeProtein(el("protein").value);
+      const meta = baseRecord && baseRecord.seq === seq ? baseRecord : { kind: "protein", header: "Eigene_Sequenz" };
+      acceptBase(seq, meta);
+    } catch (error) {
+      invalidateBase("protein", error.message);
+      feedback("fastaStatus", error.message, "warn");
+    }
+  });
+  el("btnUseFASTA").addEventListener("click", () => {
+    try {
+      const parsed = parseFASTA(el("fastaWT").value);
+      acceptBase(parsed.seq, { kind: "fasta", header: parsed.header });
+    } catch (error) {
+      invalidateBase("fasta", error.message);
+      feedback("fastaStatus", error.message, "warn");
+    }
+  });
+  el("btnCopyWT").addEventListener("click", () => copyResult("WT", false));
+  el("btnCopyWTSeq").addEventListener("click", () => copyResult("WT", true));
+  el("btnCopyMut").addEventListener("click", () => copyResult("Mut", false));
+  el("btnCopyMutSeq").addEventListener("click", () => copyResult("Mut", true));
+  el("btnOpenColab").addEventListener("click", () => {
+    window.open("https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb", "_blank", "noopener,noreferrer");
+  });
+  el("mutPreset").addEventListener("change", () => {
+    invalidateMutant("Mutationsauswahl geändert. Bitte Mutantensequenz neu erzeugen.");
+    updateMutInfo();
+    persistWorkspace();
+  });
+  ["mutPos", "mutFrom", "mutTo"].forEach(id => el(id).addEventListener("input", () => {
+    invalidateMutant("Mutationsangaben geändert. Bitte neu prüfen und erzeugen.");
+    persistWorkspace();
+  }));
+  el("btnApplyMutation").addEventListener("click", () => {
+    invalidateMutant("Mutation wird geprüft.");
+    try {
+      const current = verifiedBase();
+      const preset = el("mutPreset").value;
+      let pos, from, to;
+      if (preset === "custom") {
+        pos = el("mutPos").value;
+        from = el("mutFrom").value;
+        to = el("mutTo").value;
+      } else {
+        if (current.kind !== "reference" || current.seq !== DEFAULTS.seqWT) throw new Error("Dieses CA2-Beispiel benötigt die vollständige geprüfte CA2-Referenz. Für eigene Sequenzen „Eigene Punktmutation“ wählen.");
+        ({ pos, from, to } = DEFAULTS.preset[preset]);
+      }
+      const result = applyMutationToSeq(current.seq, pos, from, to);
+      const label = `${result.current}${Number(pos)}${to.trim().toUpperCase()}`;
+      const header = `${current.header}_MUT_${label}`;
+      mutantRecord = { seq: result.mutated, baseSeq: current.seq, header, label, kind: "mutation", dnaText: "", origin: {parentSeq: current.seq, parentHeader: current.header, pos: Number(pos), from: result.current, to: to.trim().toUpperCase()} };
+      el("fastaMut").value = makeFASTA(header, result.mutated);
+      // Sequenzposition nicht als ungeprüfte PDB-Autorennummer übernehmen.
+      el("hlResi").value = "";
+      feedback("mutationStatus", `${label}: genau ein Rest geändert, Länge ${result.mutated.length} AS. Mutantensequenz bereit. Eine zugehörige Struktur ist noch nicht geladen.`, "ok");
+    } catch (error) { feedback("mutationStatus", error.message, "warn"); }
+    refreshControls();
+    persistWorkspace();
+  });
+
+  // Station 4 controls
+
+  document.getElementById("style").addEventListener("change", () => {
+    try {
+      ensureViewers();
+      const mark = el("hlResi").value;
+      applyStyleBoth();
+      el("hlResi").value = mark; highlightBoth(mark);
+    } catch (error) { setStatus(error.message, "warn"); }
+  });
+
+  document.getElementById("color").addEventListener("change", () => {
+    try {
+      ensureViewers();
+      const mark = el("hlResi").value;
+      applyStyleBoth();
+      el("hlResi").value = mark; highlightBoth(mark);
+    } catch (error) { setStatus(error.message, "warn"); }
+  });
+
+  document.getElementById("sync").addEventListener("change", setupSync);
+
+  document.getElementById("btnHighlight").addEventListener("click", () => {
+    try {
+      ensureViewers();
+      const mark = el("hlResi").value;
+      applyStyleBoth();
+      el("hlResi").value = mark; highlightBoth(mark);
+      setupSync();
+      setStatus("Strukturrest in der gewählten Kette markiert. Keine automatische Gleichsetzung mit einer Sequenzposition.");
+    } catch (error) { setStatus(error.message, "warn"); }
+  });
+
+  el('btnLoadWT').addEventListener('click', () => loadComparisonStructure('wt'));
+  el('btnLoadMut').addEventListener('click', () => loadComparisonStructure('mut'));
+  el('btnSwapWTMut').addEventListener('click', () => {
+    try { swapVariants(); } catch (error) { feedback('mutationStatus', error.message, 'warn'); }
+  });
+  el('btnExitComplex').addEventListener('click', exitComplex);
+  for (const side of ['wt','mut']) {
+    const suffix = sideSuffix(side);
+    el('file' + suffix).addEventListener('change', () => structureInputChanged(side, 'file'));
+    el('pdb' + suffix).addEventListener('input', () => structureInputChanged(side, 'pdb'));
+    el('chain' + suffix).addEventListener('change', () => chooseChain(side));
+  }
+
+  document.getElementById("btnOverlay").addEventListener("click", () => {
+    try {
+      ensureViewers();
+      if (!wtRaw || !mutRaw || inComplexContext()) {
+        alert("Bitte zuerst WT und Mutante laden (damit Rohdaten vorhanden sind).");
+        return;
+      }
+
+      stopComparisonView();
+      // Overlay im WT-Viewer
+      structureRendered.wt = false;
+      vWT.clear();
+      vWT.addModel(wtRaw, wtFmt || "pdb");
+      vWT.addModel(mutRaw, mutFmt || "pdb");
+      overlayActive = false;
+
+      // Farben fest (übersichtlich)
+      vWT.setStyle({}, {});
+      for (const [index, side] of ['wt','mut'].entries()) {
+        const record = structureRecords[side], chain = record.inspection.chains[record.selectedChain];
+        vWT.setStyle(chain ? {model:index,chain:chain.id} : {model:index}, {cartoon:{color:index === 0 ? 'steelblue' : 'tomato'}});
+      }
+
+      el("hlResi").value = "";
+
+      vWT.zoomTo();
+      vWT.render();
+
+      overlayActive = true; structureRendered.wt = true; refreshControls();
+      el("modelStatusWT").textContent = "Gemeinsame Rohkoordinaten: links geladenes Modell blau, rechts geladenes Modell rot. Kein Strukturfit.";
+      setStatus("Rohstrukturen gemeinsam angezeigt, ohne geometrische Ausrichtung. Die getrennten Datenkarten nennen den jeweiligen Sequenzzuordnungsstatus.");
+    } catch (e) {
+      console.error(e);
+      overlayActive = false; structureRendered.wt = false; clearViewer(vWT);
+      feedback("modelStatusWT", "Die gemeinsame Anzeige ist fehlgeschlagen: " + e.message + ". Die geprüften Strukturquellen bleiben in den Datenkarten erhalten.", "warn");
+      refreshControls();
+    }
+  });
+
+// Station 5: independent, validated reference context.
+  wireComplexUI();
+  wireCA2Guide();
+  wireAZMTools();
+
+
+  // Boot
+  setModeUI();
+  updateMutInfo();
+  if (!restoreFromStorage()) loadDefaults();
+  restoreCA2Guide();
+  refreshControls();
+  setStatus("Sequenzarbeit bereit. Strukturdateien werden separat geladen.", "ok");
+});
+</script>
+</body>
+</html>

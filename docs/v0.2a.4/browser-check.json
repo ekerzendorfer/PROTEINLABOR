@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-05",
+  "candidate_commit": "4ba1d2cdb7495aa4df4346588f61eefa3231e2e2",
+  "candidate_url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4ba1d2cdb7495aa4df4346588f61eefa3231e2e2/versions/v0.2a.4/index.html",
+  "candidate_sha256": "6f4f5ea6b95f0c91f1d965d98036fea76093a49acb893dfa17b885d50c576277",
+  "browser": "Cloud Chrome; normal UI actions and read-only DOM measurements",
+  "visible_medical_entry": "pass",
+  "visible_molecular_portrait": "pass; exact SVG, groups and formula inspected",
+  "clipboard": {
+    "result": "pass",
+    "observed_text": "CC(=O)Nc1nnc(s1)S(=O)(=O)N",
+    "method": "actual copy-button click followed by reading the browser clipboard"
+  },
+  "notes": {
+    "result": "pass",
+    "actions": [
+      "portrait close/open",
+      "next/previous step",
+      "sequence/function area switch",
+      "return after opening MOLLAB-PRO"
+    ],
+    "test_note": "own test note retained and subsequently cleared"
+  },
+  "desktop": {
+    "viewport_width": 1348,
+    "scroll_width": 1348,
+    "visual_inspection": "medical entry and molecule portrait readable without overlapping atom labels"
+  },
+  "layout": [
+    {
+      "frame_width": 390,
+      "step": 1,
+      "viewport_width": 375,
+      "scroll_width": 375,
+      "medicine_width": 301
+    },
+    {
+      "frame_width": 390,
+      "step": 2,
+      "viewport_width": 375,
+      "scroll_width": 375,
+      "molecule_width": 261,
+      "copy_width": 253,
+      "handoff_width": 253
+    },
+    {
+      "frame_width": 760,
+      "step": 2,
+      "viewport_width": 745,
+      "scroll_width": 745,
+      "molecule_width": 560,
+      "copy_width": 295.5,
+      "handoff_width": 295.5
+    },
+    {
+      "frame_width": 761,
+      "step": 2,
+      "viewport_width": 746,
+      "scroll_width": 746,
+      "molecule_width": 288.09375,
+      "copy_width": 286,
+      "handoff_width": 286
+    }
+  ],
+  "layout_note": "Frame widths include the 15-pixel vertical scrollbar; no horizontal document overflow in the measured app.",
+  "mollab_handoff": {
+    "new_tab": "pass",
+    "observed_url": "https://ekerzendorfer.github.io/MOLLAB_PRO/?smiles=CC%28%3DO%29Nc1nnc%28s1%29S%28%3DO%29%28%3DO%29N&name=Acetazolamid+%28AZM%29&source=proteinlabor",
+    "automatic_2d_import": "not verified; empty editor because target viewer initialization failed first",
+    "generated_3d": "not verified; target button disabled",
+    "observed_error": "TypeError: Cannot read properties of null (reading 'getParameter') at Renderer.initGL",
+    "source_interpretation": "Existing target import waits for the JSME editor and 3D viewer. This cloud browser did not provide the required WebGL context.",
+    "target_repository_modified": false
+  },
+  "limits": [
+    "No new rendered 3D scene or PNG claimed",
+    "Author acceptance groups 1–4 remain open",
+    "Real MOLLAB-PRO molecule takeover and optional generated 3D must still be checked in author acceptance group 3"
+  ]
+}

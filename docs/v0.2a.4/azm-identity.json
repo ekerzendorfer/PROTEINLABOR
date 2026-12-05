@@ -1,0 +1,141 @@
+{
+  "name": "Acetazolamid",
+  "pdb_component_id": "AZM",
+  "pubchem_cid": 1986,
+  "smiles": "CC(=O)Nc1nnc(s1)S(=O)(=O)N",
+  "smiles_provenance": "RCSB CCD AZM: OpenEye canonical SMILES",
+  "rdkit_canonical_smiles": "CC(=O)Nc1nnc(S(N)(=O)=O)s1",
+  "inchi_key": "BZKPWHYZMXOIDC-UHFFFAOYSA-N",
+  "molecular_formula": "C4H6N4O3S2",
+  "formal_charge": 0,
+  "chiral_atom_count": 0,
+  "potential_stereogenic_elements": 0,
+  "heavy_atom_count": 13,
+  "hydrogen_count": 6,
+  "bond_count": 13,
+  "aromatic_ring_atom_count": 5,
+  "structure_state": "neutral molecular form; not a claim about solution or enzyme-bound protonation",
+  "atom_index_convention": "zero-based RDKit atom indices in the stated input SMILES",
+  "groups": [
+    {
+      "id": "acetamide",
+      "name_de": "Acetamidgruppe",
+      "formula_fragment": "–NH–C(=O)–CH₃",
+      "color": "#DCEEFF",
+      "color_name_de": "hellblau",
+      "atom_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "smarts": "[CH3][CX3](=[OX1])[NX3H1]",
+      "atom_symbols": [
+        "C",
+        "C",
+        "O",
+        "N"
+      ],
+      "internal_bond_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "thiadiazole",
+      "name_de": "1,3,4-Thiadiazolring",
+      "formula_fragment": "C₂N₂S (aromatischer Fünfring)",
+      "color": "#E9E0FA",
+      "color_name_de": "hellviolett",
+      "atom_indices": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "smarts": "[c]1[n][n][c][s]1",
+      "atom_symbols": [
+        "C",
+        "N",
+        "N",
+        "C",
+        "S"
+      ],
+      "internal_bond_indices": [
+        4,
+        5,
+        6,
+        7,
+        12
+      ]
+    },
+    {
+      "id": "sulfonamide",
+      "name_de": "Sulfonamidgruppe",
+      "formula_fragment": "–S(=O)₂–NH₂",
+      "color": "#FFE8C7",
+      "color_name_de": "hellorange",
+      "atom_indices": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "smarts": "[SX4](=[OX1])(=[OX1])[NX3H2]",
+      "atom_symbols": [
+        "S",
+        "O",
+        "O",
+        "N"
+      ],
+      "internal_bond_indices": [
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "drawing": {
+    "path": "assets/azm-neutral.svg",
+    "width": 560,
+    "height": 250,
+    "atom_font_size_px": 27,
+    "atom_label_color": "#000000",
+    "background": "#FFFFFF",
+    "format": "responsive SVG; atom labels are font-independent vector paths",
+    "coordinate_method": "RDKit deterministic 2-D depiction, canonOrient=True, forceRDKit=True",
+    "color_meaning_de": "Strukturgruppen; keine Ladungs- oder Potentialkarte",
+    "accessible_title_id": "azm-neutral-v024-title",
+    "accessible_description_id": "azm-neutral-v024-desc",
+    "sha256": "be12ec27edc166f75d30db5ea2b0005bdd47bb094e22b1dbca06f96fb7264346"
+  },
+  "generator": {
+    "script": "build-azm.py",
+    "rdkit_version": "2026.09.3",
+    "verification_command": "python docs/v0.2a.4/build-azm.py --check"
+  },
+  "sources": [
+    {
+      "url": "https://www.rcsb.org/ligand/AZM",
+      "purpose": "chemical identity, neutral SMILES, formula, charge, zero chiral atoms"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1986",
+      "purpose": "independent identity and functional-group cross-check"
+    }
+  ],
+  "verified_invariants": [
+    "formula C4H6N4O3S2",
+    "InChIKey BZKPWHYZMXOIDC-UHFFFAOYSA-N",
+    "formal and per-atom charges zero",
+    "zero stereogenic elements",
+    "13 heavy atoms, 13 bonds and 6 hydrogens",
+    "no radicals",
+    "three SMARTS-verified groups partition all heavy atoms",
+    "one aromatic C2N2S ring",
+    "explicit CH3, NH and NH2 labels",
+    "inline-safe SVG with accessible title and description"
+  ]
+}

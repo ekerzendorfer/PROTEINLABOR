@@ -3,20 +3,33 @@
 Browseranwendung für den Chemie- und Biologieunterricht. Die Entwicklung erfolgt
 in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten.
 
-## Aktueller freigegebener Stand: V0.2a.3 – illustrierte Fachbegleitung
+## Aktueller freigegebener Stand: V0.2a.4 – AZM als Molekül und Arzneistoff
 
-**Autorenfreigabe am 05.12.2026: „1–3 bestanden, V0.2a.3 freigegeben“.**
-Alle drei realen Abnahmegruppen für die illustrierte Fachbegleitung sind abgeschlossen.
+**Autorenfreigabe am 05.12.2026: „1–4 bestanden, V0.2a.4 freigegeben.“**
+Alle vier realen Prüfgruppen sind abgeschlossen, einschließlich der
+Übernahme in MOLLAB-PRO und der dort gesondert ausgelösten 3D-Erzeugung.
 Die Startdatei übernimmt den geprüften Code mit ausschließlich angepasstem
 Seitentitel und Versionskennzeichnung.
 
-- **[PROTEINLABOR V0.2a.3 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
-- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2a.3_ABNAHME.html)
-- [Abnahmearchiv](docs/V0.2a.3_ABNAHME.md) und [Prüfprotokoll mit Freigabe](docs/V0.2a.3_PRUEFUNG.md)
-- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2a.3.md)
-- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/663962a827e0a287e51bbfbcd320c956f8dcf25c/versions/v0.2a.3/index.html)
+- **[PROTEINLABOR V0.2a.4 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
+- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2a.4_ABNAHME.html)
+- [Abnahmearchiv](docs/V0.2a.4_ABNAHME.md) und [Prüfprotokoll mit Freigabe](docs/V0.2a.4_PRUEFUNG.md)
+- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2a.4.md)
+- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4ba1d2cdb7495aa4df4346588f61eefa3231e2e2/versions/v0.2a.4/index.html)
 
-Die eingefrorene Datei behält ihre damalige Kennzeichnung
+Schritt 1 enthält einen kurzen medizinischen Einstieg mit dem Beispiel
+Bergkrankheit. Schritt 2 erklärt das einzelne AZM-Molekül: genaue
+Strukturzeichnung, funktionelle Gruppen, Polarität, pH-abhängige Ladung und
+mögliche Kontakte. Eine eigene Vermutung bleibt offen; die konkrete
+AZM–CA2-Erklärung folgt in Schritt 4.
+
+Der neutrale SMILES lässt sich separat kopieren oder mit dem vorhandenen
+Übergabelink in MOLLAB-PRO öffnen. Dessen 3D-Modell wird dort ausdrücklich
+erzeugt und ist keine automatisch experimentelle Bindelage in CA2.
+Die vom Autor bestätigte vollständige Übernahme ist im Prüfbericht getrennt
+von der früheren WebGL-Grenze des entfernten Testbrowsers dokumentiert.
+
+Die eingefrorene Abnahmefassung behält ihre damalige Kennzeichnung
 „Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
 die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
 
@@ -33,7 +46,7 @@ Bildregeln und Primärquellen. Die beiden Schemata unterscheiden zusätzliches
 Mechanismuswissen vom gebundenen Zustand der 3HS4-Referenz. Im schmalen
 Fenster stehen sie untereinander.
 
-Die [Umfangsprüfung](docs/v0.2a.3/scope-check.json) weist nach: abgesehen von
+Die [Umfangsprüfung des V0.2a.3-Schritts](docs/v0.2a.3/scope-check.json) weist nach: abgesehen von
 Versionsangaben und Speicherpräfix bleibt die gesamte Skriptlogik bytegleich
 mit V0.2a.2. Neue Inhalte und CSS sind auf die Fachbegleitung begrenzt.
 Browserprüfungen bestätigen Textnavigation, Notizerhalt und lesbare Skizzen
@@ -149,6 +162,22 @@ oder Vergleichsvariante getrennt.
 
 ## Prüfstand und Autorenabnahme
 
+Die eingefrorene V0.2a.4-Abnahmefassung hat SHA-256
+`6f4f5ea6b95f0c91f1d965d98036fea76093a49acb893dfa17b885d50c576277`.
+Am **05.12.2026** hat der Autor alle **vier realen Prüfgruppen** bestanden:
+medizinischer Einstieg, Molekülporträt und Hypothese, SMILES/Übernahme in
+MOLLAB-PRO sowie schmales Fenster und Zustandserhalt.
+
+25 gezielte technische Tests sowie die chemische Identitätsprüfung bestehen.
+Die Browserprüfung zeigt lesbare neue Inhalte ohne horizontalen Überlauf bei
+390, 760, 761 und 1348 Pixeln. Der neue Kopiertext und der Ziel-Tab sind
+technisch geprüft; der vollständige externe Moleküldurchlauf ist zusätzlich
+vom Autor bestätigt. [Prüfbericht](docs/V0.2a.4_PRUEFUNG.md).
+Die [Freigabeprüfung](docs/v0.2a.4/release-check.json) bestätigt die Übernahme
+mit ausschließlich geänderter Kennzeichnung und elf erhaltenen Versionsarchiven.
+
+### Bereits abgenommene Grundlage V0.2a.3
+
 Die eingefrorene V0.2a.3-Abnahmefassung hat SHA-256
 `fb55abc8ece862ab1889d3d1e347bce1c3e9f1ba7b75d5959c8c15f1b0c18cfe`.
 Ihre drei realen Autorenprüfgruppen sind am **05.12.2026** bestanden:
@@ -191,12 +220,20 @@ gezielten technischen und drei realen Autorenprüfgruppen sowie V0.2a.1 mit
 
 ## Nächste Schritte
 
-Der nächste geplante Abschnitt ist **V0.2b: vorbereiteter Strukturvergleich**.
-Die [Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md) sieht dafür
-ein fachlich abgeglichenes Ausgangs-/Mutantenpaar, geprüfte Restzuordnung,
-eine echte räumliche Ausrichtung und nachvollziehbare Herkunft vor.
-Ein konkretes Strukturpaar und die erste Teilversion sind noch nicht
-freigegeben. Der Umfang wird in kleinen Schritten abgestimmt und abgenommen.
+Der Autor hat **H94N als Beispiel für den vorbereiteten Strukturvergleich**
+und die vorgeschlagene schrittweise Entwicklung am 05.12.2026 befürwortet.
+Nach der abgenommenen AZM-Ergänzung beginnt **V0.2b.1** als eigener kleiner Schritt:
+Ausgangsprotein und H94N-Variante fachlich kuratieren, Sequenzpositionen und
+modellierte Reste zuordnen und beide Quellen bewusst ladbar machen.
+Experimentelle Herkunft, Liganden/Metalle und fehlende Koordinaten müssen
+sichtbar auseinandergehalten werden. H94N ist damit als Entwicklungsziel
+abgestimmt; eine fertige Mutantenfunktion oder ein konkretes Strukturpaar
+wird durch die aktuelle Freigabe noch nicht bestätigt.
+
+Die echte räumliche Ausrichtung mit nachvollziehbarer Vergleichsgröße und
+der weitere geführte Mutationsweg folgen in getrennten Revisionen mit eigener
+Autorenabnahme. Die [Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md)
+bleibt als Ausgangspunkt erhalten. Eigene ColabFold-Läufe bleiben freiwillig.
 
 Die spätere Verbindung mit GENLAB erfolgt im vorhandenen Repository
 [GEN-PROTEINWERKSTATT](https://github.com/ekerzendorfer/GEN-PROTEINWERKSTATT).
@@ -207,6 +244,7 @@ COX-LAB wird separat bearbeitet.
 
 | Stand | Archiv und Nachweis |
 |---|---|
+| **V0.2a.3**, 05.12.2026 – illustrierte Fachbegleitung; drei Autorenprüfgruppen bestanden | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/663962a827e0a287e51bbfbcd320c956f8dcf25c/versions/v0.2a.3/index.html), [Prüfprotokoll](docs/V0.2a.3_PRUEFUNG.md) |
 | **V0.2a.2**, 05.12.2026 – geführter CA2-Lernweg; fünf Autorenprüfgruppen bestanden | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/9c67135f77326c7c31a9e56227134cc8fd52aa3f/versions/v0.2a.2/index.html), [Prüfprotokoll](docs/V0.2a.2_PRUEFUNG.md) |
 | **V0.2a.1-D1**, 02.12.2026 – größere Referenzansicht und hellgrüne Restmarkierung; drei Autorenprüfgruppen bestanden | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/aae8d6a610f48ba2513db94e2c286bb129954ffe/versions/v0.2a.1-d1/index.html), [Prüfprotokoll](docs/V0.2a.1-D1_PRUEFUNG.md) |
 | **V0.2a.1**, 02.12.2026 – drei Arbeitsbereiche; „1–5 bestanden, V0.2a.1 freigegeben.“ | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/86661eaa908c1cbd0e834eab647b1225580d2cd8/versions/v0.2a.1/index.html), [Prüfprotokoll](docs/V0.2a.1_PRUEFUNG.md) |
