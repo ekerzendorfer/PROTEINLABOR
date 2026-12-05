@@ -1,5 +1,37 @@
 # Änderungsprotokoll
 
+## V0.2b.3 – geführte H94N-Untersuchung, Prüffassung vom 05.12.2026
+
+**Autorenabnahme offen. `main` bleibt beim freigegebenen Stand V0.2b.2.**
+
+- Optionaler Lernweg im Strukturvergleich mit Leitfrage, vier Schritten und
+  getrennten Notizen: Vermuten, lokal beobachten, Rückgrat vergleichen,
+  begründen. Kompaktes Fachwissen trennt lokale Seitenkettenchemie,
+  globalen Cα-Vergleich und offene Fragen zu Funktion und Bindungsstärke.
+- Bewusste Nutzung der vorhandenen Vergleichswerkzeuge; Schrittnavigation
+  bewegt keine Molekülansicht und berechnet keinen Fit. Fokuswege führen
+  zu den vorhandenen Werkzeugen und von der Überlagerung zurück zur Notiz.
+- Forschungsprotokoll mit allen vier eigenen Einträgen und festen Quellen;
+  keine automatische Bewertung oder Übernahme eines Rechenwerts als Antwort.
+  Eigener Speicher, strikte Wiederherstellung und bestätigter isolierter Neustart.
+- Quellenhinweis unterscheidet den H94N-Fall 3HS4/2H4N von anderen aktuellen
+  Quellen und dem einzelnen Funktionskomplex. Frühere CA2-Notizen bleiben
+  unabhängig. Fehlender dauerhafter Speicher wird auch für Notizen erklärt.
+- **40/40 Tests bestanden**, darunter zehn neue Gruppen, 18 verspätete
+  Clipboard-Fälle und 14 ungültige Speicherdatensätze. Alle 30 bisherigen
+  B1-/B2-Tests laufen unverändert gegen B3; historische Berichte bleiben erhalten.
+- Browser bestätigt tatsächliches Kopieren, Restore-Hinweis, Quellenbindung,
+  Rückwege und isolierten Neustart. Layout bei 390, 700, 701 und 1348 px
+  Rahmenbreite ohne horizontalen Überlauf. Cloud-WebGL-Grenze bleibt dokumentiert.
+- **255 vorhandene Dateien geschützt**, darunter 13 Archive und der öffentliche
+  B2-Index. Kuratierung, Fit-Mathematik, Viewer-Lebenszyklus und Funktionskarte
+  bleiben bytegleich. Nur README und CHANGELOG weisen auf die Prüffassung hin.
+- Vier vollständige Autorenprüfgruppen sind ohne Download im Browser lesbar.
+
+[Prüffassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4591c15b13e7ea751a0e41d44ae6a99c2fea98c1/versions/v0.2b.3/index.html) ·
+[Browser-Abnahme](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/962b0be0c128c5932636a45f7c0f1b64512fff11/docs/downloads/V0.2b.3_ABNAHME.html) ·
+[Prüfbericht](docs/V0.2b.3_PRUEFUNG.md).
+
 ## V0.2b.2 – starre CA2/H94N-Überlagerung, freigegeben am 05.12.2026
 
 **Autorenfreigabe: „1–4 bestanden, V0.2b.2 freigegeben.“**

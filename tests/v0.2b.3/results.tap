@@ -1,0 +1,253 @@
+TAP version 13
+# Subtest: the immutable prepared pair commits together and preserves independent sequence work and learning notes
+ok 1 - the immutable prepared pair commits together and preserves independent sequence work and learning notes
+  ---
+  duration_ms: 658.820223
+  type: 'test'
+  ...
+# Subtest: failed source downloads, changed bytes and unavailable integrity checking preserve a previous complex scene
+ok 2 - failed source downloads, changed bytes and unavailable integrity checking preserve a previous complex scene
+  ---
+  duration_ms: 414.686141
+  type: 'test'
+  ...
+# Subtest: the pure curator verifies the true H94N sequence and the skipped author number without weakening generic sequence assignment
+ok 3 - the pure curator verifies the true H94N sequence and the skipped author number without weakening generic sequence assignment
+  ---
+  duration_ms: 232.626499
+  type: 'test'
+  ...
+# Subtest: actual geometry excludes extra components; reviewed residue 94 and local cameras survive style and color changes
+ok 4 - actual geometry excludes extra components; reviewed residue 94 and local cameras survive style and color changes
+  ---
+  duration_ms: 1289.604035
+  type: 'test'
+  ...
+# Subtest: camera coupling uses the curated fit, navigation preserves it, and overlay, swap and chain changes are guarded
+ok 5 - camera coupling uses the curated fit, navigation preserves it, and overlay, swap and chain changes are guarded
+  ---
+  duration_ms: 436.897334
+  type: 'test'
+  ...
+# Subtest: late pair responses cannot override a reset, new input, manual import or independent complex load
+    # Subtest: reset
+    ok 1 - reset
+      ---
+      duration_ms: 22.217336
+      type: 'test'
+      ...
+    # Subtest: new structure input
+    ok 2 - new structure input
+      ---
+      duration_ms: 22.566665
+      type: 'test'
+      ...
+    # Subtest: new sequence input
+    ok 3 - new sequence input
+      ---
+      duration_ms: 16.33191
+      type: 'test'
+      ...
+    # Subtest: manual structure import
+    ok 4 - manual structure import
+      ---
+      duration_ms: 36.680753
+      type: 'test'
+      ...
+    # Subtest: independent complex load
+    ok 5 - independent complex load
+      ---
+      duration_ms: 146.289633
+      type: 'test'
+      ...
+    1..5
+ok 6 - late pair responses cannot override a reset, new input, manual import or independent complex load
+  ---
+  duration_ms: 246.532329
+  type: 'test'
+  ...
+# Subtest: the newest request wins in both directions, including when a newer pair request fails
+ok 7 - the newest request wins in both directions, including when a newer pair request fails
+  ---
+  duration_ms: 488.504336
+  type: 'test'
+  ...
+# Subtest: hidden completion preserves navigation and defers both viewers; one unavailable viewer never becomes a fully visible pair
+ok 8 - hidden completion preserves navigation and defers both viewers; one unavailable viewer never becomes a fully visible pair
+  ---
+  duration_ms: 614.588367
+  type: 'test'
+  ...
+# Subtest: fitting opens only on request in its own viewer and preserves original records, models, cameras, clipping and coupling
+ok 9 - fitting opens only on request in its own viewer and preserves original records, models, cameras, clipping and coupling
+  ---
+  duration_ms: 1222.279251
+  type: 'test'
+  ...
+# Subtest: both display models are independent rigid copies with unchanged chemistry and only curated atoms in real CPU geometry
+ok 10 - both display models are independent rigid copies with unchanged chemistry and only curated atoms in real CPU geometry
+  ---
+  duration_ms: 903.377435
+  type: 'test'
+  ...
+# Subtest: navigation preserves the fitted view; PNG uses its annotated canvas; close destroys it and reopening starts from original coordinates
+ok 11 - navigation preserves the fitted view; PNG uses its annotated canvas; close destroys it and reopening starts from original coordinates
+  ---
+  duration_ms: 953.708916
+  type: 'test'
+  ...
+# Subtest: source commits and resets close obsolete fitted viewers, while a failed pair download preserves a valid overlay
+    # Subtest: new curated pair
+    ok 1 - new curated pair
+      ---
+      duration_ms: 559.208844
+      type: 'test'
+      ...
+    # Subtest: manual right import
+    ok 2 - manual right import
+      ---
+      duration_ms: 415.794877
+      type: 'test'
+      ...
+    # Subtest: independent complex
+    ok 3 - independent complex
+      ---
+      duration_ms: 418.642587
+      type: 'test'
+      ...
+    # Subtest: workspace reset
+    ok 4 - workspace reset
+      ---
+      duration_ms: 337.321071
+      type: 'test'
+      ...
+    1..4
+ok 12 - source commits and resets close obsolete fitted viewers, while a failed pair download preserves a valid overlay
+  ---
+  duration_ms: 2115.908721
+  type: 'test'
+  ...
+# Subtest: overlay creation, coordinate transfer and rendering failures retain the numerical result and all original work
+    # Subtest: viewer creation
+    ok 1 - viewer creation
+      ---
+      duration_ms: 613.067863
+      type: 'test'
+      ...
+    # Subtest: empty coordinate result
+    ok 2 - empty coordinate result
+      ---
+      duration_ms: 489.067735
+      type: 'test'
+      ...
+    # Subtest: rendering
+    ok 3 - rendering
+      ---
+      duration_ms: 562.43453
+      type: 'test'
+      ...
+    1..3
+ok 13 - overlay creation, coordinate transfer and rendering failures retain the numerical result and all original work
+  ---
+  duration_ms: 1665.683598
+  type: 'test'
+  ...
+# Subtest: all 257 pairs, proper rotation, translation and every residual agree with independent NumPy-SVD oracle
+ok 14 - all 257 pairs, proper rotation, translation and every residual agree with independent NumPy-SVD oracle
+  ---
+  duration_ms: 18.042598
+  type: 'test'
+  ...
+# Subtest: known rotation and translation, identity, 180-degree rotation and inverse use original coordinates
+ok 15 - known rotation and translation, identity, 180-degree rotation and inverse use original coordinates
+  ---
+  duration_ms: 1.337661
+  type: 'test'
+  ...
+# Subtest: a noncollinear three-point plane permits a unique rigid rotation
+ok 16 - a noncollinear three-point plane permits a unique rigid rotation
+  ---
+  duration_ms: 0.259304
+  type: 'test'
+  ...
+# Subtest: reflection remains a proper rotation with positive residual, and scaling is not fitted away
+ok 17 - reflection remains a proper rotation with positive residual, and scaling is not fitted away
+  ---
+  duration_ms: 0.39153
+  type: 'test'
+  ...
+# Subtest: invalid, degenerate and nonunique pairings are rejected instead of displaying a false zero
+ok 18 - invalid, degenerate and nonunique pairings are rejected instead of displaying a false zero
+  ---
+  duration_ms: 1.19506
+  type: 'test'
+  ...
+# Subtest: the mutation guide is opt-in and its four steps never load, fit or construct a molecular view
+ok 19 - the mutation guide is opt-in and its four steps never load, fit or construct a molecular view
+  ---
+  duration_ms: 102.699247
+  type: 'test'
+  ...
+# Subtest: learning steps and the tools/return path preserve the real original and fitted models, cameras, data and older notes
+ok 20 - learning steps and the tools/return path preserve the real original and fitted models, cameras, data and older notes
+  ---
+  duration_ms: 1083.934207
+  type: 'test'
+  ...
+# Subtest: the report remains bound to the curated CA2/H94N case and contains only the four student notes, without automatic numerical answers
+ok 21 - the report remains bound to the curated CA2/H94N case and contains only the four student notes, without automatic numerical answers
+  ---
+  duration_ms: 348.386675
+  type: 'test'
+  ...
+# Subtest: valid learning state restores independently of molecular data and old version storage, with no silent scene reconstruction
+ok 22 - valid learning state restores independently of molecular data and old version storage, with no silent scene reconstruction
+  ---
+  duration_ms: 58.715124
+  type: 'test'
+  ...
+# Subtest: malformed, foreign-case and overlength stored notes are rejected atomically instead of partially restored
+ok 23 - malformed, foreign-case and overlength stored notes are rejected atomically instead of partially restored
+  ---
+  duration_ms: 167.49441
+  type: 'test'
+  ...
+# Subtest: notes enforce their own limits, remain literal text and remain usable when persistent storage is blocked
+ok 24 - notes enforce their own limits, remain literal text and remain usable when persistent storage is blocked
+  ---
+  duration_ms: 27.78962
+  type: 'test'
+  ...
+# Subtest: context follows actual curated records, while changed input fields, manual sources and the function reference never rebind or erase learning notes
+ok 25 - context follows actual curated records, while changed input fields, manual sources and the function reference never rebind or erase learning notes
+  ---
+  duration_ms: 624.701291
+  type: 'test'
+  ...
+# Subtest: guide-only reset is confirmed and isolated; sequence defaults retain mutation notes, whereas whole-workspace reset clears both learning paths
+ok 26 - guide-only reset is confirmed and isolated; sequence defaults retain mutation notes, whereas whole-workspace reset clears both learning paths
+  ---
+  duration_ms: 587.64433
+  type: 'test'
+  ...
+# Subtest: clipboard copies the complete literal report and offers a focused read-only fallback for an immediate failure
+ok 27 - clipboard copies the complete literal report and offers a focused read-only fallback for an immediate failure
+  ---
+  duration_ms: 13.521907
+  type: 'test'
+  ...
+# Subtest: late clipboard success or failure cannot replace current feedback, select old text or steal focus after edits, navigation, collapse, source changes or resets
+ok 28 - late clipboard success or failure cannot replace current feedback, select old text or steal focus after edits, navigation, collapse, source changes or resets
+  ---
+  duration_ms: 228.944055
+  type: 'test'
+  ...
+1..28
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7062.317592

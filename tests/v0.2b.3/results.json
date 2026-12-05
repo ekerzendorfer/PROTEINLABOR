@@ -1,0 +1,272 @@
+{
+  "status": "PASS",
+  "node": "v24.22.3",
+  "exitCode": 0,
+  "error": null,
+  "testFiles": [
+    "tests/v0.2b.1/pair-risk.test.cjs",
+    "tests/v0.2b.2/math.test.cjs",
+    "tests/v0.2b.2/lifecycle.test.cjs",
+    "tests/v0.2b.3/learning.test.cjs"
+  ],
+  "sources": [
+    {
+      "path": "data/ca2-h94n-v1/2H4N.pdb",
+      "sha256": "7ed9d71f2028945818e2cea210d3da2713859c8fd2924ba3f46885e32bba6067"
+    },
+    {
+      "path": "data/ca2-h94n-v1/3HS4.pdb",
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+    },
+    {
+      "path": "data/ca2-h94n-v1/manifest.json",
+      "sha256": "cc11edacab452001979e63669ef7c204302b0706bf1ff522b587f3660ce37c86"
+    },
+    {
+      "path": "docs/v0.2b.2/science/ca2_h94n_fit.py",
+      "sha256": "794eb423fd1a8a9c0aad8618357644d4dad4e61adadf7d968401f16ec8339442"
+    },
+    {
+      "path": "docs/v0.2b.2/science/numeric-oracle.json",
+      "sha256": "9a123043121fe3a499888502af64ae6ac56520706002befe4d4937e00815e8f0"
+    },
+    {
+      "path": "tests/v0.1b.2/fixtures.cjs",
+      "sha256": "2125e1ff7c28e5f851e2c5c28767316da3e1d98c15e5e2eb46718a61dcfde42b"
+    },
+    {
+      "path": "tests/v0.1b.2/harness.cjs",
+      "sha256": "313964f5143fe4b1dba3e9f2df57780c932d89c45a4ff8e809dcf621da54a237"
+    },
+    {
+      "path": "tests/v0.1b.2/support.cjs",
+      "sha256": "e212d683a55a37a45e0bc09afe33d7996b60ecc2127c8b23c152cc04185cacca"
+    },
+    {
+      "path": "tests/v0.1b.3-c1/geometry-support.cjs",
+      "sha256": "05362d16f66f6385cea5c1d87ce7bdc9307390f537c85f7d4e142e33412b695c"
+    },
+    {
+      "path": "tests/v0.1b.3-c1/support.cjs",
+      "sha256": "3178ebaee6ce8ce2be01ba5b25502270e0d1d87cb6b3c436521da8e71b837bc4"
+    },
+    {
+      "path": "tests/v0.1b.3/support.cjs",
+      "sha256": "a950d08f2f97994d72c9646433300a7d8da3a25dbb16df2ca64be701d636f8d0"
+    },
+    {
+      "path": "tests/v0.1b.4/support.cjs",
+      "sha256": "10e6b5f3c3c935ea46d2a86c6712ec4901958ba3072256bcb505cecdbe47757f"
+    },
+    {
+      "path": "tests/v0.2a.1-d1/support.cjs",
+      "sha256": "2ba5f713fbd656f78680cc4649425b84d440c9def72fcd6a518a17607788fa34"
+    },
+    {
+      "path": "tests/v0.2a.1/support.cjs",
+      "sha256": "61fe80030312ad94ab1f9c13a04ca349ce0da0047331eb28d5364addcbcf06d8"
+    },
+    {
+      "path": "tests/v0.2a.2/support.cjs",
+      "sha256": "8b584961200b9e7693385165a0dde76c02b0e9c85d4060186e68edf4c9b6cfe1"
+    },
+    {
+      "path": "tests/v0.2b.1/pair-risk.test.cjs",
+      "sha256": "324ab9cff3c3b18a123d74abc58e937e120bf7c7664bc37873d036625032b4ac"
+    },
+    {
+      "path": "tests/v0.2b.1/support.cjs",
+      "sha256": "248a2077179182c4ea854495cb7d626c8cfb5857b65cec3945f6f7d82200ac93"
+    },
+    {
+      "path": "tests/v0.2b.2/lifecycle.test.cjs",
+      "sha256": "a13a5adfa017358fceb2bc5792449662163e4580a1488434742defcf34f71768"
+    },
+    {
+      "path": "tests/v0.2b.2/math.test.cjs",
+      "sha256": "d6ccb16d596f4ec2eea95e9fc70999b1e8f79db330d37ff8fb8c72640955e71d"
+    },
+    {
+      "path": "tests/v0.2b.2/support.cjs",
+      "sha256": "7f470501496ce5e9e91fcc312d2fe924c85af3b9c3699e6e88fce87333108dc0"
+    },
+    {
+      "path": "tests/v0.2b.3/learning.test.cjs",
+      "sha256": "5df898495094a2519d0f71b01b8bbcc359d9e4644194f2bb5f49911e2c5fa5b9"
+    },
+    {
+      "path": "tests/v0.2b.3/run.cjs",
+      "sha256": "383e63692e826654de5f9e07331d2dbb0ecde0717eeeffcf64bc63b2f20c03c6"
+    },
+    {
+      "path": "tests/v0.2b.3/support.cjs",
+      "sha256": "a80b8b3c9cc1a01667be6e69cd2439180e309e8095589fdc32b67e62247ea107"
+    },
+    {
+      "path": "versions/v0.2b.3/index.html",
+      "sha256": "ae791d77c89afd7fe4eb7762f62728e4f94475512439d0aa52c0164d9d8ba423"
+    },
+    {
+      "path": "../protein-audit/3Dmol-3.0.0-pinned.js",
+      "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "historicalReports": [
+    {
+      "path": "tests/v0.2b.1/results.json",
+      "sha256": "1764e3c8e4a70e05092e3d014c5021f8de54884f35abd3fced0de873c553baf8"
+    },
+    {
+      "path": "tests/v0.2b.1/results.tap",
+      "sha256": "0b48b1970a495814ea8f419fffb86020d5554551196c32caf0d268614e36667e"
+    },
+    {
+      "path": "tests/v0.2b.2/results.json",
+      "sha256": "08e40655246778befb04cf44dad5387a7a9ae7e00cb4065f4f35e0c1d554cae3"
+    },
+    {
+      "path": "tests/v0.2b.2/results.tap",
+      "sha256": "d92bf64e7fb35c91c974bcda93f778ea06173dfb4b3118637cf661434d074b23"
+    }
+  ],
+  "historicalReportsUnchanged": true,
+  "counts": {
+    "tests": 40,
+    "suites": 0,
+    "pass": 40,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "groups": [
+    {
+      "status": "PASS",
+      "name": "the immutable prepared pair commits together and preserves independent sequence work and learning notes"
+    },
+    {
+      "status": "PASS",
+      "name": "failed source downloads, changed bytes and unavailable integrity checking preserve a previous complex scene"
+    },
+    {
+      "status": "PASS",
+      "name": "the pure curator verifies the true H94N sequence and the skipped author number without weakening generic sequence assignment"
+    },
+    {
+      "status": "PASS",
+      "name": "actual geometry excludes extra components; reviewed residue 94 and local cameras survive style and color changes"
+    },
+    {
+      "status": "PASS",
+      "name": "camera coupling uses the curated fit, navigation preserves it, and overlay, swap and chain changes are guarded"
+    },
+    {
+      "status": "PASS",
+      "name": "late pair responses cannot override a reset, new input, manual import or independent complex load"
+    },
+    {
+      "status": "PASS",
+      "name": "the newest request wins in both directions, including when a newer pair request fails"
+    },
+    {
+      "status": "PASS",
+      "name": "hidden completion preserves navigation and defers both viewers; one unavailable viewer never becomes a fully visible pair"
+    },
+    {
+      "status": "PASS",
+      "name": "fitting opens only on request in its own viewer and preserves original records, models, cameras, clipping and coupling"
+    },
+    {
+      "status": "PASS",
+      "name": "both display models are independent rigid copies with unchanged chemistry and only curated atoms in real CPU geometry"
+    },
+    {
+      "status": "PASS",
+      "name": "navigation preserves the fitted view; PNG uses its annotated canvas; close destroys it and reopening starts from original coordinates"
+    },
+    {
+      "status": "PASS",
+      "name": "source commits and resets close obsolete fitted viewers, while a failed pair download preserves a valid overlay"
+    },
+    {
+      "status": "PASS",
+      "name": "overlay creation, coordinate transfer and rendering failures retain the numerical result and all original work"
+    },
+    {
+      "status": "PASS",
+      "name": "all 257 pairs, proper rotation, translation and every residual agree with independent NumPy-SVD oracle"
+    },
+    {
+      "status": "PASS",
+      "name": "known rotation and translation, identity, 180-degree rotation and inverse use original coordinates"
+    },
+    {
+      "status": "PASS",
+      "name": "a noncollinear three-point plane permits a unique rigid rotation"
+    },
+    {
+      "status": "PASS",
+      "name": "reflection remains a proper rotation with positive residual, and scaling is not fitted away"
+    },
+    {
+      "status": "PASS",
+      "name": "invalid, degenerate and nonunique pairings are rejected instead of displaying a false zero"
+    },
+    {
+      "status": "PASS",
+      "name": "the mutation guide is opt-in and its four steps never load, fit or construct a molecular view"
+    },
+    {
+      "status": "PASS",
+      "name": "learning steps and the tools/return path preserve the real original and fitted models, cameras, data and older notes"
+    },
+    {
+      "status": "PASS",
+      "name": "the report remains bound to the curated CA2/H94N case and contains only the four student notes, without automatic numerical answers"
+    },
+    {
+      "status": "PASS",
+      "name": "valid learning state restores independently of molecular data and old version storage, with no silent scene reconstruction"
+    },
+    {
+      "status": "PASS",
+      "name": "malformed, foreign-case and overlength stored notes are rejected atomically instead of partially restored"
+    },
+    {
+      "status": "PASS",
+      "name": "notes enforce their own limits, remain literal text and remain usable when persistent storage is blocked"
+    },
+    {
+      "status": "PASS",
+      "name": "context follows actual curated records, while changed input fields, manual sources and the function reference never rebind or erase learning notes"
+    },
+    {
+      "status": "PASS",
+      "name": "guide-only reset is confirmed and isolated; sequence defaults retain mutation notes, whereas whole-workspace reset clears both learning paths"
+    },
+    {
+      "status": "PASS",
+      "name": "clipboard copies the complete literal report and offers a focused read-only fallback for an immediate failure"
+    },
+    {
+      "status": "PASS",
+      "name": "late clipboard success or failure cannot replace current feedback, select old text or steal focus after edits, navigation, collapse, source changes or resets"
+    }
+  ],
+  "scope": {
+    "mutationLearning": "Ten focused test groups check opt-in navigation, tools/return, fixed case reports, restoration, validation, literal text and storage fallback, actual-record context, isolated reset, defaults and clipboard lifecycle.",
+    "statePreservation": "Learning navigation preserves exact source/model/viewer identities, original and fitted coordinates/CPU geometry, cameras and clipping, fitting state, sequences and older CA2 notes; no implicit network call, fitting or new viewer is allowed.",
+    "sourceBinding": "The report always refers to the curated 3HS4/2H4N case. Input edits cannot impersonate loaded records; manual imports and the independent function reference retain notes without relabelling them.",
+    "clipboard": "Real line breaks survive the complete report copy. Immediate failure offers a read-only manual-copy fallback. Eighteen delayed success/failure scenarios exercise edits, task navigation, guide/disclosure collapse, work areas, source replacement, guide reset, sequence defaults and full reset.",
+    "regression": "All 30 historical B1/B2 tests run unmodified against this B3 candidate, including the independent NumPy-SVD oracle, real pinned 3Dmol CPU geometry and camera preservation."
+  },
+  "limits": [
+    "DOM, focus, network responses, localStorage and viewport/GPU output are simulated; the pinned 3Dmol parser, camera operations, coordinate transfer and CPU geometry are real.",
+    "Successful simulated focus or clipboard behavior does not prove browser permission prompts, actual tab order, scrolling, screen-reader output or visual readability.",
+    "Physical layout, gestures, genuine WebGL rendering and PNG pixels require separate browser or author checks.",
+    "Student text is preserved literally; these tests do not grade the scientific quality of a student hypothesis or conclusion.",
+    "A rigid C-alpha structure comparison measures neither enzyme activity nor ligand affinity and does not isolate a causal mutation effect.",
+    "Only this version's results.json and results.tap are written; historical test files, source fixtures and reports are read-only."
+  ]
+}

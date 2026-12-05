@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-05",
+  "status": "PASS_WITH_KNOWN_WEBGL_LIMITATION",
+  "candidateCommit": "4591c15b13e7ea751a0e41d44ae6a99c2fea98c1",
+  "candidateSha256": "ae791d77c89afd7fe4eb7762f62728e4f94475512439d0aa52c0164d9d8ba423",
+  "candidateUrl": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4591c15b13e7ea751a0e41d44ae6a99c2fea98c1/versions/v0.2b.3/index.html",
+  "releasedB2": {
+    "commit": "81dbfc8fd9c8f2fdedce46d8db78a5fc993cbb2b",
+    "pullRequest": 11,
+    "pagesRun": 47536463665,
+    "pagesConclusion": "success",
+    "publicApp": "https://ekerzendorfer.github.io/PROTEINLABOR/",
+    "observedTitle": "PROTEINLABOR V0.2b.2",
+    "observedBadge": "V0.2b.2 · Vom Autor freigegeben",
+    "guide": "https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2b.2_ABNAHME.html",
+    "guideAuthorAcceptanceVisible": true,
+    "acceptedB2IncludesRealPNG": true
+  },
+  "checks": [
+    {
+      "name": "all four steps, individual notes and optional science disclosure usable before loading structures",
+      "status": "PASS"
+    },
+    {
+      "name": "actual clipboard equals the complete displayed research protocol",
+      "status": "PASS",
+      "copiedLines": 24,
+      "allFourTestNotesIncluded": true,
+      "automaticallyInsertedRMSD": false
+    },
+    {
+      "name": "reload restores step 4 and all four notes, with the restore warning visible after entering the comparison area",
+      "status": "PASS",
+      "structuresAutomaticallyLoaded": false
+    },
+    {
+      "name": "tool navigation before loading focuses the existing pair-load button without triggering it",
+      "status": "PASS",
+      "focus": "btnLoadH94NPair"
+    },
+    {
+      "name": "explicit pair loading validates both fixed original sources in the browser",
+      "status": "PASS",
+      "left": "3HS4 / AZM A701 / Zn A301 / HIS94",
+      "right": "2H4N / AZM A264 / Zn A262 / ASN94"
+    },
+    {
+      "name": "explicit existing fit produces the data-based result while keeping the unavailable display clearly separate",
+      "status": "PASS",
+      "result": "Cα-RMSD: 0,293 Å · 257 Atompaare · P00918, Positionen 4–260"
+    },
+    {
+      "name": "return from fit focuses the global note, leaves the fit panel open and retains the result and all notes",
+      "status": "PASS",
+      "focus": "h94nGlobalObservation"
+    },
+    {
+      "name": "tool return to an existing fit focuses its heading without opening a new fit",
+      "status": "PASS",
+      "focus": "h94nFitHeading"
+    },
+    {
+      "name": "loading the independent function reference shows an explicit context notice and preserves H94N notes",
+      "status": "PASS"
+    },
+    {
+      "name": "cancelled note reset retains all four entries; confirmed note reset clears only the H94N fields and returns to step 1",
+      "status": "PASS",
+      "existingCA2NotePreserved": true
+    },
+    {
+      "name": "visible molecular geometry, rendered cameras and PNG pixels in B3",
+      "status": "NOT_VERIFIED",
+      "reason": "The remote browser still cannot provide the required WebGL context. B2 was independently accepted by the author; B3 author acceptance is open."
+    }
+  ],
+  "layout": {
+    "url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/962b0be0c128c5932636a45f7c0f1b64512fff11/tests/v0.2b.3/layout.html",
+    "method": "Unmodified fixed code app in an iframe. Widths changed by the fixture select. Step 4, core science, detailed science and complete research-protocol disclosure open. Fixture measure button reads DOM bounding boxes. Native accessibility clicks were used after a frame-locator interaction did not activate the frame controls. No app changes or browser security/GPU changes.",
+    "measurements": [
+      {
+        "requestedFrameWidth": 390,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "columns": "273px",
+        "noteWidth": 273,
+        "questionY": 1161.5625,
+        "noteY": 1412.75,
+        "controlsWithinViewport": true
+      },
+      {
+        "requestedFrameWidth": 700,
+        "viewportWidth": 685,
+        "scrollWidth": 685,
+        "columns": "561px",
+        "noteWidth": 561,
+        "questionY": 642.6875,
+        "noteY": 807.125,
+        "controlsWithinViewport": true
+      },
+      {
+        "requestedFrameWidth": 701,
+        "viewportWidth": 686,
+        "scrollWidth": 686,
+        "columns": "281.797px 256.203px",
+        "noteWidth": 256.203125,
+        "questionY": 645.6875,
+        "noteY": 670.6875,
+        "controlsWithinViewport": true
+      },
+      {
+        "requestedFrameWidth": 1348,
+        "viewportWidth": 1333,
+        "scrollWidth": 1333,
+        "columns": "620.703px 564.297px",
+        "noteWidth": 564.296875,
+        "questionY": 478.765625,
+        "noteY": 503.765625,
+        "controlsWithinViewport": true
+      }
+    ],
+    "horizontalOverflow": false,
+    "responsiveBreakpointVerified": true,
+    "controlsMeasured": [
+      "previous",
+      "next",
+      "protocol",
+      "copy",
+      "note reset",
+      "science disclosure"
+    ],
+    "visualScreenshotsInspected": [
+      "full-width step 1",
+      "390-pixel frame at step 4"
+    ]
+  },
+  "acceptanceGuide": {
+    "commit": "962b0be0c128c5932636a45f7c0f1b64512fff11",
+    "url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/962b0be0c128c5932636a45f7c0f1b64512fff11/docs/downloads/V0.2b.3_ABNAHME.html",
+    "groups": 4,
+    "checkboxes": 4,
+    "allUnchecked": true,
+    "allEnabled": true,
+    "anchorsTested": [
+      1,
+      3
+    ],
+    "fixedCodeLinkCorrect": true,
+    "completeWithoutDownload": true,
+    "authorAcceptance": "OPEN"
+  },
+  "limits": [
+    "No browser GPU or PNG-pixel success claimed.",
+    "Automated tests use real pinned parser, camera and CPU geometry, but mocked DOM, network, storage and GPU.",
+    "Source and note preservation are tested independently; visible B3 use is part of author acceptance.",
+    "No browser GPU, security or network settings changed."
+  ]
+}
