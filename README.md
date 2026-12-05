@@ -43,12 +43,35 @@ Die eingefrorene Abnahmefassung behält ihre damalige Kennzeichnung
 „Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
 die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
 
-## Nächster beauftragter Schritt: V0.2b.2
+## Prüffassung V0.2b.2 – gemeinsame Ausrichtung und RMSD
 
-Als eigene kleine Revision wird die starre Ausrichtung des geprüften Paars
-an gemeinsamen Cα-Atomen mit verständlich erklärtem RMSD vorbereitet.
-Die neue Funktion erhält eine separate Prüffassung und Autorenabnahme.
-Sie ist nicht Bestandteil der V0.2b.1-Freigabe.
+**Eigener Reviewzweig; Autorenabnahme offen.** Die öffentliche Startdatei bleibt
+V0.2b.1. Die neue Funktion wird erst nach ihrer gesonderten Freigabe veröffentlicht.
+
+- **[Feste V0.2b.2-Prüffassung öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ce22ac707fb4a3300c346ab1219e79901047e3ce/versions/v0.2b.2/index.html)**
+- **[Vollständige Autorenabnahme im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/e87ca3a605d329c21eed3afa35839e4d234dd54b/docs/downloads/V0.2b.2_ABNAHME.html)** – vier Gruppen, etwa 8–10 Minuten, einschließlich PNG.
+- [Prüfbericht](docs/V0.2b.2_PRUEFUNG.md), [Fach- und Rechennachweis](docs/v0.2b.2/science/README.md), [Tests](tests/v0.2b.2/README.md)
+
+**CA2 und H94N ausrichten** öffnet eine eigene gemeinsame Ansicht. Eine Kopie
+von 2H4N wird an allen 257 zugeordneten Cα-Paaren (P00918 4–260, einschließlich
+94) starr zu 3HS4 ausgerichtet. Die Anzeige erklärt den resultierenden
+**Cα-RMSD von 0,293 Å** und seine Grenzen. Alle Paare zählen gleich; es gibt
+keine Spiegelung, Skalierung oder Ausreißerentfernung. AZM und Zink werden mit
+der Variante bewegt, sind aber keine zusätzlichen Fit-Paare.
+
+Blau steht für 3HS4, kupferorange für 2H4N. Gesamt-/Position-94-Ansicht,
+Einblenden einzelner Quellen und eigener PNG-Export unterstützen die Beobachtung.
+Die beiden Originalansichten, Kameras, Kopplung, Sequenzen und Notizen bleiben
+von der Überlagerung unberührt. Schließen und erneutes Öffnen verwenden immer
+wieder die Originalkoordinaten.
+
+**30/30 gezielte Tests bestanden:** unabhängiger NumPy-SVD-Vergleich,
+mathematische Sonderfälle, echte 3Dmol-CPU-Geometrie, Zustandserhalt und
+13 unveränderte B1-Regressionsprüfungen. 232 bestehende Dateien einschließlich
+zwölf Versionsarchiven und öffentlichem Index bleiben erhalten. Im Live-Browser
+wurden Quelldaten, Rechenwert, Erklärung, Bedienung und vier Fensterbreiten
+geprüft. Die bekannte Cloud-WebGL-Grenze verhindert dort die visuelle
+3D-/PNG-Prüfung; diese bleibt ausdrücklich Teil der Autorenabnahme.
 
 ## Vorheriger freigegebener Schritt: V0.2a.4 – AZM kennenlernen
 

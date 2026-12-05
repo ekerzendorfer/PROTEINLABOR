@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-05",
+  "status": "PASS_WITH_KNOWN_WEBGL_LIMITATION",
+  "candidateCommit": "ce22ac707fb4a3300c346ab1219e79901047e3ce",
+  "candidateSha256": "f445e8a64187f14db0a5636dff865f5e80786022fb4a5210e7bb53a650402095",
+  "candidateUrl": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ce22ac707fb4a3300c346ab1219e79901047e3ce/versions/v0.2b.2/index.html",
+  "priorBrowserCommit": "3af1332ce9b6e0d8615c6ef1dee802543547e54f",
+  "priorToFinalDelta": "Only unavailable-3D feedback changed to a plain-language message; raw error logged to developer console. Final version was reopened and rechecked.",
+  "releasedB1": {
+    "commit": "52dbbadaa0295c7627ee37186793acf8050698fd",
+    "pullRequest": 10,
+    "pagesRun": 47526072874,
+    "pagesConclusion": "success",
+    "publicApp": "https://ekerzendorfer.github.io/PROTEINLABOR/",
+    "observedTitle": "PROTEINLABOR V0.2b.1",
+    "observedBadge": "V0.2b.1 · Vom Autor freigegeben",
+    "guide": "https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2b.1_ABNAHME.html",
+    "guideAuthorAcceptanceVisible": true
+  },
+  "checks": [
+    {
+      "name": "version and separate comparison entry",
+      "status": "PASS"
+    },
+    {
+      "name": "both pinned sources download and pass actual in-browser integrity/curation checks",
+      "status": "PASS",
+      "left": "3HS4 / 257 modeled residues / AZM A701 / Zn A301",
+      "right": "2H4N / 257 modeled residues / AZM A264 / Zn A262"
+    },
+    {
+      "name": "explicit fit opens its own panel",
+      "status": "PASS",
+      "displayedResult": "Cα-RMSD: 0,293 Å · 257 Atompaare · P00918, Positionen 4–260"
+    },
+    {
+      "name": "calculated result kept distinct from unavailable molecular display",
+      "status": "PASS",
+      "displayedStatus": "Ausrichtung berechnet; die gemeinsame 3D-Anzeige ist derzeit nicht verfügbar. Die Zahl bezieht sich auf die geprüften Quelldaten. Bitte die 3D-Unterstützung des Browsers prüfen. Für einen erneuten Anzeigeversuch „CA2 und H94N ausrichten“ wählen.",
+      "disabled": [
+        "btnH94NFitFull",
+        "btnH94NFit94",
+        "h94nFitShow",
+        "btnShotH94NFit"
+      ],
+      "enabled": [
+        "btnFitH94N",
+        "btnCloseH94NFit"
+      ]
+    },
+    {
+      "name": "expanded method text describes all 257 pairs, inclusion of 94, fixed A selection, equal weights and no activity inference",
+      "status": "PASS"
+    },
+    {
+      "name": "close hides panel, preserves source cards and returns focus to fit button",
+      "status": "PASS"
+    },
+    {
+      "name": "real molecular overlay, gestures and PNG pixels",
+      "status": "NOT_VERIFIED",
+      "reason": "Remote browser has the same unavailable WebGL context as previous steps. Actual author acceptance remains open."
+    }
+  ],
+  "layout": {
+    "url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ce22ac707fb4a3300c346ab1219e79901047e3ce/tests/v0.2b.2/layout.html",
+    "method": "Unmodified final app in an iframe; widths selected with page controls, measurement button reads DOM bounding boxes. Fit panel, method explanation and actual unavailable-3D feedback open.",
+    "measurements": [
+      {
+        "requestedFrameWidth": 390,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "viewerWidthIncludingBorder": 309,
+        "viewerHeightIncludingBorder": 362,
+        "selectionRight": 341,
+        "closeRight": 341
+      },
+      {
+        "requestedFrameWidth": 560,
+        "viewportWidth": 545,
+        "scrollWidth": 545,
+        "viewerWidthIncludingBorder": 479,
+        "viewerHeightIncludingBorder": 362,
+        "selectionRight": 511,
+        "closeRight": 511
+      },
+      {
+        "requestedFrameWidth": 900,
+        "viewportWidth": 885,
+        "scrollWidth": 885,
+        "viewerWidthIncludingBorder": 785,
+        "viewerHeightIncludingBorder": 682,
+        "selectionRight": 834,
+        "closeRight": 834
+      },
+      {
+        "requestedFrameWidth": 1348,
+        "viewportWidth": 1333,
+        "scrollWidth": 1333,
+        "viewerWidthIncludingBorder": 1102,
+        "viewerHeightIncludingBorder": 682,
+        "selectionRight": 1282,
+        "closeRight": 1282
+      }
+    ],
+    "horizontalOverflow": false,
+    "allMeasuredControlsWithinDocumentWidth": true
+  },
+  "acceptanceGuide": {
+    "commit": "e87ca3a605d329c21eed3afa35839e4d234dd54b",
+    "url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/e87ca3a605d329c21eed3afa35839e4d234dd54b/docs/downloads/V0.2b.2_ABNAHME.html",
+    "groups": 4,
+    "checkboxes": 4,
+    "allUnchecked": true,
+    "allEnabled": true,
+    "anchorsTested": [
+      1,
+      3
+    ],
+    "fixedFinalAppLinkCorrect": true,
+    "pngExplicitAcceptanceStep": true,
+    "completeWithoutDownload": true
+  },
+  "limits": [
+    "No browser GPU or PNG-pixel success claimed.",
+    "CPU/model/transform correctness and source preservation have independent focused tests; they are not substituted for author-visible 3D acceptance.",
+    "No browser GPU/security/network settings changed."
+  ]
+}
