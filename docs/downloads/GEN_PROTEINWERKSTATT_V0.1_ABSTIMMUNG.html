@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Konkreter Abstimmungsentwurf für GEN-PROTEINWERKSTATT V0.1: Name, Architektur, drei Forschungswege und vorgeschlagene Abnahme. Noch keine veröffentlichte Hub-App. Vollständig im Browser lesbar.">
+<meta name="source-sha256" content="843a710e3d6af5b47a999dc84d3cddba613506aa8fc91f298538995f0089bb12"><title>GEN-PROTEINWERKSTATT V0.1 – Abstimmungsentwurf</title><style>
+:root{font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20333e;background:#edf2f5;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}.page{max-width:980px;margin:32px auto;padding:0 24px}
+header,main{background:white;border:1px solid #d6e0e6;border-radius:12px;padding:26px 32px}
+header{border-top:5px solid #17677f;margin-bottom:24px}.kicker{color:#17677f;font-size:.82rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase}
+.status{background:#fff7e6;border-left:4px solid #bd7d1b;border-radius:4px;padding:12px 16px}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.actions a,.actions button{font:inherit;font-weight:650;display:inline-block;padding:8px 13px;border:1px solid #17677f;border-radius:7px;text-decoration:none;background:white;color:#175d75;cursor:pointer}
+a{color:#125f7b;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #c78000;outline-offset:3px}
+h1{font-size:1.75rem;line-height:1.25;letter-spacing:-.02em}h2{font-size:1.3rem;line-height:1.35;margin-top:34px;padding-top:12px;border-top:1px solid #dce5eb;scroll-margin-top:20px}
+p,ul,ol{margin:14px 0}li{margin:8px 0}code{font:.92em ui-monospace,monospace;background:#eff4f7;border-radius:3px;padding:.1em .3em;overflow-wrap:anywhere}
+.research-card{border:1px solid #bcd1da;border-left:5px solid #17677f;border-radius:10px;background:#f7fbfc;padding:18px 22px;margin:24px 0}.research-card h2{border:0;margin:0;padding:0}.research-card p:last-child{padding-top:10px;border-top:1px solid #d4e2e8;font-size:.95rem}
+blockquote{margin:22px 0;padding:14px 18px;border-left:4px solid #17677f;background:#eef7fa}.small,footer{font-size:.87rem;color:#425b68}footer{margin:20px 6px;overflow-wrap:anywhere}
+@media(max-width:600px){:root{font-size:16px}.page{margin:12px auto;padding:0 10px}header,main{padding:20px 17px;border-radius:8px}h1{font-size:1.45rem}.research-card{padding:16px 14px}.actions{gap:7px}.actions button{width:100%}}
+@page{size:auto;margin:17mm}@media print{:root{background:white;color:black;font-size:10.5pt;line-height:1.4}.page{max-width:none;margin:0;padding:0}header,footer{display:none}main{border:0;padding:0}h1{font-size:19pt}h2{font-size:14pt;break-after:avoid;margin-top:22pt}.research-card{break-inside:avoid;padding:12pt;background:white}blockquote{break-inside:avoid}a{color:black}}
+</style></head>
+<body><div class="page"><header><p class="kicker">GEN-PROTEINWERKSTATT · V0.1 · Autorenabstimmung</p>
+<p class="status"><strong>Abstimmungsentwurf: Name und Architektur sind noch zu bestätigen.</strong><br>Dieses Dokument ist keine veröffentlichte Hub-App.</p>
+<p>Der Vorschlag verbindet vorhandene, abgenommene Werkzeuge durch drei Forschungsfragen und klare Startschritte. Die Zustimmung zu diesem Entwurf und die spätere Abnahme der fertigen App sind getrennte Entscheidungen.</p>
+<nav class="actions" aria-label="Im Entwurf navigieren"><a href="#weg-1" title="Weg 1: Vom Codon zur Peptidkette">Weg 1</a><a href="#weg-2" title="Weg 2: Ein Wirkstoff am Enzym">Weg 2</a><a href="#weg-3" title="Weg 3: Eine Aminosäure verändert sich">Weg 3</a><a href="#entscheidung">Entscheidung</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></nav>
+<p class="small">Vollständig im Browser lesbar. Die App-Links im Entwurf öffnen die bereits bestehenden Werkzeuge in einem neuen Tab.</p></header>
+<main><h1 id="gen-proteinwerkstatt-v01--vorschlag-zur-autorenabstimmung">GEN-PROTEINWERKSTATT V0.1 – Vorschlag zur Autorenabstimmung</h1>
+<p><strong>Abstimmungsentwurf – Name und Architektur sind noch zu bestätigen. Dies ist keine veröffentlichte Hub-App.</strong></p>
+<p>GENLAB und PROTEINLABOR bilden inzwischen eine fachlich geprüfte Grundlage. Der nächste kleine Schritt kann ihre Zugänge und Forschungsfragen verbinden. Dieser Entwurf macht den vorgesehenen Umfang vor der Umsetzung überprüfbar. Die gemeinsame Entscheidung über Hubname und Architektur gehört ausdrücklich zum ursprünglichen Autorenauftrag; sie wird hier für einen konkreten V0.1-Vorschlag eingeholt.</p>
+<h2 id="name-und-aufbau">Name und Aufbau</h2>
+<p><strong>Empfohlener Name: GEN-PROTEINWERKSTATT</strong></p>
+<p><strong>Untertitel: Genetischen Code, Proteinstruktur und Wirkung erforschen</strong></p>
+<p>Die Umsetzung soll im bereits vorhandenen <a href="https://github.com/ekerzendorfer/GEN-PROTEINWERKSTATT" target="_blank" rel="noopener noreferrer">GEN-PROTEINWERKSTATT-Repository</a> erfolgen. Dieses Repository ist derzeit leer; es enthält noch keine README, Plan-Dateien oder App. Ein neues Repository wird nicht benötigt.</p>
+<p>Vorgeschlagen ist eine <strong>statische Startseite in einer HTML-Datei</strong> mit drei frei wählbaren Forschungskarten. Jede Karte nennt Leitfrage, Ziel, Werkzeug und genaue Startschritte. Die abgenommenen Apps bleiben eigenständig. Ihre Links öffnen einen neuen Tab; der Hub bleibt als Wegweiser verfügbar. Zum Weiterarbeiten kehren die Lernenden in den jeweiligen App-Tab zurück. Eine Pflichtreihenfolge zwischen den Wegen gibt es nicht.</p>
+<p>Die folgenden Karten sind der konkrete Inhaltsvorschlag. Die Links führen bereits zu den bestehenden Apps; sie stellen noch keine fertige Hub-App dar.</p>
+<section id="weg-1" class="research-card">
+<h2>Weg 1: Vom Codon zur Peptidkette</h2>
+<p><strong>Leitfrage:</strong> Wie wird aus einer Basenfolge eine Aminosäurekette?</p>
+<p><strong>Ziel:</strong> Codons und Übersetzung untersuchen und die eigene Sequenz in ein zweites Werkzeug übernehmen.</p>
+<p><strong><a href="https://ekerzendorfer.github.io/GENLAB/" target="_blank" rel="noopener noreferrer">GENLAB öffnen</a></strong></p>
+<ol type="1">
+<li>Wähle <strong>Codierende DNA · 5′ → 3′</strong>, <strong>Fragment · ohne Startpflicht</strong> und <strong>1 · ab Base 1</strong>. Gib <code>ATG GCT CCT TAA</code> ein. <strong>Soll: Met–Ala–Pro / MAP, 3 Aminosäuren; Stop TAA separat ausgewiesen.</strong> Ändere danach ein Codon und vergleiche Sequenz und Peptidzeichnung.</li>
+<li>Klicke <strong>FASTA kopieren</strong>. FASTA ist ein Textformat mit einer Kopfzeile und der Aminosäuresequenz darunter.</li>
+<li>Öffne <a href="https://ekerzendorfer.github.io/PROTEINLABOR/" target="_blank" rel="noopener noreferrer">PROTEINLABOR</a>, wähle <strong>Sequenz &amp; Mutation</strong>, füge den Text in <strong>FASTA des Ausgangsproteins</strong> ein und klicke <strong>Eingefügtes FASTA prüfen &amp; übernehmen</strong>. Kontrolliere die übernommene Sequenz und ihre Länge.</li>
+</ol>
+<p><strong>Beim Wechsel beachten:</strong> Die Übernahme erfolgt bewusst durch Kopieren und Einfügen. Sie erzeugt eine eigene Proteinsequenz als Arbeitsgrundlage; eine zugehörige 3D-Struktur oder Faltung entsteht dadurch nicht.</p>
+</section>
+<section id="weg-2" class="research-card">
+<h2>Weg 2: Ein Wirkstoff am Enzym</h2>
+<p><strong>Leitfrage:</strong> Wie kann Acetazolamid die Arbeit von CA2 beeinflussen?</p>
+<p><strong>Ziel:</strong> Den medizinischen Zusammenhang, das Wirkstoffmolekül und seine experimentell bestimmte Bindungsumgebung untersuchen.</p>
+<p><strong><a href="https://ekerzendorfer.github.io/PROTEINLABOR/" target="_blank" rel="noopener noreferrer">PROTEINLABOR öffnen</a></strong></p>
+<ol type="1">
+<li>Wähle <strong>Struktur &amp; Funktion</strong> und <strong>CA2-Lernweg starten</strong> (bei begonnenem Lernweg: <strong>CA2-Lernweg fortsetzen</strong>).</li>
+<li>Folge den vorhandenen Schritten <strong>Orientieren → Vermuten → Untersuchen → Begründen</strong>. Lade den Referenzfall ausdrücklich mit <strong>Komplex laden (3HS4: CA2 + Acetazolamid)</strong>.</li>
+<li>Untersuche AZM, das violette Zink und die Bindungsumgebung. Halte deine Vermutung, Beobachtung und Begründung in den vorhandenen Notizfeldern fest.</li>
+</ol>
+<p><strong>Beim Wechsel beachten:</strong> Dieser Weg verwendet den vorbereiteten experimentellen CA2-Komplex. Er ist unabhängig von deiner eigenen Sequenz aus Weg 1. Ein vorheriger Faltungslauf ist nicht erforderlich.</p>
+</section>
+<section id="weg-3" class="research-card">
+<h2>Weg 3: Eine Aminosäure verändert sich</h2>
+<p><strong>Leitfrage:</strong> Reicht ein ähnliches Proteinrückgrat für gleiche Funktion?</p>
+<p><strong>Ziel:</strong> Lokale Seitenketten und das globale Rückgrat unterscheiden und die Grenzen einer Aussage über Enzymfunktion erkennen.</p>
+<p><strong><a href="https://ekerzendorfer.github.io/PROTEINLABOR/" target="_blank" rel="noopener noreferrer">PROTEINLABOR öffnen</a></strong></p>
+<ol type="1">
+<li>Wähle <strong>Strukturvergleich</strong> und <strong>H94N-Lernweg starten</strong> (bei begonnenem Lernweg: <strong>H94N-Lernweg fortsetzen</strong>).</li>
+<li>Folge <strong>Vermuten → Lokal beobachten → Rückgrat vergleichen → Begründen</strong>. Nutze auf Aufforderung <strong>Geprüftes CA2/H94N-Paar laden</strong>, <strong>Position 94 in beiden Strukturen zeigen</strong> und <strong>CA2 und H94N ausrichten</strong>.</li>
+<li>Trenne eigene Beobachtungen vom ergänzenden Fachwissen und übernimm bei Bedarf deine vier Einträge über <strong>Mein Forschungsprotokoll → Protokoll kopieren</strong>.</li>
+</ol>
+<p><strong>Beim Wechsel beachten:</strong> Verglichen werden die geprüften Quellen <strong>3HS4 und 2H4N</strong>. Das ist keine automatisch aus deiner Eingabe erzeugte Mutantenstruktur.</p>
+</section>
+<h2 id="fachliche-grenzen-und-enger-v01-umfang">Fachliche Grenzen und enger V0.1-Umfang</h2>
+<p>Die <strong>30-AS-Grenze in GENLAB betrifft die 2D-Zeichnung und SMILES</strong>, nicht die vollständige Übersetzung als Text oder FASTA. Lange Sequenzen bleiben möglich. Die CA2-Referenz mit 260 Aminosäuren und ihre experimentellen Strukturen sind ein eigener Quellenfall. Ein eigener FASTA-Import wird nicht automatisch CA2 zugeordnet. Begleitangaben aus der FASTA-Kopfzeile werden in PROTEINLABOR nicht als geprüfte, strukturierte Herkunft übernommen.</p>
+<p>V0.1 umfasst drei Karten, kurze Ziele, genaue Start- und Wechselhinweise sowie die beschriebene manuelle Sequenzbrücke. Notizen verbleiben in den jeweiligen Apps. Neue Viewer, eine Verschmelzung der Appcodes, ein neues Dateiformat oder eine automatische Datenübergabe gehören nicht zu diesem ersten Schritt. URL-Parameter für direkte Bereichswechsel werden nicht zugesichert. ColabFold bleibt in den Apps freiwillig direkt erreichbar; kein Weg setzt einen eigenen ColabFold-Lauf voraus. COX-LAB bleibt separat.</p>
+<h2 id="vorgeschlagene-abnahme-nach-der-umsetzung">Vorgeschlagene Abnahme nach der Umsetzung</h2>
+<p><strong>Diese Kriterien sind vorgeschlagen, noch nicht ausgeführt oder bestanden.</strong></p>
+<ol type="1">
+<li><strong>Orientierung:</strong> Alle drei Fragen, Lernziele und Quellenfälle sind verständlich; jeder Weg nennt seine Ziel-App und die ersten Klicks.</li>
+<li><strong>Einstieg:</strong> Die App-Links öffnen die vereinbarten abgenommenen Stände. Die Startanweisungen führen zu den beschriebenen Funktionen.</li>
+<li><strong>Sequenzbrücke:</strong> Eine eigene GENLAB-Sequenz wird per FASTA vollständig übernommen; Länge und Inhalt stimmen, ohne automatische CA2- oder 3D-Zuordnung.</li>
+<li><strong>Bedienung:</strong> Hub und App bleiben in ihren Tabs erreichbar. Karten und Links funktionieren bei schmalem Fenster und per Tastatur; bestehende App-Notizen bleiben erhalten.</li>
+</ol>
+<h2 id="quellen-und-stand">Quellen und Stand</h2>
+<p>Bestandsprüfung: <strong>05.12.2026</strong>. Grundlage der Klickwege und Schnittstellengrenzen sind <strong>GENLAB V0.1a.1</strong> und das inzwischen auf <code>main</code> freigegebene <strong>PROTEINLABOR V0.2b.3</strong>:</p>
+<ul>
+<li><a href="https://github.com/ekerzendorfer/GENLAB/blob/1c9a4d5c83f3f1bb0a47553fd1029f6fe67ae498/index.html" target="_blank" rel="noopener noreferrer">GENLAB: Appcode</a></li>
+<li><a href="https://github.com/ekerzendorfer/GENLAB/blob/1c9a4d5c83f3f1bb0a47553fd1029f6fe67ae498/docs/GEN_PROTEINWERKSTATT_ANBINDUNG.md" target="_blank" rel="noopener noreferrer">GENLAB: Anbindungsplan</a></li>
+<li><a href="https://github.com/ekerzendorfer/PROTEINLABOR/blob/3ffeffabe4f61f2bc445977c0f510c56e236878d/index.html" target="_blank" rel="noopener noreferrer">PROTEINLABOR: Appcode</a></li>
+<li><a href="https://github.com/ekerzendorfer/PROTEINLABOR/blob/3ffeffabe4f61f2bc445977c0f510c56e236878d/README.md" target="_blank" rel="noopener noreferrer">PROTEINLABOR: README</a></li>
+</ul>
+<p>Die App-Links in den Karten sind gepflegte öffentliche Einstiege. Bei der V0.1-Umsetzung werden konkrete abgenommene Stände festgelegt; ein automatischer Bereichswechsel über den Link ist damit nicht zugesichert.</p>
+<h2 id="entscheidung">Erbetene Entscheidung</h2>
+<p>Die Zustimmung bestätigt <strong>Name, Architektur und diesen begrenzten Umfang</strong>. Danach wird V0.1 als eigene Prüffassung mit Versionslink vorbereitet. Die fertige Hub-App erhält anschließend ihre gesonderte Autorenabnahme vor Veröffentlichung auf <code>main</code>.</p>
+<blockquote>
+<p><strong>GEN-PROTEINWERKSTATT, vorgeschlagene Architektur und V0.1-Umfang freigegeben.</strong></p>
+</blockquote>
+</main><footer>Inhaltsquelle: docs/hub-v0.1/ABSTIMMUNG.md. Der vollständige Text wurde wortgleich übernommen. Die vier Abnahmekriterien sind Vorschläge; sie dokumentieren keine bestandene Prüfung.</footer>
+</div></body></html>
