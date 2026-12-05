@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-05",
+  "status": "PASS",
+  "author_statement": "1–5 bestanden, V0.2a.2 freigegeben.",
+  "technical_groups": {
+    "count": 6,
+    "date": "2026-12-02",
+    "source": "tests/v0.2a.2/results.json"
+  },
+  "author_groups": {
+    "count": 5,
+    "date": "2026-12-05",
+    "passed": true
+  },
+  "review_head_before_release": "38c162bff26fead4025ff37ecf0306e321e36e12",
+  "approved_code_commit": "9c67135f77326c7c31a9e56227134cc8fd52aa3f",
+  "approved_app_sha256": "07cf946ba7be1e677fc2ce429f7e0f59676727458ee9845446cb4eef92919269",
+  "released_index_sha256": "fcfe7d8d934a856fe7842c2dc8d40a3b2cd79de45631302a8e5ab12cd2a5cf7a",
+  "complete_delta_verified": true,
+  "exact_replacements": [
+    {
+      "from": "<title>PROTEINLABOR V0.2a.2 – Geführter CA2-Lernweg · Prüffassung</title>",
+      "to": "<title>PROTEINLABOR V0.2a.2</title>"
+    },
+    {
+      "from": "V0.2a.2 · Geführter CA2-Lernweg · Prüffassung – Autorenabnahme offen",
+      "to": "V0.2a.2 · Vom Autor freigegeben"
+    }
+  ],
+  "inline_scripts_byte_equal": true,
+  "acceptance_groups_byte_equal": true,
+  "acceptance_groups_sha256": "0cea94af0aa3de2c2ac92a48d53a59bd38d70ca3944e3893ac877358e8a657fd",
+  "archives": [
+    {
+      "path": "versions/original-f537b61/index.html",
+      "sha256": "3a084e85540e187860b0cf6ee137faed33751ba3bae6a83a5a15bf859415b2eb",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.1/index.html",
+      "sha256": "52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.2/index.html",
+      "sha256": "a02d3475a342cf5624f13b60c438fc0c0bca446831e81537623a45bd1ef73a63",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.3/index.html",
+      "sha256": "26732a6e115d3e8af5d7997566f053a072e725e05c8d998c4ffbe5b6985c58b0",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.3-c1/index.html",
+      "sha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.1b.4/index.html",
+      "sha256": "87cbbe1b0d7a510fedaf5ec4e2f9940cdec9afde7931ce675f85ad64f7abb00a",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.1/index.html",
+      "sha256": "8e40156b6ffbaa386bc9f1350138b78f41701ab3c4dfb10fe77126de15d664a0",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.1-d1/index.html",
+      "sha256": "de86643f7f94157c5eeb70f23ca482250028605a1ed55fb40ebb8e1fed3050ba",
+      "unchanged": true
+    },
+    {
+      "path": "versions/v0.2a.2/index.html",
+      "sha256": "07cf946ba7be1e677fc2ce429f7e0f59676727458ee9845446cb4eef92919269",
+      "unchanged": true
+    }
+  ],
+  "all_nine_archives_unchanged": true,
+  "next_step": "AHS-gerechte illustrierte Fachbegleitung als separate V0.2a.3; nicht Teil dieser Freigabe."
+}

@@ -106,14 +106,14 @@ blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;backgro
 """
 result = f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Autorenabnahme für PROTEINLABOR V0.2a.2: fünf Prüfgruppen für den geführten CA2-Lernweg, eigene Notizen und bewusste Molekülansichten; vollständig im Browser lesbar.">
-<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2a.2 – Geführter CA2-Lernweg: Autorenabnahme</title>
+<meta name="description" content="Abgeschlossene Autorenabnahme für PROTEINLABOR V0.2a.2 am 05.12.2026: fünf wortgleich erhaltene Prüfgruppen zum geführten CA2-Lernweg als vollständige Browseranleitung.">
+<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2a.2 – Geführter CA2-Lernweg: abgeschlossene Autorenabnahme</title>
 <style>{style}</style></head><body><div class="page">
-<header><p class="kicker">PROTEINLABOR · V0.2a.2 · Geführter CA2-Lernweg · Autorenabnahme offen</p>
-<p><strong>Ein vollständiger Lernweg in fünf Abnahmegruppen.</strong></p>
-<p>Durchlaufe Orientieren, Vermuten, Untersuchen und Begründen. Prüfe die ausdrücklich gewählten Lernansichten, deine eigenen Notizen sowie ihre Sicherung und den bewussten Neustart.</p>
-<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">V0.2a.2-Prüffassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
-<p class="small">App und Anleitung am besten in zwei Tabs öffnen. Plane etwa 10 Minuten ein; keine Testdateien, eigene Sequenz oder ColabFold-Anmeldung erforderlich.</p>
+<header><p class="kicker">PROTEINLABOR · V0.2a.2 · Geführter CA2-Lernweg · Vom Autor freigegeben</p>
+<p><strong>Alle fünf Autorenprüfgruppen am 05.12.2026 bestanden.</strong></p>
+<p>Der Autor hat den vollständigen Lernweg einschließlich Molekülansichten, eigener Notizen, Wiederaufnahme, Kopieren und bewusstem Neustart abgenommen. Die fünf ursprünglichen Anweisungsgruppen bleiben als Abnahmearchiv erhalten.</p>
+<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Abgenommene V0.2a.2-Fassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+<p class="small">Der feste Versionslink bewahrt den geprüften Code mit seiner damaligen Prüffassungskennung. Für einen erneuten Durchlauf App und Anleitung in zwei Tabs öffnen; etwa 10 Minuten, keine Testdateien erforderlich.</p>
 <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span>{navigation}</nav></header>
 <main>{body}</main><footer>Quelle: <a href="../V0.2a.2_ABNAHME.md">V0.2a.2_ABNAHME.md</a>. Alle fünf Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
 </div></body></html>'''

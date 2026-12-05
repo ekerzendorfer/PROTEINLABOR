@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.2a.1-D1</title>
+  <title>PROTEINLABOR V0.2a.2</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -97,6 +97,21 @@
     .complexLegend { font-size:12px; line-height:1.55; margin:9px 0 6px; }
     .complexExternal { margin-top:12px; }
     .complexExternal summary, .complexScene summary { cursor:pointer; font-size:13px; }
+    .ca2Guide { margin-top:14px; padding:14px; border:1px solid #b8d2dc; border-radius:10px; background:#f4f9fb; }
+    .ca2GuideTop, .ca2GuideNavigation { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .ca2GuideTop h3, .ca2Guide h4 { margin:0 0 6px; }
+    .ca2GuideTop button { width:auto; }
+    .ca2Guide p { margin:8px 0; line-height:1.5; }
+    .ca2GuideBody { margin-top:12px; border-top:1px solid #d5e4eb; padding-top:12px; }
+    .ca2GuideStep { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; align-items:start; }
+    .ca2GuideStep > div { min-width:0; }
+    .ca2Guide textarea { min-height:84px; font:inherit; line-height:1.45; }
+    .ca2Guide textarea[readonly] { min-height:200px; font-size:13px; }
+    .ca2GuideNavigation { margin-top:12px; }
+    .ca2GuideNavigation button { width:auto; min-width:110px; }
+    .ca2Guide details { margin-top:10px; }
+    .ca2Guide summary { cursor:pointer; }
+    @media (max-width: 700px) { .ca2GuideStep { grid-template-columns:1fr; gap:8px; } .ca2GuideTop button { width:100%; } }
     /* Let the reference view use the control column's height on wide screens.
        Absolute children keep canvas pixel sizes out of intrinsic grid sizing. */
     @media (min-width: 901px) {
@@ -129,7 +144,7 @@
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.2a.1-D1 · Vom Autor freigegeben</span>
+    <span class="pill">V0.2a.2 · Vom Autor freigegeben</span>
     <span class="pill">Sequenz, Struktur und Funktion untersuchen</span><br/>
     Wähle den Bereich für deine Frage. Du kannst jederzeit wechseln; dein Arbeitsstand bleibt dabei erhalten.
   </div>
@@ -397,6 +412,57 @@
       <h2 id="headingFunction" tabindex="-1">Struktur &amp; Funktion</h2>
       <p class="hint">Wie sind Protein, Acetazolamid und Zink angeordnet? Untersuche den geprüften experimentellen CA2-Komplex. Ein vorheriger Sequenz- oder ColabFold-Schritt ist dafür nicht nötig.</p>
       <div class="hint">Experimentelle Röntgenstruktur 3HS4: Proteinkette A, zinkgebundenes Acetazolamid AZM A701 und Zn A301. Die Kennungen sind PDB-Autorenkennungen. Diese eigenständige Referenz wird nicht automatisch einer eingegebenen Sequenz zugeordnet.</div>
+      <section id="ca2Guide" class="ca2Guide" aria-labelledby="ca2GuideHeading">
+        <div class="ca2GuideTop">
+          <div><h3 id="ca2GuideHeading">CA2 verstehen: Wie bindet ein Hemmstoff?</h3><span class="small">Optionaler Lernweg · vier Schritte · eigene Vermutung, Beobachtung und Begründung</span></div>
+          <button id="btnCA2Guide" aria-expanded="false" aria-controls="ca2GuidePanel">CA2-Lernweg starten</button>
+        </div>
+        <div id="ca2GuidePanel" class="ca2GuideBody" hidden>
+          <h4 id="guideStepTitle" tabindex="-1">1. Orientieren</h4>
+          <div id="guideStep0" class="ca2GuideStep">
+            <div>
+              <p>CA2 beschleunigt die reversible Reaktion <b>CO₂ + H₂O ⇌ HCO₃⁻ + H⁺</b>. Hier untersuchst du eine experimentell bestimmte Struktur mit dem Hemmstoff Acetazolamid (AZM).</p>
+              <p>Klicke unten auf <b>Komplex laden (3HS4: CA2 + Acetazolamid)</b>. Finde das Protein, AZM und das violette Zinkion. Drehe den Komplex, um seine räumliche Anordnung zu erkennen.</p>
+            </div>
+            <div>
+              <button id="btnGuideOverview" disabled>Übersicht für den Lernweg einstellen</button>
+              <p class="hint">Stellt bewusst Gesamtansicht, Cartoon und 0 % Aufhellung ohne Markierung oder Abstandslinien ein und passt den Komplex neu ein.</p>
+              <p class="hint">Quelle: <a href="https://www.rcsb.org/structure/3HS4" target="_blank" rel="noopener noreferrer">RCSB 3HS4</a> · humane CA2, Röntgenstruktur. Das Laden ersetzt die linke Vergleichsstruktur. Eigene Sequenzen und die rechte Vergleichsstruktur bleiben erhalten.</p>
+            </div>
+          </div>
+          <div id="guideStep1" class="ca2GuideStep" hidden>
+            <div><p>Wo könnte AZM die Arbeit des Enzyms beeinflussen? Formuliere eine kurze Vermutung zur räumlichen Anordnung, bevor du die Bindungsumgebung genauer untersuchst.</p><p class="hint">Eine Vermutung darf sich später ändern. Du brauchst weder eine eigene Sequenz noch einen ColabFold-Lauf.</p></div>
+            <div><label for="guideHypothesis">Meine Vermutung</label><textarea id="guideHypothesis" maxlength="2000" placeholder="Ich vermute, dass …"></textarea></div>
+          </div>
+          <div id="guideStep2" class="ca2GuideStep" hidden>
+            <div>
+              <p>Welche Teile sind über die violetten Linien mit dem Zink verbunden? Halte zunächst fest, was du siehst und was die Legende aussagt.</p>
+              <button id="btnGuideInvestigate" disabled>Tasche mit His94 und Zink zeigen</button>
+              <p class="hint">Stellt bewusst die 6-Å-Umgebung von AZM, Cartoon + Stick, 45 % Aufhellung, His94 hellgrün und die dokumentierte Zn-Koordination ein. Die Tasche wird neu eingepasst. Danach kannst du frei drehen, zoomen und Werkzeuge ändern.</p>
+            </div>
+            <div><label for="guideObservation">Meine Beobachtung</label><textarea id="guideObservation" maxlength="2000" placeholder="In der dargestellten Anordnung erkenne ich …"></textarea><p class="hint">His94 bedeutet Histidin an Referenzposition 94. Violette Linien zeigen dokumentierte Koordination. Optionale petrolfarbene O/N-Linien zeigen nur geometrische Nähe.</p></div>
+          </div>
+          <div id="guideStep3" class="ca2GuideStep" hidden>
+            <div>
+              <p>Vergleiche deine Vermutung mit deiner Beobachtung. Begründe, wie AZM die Enzymfunktion beeinflussen kann, und nenne eine Aussage, die dieses Bild allein nicht erlaubt.</p>
+              <details id="guideScience"><summary>Fachwissen zum Gegenprüfen</summary>
+                <p>In dieser Referenz koordinieren His94, His96, His119 und der Sulfonamid-Stickstoff von AZM das Zn. Die Literatur erklärt die Hemmung damit, dass AZM das für die Katalyse benötigte Zn-gebundene Wasser/Hydroxid verdrängt. Der Ablauf dieser Verdrängung ist in der statischen Ansicht nicht zu sehen.</p>
+                <p>Die Ansicht misst weder Hemmstärke noch Enzymaktivität und berechnet keine Wirkung einer Mutation. Geometrische O/N-Nähe allein weist keine Wasserstoffbrücke nach.</p>
+                <p class="hint">Zusätzliches Fachwissen aus <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2765883/" target="_blank" rel="noopener noreferrer">Sippel et al. (2009)</a>; Referenzsequenz: <a href="https://www.uniprot.org/uniprotkb/P00918/entry" target="_blank" rel="noopener noreferrer">UniProt P00918</a>. Welche Messung bräuchtest du, um die Hemmstärke zu bestimmen?</p>
+              </details>
+            </div>
+            <div><label for="guideExplanation">Meine Begründung und ihre Grenze</label><textarea id="guideExplanation" maxlength="2000" placeholder="Meine Beobachtung stützt …; aus dem Bild allein folgt jedoch nicht …"></textarea><p class="hint">Die App bewertet deine Texte nicht als richtig oder falsch. Besprich deine Begründung und die Aussagegrenze im Unterricht.</p></div>
+          </div>
+          <div class="ca2GuideNavigation"><button id="btnGuidePrev" disabled>Zurück</button><span id="guidePosition" class="small">Schritt 1 von 4 · Orientieren → Vermuten → Untersuchen → Begründen</span><button id="btnGuideNext">Weiter</button></div>
+          <div id="guideViewStatus" class="feedback" role="status" aria-live="polite"></div>
+          <p class="hint">Weiter/Zurück wechselt nur die Aufgabe. Die Ansicht bleibt erhalten. Lernschritt und Notizen werden nach Möglichkeit in diesem Browser gespeichert; nach einem Neuladen musst du die Struktur erneut laden.</p>
+          <details id="guideNotes"><summary>Meine Lernnotizen zusammenstellen</summary>
+            <label for="guideReport">Eigene Notizen zum Referenzbeispiel 3HS4</label><textarea id="guideReport" readonly></textarea>
+            <div class="row"><button id="btnGuideCopy" disabled>Lernnotizen kopieren</button><button id="btnGuideReset">Lernweg neu beginnen</button></div>
+            <div id="guideNoteStatus" class="feedback" role="status" aria-live="polite"></div>
+          </details>
+        </div>
+      </section>
       <div class="row" style="margin-top:12px;">
         <button id="btnLoadComplex">Komplex laden (3HS4: CA2 + Acetazolamid)</button>
         <button id="btnExitComplex" disabled>Komplexansicht beenden</button>
@@ -506,8 +572,8 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v02a1d1.";
-const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut"]);
+const STORAGE_PREFIX = "chemki.proteinlab.v02a2.";
+const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut", "learning"]);
 const memoryStore = new Map();
 function storageUnavailable() {
   const el = document.getElementById("storageNotice");
@@ -1283,6 +1349,7 @@ function refreshControls() {
   const complexReady = complex && !!structureRecords.wt.reference && structureRendered.wt && isViewerVisible('wt');
   ['btnShowPocket', 'btnShowFullComplex', 'btnZoomLigand', 'btnToggleContacts', 'btnToggleHBonds', 'btnToggleCoordination', 'btnClearDrawings', 'pocketRadius', 'pocketStyle', 'proteinFade', 'btnResetProteinFade', 'referencePos', 'btnMapReference', 'btnClearReference'].forEach(id => el(id).disabled = !complexReady);
   el('btnExitComplex').disabled = !complex;
+  updateCA2GuideControls();
 }
 function persistWorkspace() {
   if (restoringWorkspace) return;
@@ -1892,15 +1959,106 @@ function wireComplexUI() {
 }
 
 
+/* V0.2a.2: learning navigation and notes never load or redraw a molecule. */
+const CA2_GUIDE_FIELDS = {hypothesis:'guideHypothesis',observation:'guideObservation',explanation:'guideExplanation'};
+const CA2_GUIDE_TITLES = ['Orientieren','Vermuten','Untersuchen','Begründen'];
+const ca2GuideState = {active:false,step:0,hypothesis:'',observation:'',explanation:''};
+let ca2GuideCopyTicket = 0;
+function saveCA2Guide() {LS.set('learning',JSON.stringify({schema:1,...ca2GuideState}));}
+function restoreCA2Guide() {
+  const saved=LS.get('learning','');
+  if(!saved) {renderCA2Guide();return;}
+  try {
+    const data=JSON.parse(saved);
+    if(data?.schema!==1 || typeof data.active!=='boolean' || !Number.isInteger(data.step) || data.step<0 || data.step>3 || Object.keys(CA2_GUIDE_FIELDS).some(key=>typeof data[key]!=='string'||data[key].length>2000)) throw new Error('Ungültige Lernnotizen.');
+    for(const key of ['active','step',...Object.keys(CA2_GUIDE_FIELDS)]) ca2GuideState[key]=data[key];
+    for(const [key,id] of Object.entries(CA2_GUIDE_FIELDS)) el(id).value=ca2GuideState[key];
+    feedback('guideNoteStatus','Lernnotizen wiederhergestellt. Die Struktur bei Bedarf erneut laden; die Texte bestätigen keine dargestellte oder geprüfte Szene.');
+  } catch(_) {feedback('guideNoteStatus','Gespeicherte Lernnotizen konnten nicht gelesen werden. Du kannst neue Notizen eingeben.','warn');}
+  renderCA2Guide();
+}
+function resetCA2Guide(active=false) {
+  ca2GuideCopyTicket++;
+  Object.assign(ca2GuideState,{active,step:0,hypothesis:'',observation:'',explanation:''});
+  for(const id of Object.values(CA2_GUIDE_FIELDS)) el(id).value='';
+  el('guideScience').open=false;el('guideNotes').open=false;
+  LS.del('learning');feedback('guideNoteStatus','');renderCA2Guide();
+  if(active)saveCA2Guide();
+}
+function ca2GuideReport() {
+  const note=key=>ca2GuideState[key].trim() || '(noch keine eigene Notiz)';
+  return ['PROTEINLABOR V0.2a.2 – CA2-Lernnotizen',
+    'Referenzbeispiel: experimentelle Röntgenstruktur 3HS4, Proteinkette A, AZM A701, Zn A301.',
+    'Eigene Einträge; keine automatische fachliche Bewertung.',
+    '', 'MEINE VERMUTUNG',note('hypothesis'),'', 'MEINE BEOBACHTUNG',note('observation'),'',
+    'MEINE BEGRÜNDUNG UND IHRE GRENZE',note('explanation'),'',
+    'Quellen zum Gegenprüfen:', 'https://www.rcsb.org/structure/3HS4',
+    'https://pmc.ncbi.nlm.nih.gov/articles/PMC2765883/'].join('\n');
+}
+function updateCA2GuideControls() {
+  if(!el('ca2Guide'))return;
+  const ready=inComplexContext() && !!structureRecords.wt?.reference && structureRendered.wt && isViewerVisible('wt');
+  el('btnGuideOverview').disabled=!ready;el('btnGuideInvestigate').disabled=!ready;
+  const message=ready?'Geprüfte 3HS4-Ansicht verfügbar. Die Lernansichten werden nur auf Knopfdruck eingestellt.':inComplexContext()?'Referenzquelle vorhanden; die 3D-Ansicht ist hier derzeit nicht sichtbar. Öffne „Struktur & Funktion“ oder lade bei einem Anzeigefehler den Komplex erneut. Texte und Notizen bleiben erreichbar.':'Für die Moleküluntersuchung den Referenzkomplex 3HS4 ausdrücklich laden. Deine Lernnotizen bleiben davon unabhängig erhalten.';
+  if(el('guideViewStatus').textContent!==message)feedback('guideViewStatus',message,ready?'ok':'');
+  el('guideReport').value=ca2GuideReport();
+  el('btnGuideCopy').disabled=!Object.keys(CA2_GUIDE_FIELDS).some(key=>ca2GuideState[key].trim());
+}
+function renderCA2Guide({focus=false}={}) {
+  el('ca2GuidePanel').hidden=!ca2GuideState.active;
+  el('btnCA2Guide').setAttribute('aria-expanded',String(ca2GuideState.active));
+  el('btnCA2Guide').textContent=ca2GuideState.active?'Lernweg einklappen – frei untersuchen':ca2GuideState.step || Object.keys(CA2_GUIDE_FIELDS).some(key=>ca2GuideState[key])?'CA2-Lernweg fortsetzen':'CA2-Lernweg starten';
+  for(let i=0;i<4;i++)el('guideStep'+i).hidden=i!==ca2GuideState.step;
+  el('guideStepTitle').textContent=(ca2GuideState.step+1)+'. '+CA2_GUIDE_TITLES[ca2GuideState.step];
+  el('guidePosition').textContent='Schritt '+(ca2GuideState.step+1)+' von 4 · Orientieren → Vermuten → Untersuchen → Begründen';
+  el('btnGuidePrev').disabled=ca2GuideState.step===0;el('btnGuideNext').disabled=ca2GuideState.step===3;
+  updateCA2GuideControls();
+  if(focus && ca2GuideState.active){el('guideStepTitle').focus({preventScroll:true});el('guideStepTitle').scrollIntoView?.({block:'nearest'});}
+}
+function moveCA2Guide(delta) {
+  ca2GuideState.step=Math.max(0,Math.min(3,ca2GuideState.step+delta));
+  saveCA2Guide();renderCA2Guide({focus:true});
+}
+function applyCA2GuideView(kind) {
+  try {
+    if(!inComplexContext() || !structureRecords.wt?.reference || !structureRendered.wt || !isViewerVisible('wt')) throw new Error('Bitte zuerst die geprüfte 3HS4-Ansicht in „Struktur & Funktion“ sichtbar laden.');
+    const investigate=kind==='investigate';
+    if(!investigate && kind!=='overview')throw new Error('Unbekannte Lernansicht.');
+    if(investigate && !complexResidueMapping(94).modeled)throw new Error('His94 ist in dieser Referenz nicht eindeutig modelliert.');
+    changeComplexView({mode:investigate?'pocket':'full',radius:6,style:investigate?'both':'cartoon',proteinFade:investigate?45:0,referencePosition:investigate?94:null,coordination:investigate,contacts:false,onContacts:false},{refit:true});
+    el('pocketRadius').value=String(complexViewState.radius);el('pocketRadius').removeAttribute('aria-invalid');el('pocketStyle').value=complexViewState.style;el('referencePos').value=investigate?'94':'';
+    feedback('referenceMappingStatus',investigate?'P00918 HIS 94 (H) → 3HS4 Kette A, PDB-Rest HIS 94. Hellgrün markiert; die 6-Å-Tasche ist eingepasst.':'Referenzmarkierung entfernt. Die Gesamtansicht für den Lernweg ist eingepasst.');
+    complexFeedback(investigate?'Lernansicht eingestellt: 6-Å-Tasche, His94 hellgrün, Zn-Koordination, Cartoon + Stick und 45 % Aufhellung. Drehe die Ansicht und notiere deine Beobachtung.':'Lernübersicht eingestellt: Gesamtansicht, Cartoon, Originalfarben, ohne Markierung und Abstandslinien.');
+  } catch(error) {complexFailure('Lernansicht',error);}
+  updateCA2GuideControls();
+}
+function wireCA2Guide() {
+  el('btnCA2Guide').addEventListener('click',()=>{ca2GuideState.active=!ca2GuideState.active;saveCA2Guide();renderCA2Guide({focus:true});});
+  el('btnGuidePrev').addEventListener('click',()=>moveCA2Guide(-1));el('btnGuideNext').addEventListener('click',()=>moveCA2Guide(1));
+  for(const [key,id] of Object.entries(CA2_GUIDE_FIELDS))el(id).addEventListener('input',()=>{ca2GuideCopyTicket++;ca2GuideState[key]=el(id).value.slice(0,2000);saveCA2Guide();feedback('guideNoteStatus','');updateCA2GuideControls();});
+  el('btnGuideOverview').addEventListener('click',()=>applyCA2GuideView('overview'));
+  el('btnGuideInvestigate').addEventListener('click',()=>applyCA2GuideView('investigate'));
+  el('btnGuideReset').addEventListener('click',()=>{
+    if(Object.keys(CA2_GUIDE_FIELDS).some(key=>ca2GuideState[key]) && !confirm('Diese drei Lernnotizen löschen und den Lernweg neu beginnen? Sequenzen und Molekülansicht bleiben erhalten.'))return;
+    resetCA2Guide(true);renderCA2Guide({focus:true});
+  });
+  el('btnGuideCopy').addEventListener('click',async()=>{
+    const ticket=++ca2GuideCopyTicket,text=ca2GuideReport();
+    try {await copyToClipboard(text);if(ticket===ca2GuideCopyTicket)feedback('guideNoteStatus','Eigene Lernnotizen kopiert. Sie wurden nicht automatisch fachlich bewertet.','ok');}
+    catch(_) {if(ticket!==ca2GuideCopyTicket)return;el('guideReport').value=text;el('guideReport').focus();el('guideReport').select();feedback('guideNoteStatus','Automatisches Kopieren ist nicht verfügbar. Der Text ist markiert: mit Strg+C / ⌘C kopieren.','warn');}
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   for (const [area, config] of Object.entries(WORK_AREAS)) el(config.button).addEventListener('click', () => selectWorkArea(area));
   el('showFunctionFromComparison').addEventListener('click', event => {event.preventDefault();selectWorkArea('function');});
   el("mode").addEventListener("change", setModeUI);
-  el("btnLoadDefaults").addEventListener("click", loadDefaults);
+  el("btnLoadDefaults").addEventListener("click", () => {loadDefaults();resetCA2Guide();});
   el("btnResetAll").addEventListener("click", () => {
-    if (!confirm("Diesen PROTEINLABOR-Arbeitsstand zurücksetzen? Andere Anwendungen und ihre gespeicherten Daten bleiben erhalten.")) return;
+    if (!confirm("Diesen PROTEINLABOR-Arbeitsstand einschließlich Lernnotizen zurücksetzen? Andere Anwendungen und ihre gespeicherten Daten bleiben erhalten.")) return;
     LS.reset();
     loadDefaults();
+    resetCA2Guide();
     feedback("sequenceStatus", "Dieser Arbeitsstand wurde zurückgesetzt. Die geprüfte CA2-Referenz ist bereit.", "ok");
   });
   el("dna").addEventListener("input", () => invalidateBase("dna", "DNA geändert. Bitte neu übersetzen; bisherige Ergebnisse sind ungültig."));
@@ -2082,12 +2240,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Station 5: independent, validated reference context.
   wireComplexUI();
+  wireCA2Guide();
 
 
   // Boot
   setModeUI();
   updateMutInfo();
   if (!restoreFromStorage()) loadDefaults();
+  restoreCA2Guide();
   refreshControls();
   setStatus("Sequenzarbeit bereit. Strukturdateien werden separat geladen.", "ok");
 });
