@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.2b.2</title>
+  <title>PROTEINLABOR V0.2b.3</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -233,13 +233,37 @@
     .h94nFitFooter { margin-top:16px; }
     @media (max-width:600px) { .h94nFitPanel { padding:10px; } .h94nFitPanel .h94nFitViewer { height:360px; } }
     /* V0.2b.2 fit view CSS end. */
+    /* V0.2b.3 learning styles start. */
+    .h94nGuide { margin:14px 0; padding:14px; background:#fff; border:1px solid #bdd1d9; border-radius:10px; }
+    .h94nGuideTop, .h94nGuideNavigation { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+    .h94nGuideTop > div { flex:1 1 420px; min-width:0; }
+    .h94nGuideTop h4 { margin:0 0 6px; font-size:17px; color:#204e5e; }
+    .h94nGuideTop button, .h94nGuideNavigation button { width:auto; }
+    .h94nGuideBody { margin-top:12px; padding-top:12px; border-top:1px solid #d5e4eb; }
+    .h94nGuideBody h5 { margin:0 0 9px; font-size:17px; color:#204e5e; }
+    .h94nGuideStep { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; align-items:start; }
+    .h94nGuideStep > * { min-width:0; }
+    .h94nGuide textarea { min-height:115px; font:inherit; line-height:1.5; }
+    .h94nGuide textarea[readonly] { min-height:230px; font-size:13px; }
+    .h94nGuide label { margin-top:0; font-size:14px; font-weight:650; color:#20333e; opacity:1; }
+    .h94nGuideNavigation { margin:14px 0 8px; }
+    .h94nGuideNavigation button { min-width:105px; }
+    .h94nGuideNavigation span { flex:1 1 180px; text-align:center; font-size:13px; }
+    .h94nGuideTools { max-width:330px; margin:9px 0 3px; }
+    #h94nGuideScience { grid-column:1 / -1; margin:0; padding:12px; border:1px solid #cad9df; border-radius:8px; background:#f7fafb; }
+    #h94nGuideScience > summary { color:#204e5e; }
+    .h94nGuide .h94nGuideSource { font-size:12px; line-height:1.6; overflow-wrap:anywhere; }
+    .h94nGuide a { color:#075d75; text-underline-offset:2px; }
+    #btnH94NGuideReturn { margin-top:8px; }
+    @media (max-width:700px) { .h94nGuide { padding:11px; } .h94nGuideStep { grid-template-columns:1fr; gap:10px; } .h94nGuideTop button { width:100%; } .h94nGuideNavigation span { flex-basis:100%; order:-1; } }
+    /* V0.2b.3 learning styles end. */
   </style>
 </head>
 
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.2b.2 · Vom Autor freigegeben</span>
+    <span class="pill">V0.2b.3 · Vom Autor freigegeben</span>
     <span class="pill">Sequenz, Struktur und Funktion untersuchen</span><br/>
     Wähle den Bereich für deine Frage. Du kannst jederzeit wechseln; dein Arbeitsstand bleibt dabei erhalten.
   </div>
@@ -408,6 +432,56 @@
       <section id="h94nIntro" class="h94nIntro" aria-labelledby="h94nHeading">
         <h3 id="h94nHeading">Was verändert H94N an der Bindungsstelle?</h3>
         <p><strong>H94N bedeutet: An Position 94 wurde Histidin (H) durch Asparagin (N) ersetzt.</strong> Vergleiche zwei experimentell bestimmte CA2-Strukturen mit gebundenem Acetazolamid: links <strong>3HS4 ohne H94N</strong>, rechts <strong>2H4N mit H94N</strong>. Das N im Mutationscode steht für die Aminosäure Asparagin.</p>
+        <!-- V0.2b.3 learning card start -->
+        <section id="h94nGuide" class="h94nGuide" aria-labelledby="h94nGuideHeading">
+          <div class="h94nGuideTop">
+            <div><h4 id="h94nGuideHeading">Reicht ein ähnliches Proteinrückgrat für gleiche Funktion?</h4><p>Untersuche das geprüfte CA2/H94N-Beispiel und halte deine Vermutung, Beobachtungen und begründete Antwort fest.</p><span class="small">Optionaler Lernweg · vier Schritte · eigene Notizen</span></div>
+            <button id="btnH94NGuide" aria-expanded="false" aria-controls="h94nGuidePanel">H94N-Lernweg starten</button>
+          </div>
+          <p class="h94nGuideSource">Dieser Lernweg verwendet die experimentellen Strukturen <b>3HS4 und 2H4N</b>. Er ist unabhängig von deinen eigenen Eingabesequenzen.</p>
+          <div id="h94nGuidePanel" class="h94nGuideBody" hidden>
+            <h5 id="h94nGuideStepTitle" tabindex="-1">1. Vermuten</h5>
+            <div id="h94nGuideStep0" class="h94nGuideStep">
+              <div><p>Histidin besitzt einen Ring mit zwei Stickstoffatomen, Asparagin eine Amidgruppe mit Sauerstoff und Stickstoff. Was könnte dieser Austausch an der Bindungsstelle verändern? Muss dafür das gesamte Protein anders aussehen? Halte zunächst deine Vermutung fest.</p><p class="hint">Eine Vermutung darf sich später verändern. Hier gibt es keine automatisch geprüfte Antwort.</p></div>
+              <div><label for="h94nPrediction">Meine Vermutung</label><textarea id="h94nPrediction" maxlength="2000" placeholder="Ich vermute, dass …, weil …"></textarea></div>
+            </div>
+            <div id="h94nGuideStep1" class="h94nGuideStep" hidden>
+              <div><p>Wähle unten <b>Geprüftes CA2/H94N-Paar laden</b> und danach <b>Position 94 in beiden Strukturen zeigen</b>. Drehe beide Ansichten. Vergleiche die hellgrünen Seitenketten sowie ihre Lage zu AZM und zum violetten Zink. Beschreibe zunächst, was du tatsächlich erkennen kannst.</p><p class="hint">H94N bedeutet Histidin → Asparagin. Das N steht hier für die Aminosäure Asparagin, nicht für ein einzelnes Stickstoffatom.</p></div>
+              <div><label for="h94nLocalObservation">Meine Beobachtung an Position 94</label><textarea id="h94nLocalObservation" maxlength="2000" placeholder="In 3HS4 erkenne ich … In 2H4N erkenne ich … Gemeinsam ist …"></textarea></div>
+            </div>
+            <div id="h94nGuideStep2" class="h94nGuideStep" hidden>
+              <div><p>Wähle <b>CA2 und H94N ausrichten</b> und betrachte zuerst die <b>Gesamtüberlagerung</b>. Vergleiche danach <b>Position 94 im Vergleich</b>. Wenn sich Teile verdecken, zeige vorübergehend nur eine der beiden Strukturen. Notiere den angezeigten Cα-RMSD und beschreibe Übereinstimmungen und Unterschiede.</p><p class="hint">Verglichen werden ausgewählte Rückgratpunkte. Seitenketten, AZM und Zink gehören nicht zu den Fitpunkten. Auch in der Detailansicht beschreibt der RMSD weiterhin den globalen Vergleich. Werte und Beobachtungen trägst du selbst ein.</p></div>
+              <div><label for="h94nGlobalObservation">Mein Vergleich des Proteinrückgrats</label><textarea id="h94nGlobalObservation" maxlength="2000" placeholder="Der angezeigte Cα-RMSD beträgt … Å für … Paare. In der Gesamtüberlagerung sehe ich … An Position 94 fällt mir auf …"></textarea></div>
+            </div>
+            <div id="h94nGuideStep3" class="h94nGuideStep" hidden>
+              <div><p>Beantworte jetzt die Leitfrage. Verbinde deine Beobachtung an Position 94 mit dem Vergleich des Proteinrückgrats. Was lässt sich daraus begründen? Welche Frage zur Funktion bleibt offen?</p><p class="hint">Nutze bei Bedarf das Fachwissen zum Gegenprüfen. Unterscheide deine eigene Beobachtung vom ergänzenden Quellenwissen.</p></div>
+              <div><label for="h94nConclusion">Meine begründete Antwort</label><textarea id="h94nConclusion" maxlength="2000" placeholder="Meine Beobachtungen sprechen dafür, dass … Die Ansicht allein zeigt nicht, ob …"></textarea></div>
+              <details id="h94nGuideScience">
+                <summary>Fachwissen zum Gegenprüfen</summary>
+                <p>Durch H94N ändern sich Form und chemische Kontaktmöglichkeiten der Seitenkette. Die Strukturdateien dokumentieren am Zink unterschiedliche Koordinationspartner: bei Histidin einen <b>Ringstickstoff</b>, bei Asparagin den <b>Sauerstoff der Amidgruppe</b>. Auch die H94N-Struktur enthält gebundenes Zink.</p>
+                <p>Eine ähnliche Lage der Cα-Rückgratpunkte bedeutet nicht automatisch gleiche Funktion. Der RMSD beschreibt weder alle Atome noch Enzymaktivität oder Bindungsstärke. Beide Modelle enthalten gebundenes AZM und stammen aus unterschiedlichen Experimenten. Weitere Strukturunterschiede lassen sich deshalb nicht eindeutig allein der Mutation zuschreiben.</p>
+                <details><summary>Genauer hinsehen: Atome und Aussagegrenzen</summary>
+                  <p>Die Originaldateien nennen in ihren Verknüpfungen am Rest 94 <b>HIS A94 NE2 → Zn A301</b> für 3HS4 und <b>ASN A94 OD1 → Zn A262</b> für 2H4N. NE2 ist ein Stickstoff des Histidinrings, OD1 der Sauerstoff der Asparagin-Amidgruppe. Das ist überprüftes Quellenwissen; allein aus Kugelfarben muss diese Zuordnung nicht erkannt werden.</p>
+                  <p>Ein kleiner Gesamt-RMSD bedeutet, dass die verglichenen Cα-Punkte insgesamt ähnlich liegen. Einzelne Punkte können weiter auseinanderliegen. Die Seitenketten werden mit ihren Modellen bewegt, gehen aber nicht in den RMSD ein.</p>
+                  <p>Aus dem anderen Koordinationspartner folgt weder automatisch vollständige Inaktivität noch unveränderte Funktion. Die Anwesenheit von Zink im Kristallmodell misst keine Bindungsstärke. Dafür und für die Enzymaktivität sind zusätzliche Experimente nötig.</p>
+                  <p>Die Angaben gelten für die hier gezeigten AZM-Komplexe. Die in der Variantenstudie ebenfalls beschriebene Tris-Bindung gehört zu einem anderen Strukturzustand (1H4N), nicht zu 2H4N.</p>
+                </details>
+                <p class="h94nGuideSource">Quellen zum Gegenprüfen: <a href="https://www.rcsb.org/structure/3HS4" target="_blank" rel="noopener noreferrer">3HS4</a> · <a href="https://www.rcsb.org/structure/2H4N" target="_blank" rel="noopener noreferrer">2H4N</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/9398308/" target="_blank" rel="noopener noreferrer">Lesburg et al. (1997)</a>. Die Zahlen der Überlagerung werden aus dem festgelegten Strukturpaar berechnet.</p>
+              </details>
+            </div>
+            <button id="btnH94NGuideTools" class="h94nGuideTools" hidden>Zu den Vergleichswerkzeugen</button>
+            <div class="h94nGuideNavigation"><button id="btnH94NGuidePrev" disabled>Zurück</button><span id="h94nGuidePosition">Schritt 1 von 4</span><button id="btnH94NGuideNext">Weiter</button></div>
+            <div id="h94nGuideContext" class="feedback" role="status" aria-live="polite"></div>
+            <p class="hint">Weiter, Zurück und Einklappen verändern nur diesen Lernweg. Notizen und Lernschritt werden nach Möglichkeit in diesem Browser gespeichert. Strukturen lädst du nach einem Neuladen bewusst erneut.</p>
+            <details id="h94nGuideNotes"><summary>Mein Forschungsprotokoll</summary>
+              <p>Deine vier Einträge mit Leitfrage und Quellenbezug. Es gibt keine automatische fachliche Bewertung; der Text bestätigt keine aktuell dargestellte Szene.</p>
+              <label for="h94nGuideReport">Zusammenstellung zum Kopieren</label><textarea id="h94nGuideReport" readonly></textarea>
+              <div class="row"><button id="btnH94NGuideCopy" disabled>Protokoll kopieren</button><button id="btnH94NGuideReset">H94N-Lernnotizen neu beginnen</button></div>
+            </details>
+            <div id="h94nGuideNoteStatus" class="feedback" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+        <!-- V0.2b.3 learning card end -->
         <div class="h94nActions">
           <button id="btnLoadH94NPair">Geprüftes CA2/H94N-Paar laden</button>
           <button id="btnShowH94N94" disabled>Position 94 in beiden Strukturen zeigen</button>
@@ -453,6 +527,9 @@
           <p><a href="https://www.rcsb.org/structure/3HS4" target="_blank" rel="noopener noreferrer">Quelle 3HS4</a> · <a href="https://www.rcsb.org/structure/2H4N" target="_blank" rel="noopener noreferrer">Quelle 2H4N</a> · <a href="https://doi.org/10.1364/JOSAA.4.000629" target="_blank" rel="noopener noreferrer">Mathematische Methode: Horn (1987)</a></p>
         </details>
         <div class="h94nFitActions h94nFitFooter"><button id="btnShotH94NFit" disabled>Überlagerung als PNG</button><button id="btnCloseH94NFit">Überlagerung schließen</button></div>
+        <!-- V0.2b.3 learning return start -->
+        <button id="btnH94NGuideReturn" hidden>Zurück zu meiner Vergleichsnotiz</button>
+        <!-- V0.2b.3 learning return end -->
         <p class="hint">Das PNG enthält die aktuelle gemeinsame 3D-Ansicht mit Quellen- und RMSD-Beschriftung. Die Erläuterungen außerhalb des Bildes sind nicht Teil des PNG. Schließen entfernt nur diese gemeinsame Ansicht; Quellen, Einzelansichten, Sequenzen und Lernnotizen bleiben erhalten.</p>
       </section>
 
@@ -559,6 +636,9 @@
 
     <!-- Station 5: reference viewer and controls stay together. -->
     <section id="workAreaFunction" class="workArea span12" aria-labelledby="headingFunction" hidden>
+    <!-- V0.2b.3 context notice start -->
+    <div id="h94nFunctionNotice" class="feedback" role="status" aria-live="polite" hidden></div>
+    <!-- V0.2b.3 context notice end -->
     <div class="card span12" id="station5">
       <h2 id="headingFunction" tabindex="-1">Struktur &amp; Funktion</h2>
       <p class="hint">Wie sind Protein, Acetazolamid und Zink angeordnet? Untersuche den geprüften experimentellen CA2-Komplex. Ein vorheriger Sequenz- oder ColabFold-Schritt ist dafür nicht nötig.</p>
@@ -885,12 +965,12 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v02b2.";
-const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut", "learning"]);
+const STORAGE_PREFIX = "chemki.proteinlab.v02b3.";
+const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut", "learning", "h94nLearning"]);
 const memoryStore = new Map();
 function storageUnavailable() {
   const el = document.getElementById("storageNotice");
-  if (el) el.textContent = "Dauerhaftes Speichern ist in diesem Browser nicht verfügbar. Du kannst weiterarbeiten; sichere wichtige Sequenzen vor dem Schließen durch Kopieren.";
+  if (el) el.textContent = "Dauerhaftes Speichern ist in diesem Browser nicht verfügbar. Du kannst weiterarbeiten; sichere wichtige Sequenzen und Lernnotizen vor dem Schließen durch Kopieren.";
 }
 const LS = {
   get(k, fallback="") {
@@ -1675,6 +1755,7 @@ function refreshControls() {
   updateCA2GuideControls();
   updateH94NControls();
   updateH94NFitControls();
+  updateH94NGuideControls();
 }
 function persistWorkspace() {
   if (restoringWorkspace) return;
@@ -2746,7 +2827,7 @@ function resetCA2Guide(active=false) {
 }
 function ca2GuideReport() {
   const note=key=>ca2GuideState[key].trim() || '(noch keine eigene Notiz)';
-  return ['PROTEINLABOR V0.2b.1 – CA2-Lernnotizen',
+  return ['PROTEINLABOR V0.2b.3 – CA2-Lernnotizen',
     'Referenzbeispiel: experimentelle Röntgenstruktur 3HS4, Proteinkette A, AZM A701, Zn A301.',
     'Eigene Einträge; keine automatische fachliche Bewertung.',
     '', 'MEINE VERMUTUNG',note('hypothesis'),'', 'MEINE BEOBACHTUNG',note('observation'),'',
@@ -2835,6 +2916,126 @@ function wireAZMTools() {
 }
 /* V0.2a.4 AZM tools end. */
 
+/* V0.2b.3 learning logic start: notes and navigation never change a molecular view. */
+const H94N_GUIDE_FIELDS = {prediction:'h94nPrediction',localObservation:'h94nLocalObservation',globalObservation:'h94nGlobalObservation',conclusion:'h94nConclusion'};
+const H94N_GUIDE_TITLES = ['Vermuten','Lokal beobachten','Rückgrat vergleichen','Begründen'];
+const h94nGuideState = {active:false,step:0,prediction:'',localObservation:'',globalObservation:'',conclusion:''};
+let h94nGuideCopyTicket = 0;
+let h94nGuideCopyNotice = false;
+let h94nGuideContext = null;
+function cancelH94NGuideCopy({keepStatus=false}={}) {
+  h94nGuideCopyTicket++;
+  if(!keepStatus || h94nGuideCopyNotice){feedback('h94nGuideNoteStatus','');h94nGuideCopyNotice=false;}
+}
+function h94nGuideContextNow() {return [activeWorkArea,structureRecords.wt,structureRecords.mut,structureEpoch.wt,structureEpoch.mut];}
+function saveH94NGuide() {LS.set('h94nLearning',JSON.stringify({schema:1,caseId:'ca2-h94n-v1',...h94nGuideState}));}
+function restoreH94NGuide() {
+  const saved=LS.get('h94nLearning','');
+  let message='',kind='';
+  if(saved) {
+    try {
+      const data=JSON.parse(saved);
+      if(data?.schema!==1 || data.caseId!=='ca2-h94n-v1' || typeof data.active!=='boolean' || !Number.isInteger(data.step) || data.step<0 || data.step>3 || Object.keys(H94N_GUIDE_FIELDS).some(key=>typeof data[key]!=='string'||data[key].length>2000)) throw new Error('Ungültige H94N-Lernnotizen.');
+      for(const key of ['active','step',...Object.keys(H94N_GUIDE_FIELDS)])h94nGuideState[key]=data[key];
+      for(const [key,id] of Object.entries(H94N_GUIDE_FIELDS))el(id).value=h94nGuideState[key];
+      message='H94N-Lernnotizen wiederhergestellt. Das geprüfte Strukturpaar bei Bedarf erneut laden. Gespeicherte Texte bestätigen keine aktuell dargestellte Szene.';
+    } catch(_) {message='Gespeicherte H94N-Lernnotizen konnten nicht gelesen werden. Du kannst neue Notizen eingeben.';kind='warn';}
+  }
+  renderH94NGuide();
+  feedback('h94nGuideNoteStatus',message,kind);
+}
+function resetH94NGuide(active=false) {
+  cancelH94NGuideCopy();
+  Object.assign(h94nGuideState,{active,step:0,prediction:'',localObservation:'',globalObservation:'',conclusion:''});
+  for(const id of Object.values(H94N_GUIDE_FIELDS))el(id).value='';
+  el('h94nGuideScience').open=false;el('h94nGuideNotes').open=false;
+  LS.del('h94nLearning');renderH94NGuide();
+  if(active)saveH94NGuide();
+}
+function h94nGuideReport() {
+  const note=key=>h94nGuideState[key].trim() || '(noch keine eigene Notiz)';
+  return ['PROTEINLABOR V0.2b.3 – H94N-Forschungsprotokoll','',
+    'Leitfrage: Reicht ein ähnliches Proteinrückgrat für gleiche Funktion?','',
+    'Referenzfall: 3HS4 – CA2 ohne H94N, Kette A; 2H4N – CA2 mit H94N, Kette A.',
+    'Beide experimentellen Strukturen enthalten gebundenes AZM. Der Referenzfall ist unabhängig von eigenen Eingabesequenzen.',
+    'Eigene Einträge; keine automatische fachliche Bewertung. Die Notizen bestätigen keine aktuell geladene oder geprüfte Szene.',
+    '', '1. MEINE VERMUTUNG',note('prediction'),'', '2. MEINE BEOBACHTUNG AN POSITION 94',note('localObservation'),'',
+    '3. MEIN VERGLEICH DES PROTEINRÜCKGRATS',note('globalObservation'),'', '4. MEINE BEGRÜNDETE ANTWORT',note('conclusion'),'',
+    'Quellen zum Gegenprüfen:', 'https://www.rcsb.org/structure/3HS4','https://www.rcsb.org/structure/2H4N','https://pubmed.ncbi.nlm.nih.gov/9398308/'].join('\n');
+}
+function updateH94NGuideControls() {
+  if(!el('h94nGuide'))return;
+  const context=h94nGuideContextNow();
+  if(h94nGuideContext && context.some((value,i)=>value!==h94nGuideContext[i]))cancelH94NGuideCopy({keepStatus:true});
+  h94nGuideContext=context;
+  const pair=hasH94NPair();
+  const message=pair?'Geprüftes Vergleichspaar 3HS4/2H4N geladen. Beachte den Anzeigestatus der Ansichten; die Notizen bleiben deine eigenen Einträge.':'Deine H94N-Notizen beziehen sich auf 3HS4/2H4N. Aktuell ist dieses Vergleichspaar nicht vollständig geladen. Deine Texte bleiben erhalten.';
+  if(el('h94nGuideContext').textContent!==message)feedback('h94nGuideContext',message,pair?'ok':'');
+  el('h94nGuideReport').value=h94nGuideReport();
+  el('btnH94NGuideCopy').disabled=!Object.keys(H94N_GUIDE_FIELDS).some(key=>h94nGuideState[key].trim());
+  el('btnH94NGuideTools').hidden=![1,2].includes(h94nGuideState.step);
+  el('btnH94NGuideReturn').hidden=!h94nGuideState.active;
+  const hasNotes=Object.keys(H94N_GUIDE_FIELDS).some(key=>h94nGuideState[key]);
+  el('h94nFunctionNotice').hidden=!(activeWorkArea==='function' && inComplexContext() && (h94nGuideState.active || hasNotes));
+  el('h94nFunctionNotice').textContent='Hier untersuchst du den Referenzkomplex 3HS4. Deine H94N-Vergleichsnotizen beziehen sich auf das Paar 3HS4/2H4N und bleiben im Strukturvergleich erhalten.';
+}
+function renderH94NGuide({focus=false}={}) {
+  el('h94nGuidePanel').hidden=!h94nGuideState.active;
+  el('btnH94NGuide').setAttribute('aria-expanded',String(h94nGuideState.active));
+  el('btnH94NGuide').textContent=h94nGuideState.active?'H94N-Lernweg einklappen':h94nGuideState.step || Object.keys(H94N_GUIDE_FIELDS).some(key=>h94nGuideState[key])?'H94N-Lernweg fortsetzen':'H94N-Lernweg starten';
+  for(let i=0;i<4;i++)el('h94nGuideStep'+i).hidden=i!==h94nGuideState.step;
+  el('h94nGuideStepTitle').textContent=(h94nGuideState.step+1)+'. '+H94N_GUIDE_TITLES[h94nGuideState.step];
+  el('h94nGuidePosition').textContent='Schritt '+(h94nGuideState.step+1)+' von 4';
+  el('btnH94NGuidePrev').disabled=h94nGuideState.step===0;el('btnH94NGuideNext').disabled=h94nGuideState.step===3;
+  updateH94NGuideControls();
+  if(focus && h94nGuideState.active){el('h94nGuideStepTitle').focus({preventScroll:true});el('h94nGuideStepTitle').scrollIntoView?.({block:'nearest'});}
+}
+function moveH94NGuide(delta) {
+  cancelH94NGuideCopy();
+  h94nGuideState.step=Math.max(0,Math.min(3,h94nGuideState.step+delta));
+  saveH94NGuide();renderH94NGuide({focus:true});
+}
+function focusH94NGuideTools() {
+  if(activeWorkArea!=='comparison' || !h94nGuideState.active || ![1,2].includes(h94nGuideState.step))return;
+  cancelH94NGuideCopy();
+  const wanted=!hasH94NPair()?'btnLoadH94NPair':h94nGuideState.step===1?'btnShowH94N94':h94nFitStateCurrent()?'h94nFitHeading':'btnFitH94N';
+  // Focus navigation only; the learner deliberately invokes the existing action.
+  const target=el(wanted).disabled?el('h94nHeading'):el(wanted);
+  if(target.id==='h94nHeading')target.setAttribute('tabindex','-1');
+  target.focus({preventScroll:true});target.scrollIntoView?.({block:'center'});
+}
+function returnToH94NGuide() {
+  if(activeWorkArea!=='comparison' || !h94nGuideState.active)return;
+  cancelH94NGuideCopy();h94nGuideState.step=2;saveH94NGuide();renderH94NGuide();
+  el('h94nGlobalObservation').focus({preventScroll:true});el('h94nGlobalObservation').scrollIntoView?.({block:'center'});
+}
+function wireH94NGuide() {
+  el('btnH94NGuide').addEventListener('click',()=>{cancelH94NGuideCopy();h94nGuideState.active=!h94nGuideState.active;saveH94NGuide();renderH94NGuide({focus:true});});
+  el('btnH94NGuidePrev').addEventListener('click',()=>moveH94NGuide(-1));el('btnH94NGuideNext').addEventListener('click',()=>moveH94NGuide(1));
+  el('btnH94NGuideTools').addEventListener('click',focusH94NGuideTools);
+  el('btnH94NGuideReturn').addEventListener('click',returnToH94NGuide);
+  for(const [key,id] of Object.entries(H94N_GUIDE_FIELDS))el(id).addEventListener('input',()=>{cancelH94NGuideCopy();h94nGuideState[key]=el(id).value.slice(0,2000);el(id).value=h94nGuideState[key];saveH94NGuide();updateH94NGuideControls();});
+  el('btnH94NGuideReset').addEventListener('click',()=>{
+    if(Object.keys(H94N_GUIDE_FIELDS).some(key=>h94nGuideState[key]) && !confirm('Diese vier H94N-Lernnotizen löschen und den Lernweg neu beginnen? Sequenzen, Molekülansichten und CA2-Lernnotizen bleiben erhalten.'))return;
+    resetH94NGuide(true);renderH94NGuide({focus:true});
+  });
+  el('h94nGuideNotes').addEventListener('toggle',()=>{if(!el('h94nGuideNotes').open)cancelH94NGuideCopy();});
+  el('btnH94NGuideCopy').addEventListener('click',async()=>{
+    const ticket=++h94nGuideCopyTicket,text=h94nGuideReport(),context=h94nGuideContextNow(),step=h94nGuideState.step,startingFocus=document.activeElement;
+    const current=()=>ticket===h94nGuideCopyTicket && activeWorkArea==='comparison' && h94nGuideState.active && h94nGuideState.step===step && el('h94nGuideNotes').open && h94nGuideReport()===text && context.every((value,i)=>value===h94nGuideContextNow()[i]);
+    h94nGuideCopyNotice=true;feedback('h94nGuideNoteStatus','');
+    try {await copyToClipboard(text);if(current())feedback('h94nGuideNoteStatus','H94N-Forschungsprotokoll kopiert. Deine Einträge wurden nicht automatisch fachlich bewertet.','ok');}
+    catch(_) {
+      if(!current())return;
+      if(document.activeElement===startingFocus || document.activeElement===el('btnH94NGuideCopy')) {
+        el('h94nGuideReport').focus();el('h94nGuideReport').select();
+        feedback('h94nGuideNoteStatus','Automatisches Kopieren ist nicht verfügbar. Das Protokoll ist markiert: mit Strg+C / ⌘C kopieren.','warn');
+      } else feedback('h94nGuideNoteStatus','Automatisches Kopieren ist nicht verfügbar. Markiere das Protokoll im Feld und kopiere es mit Strg+C / ⌘C.','warn');
+    }
+  });
+}
+/* V0.2b.3 learning logic end. */
+
 document.addEventListener("DOMContentLoaded", () => {
   for (const [area, config] of Object.entries(WORK_AREAS)) el(config.button).addEventListener('click', () => selectWorkArea(area));
   el('showFunctionFromComparison').addEventListener('click', event => {event.preventDefault();selectWorkArea('function');});
@@ -2845,6 +3046,7 @@ document.addEventListener("DOMContentLoaded", () => {
     LS.reset();
     loadDefaults();
     resetCA2Guide();
+    resetH94NGuide();
     feedback("sequenceStatus", "Dieser Arbeitsstand wurde zurückgesetzt. Die geprüfte CA2-Referenz ist bereit.", "ok");
   });
   el("dna").addEventListener("input", () => invalidateBase("dna", "DNA geändert. Bitte neu übersetzen; bisherige Ergebnisse sind ungültig."));
@@ -3034,12 +3236,14 @@ document.addEventListener("DOMContentLoaded", () => {
   wireAZMTools();
   wireH94NComparison();
   wireH94NFit();
+  wireH94NGuide();
 
   // Boot
   setModeUI();
   updateMutInfo();
   if (!restoreFromStorage()) loadDefaults();
   restoreCA2Guide();
+  restoreH94NGuide();
   refreshControls();
   setStatus("Sequenzarbeit bereit. Strukturdateien werden separat geladen.", "ok");
 });

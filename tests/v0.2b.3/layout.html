@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROTEINLABOR V0.2b.3 – Layoutprüfung</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:16px; font:15px/1.45 system-ui,sans-serif; color:#20333e; }
+  h1 { font-size:20px; margin:0 0 8px; }
+  .tools { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:12px 0; }
+  label { display:grid; gap:4px; }
+  select,button { padding:7px; font:inherit; }
+  #stage { overflow:auto; max-height:72vh; border:2px solid #52616c; background:#edf2f5; }
+  iframe { display:block; height:1800px; border:0; background:white; }
+  pre { background:#f4f7f9; padding:12px; white-space:pre-wrap; overflow-wrap:anywhere; }
+</style>
+<h1>Layoutprüfung des H94N-Lernwegs</h1>
+<p>Die echte App läuft unverändert im Rahmen. Die gewählte Rahmenbreite ist ihr CSS-Viewport.
+  In der App <b>Strukturvergleich</b> und den <b>H94N-Lernweg</b> öffnen. Zu <b>4. Begründen</b> weitergehen, <b>Fachwissen zum Gegenprüfen</b>, die Vertiefung und <b>Mein Forschungsprotokoll</b> aufklappen.
+  Diese Seite prüft die Anordnung; sie ersetzt keine visuelle 3D-Abnahme auf dem Gerät.</p>
+<div class="tools">
+  <label for="width">Breite in CSS-Pixeln
+    <select id="width"><option>390</option><option>560</option><option>700</option><option>701</option><option>900</option><option>1100</option><option>1101</option><option selected>1348</option></select>
+  </label>
+  <button id="measure" type="button">Sichtbare Flächen messen</button>
+</div>
+<div id="stage"><iframe id="app" title="PROTEINLABOR in gewählter Breite"
+  src="https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4591c15b13e7ea751a0e41d44ae6a99c2fea98c1/versions/v0.2b.3/index.html" style="width:1348px"></iframe></div>
+<pre id="result" role="status">Einen Arbeitsbereich öffnen und dann messen.</pre>
+<script>
+  const frame=document.getElementById('app'),output=document.getElementById('result');
+  function measure() {
+    const doc=frame.contentDocument;
+    if(!doc?.querySelector('#h94nIntro')) {output.textContent='App wird geladen.';return;}
+    const rect=selector=>{
+      const element=doc.querySelector(selector),box=element?.getBoundingClientRect();
+      return box?{x:box.x,y:box.y,width:box.width,height:box.height,bottom:box.bottom,right:box.right}:null;
+    };
+    output.textContent=JSON.stringify({
+      viewportWidth:doc.documentElement.clientWidth,scrollWidth:doc.documentElement.scrollWidth,
+      guide:rect('#h94nGuide'),step:doc.getElementById('h94nGuideStepTitle').textContent,
+      question:rect('#h94nGuideStep3 > div'),note:rect('#h94nConclusion'),science:rect('#h94nGuideScience'),
+      prev:rect('#btnH94NGuidePrev'),next:rect('#btnH94NGuideNext'),position:rect('#h94nGuidePosition'),
+      protocol:rect('#h94nGuideReport'),copy:rect('#btnH94NGuideCopy'),reset:rect('#btnH94NGuideReset'),
+      columns:frame.contentWindow.getComputedStyle(doc.getElementById('h94nGuideStep3')).gridTemplateColumns,
+      context:rect('#h94nGuideContext')
+    },null,2);
+  }
+  document.getElementById('width').addEventListener('change',event=>{
+    frame.style.width=event.target.value+'px';requestAnimationFrame(()=>requestAnimationFrame(measure));
+  });
+  document.getElementById('measure').addEventListener('click',measure);
+</script>
+</html>

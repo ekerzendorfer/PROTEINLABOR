@@ -1,0 +1,50 @@
+{
+  "version": "V0.2b.3",
+  "date": "2026-12-05",
+  "status": "PASS",
+  "authorization": "1–4 bestanden, V0.2b.3 freigegeben.",
+  "review_commit": "92e41672a2e04d2690dbc03069f9774376ae2684",
+  "accepted_code_commit": "4591c15b13e7ea751a0e41d44ae6a99c2fea98c1",
+  "archive_sha256": "ae791d77c89afd7fe4eb7762f62728e4f94475512439d0aa52c0164d9d8ba423",
+  "published_index_sha256": "f8eace5a641af686abf92558dddcf0b6212baaa5c5de919923c7a8fecbc56f04",
+  "allowed_release_changes": [
+    {
+      "from": "<title>PROTEINLABOR V0.2b.3 – H94N erforschen · Prüffassung</title>",
+      "to": "<title>PROTEINLABOR V0.2b.3</title>"
+    },
+    {
+      "from": "V0.2b.3 · H94N: beobachten und begründen · Prüffassung – Autorenabnahme offen",
+      "to": "V0.2b.3 · Vom Autor freigegeben"
+    }
+  ],
+  "all_script_blocks_byte_identical": true,
+  "preserved_existing_files": 267,
+  "preserved_version_archives": 14,
+  "changed_existing_files": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/V0.2b.3_ABNAHME.md",
+    "docs/V0.2b.3_PRUEFUNG.md",
+    "docs/downloads/V0.2b.3_ABNAHME.html",
+    "docs/v0.2b.3/build-guide.py",
+    "index.html"
+  ],
+  "acceptance_instruction_groups_byte_identical": true,
+  "acceptance_block_sha256": "a34f01cb113d03c96d3018d7a86bc3d9458f09a391db439b5f1b5db735474f8b",
+  "acceptance_markdown_sha256": "1242bd904ab28f7bdd81c48e74eb07233d876813259426ae10c002a5ddecb028",
+  "acceptance_html_sha256": "d4b5ae9247db5c6aa962974e5a3a23f8e99348e2512e6d7cfec512f242b7a46a",
+  "author_acceptance_includes": [
+    "four-step learning navigation without automatic molecular actions",
+    "visible original/local/global CA2-H94N views and return paths",
+    "fixed case attribution, independent notes and restoration",
+    "copyable research protocol and targeted reset preserving other work",
+    "responsive learning-guide controls"
+  ],
+  "new_png_acceptance_point": false,
+  "previous_real_png_acceptance": "V0.2b.2; preserved separately",
+  "historical_cloud_webgl_limit_preserved": true,
+  "new_files": [
+    "docs/ARTIKELCHAT_UEBERGABE_V0.2b.3.md",
+    "docs/v0.2b.3/release-check.json"
+  ]
+}
