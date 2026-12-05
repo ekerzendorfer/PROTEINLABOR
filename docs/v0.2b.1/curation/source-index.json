@@ -1,0 +1,70 @@
+{
+  "checkedOn": "2026-12-05",
+  "timestampBasis": "Original downloader file modification times recorded immediately after completed writes, before copying. Times are UTC, rounded down to seconds.",
+  "files": [
+    {
+      "file": "data/ca2-h94n-v1/3HS4.pdb",
+      "url": "https://files.rcsb.org/download/3HS4.pdb",
+      "bytes": 436185,
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb",
+      "downloadedAtUTC": "2026-12-05T10:35:39Z"
+    },
+    {
+      "file": "docs/v0.2b.1/curation/sources/3HS4.cif",
+      "url": "https://files.rcsb.org/download/3HS4.cif",
+      "bytes": 532498,
+      "sha256": "84e006ac301979de150f351fdc235a97ba73bffec8514dfe6c96447517da91d6",
+      "downloadedAtUTC": "2026-12-05T10:35:39Z"
+    },
+    {
+      "file": "docs/v0.2b.1/curation/sources/3HS4-polymer.json",
+      "url": "https://data.rcsb.org/rest/v1/core/polymer_entity/3HS4/1",
+      "bytes": 117686,
+      "sha256": "73992e4a84acdb924bc06d032ecef13d708efa9b634a2595b57e0752450c0cb2",
+      "downloadedAtUTC": "2026-12-05T10:35:47Z"
+    },
+    {
+      "file": "data/ca2-h94n-v1/2H4N.pdb",
+      "url": "https://files.rcsb.org/download/2H4N.pdb",
+      "bytes": 202905,
+      "sha256": "7ed9d71f2028945818e2cea210d3da2713859c8fd2924ba3f46885e32bba6067",
+      "downloadedAtUTC": "2026-12-05T10:35:39Z"
+    },
+    {
+      "file": "docs/v0.2b.1/curation/sources/2H4N.cif",
+      "url": "https://files.rcsb.org/download/2H4N.cif",
+      "bytes": 268413,
+      "sha256": "522c126ca0aa6e7e1964d70ef32dcef3c11df0ec780c2c12f548fc243c1ffba6",
+      "downloadedAtUTC": "2026-12-05T10:35:39Z"
+    },
+    {
+      "file": "docs/v0.2b.1/curation/sources/2H4N-polymer.json",
+      "url": "https://data.rcsb.org/rest/v1/core/polymer_entity/2H4N/1",
+      "bytes": 26526,
+      "sha256": "ec5d3712411f6e98b160ab0f0986320b4149548cd48c92ecac6efc243384d8ea",
+      "downloadedAtUTC": "2026-12-05T10:35:47Z"
+    },
+    {
+      "file": "docs/v0.2b.1/curation/sources/1H4N.pdb",
+      "url": "https://files.rcsb.org/download/1H4N.pdb",
+      "bytes": 208575,
+      "sha256": "22c50fd5bb94894cc9dad3a24a8ac8984002e2b55e3cb1f2ab627a1101f2eff2",
+      "downloadedAtUTC": "2026-12-05T10:37:47Z"
+    },
+    {
+      "file": "docs/v0.2b.1/curation/sources/P00918.fasta",
+      "url": "https://rest.uniprot.org/uniprotkb/P00918.fasta",
+      "bytes": 349,
+      "sha256": "74cc1e0de5c8488d747471c3b3f4d2c219bc0afbd3d324cc65e017a65209bf8b",
+      "downloadedAtUTC": "2026-12-05T10:35:43Z"
+    },
+    {
+      "file": "docs/v0.2b.1/curation/sources/P00918-reference.json",
+      "url": "https://rest.uniprot.org/uniprotkb/P00918.json",
+      "bytes": 12261,
+      "sha256": "79c50d4944e9641d7a5f2d7fe0ac92d2c71e581115b158a78387d0e6809c1abc",
+      "downloadedAtUTC": "2026-12-05T10:35:43Z",
+      "derived": true
+    }
+  ]
+}
