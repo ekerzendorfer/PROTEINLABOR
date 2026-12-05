@@ -3,35 +3,35 @@
 Browseranwendung für den Chemie- und Biologieunterricht. Die Entwicklung erfolgt
 in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten.
 
-## Aktueller freigegebener Stand: V0.2a.2 – geführter CA2-Lernweg
+## Aktueller freigegebener Stand: V0.2a.3 – illustrierte Fachbegleitung
 
-**Autorenfreigabe am 05.12.2026: „1–5 bestanden, V0.2a.2 freigegeben.“**
-Alle fünf realen Abnahmegruppen für den optionalen Lernweg sind abgeschlossen.
+**Autorenfreigabe am 05.12.2026: „1–3 bestanden, V0.2a.3 freigegeben“.**
+Alle drei realen Abnahmegruppen für die illustrierte Fachbegleitung sind abgeschlossen.
 Die Startdatei übernimmt den geprüften Code mit ausschließlich angepasstem
 Seitentitel und Versionskennzeichnung.
 
-- **[PROTEINLABOR V0.2a.2 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
-- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2a.2_ABNAHME.html)
-- [Abnahmearchiv](docs/V0.2a.2_ABNAHME.md) und [Prüfprotokoll mit Freigabe](docs/V0.2a.2_PRUEFUNG.md)
-- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2a.2.md)
-- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/9c67135f77326c7c31a9e56227134cc8fd52aa3f/versions/v0.2a.2/index.html)
+- **[PROTEINLABOR V0.2a.3 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
+- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2a.3_ABNAHME.html)
+- [Abnahmearchiv](docs/V0.2a.3_ABNAHME.md) und [Prüfprotokoll mit Freigabe](docs/V0.2a.3_PRUEFUNG.md)
+- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2a.3.md)
+- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/663962a827e0a287e51bbfbcd320c956f8dcf25c/versions/v0.2a.3/index.html)
 
 Die eingefrorene Datei behält ihre damalige Kennzeichnung
 „Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
 die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
 
-## Separate Prüffassung: V0.2a.3 – illustrierte Fachbegleitung
+## Fachwissen direkt im Lernweg
 
-**Autorenabnahme offen.** Die Veröffentlichung bleibt bei V0.2a.2.
-Der nächste kleine Schritt erklärt das Hintergrundwissen direkt in
+Die Fachbegleitung erklärt das Hintergrundwissen direkt in
 **4. Begründen → Fachwissen zum Gegenprüfen**: kurzer Kerntext für AHS,
 zwei beschriftete Schemata und ein freiwilliger Forscherblick zur Studie.
 Begriffe werden im Text erklärt; Originalquellen bleiben zur Vertiefung
 verlinkt. Der Rücksprung **Meine Begründung ergänzen** führt zum eigenen Feld.
 
-- **[V0.2a.3 am festen Codecommit öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/663962a827e0a287e51bbfbcd320c956f8dcf25c/versions/v0.2a.3/index.html)**
-- **[Vollständige Abnahmeanleitung direkt im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/786e10660d065d9e309922e6ea28704d349f9bcc/docs/downloads/V0.2a.3_ABNAHME.html)** – drei Gruppen, etwa 5–8 Minuten
-- [Abnahme als Markdown](docs/V0.2a.3_ABNAHME.md), [Prüfprotokoll](docs/V0.2a.3_PRUEFUNG.md) und [Fachnachweis](docs/v0.2a.3/SCIENCE_EDITORIAL.md)
+Der [Fachnachweis](docs/v0.2a.3/SCIENCE_EDITORIAL.md) dokumentiert Inhalte,
+Bildregeln und Primärquellen. Die beiden Schemata unterscheiden zusätzliches
+Mechanismuswissen vom gebundenen Zustand der 3HS4-Referenz. Im schmalen
+Fenster stehen sie untereinander.
 
 Die [Umfangsprüfung](docs/v0.2a.3/scope-check.json) weist nach: abgesehen von
 Versionsangaben und Speicherpräfix bleibt die gesamte Skriptlogik bytegleich
@@ -39,11 +39,9 @@ mit V0.2a.2. Neue Inhalte und CSS sind auf die Fachbegleitung begrenzt.
 Browserprüfungen bestätigen Textnavigation, Notizerhalt und lesbare Skizzen
 ohne horizontalen Überlauf bei 390, 760, 761 und 1348 Pixel Rahmenbreite.
 Die große Referenzfläche behält bei gleicher Ausgangslage ihre Abmessungen.
-Die bekannten WebGL-Grenzen des Prüfbrowsers sind im Protokoll ausgewiesen;
-das Verhalten mit sichtbarer Molekülansicht bleibt Teil der Autorenprüfung.
-
-Die Freigaberückmeldung lautet nach erfolgreicher Prüfung:
-**„1–3 bestanden, V0.2a.3 freigegeben.“**
+Die technischen WebGL-Grenzen des Prüfbrowsers bleiben im Protokoll ausgewiesen.
+Davon getrennt hat der Autor alle drei realen Abnahmegruppen einschließlich
+sichtbarem Zustandserhalt mit geladener Molekülansicht bestanden.
 
 ## Geführter CA2-Lernweg
 
@@ -151,6 +149,22 @@ oder Vergleichsvariante getrennt.
 
 ## Prüfstand und Autorenabnahme
 
+Die eingefrorene V0.2a.3-Abnahmefassung hat SHA-256
+`fb55abc8ece862ab1889d3d1e347bce1c3e9f1ba7b75d5959c8c15f1b0c18cfe`.
+Ihre drei realen Autorenprüfgruppen sind am **05.12.2026** bestanden:
+Kerntext/Forscherblick mit Rückweg zur eigenen Begründung, Skizzen im schmalen
+Fenster und Erhalt von Notizen und Molekülansicht beim Lesen/Navigieren.
+Die [Freigabeprüfung](docs/v0.2a.3/release-check.json) weist nach, dass die
+Startdatei nur in Titel und Versionsbadge vom unveränderten Archiv abweicht.
+Alle zehn bisherigen Versionsarchive bleiben erhalten.
+
+Fach- und Browserprüfung sowie die Quellenbegrenzung des Eingriffs sind im
+[V0.2a.3-Prüfprotokoll](docs/V0.2a.3_PRUEFUNG.md) dokumentiert. Für diese
+Inhaltsrevision wurde keine neue CPU-Suite ausgeführt; die bisherigen
+Prüfungen bleiben als datierte Nachweise erhalten.
+
+### Bereits abgenommene Grundlage V0.2a.2
+
 Die eingefrorene V0.2a.2-Abnahmefassung hat SHA-256
 `07cf946ba7be1e677fc2ce429f7e0f59676727458ee9845446cb4eef92919269`.
 Die [gezielte technische Prüfung](tests/v0.2a.2/results.json) bestand am
@@ -177,15 +191,23 @@ gezielten technischen und drei realen Autorenprüfgruppen sowie V0.2a.1 mit
 
 ## Nächste Schritte
 
-Die separate **V0.2a.3-Fachbegleitung** ist zur Autorenprüfung vorbereitet
-(Links oben). Weiterführende Vergleichsbeispiele bleiben ein eigener
-Versionsschritt. Hubname, Architektur und Forschungswege sind mit dem Autor
-abzustimmen. COX-LAB wird separat bearbeitet.
+Der nächste geplante Abschnitt ist **V0.2b: vorbereiteter Strukturvergleich**.
+Die [Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md) sieht dafür
+ein fachlich abgeglichenes Ausgangs-/Mutantenpaar, geprüfte Restzuordnung,
+eine echte räumliche Ausrichtung und nachvollziehbare Herkunft vor.
+Ein konkretes Strukturpaar und die erste Teilversion sind noch nicht
+freigegeben. Der Umfang wird in kleinen Schritten abgestimmt und abgenommen.
+
+Die spätere Verbindung mit GENLAB erfolgt im vorhandenen Repository
+[GEN-PROTEINWERKSTATT](https://github.com/ekerzendorfer/GEN-PROTEINWERKSTATT).
+Hubname, Architektur und Forschungswege bleiben mit dem Autor abzustimmen.
+COX-LAB wird separat bearbeitet.
 
 ## Historische freigegebene Stände
 
 | Stand | Archiv und Nachweis |
 |---|---|
+| **V0.2a.2**, 05.12.2026 – geführter CA2-Lernweg; fünf Autorenprüfgruppen bestanden | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/9c67135f77326c7c31a9e56227134cc8fd52aa3f/versions/v0.2a.2/index.html), [Prüfprotokoll](docs/V0.2a.2_PRUEFUNG.md) |
 | **V0.2a.1-D1**, 02.12.2026 – größere Referenzansicht und hellgrüne Restmarkierung; drei Autorenprüfgruppen bestanden | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/aae8d6a610f48ba2513db94e2c286bb129954ffe/versions/v0.2a.1-d1/index.html), [Prüfprotokoll](docs/V0.2a.1-D1_PRUEFUNG.md) |
 | **V0.2a.1**, 02.12.2026 – drei Arbeitsbereiche; „1–5 bestanden, V0.2a.1 freigegeben.“ | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/86661eaa908c1cbd0e834eab647b1225580d2cd8/versions/v0.2a.1/index.html), [Prüfprotokoll](docs/V0.2a.1_PRUEFUNG.md) |
 | **V0.1b.4**, 01.12.2026 – Proteinaufhellung | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/1ce76832064a797b50e46678122055e9067163ba/versions/v0.1b.4/index.html), [Prüfprotokoll](docs/V0.1b.4_PRUEFUNG.md) |

@@ -106,14 +106,14 @@ blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;backgro
 """
 result = f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Autorenabnahme für PROTEINLABOR V0.2a.3: drei kurze Prüfgruppen zur illustrierten Fachbegleitung für AHS; vollständig im Browser lesbar.">
-<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2a.3 – Illustrierte Fachbegleitung: Autorenabnahme</title>
+<meta name="description" content="Abgeschlossene Autorenabnahme für PROTEINLABOR V0.2a.3 am 05.12.2026: drei wortgleich erhaltene Prüfgruppen zur illustrierten Fachbegleitung für AHS als vollständige Browseranleitung.">
+<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2a.3 – Illustrierte Fachbegleitung: abgeschlossene Autorenabnahme</title>
 <style>{style}</style></head><body><div class="page">
-<header><p class="kicker">PROTEINLABOR · V0.2a.3 · Illustrierte Fachbegleitung · Autorenabnahme offen</p>
-<p><strong>Drei kurze Gruppen für Kerntext, Skizzen und den Erhalt deiner Arbeit.</strong></p>
-<p>Lies die neue Fachbegleitung, prüfe die beiden erklärenden Skizzen und kontrolliere, ob eigene Notizen und Molekülansicht beim Lesen erhalten bleiben. Der bereits freigegebene V0.2a.2-Lernweg bleibt die Grundlage.</p>
-<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">V0.2a.3-Prüffassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
-<p class="small">App und Anleitung am besten in zwei Tabs öffnen. Plane etwa 5–8 Minuten ein; keine Testdateien oder ColabFold-Anmeldung erforderlich.</p>
+<header><p class="kicker">PROTEINLABOR · V0.2a.3 · Illustrierte Fachbegleitung · Vom Autor freigegeben</p>
+<p><strong>Alle drei Autorenprüfgruppen am 05.12.2026 bestanden.</strong></p>
+<p>Der Autor hat Kerntext, Forscherblick, beide Skizzen und den Erhalt eigener Notizen und der Molekülansicht beim Lesen und Navigieren abgenommen. Die drei ursprünglichen Anweisungsgruppen bleiben als Abnahmearchiv erhalten.</p>
+<div class="actions"><a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Abgenommene V0.2a.3-Fassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+<p class="small">Der feste Versionslink bewahrt den geprüften Code mit seiner damaligen Prüffassungskennung. Für einen erneuten Durchlauf App und Anleitung in zwei Tabs öffnen; etwa 5–8 Minuten, keine Testdateien oder ColabFold-Anmeldung erforderlich.</p>
 <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span>{navigation}</nav></header>
 <main>{body}</main><footer>Quelle: <a href="../V0.2a.3_ABNAHME.md">V0.2a.3_ABNAHME.md</a>. Alle drei Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
 </div></body></html>'''
