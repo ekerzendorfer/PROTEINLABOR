@@ -1,6 +1,44 @@
 # Änderungsprotokoll
 
-## V0.2a.1-D1 – Darstellungsrevision, freigegeben am 02.12.2026
+## V0.2a.2 – geführter CA2-Lernweg, freigegeben am 05.12.2026
+
+**Autorenfreigabe: „1–5 bestanden, V0.2a.2 freigegeben.“**
+Die am 02.12.2026 vorbereitete und geprüfte Fassung wird als Startdatei
+übernommen. Gegenüber `versions/v0.2a.2/index.html` ändern sich nur Seitentitel
+und Versionskennzeichnung; das Abnahmearchiv bleibt unverändert.
+
+- Optionaler Einstieg in **Struktur & Funktion** mit vier Schritten:
+  Orientieren, Vermuten, Untersuchen und Begründen. Der vorhandene
+  experimentelle CA2-Komplex ist ohne vorherige Sequenzeingabe nutzbar.
+- Weiter/Zurück und Ein-/Ausklappen wechseln nur den Lerntext. Zwei ausdrücklich
+  benannte Ansichtsschaltflächen stellen eine Übersicht oder eine 6-Å-Tasche
+  mit His94, 45 % Aufhellung und dokumentierter Zn-Koordination ein.
+- Eigene Felder für Vermutung, Beobachtung und Begründung; zusätzliches
+  Fachwissen ist getrennt aufklappbar. Keine automatische fachliche Bewertung.
+- Kopierbare Notizen mit Referenz und Quellen, manueller Clipboard-Fallback,
+  validierte Wiederherstellung von Texten/Lernschritt ohne automatische Szene.
+  Eigener Speicherpräfix; Lernweg-Neustart erhält die Molekülarbeit.
+- Lernkarte über der Referenzansicht; die abgenommenen D1-Höhenregeln und
+  34 ausgewählte Fach-, Darstellungs- und Lebenszyklusfunktionen unverändert.
+- Am 02.12.2026: 6/6 gezielte CPU-Prüfgruppen bestanden. Explizite Presets stimmen mit
+  denselben alten D1-Einzelbedienungen in Geometrie, Farben und Kamera überein.
+- Echte Browserprüfung für Textdurchlauf, Kopieren, Reload, Rücksetzdialoge
+  und sieben Breiten. Keine horizontalen Dokumentüberläufe; D1-Kartenhöhen
+  bei gleicher Ausgangslage erhalten. GPU-Pixel nicht im Testbrowser verfügbar.
+- Davon getrennt am 05.12.2026: alle fünf realen Autorenprüfgruppen bestanden,
+  einschließlich vollständigem Lernweg mit Molekülansichten, Notizen,
+  Bereichswechsel, Wiederaufnahme, Kopieren, Lernweg-Neustart und schmalem Fenster.
+- Die vollständige Browseranleitung bleibt mit ihren fünf unveränderten
+  Anweisungsgruppen als Abnahmearchiv erhalten. Frühere Versionsarchive
+  und historische Prüfdateien bleiben erhalten.
+- Eine kompakte illustrierte Fachbegleitung für AHS folgt separat als V0.2a.3;
+  sie ist kein Bestandteil dieser Freigabe.
+
+Einzelheiten: [Abnahme](docs/V0.2a.2_ABNAHME.md),
+[Prüfprotokoll](docs/V0.2a.2_PRUEFUNG.md),
+[Browseranleitung als Abnahmearchiv](docs/downloads/V0.2a.2_ABNAHME.html).
+
+## V0.2a.1-D1 – Darstellungsrevision, freigegeben am 02.12.2026 (historisch)
 
 **Autorenfreigabe: „1–3 bestanden, V0.2a.1-D1 freigegeben.“**
 Die Startdatei übernimmt die geprüfte D1-Fassung mit ausschließlich angepasstem

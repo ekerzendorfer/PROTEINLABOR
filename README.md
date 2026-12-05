@@ -3,25 +3,47 @@
 Browseranwendung für den Chemie- und Biologieunterricht. Die Entwicklung erfolgt
 in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten.
 
-## Aktueller freigegebener Stand: V0.2a.1-D1 – Ansicht und Restmarkierung
+## Aktueller freigegebener Stand: V0.2a.2 – geführter CA2-Lernweg
 
-**Autorenfreigabe am 02.12.2026: „1–3 bestanden, V0.2a.1-D1 freigegeben.“**
-Die größere Referenzfläche und die hellgrüne Restmarkierung sind einschließlich
-PNG, Bereichswechsel und schmalem Fenster abgenommen. Die linke Referenzkarte
-nutzt im breiten Fenster die Höhe der rechten Steuerung; in schmalen Fenstern
-bleiben die bisherigen begrenzten Höhen erhalten.
+**Autorenfreigabe am 05.12.2026: „1–5 bestanden, V0.2a.2 freigegeben.“**
+Alle fünf realen Abnahmegruppen für den optionalen Lernweg sind abgeschlossen.
 Die Startdatei übernimmt den geprüften Code mit ausschließlich angepasstem
 Seitentitel und Versionskennzeichnung.
 
-- **[PROTEINLABOR V0.2a.1-D1 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
-- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2a.1-D1_ABNAHME.html)
-- [Abnahmearchiv](docs/V0.2a.1-D1_ABNAHME.md) und [Prüfprotokoll mit Freigabe](docs/V0.2a.1-D1_PRUEFUNG.md)
-- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2a.1-D1.md)
-- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/aae8d6a610f48ba2513db94e2c286bb129954ffe/versions/v0.2a.1-d1/index.html)
+- **[PROTEINLABOR V0.2a.2 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
+- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2a.2_ABNAHME.html)
+- [Abnahmearchiv](docs/V0.2a.2_ABNAHME.md) und [Prüfprotokoll mit Freigabe](docs/V0.2a.2_PRUEFUNG.md)
+- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2a.2.md)
+- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/9c67135f77326c7c31a9e56227134cc8fd52aa3f/versions/v0.2a.2/index.html)
 
 Die eingefrorene Datei behält ihre damalige Kennzeichnung
 „Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
 die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
+
+## Geführter CA2-Lernweg
+
+Der optionale Weg führt im Bereich **Struktur & Funktion** durch
+**Orientieren → Vermuten → Untersuchen → Begründen**. Er verwendet den
+vorhandenen geprüften CA2-Komplex; eine eigene Sequenz oder ein ColabFold-Lauf
+sind nicht erforderlich. Der [fachliche Rahmen mit Primärquellen](docs/v0.2a.2/LEARNING_SCIENCE.md)
+trennt eigene Beobachtungen von ergänzendem Literaturwissen.
+
+Drei Notizfelder unterscheiden Vermutung, Beobachtung und Begründung.
+Die kopierbare Zusammenstellung enthält die eigenen Einträge, Referenz und
+Quellen; sie wird nicht automatisch als richtig oder falsch bewertet.
+Weiter/Zurück, Einklappen und Bereichswechsel erhalten die Ansicht.
+Nur ausdrücklich benannte Schaltflächen stellen eine Übersicht oder die
+6-Å-Tasche mit His94 und Zn-Koordination ein.
+
+Notizen und Lernschritt werden nach Möglichkeit in diesem Browser gespeichert.
+Nach einem Neuladen muss die Struktur bewusst erneut geladen werden. Meldet
+die App gesperrten dauerhaften Speicher, müssen Notizen vor dem Neuladen
+kopiert werden. **Lernweg neu beginnen** setzt nur die Lernführung zurück.
+
+Die große D1-Molekülfläche bleibt erhalten: Im breiten Fenster nutzt die linke
+Referenzkarte die Höhe der rechten Steuerung; in schmalen Fenstern gelten
+weiterhin begrenzte Höhen. Die Lernkarte liegt oberhalb des Arbeitsbereichs.
+Die hellgrüne Restmarkierung wird zusammen mit dem Protein aufgehellt.
 
 ## Drei Arbeitsbereiche
 
@@ -104,40 +126,44 @@ oder Vergleichsvariante getrennt.
 
 ## Prüfstand und Autorenabnahme
 
-Die eingefrorene D1-Abnahmefassung hat SHA-256
-`de86643f7f94157c5eeb70f23ca482250028605a1ed55fb40ebb8e1fed3050ba`.
-Die [gezielte D1-Prüfung](tests/v0.2a.1-d1/results.json) besteht
-**6/6 CPU-Prüfgruppen** für Referenzfarbe, Aufhellung, Mapping, Navigation und
-Zustandserhalt. Echte Browsermessungen belegen die Layoutregeln. Diese
-technischen Prüfungen bestätigen keine tatsächlich gerenderten GPU-Pixel
-oder PNG-Bildinhalte.
+Die eingefrorene V0.2a.2-Abnahmefassung hat SHA-256
+`07cf946ba7be1e677fc2ce429f7e0f59676727458ee9845446cb4eef92919269`.
+Die [gezielte technische Prüfung](tests/v0.2a.2/results.json) bestand am
+**02.12.2026 alle 6/6 CPU-Prüfgruppen**. Sie prüft Lernnavigation, Zustandserhalt,
+bewusste Ansichten, fehlende/verspätete 3D-Anzeige, Rücksetzgrenzen sowie
+Speichern und Kopieren. Echte Browserprüfungen bestätigen den Textdurchlauf,
+Notizen und die responsive Anordnung. Diese technischen Nachweise bestätigen
+keine tatsächlich gerenderten GPU-Pixel oder PNG-Bildinhalte.
 
-**Die reale Autorenprüfung ist ein eigener Nachweis:** Am 02.12.2026 wurden
-alle **drei D1-Gruppen** einschließlich größerer Molekülfläche, grüner Markierung,
-PNG, Bereichswechsel und schmalem Fenster bestanden.
-Das [D1-Prüfprotokoll](docs/V0.2a.1-D1_PRUEFUNG.md) trennt diese Bestätigung
-von den technischen Prüfungen und ihren Grenzen. Der
-[Freigabevergleich](docs/v0.2a.1-d1/release-check.json) dokumentiert die
-Übernahme mit ausschließlich angepasster Kennzeichnung und erhaltenen Archiven.
+**Die reale Autorenprüfung ist ein eigener Nachweis:** Am **05.12.2026** hat
+der Autor alle **fünf V0.2a.2-Gruppen** bestanden: optionaler Einstieg,
+Vermutung und konkrete Stelle, Begründung/Fachwissen, Bereichswechsel und
+Wiederaufnahme sowie Kopieren, bewusster Lernweg-Neustart und schmales Fenster.
+Die reale Molekülansicht wurde dabei im vollständigen Durchlauf beurteilt.
+Das [Prüfprotokoll](docs/V0.2a.2_PRUEFUNG.md) trennt diese Bestätigung von den
+technischen Prüfungen und ihren Grenzen. Der
+[Freigabevergleich](docs/v0.2a.2/release-check.json) dokumentiert die Übernahme
+mit ausschließlich angepasster Kennzeichnung und erhaltenen Archiven.
 
-Die Basis V0.2a.1 wurde zuvor mit **81/81 technischen CPU-Prüfgruppen** und
-**fünf realen Autorenprüfgruppen** abgenommen. Diese Nachweise bleiben im
-[V0.2a.1-Prüfprotokoll](docs/V0.2a.1_PRUEFUNG.md) erhalten; die allgemeine
-81-Gruppen-Suite wurde für die kleine D1-Darstellungsrevision nicht neu ausgeführt.
+Die Nachweise der früheren Stände bleiben erhalten: V0.2a.1-D1 mit sechs
+gezielten technischen und drei realen Autorenprüfgruppen sowie V0.2a.1 mit
+81 technischen und fünf realen Autorenprüfgruppen. Die allgemeine
+81-Gruppen-Suite wurde für den begrenzten V0.2a.2-Schritt nicht neu ausgeführt.
 
 ## Nächste Schritte
 
-Als nächster eigener Schritt folgt der geführte CA2-Lernweg in **V0.2a.2**:
-Einstieg über Struktur & Funktion, vorbereiteten Komplex laden, eine Vermutung
-formulieren, eine konkrete Stelle untersuchen und Beobachtungen begründen.
-Dieser Lernweg wird separat vorbereitet und vom Autor abgenommen.
-Hubname, Architektur und Forschungswege bleiben mit dem Autor abzustimmen.
-COX-LAB wird separat bearbeitet.
+Als nächster separater Schritt ist **V0.2a.3** vorgesehen: eine kompakte,
+illustrierte Fachbegleitung für AHS-Schülerinnen und -Schüler. Diese Ergänzung
+wird eigens vorbereitet und abgenommen; sie gehört nicht zum jetzt
+freigegebenen Code. Weiterführende Vergleichsbeispiele bleiben ein eigener
+Versionsschritt. Hubname, Architektur und Forschungswege sind mit dem Autor
+abzustimmen. COX-LAB wird separat bearbeitet.
 
 ## Historische freigegebene Stände
 
 | Stand | Archiv und Nachweis |
 |---|---|
+| **V0.2a.1-D1**, 02.12.2026 – größere Referenzansicht und hellgrüne Restmarkierung; drei Autorenprüfgruppen bestanden | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/aae8d6a610f48ba2513db94e2c286bb129954ffe/versions/v0.2a.1-d1/index.html), [Prüfprotokoll](docs/V0.2a.1-D1_PRUEFUNG.md) |
 | **V0.2a.1**, 02.12.2026 – drei Arbeitsbereiche; „1–5 bestanden, V0.2a.1 freigegeben.“ | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/86661eaa908c1cbd0e834eab647b1225580d2cd8/versions/v0.2a.1/index.html), [Prüfprotokoll](docs/V0.2a.1_PRUEFUNG.md) |
 | **V0.1b.4**, 01.12.2026 – Proteinaufhellung | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/1ce76832064a797b50e46678122055e9067163ba/versions/v0.1b.4/index.html), [Prüfprotokoll](docs/V0.1b.4_PRUEFUNG.md) |
 | **V0.1b.3 einschließlich Korrektur 1**, 01.12.2026 – Referenzkomplex und Darstellung | [Feste Abnahmefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/b6a600ebf3b8f2263dd2c27bd485adbe1c34656d/versions/v0.1b.3-c1/index.html), [Prüfprotokoll](docs/V0.1b.3_KORREKTUR1_PRUEFUNG.md) |
@@ -161,5 +187,5 @@ python -m http.server 8000
 Danach `http://localhost:8000/` öffnen. Die 3D-Darstellung benötigt die externe
 3Dmol-Bibliothek und WebGL. Sequenz, Mutation und FASTA bleiben ohne WebGL
 benutzbar. Reproduzierbare Testaufrufe stehen unter
-[tests/v0.2a.1-d1/README.md](tests/v0.2a.1-d1/README.md) und im
-[Basisprüfstand](tests/v0.2a.1/README.md).
+[tests/v0.2a.2/README.md](tests/v0.2a.2/README.md) und in den jeweiligen
+früheren Versionsprüfständen.

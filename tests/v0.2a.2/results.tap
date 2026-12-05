@@ -1,0 +1,47 @@
+TAP version 13
+# A2 actual marker: {"percent":45,"atomCount":10,"markerVertices":84,"donorVertices":4,"color":"\#aacc7a"}
+# Subtest: learning is opt-in; task navigation changes no sources, requests, models or camera, and molecular functions plus D1 layout remain unchanged
+ok 1 - learning is opt-in; task navigation changes no sources, requests, models or camera, and molecular functions plus D1 layout remain unchanged
+  ---
+  duration_ms: 104.070197
+  type: 'test'
+  ...
+# Subtest: notes, task position, both models and molecular state survive task changes, collapse and work-area roundtrips without refitting
+ok 2 - notes, task position, both models and molecular state survive task changes, collapse and work-area roundtrips without refitting
+  ---
+  duration_ms: 383.835892
+  type: 'test'
+  ...
+# Subtest: explicit learning presets match real D1 CPU geometry, colors, connections and fit while synchronizing fields and preserving data
+ok 3 - explicit learning presets match real D1 CPU geometry, colors, connections and fit while synchronizing fields and preserving data
+  ---
+  duration_ms: 1070.302878
+  type: 'test'
+  ...
+# Subtest: missing or unavailable 3D is never treated as a scene; hidden completion and late responses obey existing lifecycle and reset guards
+ok 4 - missing or unavailable 3D is never treated as a scene; hidden completion and late responses obey existing lifecycle and reset guards
+  ---
+  duration_ms: 204.090765
+  type: 'test'
+  ...
+# Subtest: guide-only restart preserves molecular work; reference reload, exit and imports preserve notes, while explicit whole-workspace resets clear them
+ok 5 - guide-only restart preserves molecular work; reference reload, exit and imports preserve notes, while explicit whole-workspace resets clear them
+  ---
+  duration_ms: 288.393554
+  type: 'test'
+  ...
+# Subtest: validated notes persist without a scene; malformed storage, storage failures, literal text and clipboard races have safe visible fallbacks
+ok 6 - validated notes persist without a scene; malformed storage, storage failures, literal text and clipboard races have safe visible fallbacks
+  ---
+  duration_ms: 64.632994
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2311.374998

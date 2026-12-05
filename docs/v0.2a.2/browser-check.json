@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-02",
+  "status": "PASS_WITH_EXPLICIT_GPU_LIMIT",
+  "code_commit": "9c67135f77326c7c31a9e56227134cc8fd52aa3f",
+  "app_sha256": "07cf946ba7be1e677fc2ce429f7e0f59676727458ee9845446cb4eef92919269",
+  "app_url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/9c67135f77326c7c31a9e56227134cc8fd52aa3f/versions/v0.2a.2/index.html",
+  "layout_url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/9c67135f77326c7c31a9e56227134cc8fd52aa3f/tests/v0.2a.2/layout.html",
+  "method": "Real Chrome interaction through the visible app controls, accessibility state and read-only DOM observations. The layout harness embeds the unchanged app in a same-origin iframe of height 1800 CSS px; its width is selected through the test UI. Keyboard Enter activates iframe controls. Measurements are requested with the harness button.",
+  "ui_checks": [
+    {"check": "Optional entry", "result": "PASS", "observed": "Struktur & Funktion opens the existing free workspace. Starting the guide shows only Orientieren; no reference is loaded and the overview preset is disabled."},
+    {"check": "Four-step text flow", "result": "PASS", "observed": "Orientieren, Vermuten, Untersuchen and Begründen are individually visible. Three distinct test notes can be entered. Previous is disabled at the first step; Next is disabled at the last step. Focus follows the step heading."},
+    {"check": "Own notes and literature", "result": "PASS", "observed": "Opening Fachwissen zum Gegenprüfen shows the separate literature explanation and static-model limits. It does not replace the own note. The assembled report contains all three own entries, reference identity and source URLs without automatic correctness grading."},
+    {"check": "Real clipboard success", "result": "PASS", "observed": "Lernnotizen kopieren reports success. Reading the browser clipboard returns the complete displayed report including the three entered QA notes and source links. No clipboard permission settings were changed."},
+    {"check": "Collapse and work-area roundtrip", "result": "PASS", "observed": "Collapse, Sequenz & Mutation, Strukturvergleich, Struktur & Funktion and resume preserve step 4 and all three notes."},
+    {"check": "Reload", "result": "PASS", "observed": "After an explicit page reload and selecting Struktur & Funktion, step 4 and all three notes return. The app asks for explicit reference loading; no scene is restored from notes."},
+    {"check": "Unavailable WebGL", "result": "PASS", "observed": "After Komplex laden, reference data are validated but the app reports that 3D is unavailable. Both guide presets remain disabled; the entered notes remain accessible."},
+    {"check": "Guide reset", "result": "PASS", "observed": "Cancelling the reset confirmation preserves the note. Confirming returns to Orientieren and empties all three fields. Molecular state preservation is covered by the separate CPU test, not by this GPU-unavailable browser."},
+    {"check": "Narrow-screen entry", "result": "PASS", "observed": "At iframe width 390 px, screenshot and real input confirm vertically stacked text and explanation field, reachable navigation and no overlapping text. A QA note can be entered normally."},
+    {"check": "Cleanup", "result": "PASS", "observed": "Only the QA notes created during this run were cleared through the app controls. The delivered app tab shows CA2-Lernweg starten with three empty note fields."}
+  ],
+  "layout_state": "No reference has been loaded in the layout iframe. The measured scene contains the existing empty placeholder, not a rendered canvas. Step 4 is open, including its science details and note report, for all seven width measurements.",
+  "measurements": [
+    {"frame_css_width":390,"document_client_width":375,"document_scroll_width":375,"guide_height":1777.5,"guide_width":331,"visible_steps":[3],"scene_width":331,"scene_height":511.96875,"controls_height":1585,"host_width":305,"host_height":360,"scene_bottom_minus_controls_bottom":-1603,"workspace_stacked":true},
+    {"frame_css_width":700,"document_client_width":685,"document_scroll_width":685,"guide_height":1336,"guide_width":619,"visible_steps":[3],"scene_width":619,"scene_height":474.78125,"controls_height":1248.5,"host_width":593,"host_height":360,"scene_bottom_minus_controls_bottom":-1266.5,"workspace_stacked":true},
+    {"frame_css_width":701,"document_client_width":686,"document_scroll_width":686,"guide_height":1364,"guide_width":620,"visible_steps":[3],"scene_width":620,"scene_height":474.78125,"controls_height":1248.5,"host_width":594,"host_height":360,"scene_bottom_minus_controls_bottom":-1266.5,"workspace_stacked":true},
+    {"frame_css_width":900,"document_client_width":885,"document_scroll_width":885,"guide_height":1158,"guide_width":819,"visible_steps":[3],"scene_width":819,"scene_height":474.78125,"controls_height":1178,"host_width":793,"host_height":360,"scene_bottom_minus_controls_bottom":-1196,"workspace_stacked":true},
+    {"frame_css_width":901,"document_client_width":886,"document_scroll_width":886,"guide_height":1158,"guide_width":820,"visible_steps":[3],"scene_width":491.984375,"scene_height":1521,"controls_height":1521,"host_width":465.984375,"host_height":1387.625,"scene_bottom_minus_controls_bottom":0,"workspace_stacked":false},
+    {"frame_css_width":1348,"document_client_width":1333,"document_scroll_width":1333,"guide_height":963,"guide_width":1267,"visible_steps":[3],"scene_width":777.671875,"scene_height":1300.5,"controls_height":1300.5,"host_width":751.671875,"host_height":1185.71875,"scene_bottom_minus_controls_bottom":0,"workspace_stacked":false},
+    {"frame_css_width":1900,"document_client_width":1885,"document_scroll_width":1885,"guide_height":873,"guide_width":1819,"visible_steps":[3],"scene_width":1121.375,"scene_height":1231.5,"controls_height":1231.5,"host_width":1095.375,"host_height":1135.3125,"scene_bottom_minus_controls_bottom":0,"workspace_stacked":false}
+  ],
+  "d1_comparison_at_1348": {
+    "same_reference_state": "No reference loaded; empty placeholder",
+    "d1": {"scene_height":1300.5,"controls_height":1300.5,"host_width":751.671875,"host_height":1185.71875},
+    "a2_guide_open_step_1": {"scene_height":1300.5,"controls_height":1300.5,"host_width":751.671875,"host_height":1185.71875},
+    "a2_guide_open_step_4_with_details": {"scene_height":1300.5,"controls_height":1300.5,"host_width":751.671875,"host_height":1185.71875},
+    "a2_guide_collapsed": {"scene_height":1300.5,"controls_height":1300.5,"host_width":751.671875,"host_height":1185.71875},
+    "result": "Identical scene/control/host dimensions. The guide is above the workspace and does not increase its right control column."
+  },
+  "observations": [
+    "At all seven widths, document scrollWidth equals clientWidth: no horizontal document overflow.",
+    "Exactly one learning step is visible when expanded; none is visible when collapsed.",
+    "The reference scene and right control bottoms align at all three measured two-column widths.",
+    "Requested iframe width and document client width differ by the 15 px scrollbar. Media queries follow the iframe viewport, not the content width after scrollbar subtraction.",
+    "The existing empty placeholder is 360 px high in stacked layouts. This is not a measurement of the loaded viewer's 400/340 px responsive rules.",
+    "Published D1 was opened at https://ekerzendorfer.github.io/PROTEINLABOR/; its title is PROTEINLABOR V0.2a.1-D1 and its visible badge says Vom Autor freigegeben."
+  ],
+  "limits": [
+    "This browser cannot create a WebGL context. It confirms visible UI, input, storage, clipboard success, layout and truthful unavailable-state feedback; it does not confirm GPU molecule pixels, real 3D gestures or PNG content.",
+    "The explicit guide preset geometry and camera fit are covered by six separate targeted CPU test groups using the pinned renderer, with their own documented limitations.",
+    "No intentionally blocked clipboard/storage settings were introduced in the real browser; those fallback branches are simulated in the CPU tests.",
+    "Responsive dimensions depend on font, scrollbar and status text. They are evidence for the layout relationships, not promises of identical pixel heights on the author's device.",
+    "The five author acceptance groups remain open for V0.2a.2. D1 approval does not automatically approve this new learning route."
+  ]
+}
