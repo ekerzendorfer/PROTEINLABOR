@@ -2329,7 +2329,8 @@ function fitDisplayFailure(error) {
   h94nFitState.rendered=false;
   try {vH94NFit?.destroy();} catch (_) {}
   vH94NFit=null; el('viewerH94NFit').replaceChildren?.();
-  feedback('h94nFitStatus','Ausrichtung berechnet; die gemeinsame 3D-Anzeige ist derzeit nicht verfügbar. '+(error?.message || String(error))+' Die Zahl bezieht sich auf die geprüften Quelldaten. Für einen erneuten Anzeigeversuch „CA2 und H94N ausrichten“ wählen.','warn');
+  console.warn('H94N-Überlagerung: 3D-Anzeige fehlgeschlagen.',error);
+  feedback('h94nFitStatus','Ausrichtung berechnet; die gemeinsame 3D-Anzeige ist derzeit nicht verfügbar. Die Zahl bezieht sich auf die geprüften Quelldaten. Bitte die 3D-Unterstützung des Browsers prüfen. Für einen erneuten Anzeigeversuch „CA2 und H94N ausrichten“ wählen.','warn');
   updateH94NFitControls();
 }
 function fitModelSelection(mode='full') {
