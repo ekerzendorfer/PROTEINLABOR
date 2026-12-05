@@ -1,0 +1,13 @@
+{
+  "baseline_main_commit": "b5a87edefa7e7ff478e731dbbd330bd1731bb734",
+  "candidate": "versions/v0.2a.4/index.html",
+  "candidate_sha256": "6f4f5ea6b95f0c91f1d965d98036fea76093a49acb893dfa17b885d50c576277",
+  "baseline_archive_sha256": "fb55abc8ece862ab1889d3d1e347bce1c3e9f1ba7b75d5959c8c15f1b0c18cfe",
+  "released_index_sha256": "92a6172d06af12bd02d95f158967520156c47b9a2e152e05fb857c71215c3932",
+  "scope_reconstruction": "byte-identical to a3 after removing the listed a4 additions and version metadata",
+  "preserved_historical_app_and_test_files": 99,
+  "unchanged_renderer_and_existing_guide_functions": true,
+  "embedded_svg_equals_checked_source": true,
+  "unique_html_svg_ids": 162,
+  "javascript_syntax": "pass"
+}
