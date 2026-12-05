@@ -6,7 +6,7 @@
   "sources": [
     {
       "path": "versions/v0.2b.1/index.html",
-      "sha256": "9f2cec14279a98b444e5705a9af1cd1d73205000846967d6d357c29ee219b92b"
+      "sha256": "eaee51ca7431394e3c3be2618463563c598573f3f84887f5d9b67ea25460cbcd"
     },
     {
       "path": "../protein-audit/3Dmol-3.0.0-pinned.js",

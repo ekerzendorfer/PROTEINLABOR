@@ -235,7 +235,7 @@
   <section id="workAreaIntro" class="workAreaIntro" aria-labelledby="entryHeading">
     <h2 id="entryHeading">Womit möchtest du beginnen?</h2>
     <p>Für eine erste Molekülbetrachtung wähle <b>Struktur &amp; Funktion</b>. Dort kannst du den geprüften CA2-Komplex laden, ohne vorher eine Sequenz einzugeben.</p>
-    <p><b>Sequenz &amp; Mutation</b> enthält die vollständige CA2-Referenz, DNA-Übersetzung und eigene Sequenzen. Unter <b>Strukturvergleich</b> kannst du eigene Strukturdateien oder PDB-Einträge untersuchen.</p>
+    <p><b>Sequenz &amp; Mutation</b> enthält die vollständige CA2-Referenz, DNA-Übersetzung und eigene Sequenzen. Unter <b>Strukturvergleich</b> kannst du das geprüfte CA2/H94N-Paar öffnen oder eigene Strukturdateien und PDB-Einträge untersuchen.</p>
     <div class="hint">Eine Sequenzänderung berechnet keine neue Faltung. ColabFold bleibt eine freiwillige externe Vertiefung im Sequenzbereich.</div>
   </section>
 
@@ -385,7 +385,7 @@
     <section id="workAreaComparison" class="card span12 workArea" aria-labelledby="headingComparison" hidden>
       <h2 id="headingComparison" tabindex="-1">Strukturvergleich</h2>
       <p class="hint">Welche Strukturen sind geladen und was lässt sich vergleichen? Die Datenkarten zeigen Quelle, Kette und Zuordnung. Der Bereichswechsel verändert keine Daten.</p>
-      <div id="viewerNotice" class="feedback" role="status" aria-live="polite">Strukturquelle und Sequenzzuordnung werden getrennt geprüft. Nur eine vollständig gleiche modellierte Kettensequenz wird bestätigt; fehlende Reste werden hier nicht ergänzt. Eine neue Sequenz berechnet keine Faltung.</div>
+      <div id="viewerNotice" class="feedback" role="status" aria-live="polite">Für eigene Strukturimporte werden Quelle und Sequenzzuordnung getrennt geprüft. Nur eine vollständig gleiche modellierte Kettensequenz wird bestätigt; fehlende Reste werden hier nicht ergänzt. Eine neue Sequenz berechnet keine Faltung.</div>
 
       <section id="h94nIntro" class="h94nIntro" aria-labelledby="h94nHeading">
         <h3 id="h94nHeading">Was verändert H94N an der Bindungsstelle?</h3>
@@ -444,7 +444,7 @@
         </div>
       </div>
 
-      <div id="h94nOverlayHint" class="hint" hidden>Beim geprüften Referenzpaar bleibt die gemeinsame Rohkoordinaten-Anzeige gesperrt: Eine geometrische Ausrichtung wurde noch nicht berechnet. Die Einzelansichten und die Kamerakopplung sind verfügbar.</div>
+      <div id="h94nOverlayHint" class="hint" hidden>Beim geprüften Referenzpaar bleibt die gemeinsame Rohkoordinaten-Anzeige gesperrt: Eine geometrische Ausrichtung wurde noch nicht berechnet. Bei verfügbarer 3D-Anzeige kannst du die getrennten Ansichten und die Kamerakopplung verwenden.</div>
       <details id="manualStructureSources">
         <summary>Eigene Strukturquellen laden</summary>
       <div class="row" style="margin-top:10px;">
@@ -2084,7 +2084,7 @@ function curatedSourceText(record) {
     `Quelle: RCSB/PDB ${c.entry} · ${c.role === 'reference' ? 'CA2 ohne H94N' : 'CA2 mit H94N'}`,
     `Röntgenbeugung · Auflösung ${s.resolutionAngstrom.toFixed(2).replace('.',',')} Å · Proteinkette A`,
     `Deponiert: ${s.deposited.count} AS · modelliert: ${s.modeled.count} Reste (P00918 4–260)`,
-    `Angezeigt: Protein A · AZM A${s.ligand.resi} · Zn A${s.zinc.resi} (violett)`,
+    `Auswahl: Protein A · AZM A${s.ligand.resi} · Zn A${s.zinc.resi} (violett)`,
     `P00918-Position 94 → A ${c.role === 'reference' ? 'HIS94 (Histidin)' : 'ASN94 (Asparagin)'}; Markierungsfarbe: hellgrün`,
     c.entry === '3HS4' ? 'Ausgeblendet: AZM A702/A703, Glycerol und Wasser. Bei alternativen Atomlagen wird nur Lage A gezeigt.' : 'Ausgeblendet: zusätzliches Zn A263 und Wasser. M1 ist nicht Teil der deponierten Kette.',
     'Geprüfte CA2-Referenzzuordnung; unabhängig von deiner Eingabesequenz.'
