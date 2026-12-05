@@ -3,6 +3,34 @@
 Browseranwendung für den Chemie- und Biologieunterricht. Die Entwicklung erfolgt
 in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten.
 
+## Separate Prüffassung: V0.2a.4 – AZM als Molekül und Arzneistoff
+
+**Autorenabnahme offen.** Der veröffentlichte Einstieg bleibt V0.2a.3.
+
+- **[Feste V0.2a.4-Prüffassung öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4ba1d2cdb7495aa4df4346588f61eefa3231e2e2/versions/v0.2a.4/index.html)**
+- **[Vier Prüfgruppen vollständig im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ddf99eecf6a7981b2fcff70623f7272ffddda8eb/docs/downloads/V0.2a.4_ABNAHME.html)**
+- [Abnahmeanleitung](docs/V0.2a.4_ABNAHME.md) und [fachlicher/technischer Prüfbericht](docs/V0.2a.4_PRUEFUNG.md)
+
+Schritt 1 erhält einen kurzen medizinischen Einstieg mit dem Beispiel
+Bergkrankheit. Schritt 2 erklärt das einzelne AZM-Molekül: genaue
+Strukturzeichnung, funktionelle Gruppen, Polarität, pH-abhängige Ladung und
+mögliche Kontakte. Eine eigene Vermutung bleibt offen; die konkrete
+AZM–CA2-Erklärung in Schritt 4 wird nicht vorweggenommen.
+
+Der neutrale SMILES lässt sich separat kopieren oder mit dem bestehenden
+Übergabelink in MOLLAB-PRO öffnen. Dessen 3D-Modell wird dort ausdrücklich
+erzeugt und ist keine automatisch experimentelle Bindelage in CA2.
+Der reale Kopiertext und der neue Ziel-Tab sind geprüft. **Die vollständige
+Übernahme in MOLLAB-PRO bleibt ein Punkt der Autorenabnahme:** Im entfernten
+Testbrowser scheitert der WebGL-Start der Zielanwendung vor dem Import.
+
+25 gezielte technische Tests bestehen; die chemische Identität und die
+SVG-Zeichnung sind reproduzierbar geprüft. Die neuen Inhalte bleiben bei
+390, 760, 761 und 1348 Pixeln ohne horizontalen Seitenüberlauf lesbar.
+99 historische App- und Testdateien sowie sämtliche bestehenden
+Renderer- und Lernwegfunktionen bleiben unverändert. Einzelheiten und
+Prüfgrenzen stehen im verlinkten Bericht.
+
 ## Aktueller freigegebener Stand: V0.2a.3 – illustrierte Fachbegleitung
 
 **Autorenfreigabe am 05.12.2026: „1–3 bestanden, V0.2a.3 freigegeben“.**
@@ -191,12 +219,20 @@ gezielten technischen und drei realen Autorenprüfgruppen sowie V0.2a.1 mit
 
 ## Nächste Schritte
 
-Der nächste geplante Abschnitt ist **V0.2b: vorbereiteter Strukturvergleich**.
-Die [Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md) sieht dafür
-ein fachlich abgeglichenes Ausgangs-/Mutantenpaar, geprüfte Restzuordnung,
-eine echte räumliche Ausrichtung und nachvollziehbare Herkunft vor.
-Ein konkretes Strukturpaar und die erste Teilversion sind noch nicht
-freigegeben. Der Umfang wird in kleinen Schritten abgestimmt und abgenommen.
+Der Autor hat **H94N als Beispiel für den vorbereiteten Strukturvergleich**
+und die vorgeschlagene schrittweise Entwicklung am 05.12.2026 befürwortet.
+Nach Abschluss der AZM-Ergänzung folgt **V0.2b.1** als eigener kleiner Schritt:
+Ausgangsprotein und H94N-Variante fachlich kuratieren, Sequenzpositionen und
+modellierte Reste zuordnen und beide Quellen bewusst ladbar machen.
+Experimentelle Herkunft, Liganden/Metalle und fehlende Koordinaten müssen
+sichtbar auseinandergehalten werden. H94N ist damit als Entwicklungsziel
+abgestimmt; eine fertige Mutantenfunktion oder ein konkretes Strukturpaar
+wird durch die aktuelle Prüffassung noch nicht bestätigt.
+
+Die echte räumliche Ausrichtung mit nachvollziehbarer Vergleichsgröße und
+der weitere geführte Mutationsweg folgen in getrennten Revisionen mit eigener
+Autorenabnahme. Die [Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md)
+bleibt als Ausgangspunkt erhalten. Eigene ColabFold-Läufe bleiben freiwillig.
 
 Die spätere Verbindung mit GENLAB erfolgt im vorhandenen Repository
 [GEN-PROTEINWERKSTATT](https://github.com/ekerzendorfer/GEN-PROTEINWERKSTATT).

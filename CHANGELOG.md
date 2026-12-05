@@ -1,5 +1,31 @@
 # Änderungsprotokoll
 
+## V0.2a.4 – AZM als Molekül und Arzneistoff, Prüffassung vom 05.12.2026
+
+**Autorenabnahme offen; `main` bleibt V0.2a.3.**
+
+- Sichtbarer medizinischer Einstieg in Schritt 1 mit dem Beispiel akute
+  Bergkrankheit; BASG, CDC und Gesundheitsportal als Quellen.
+- Molekülporträt in Schritt 2 mit genauer SVG-Struktur, drei benannten
+  Strukturgruppen, Polarität und pH-abhängigen Kontaktmöglichkeiten.
+  Eigene Hypothese und die vorhandene Fachbegleitung in Schritt 4 bleiben erhalten.
+- Geprüfter neutraler AZM-SMILES: eigener Kopierknopf mit manuellem Fallback
+  und Fokus-/Navigationsschutz; direkter bestehender MOLLAB-PRO-Link in neuem Tab.
+- Chemische Identität, Gruppen und Zeichnung mit RDKit geprüft;
+  25 gezielte technische Tests bestanden, 99 historische App-/Testdateien erhalten.
+- Browserprüfung: medizinischer Einstieg, Molekülporträt, exakter Kopiertext,
+  Notizerhalt und Anordnung bei 390, 760, 761 und 1348 Pixeln ohne horizontalen Überlauf.
+- Der neue MOLLAB-PRO-Tab und seine Parameter sind geprüft. Die vollständige
+  Molekülübernahme bleibt offen, weil im entfernten Testbrowser die
+  WebGL-Initialisierung des unveränderten Zielprojekts vor dem Import scheitert.
+  Kein neuer 3D-/PNG-Nachweis behauptet.
+- Vier Autorenprüfgruppen mit vollständiger HTML-Anleitung. H94N ist als
+  anschließender Entwicklungsgegenstand bereits mit dem Autor abgestimmt.
+
+Einzelheiten: [feste Prüffassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4ba1d2cdb7495aa4df4346588f61eefa3231e2e2/versions/v0.2a.4/index.html),
+[Browseranleitung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ddf99eecf6a7981b2fcff70623f7272ffddda8eb/docs/downloads/V0.2a.4_ABNAHME.html),
+[Prüfbericht](docs/V0.2a.4_PRUEFUNG.md).
+
 ## V0.2a.3 – illustrierte Fachbegleitung, freigegeben am 05.12.2026
 
 **Autorenfreigabe: „1–3 bestanden, V0.2a.3 freigegeben“.**
