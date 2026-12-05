@@ -3,57 +3,22 @@
 Browseranwendung für den Chemie- und Biologieunterricht. Die Entwicklung erfolgt
 in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten.
 
-## Aktueller freigegebener Stand: V0.2b.2 – CA2/H94N ausrichten und vergleichen
+## Aktueller freigegebener Stand: V0.2b.3 – H94N erforschen und begründen
 
-**Autorenfreigabe am 05.12.2026: „1–4 bestanden, V0.2b.2 freigegeben.“**
-Alle vier realen Prüfgruppen sind abgeschlossen: separate Überlagerung,
-Vergleich von Gerüst und Position 94, Ein-/Ausblenden der Quellen,
-PNG mit Quellen-/RMSD-Beschriftung, verständliche Methodenerklärung und
-Rückkehr zu unveränderten Originalansichten, Kameras, Kopplung und Notizen.
-Die öffentliche Startdatei übernimmt exakt den abgenommenen Code mit
-angepasstem Titel und Versionshinweis.
+**Autorenfreigabe am 05.12.2026: „1–4 bestanden, V0.2b.3 freigegeben.“**
+Alle vier realen Prüfgruppen sind abgeschlossen: bewusster Einstieg,
+Lernnavigation, lokale und gemeinsame Molekülansichten, Rückwege zu den
+Notizen, Quellenwechsel, Wiederherstellung, Kopieren und gezielter Neustart
+bei erhaltenen CA2-Notizen und Sequenzen. Die öffentliche Startdatei
+übernimmt exakt den abgenommenen Code mit angepasstem Titel und Versionshinweis.
 
-- **[PROTEINLABOR V0.2b.2 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
-- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2b.2_ABNAHME.html)
-- [Abnahmearchiv](docs/V0.2b.2_ABNAHME.md), [Prüfprotokoll mit Freigabe](docs/V0.2b.2_PRUEFUNG.md) und [Fach- und Rechennachweis](docs/v0.2b.2/science/README.md)
-- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2b.2.md)
-- [Unveränderte abgenommene Codefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ce22ac707fb4a3300c346ab1219e79901047e3ce/versions/v0.2b.2/index.html)
+- **[PROTEINLABOR V0.2b.3 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
+- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2b.3_ABNAHME.html)
+- [Abnahmearchiv](docs/V0.2b.3_ABNAHME.md), [Prüfprotokoll mit Freigabe](docs/V0.2b.3_PRUEFUNG.md) und [fachlicher Rahmen](docs/v0.2b.3/LEARNING_SCIENCE.md)
+- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2b.3.md)
+- [Unveränderte abgenommene Codefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4591c15b13e7ea751a0e41d44ae6a99c2fea98c1/versions/v0.2b.3/index.html)
 
-Im Bereich **Strukturvergleich** lädt **Geprüftes CA2/H94N-Paar laden** die
-kuratierten experimentellen Quellen 3HS4 ohne H94N und 2H4N mit H94N.
-**CA2 und H94N ausrichten** öffnet eine eigene gemeinsame Ansicht. Eine
-frische 2H4N-Kopie wird an allen 257 zugeordneten Cα-Paaren (P00918 4–260,
-einschließlich 94) starr zu 3HS4 ausgerichtet. Die Anzeige erklärt den
-**Cα-RMSD von 0,293 Å** und seine Grenzen. Alle Paare zählen gleich; es gibt
-keine Spiegelung, Skalierung oder Ausreißerentfernung. AZM und Zink werden
-mit der Variante bewegt, sind aber keine zusätzlichen Fit-Paare.
-
-Blau steht für 3HS4, kupferorange für 2H4N. Gesamt-/Position-94-Ansicht,
-Einblenden einzelner Quellen und eigener PNG-Export unterstützen die
-Beobachtung. Die ursprünglichen Einzelansichten, Kameras, Kopplung,
-Sequenzen und Notizen bleiben von der Überlagerung unberührt. Schließen
-und erneutes Öffnen verwenden immer wieder die Originalkoordinaten.
-Der RMSD misst weder Enzymaktivität noch Bindungsaffinität.
-
-**30/30 gezielte technische Tests** und die unabhängige NumPy-SVD-Kontrolle
-bestehen. Die [Browserbelege](docs/v0.2b.2/browser-check.json) behalten die
-damalige WebGL-Grenze des entfernten Prüfbrowsers ausdrücklich bei. Die nun
-bestandene Autorenprüfung bestätigt davon getrennt den realen 3D-Durchlauf
-und diesmal auch den ausdrücklich verlangten PNG-Export.
-
-Die eingefrorene Abnahmefassung behält ihre damalige Kennzeichnung
-„Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
-die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
-
-## Neue Prüffassung: V0.2b.3 – H94N erforschen und begründen
-
-**Autorenabnahme offen.** Der öffentliche Einstieg bleibt V0.2b.2.
-
-- **[V0.2b.3 mit festem Versionslink öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4591c15b13e7ea751a0e41d44ae6a99c2fea98c1/versions/v0.2b.3/index.html)**
-- **[Vollständige Abnahmeanleitung direkt im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/962b0be0c128c5932636a45f7c0f1b64512fff11/docs/downloads/V0.2b.3_ABNAHME.html)** – vier Gruppen mit genauer Bedienfolge und Soll-Ergebnis, etwa 10–12 Minuten.
-- [Prüfbericht](docs/V0.2b.3_PRUEFUNG.md), [Fachnachweis](docs/v0.2b.3/LEARNING_SCIENCE.md) und [technische Tests](tests/v0.2b.3/README.md).
-
-Im **Strukturvergleich → H94N-Lernweg starten** führt die neue Lernkarte durch
+Im **Strukturvergleich → H94N-Lernweg starten** führt die Lernkarte durch
 **Vermuten → Lokal beobachten → Rückgrat vergleichen → Begründen**.
 Leitfrage: **Reicht ein ähnliches Proteinrückgrat für gleiche Funktion?**
 Vier eigene Notizfelder und ein kopierbares Forschungsprotokoll begleiten
@@ -62,31 +27,52 @@ keine Molekülansicht. Ein Fokusweg führt zu den bestehenden Schaltflächen;
 aus der Überlagerung geht es direkt zurück zur Vergleichsnotiz, ohne sie
 zu schließen oder neu auszurichten.
 
-Der Lernweg bleibt ausdrücklich auf das geprüfte Paar **3HS4/2H4N** bezogen,
-auch wenn inzwischen andere Quellen geladen sind. Eigene Sequenzen und die
-bisherigen CA2-Notizen bleiben unabhängig. Die vier H94N-Notizen lassen sich
-getrennt zurücksetzen; das Protokoll ergänzt weder Musterantworten noch
-automatisch Rechenwerte. Nach Neuladen werden Notizen und Lernschritt
-wiederhergestellt; Moleküle werden bewusst erneut geladen. Diese Version
-verwendet einen eigenen Speicherbereich und importiert keine alten
-Versionsnotizen automatisch.
+Die Notizen bleiben auf das geprüfte Paar **3HS4/2H4N** bezogen, auch wenn
+inzwischen andere Quellen geladen sind. Eigene Sequenzen und die bisherigen
+CA2-Notizen bleiben unabhängig. Die vier H94N-Notizen lassen sich getrennt
+zurücksetzen. Das Protokoll ergänzt weder Musterantworten noch automatisch
+Rechenwerte. Nach Neuladen werden Notizen und Lernschritt wiederhergestellt;
+Moleküle werden bewusst erneut geladen. Die Version verwendet einen eigenen
+Speicherbereich und importiert keine alten Versionsnotizen automatisch.
 
 Das kompakte Fachwissen in Schritt 4 erklärt die veränderten Seitenketten
 und dokumentierten Koordinationspartner am Zink. Es trennt globale
 Cα-Ähnlichkeit von gemessener Funktion. Atomnamen und Aussagegrenzen sind
 für die Vertiefung aufklappbar.
 
-**40/40 gezielte Tests bestanden:** zehn neue Lernweg-Prüfgruppen und alle
-30 bisherigen B1-/B2-Prüfungen gegen B3. Browserprüfungen bestätigen den
+**40/40 gezielte technische Tests** bestanden: zehn neue Lernweg-Prüfgruppen
+und alle 30 bisherigen B1-/B2-Prüfungen gegen B3. Browserprüfungen bestätigen
 Notiz- und Kopierablauf, Quellenbindung, Rückwege und Darstellung ohne
 horizontalen Überlauf bei 390, 700, 701 und 1348 px Rahmenbreite.
-Die bekannte Cloud-WebGL-Grenze bleibt ausgewiesen; die vier Autorenprüfgruppen
-schließen die Anwendung mit sichtbaren Molekülen ein.
+Die historische Cloud-WebGL-Grenze bleibt im [Browsernachweis](docs/v0.2b.3/browser-check.json)
+erhalten. Die anschließende Autorenprüfung bestätigt davon getrennt den
+realen B3-Lernablauf mit sichtbaren Molekülen. Ein erneuter PNG-Test war kein
+eigener Punkt dieser Abnahme; der echte PNG-Export wurde bereits in B2 bestätigt.
 
-Die [Umfangsprüfung](docs/v0.2b.3/scope-check.json) schützt **255 vorhandene
-Dateien einschließlich 13 Versionsarchiven**. Quellenkurierung, Fit-Rechnung,
-Viewer-Lebenszyklus und die bisherige Funktionskarte bleiben bytegleich.
-V0.2b.3 wird erst nach der ausdrücklichen Autorenfreigabe veröffentlicht.
+Die eingefrorene Abnahmefassung behält ihre damalige Kennzeichnung
+„Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
+die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
+
+## Nächster Schritt: Verbindung im bestehenden Hub abstimmen
+
+GENLAB und die beiden geführten PROTEINLABOR-Wege bilden die Grundlage für
+[GEN-PROTEINWERKSTATT](https://github.com/ekerzendorfer/GEN-PROTEINWERKSTATT).
+Der vorhandene Repository- und Schnittstellenstand wird zunächst geprüft.
+Name, Architektur und erster begrenzter Hubumfang werden gemäß dem
+ursprünglichen Auftrag mit dem Autor abgestimmt. Eine weitere Proteinlabor-
+Funktion oder neue Hubarchitektur ist damit noch nicht vorweggenommen.
+
+## Vorheriger freigegebener Schritt: V0.2b.2 – CA2/H94N ausrichten
+
+Die Autorenfreigabe **„1–4 bestanden, V0.2b.2 freigegeben.“** bestätigt die
+separate starre Überlagerung von 3HS4 und 2H4N, Gesamt-/Position-94-Ansicht,
+Quellenauswahl, **echten PNG-Export** und unveränderte Originalansichten.
+Verglichen werden alle 257 zugeordneten Cα-Paare (P00918 4–260); der RMSD
+beträgt gerundet **0,293 Å** und misst weder Aktivität noch Bindungsaffinität.
+30 technische Tests und die unabhängige NumPy-SVD-Kontrolle bleiben dokumentiert.
+
+- [V0.2b.2 unverändert öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ce22ac707fb4a3300c346ab1219e79901047e3ce/versions/v0.2b.2/index.html)
+- [Abnahmearchiv](docs/V0.2b.2_ABNAHME.md), [Prüfprotokoll](docs/V0.2b.2_PRUEFUNG.md) und [Fach- und Rechennachweis](docs/v0.2b.2/science/README.md)
 
 ## Vorheriger freigegebener Schritt: V0.2b.1 – geprüftes Strukturpaar
 
@@ -296,18 +282,16 @@ gezielten technischen und drei realen Autorenprüfgruppen sowie V0.2a.1 mit
 
 ## Nächste Schritte
 
-Das kuratierte H94N-Paar (V0.2b.1) und seine starre Cα-Ausrichtung mit RMSD
-(V0.2b.2) sind vom Autor abgenommen. **V0.2b.3 mit der geführten
-Mutationsuntersuchung** liegt als eigene Prüffassung mit der oben verlinkten
-Browseranleitung vor. Ihre Autorenabnahme ist offen; die Veröffentlichung
-folgt erst nach dieser Freigabe.
+Das kuratierte H94N-Paar (V0.2b.1), seine starre Cα-Ausrichtung (V0.2b.2)
+und die geführte Mutationsuntersuchung (V0.2b.3) sind vom Autor abgenommen.
 Die [Erstanalyse](docs/PROTEINLABOR_ERSTANALYSE_2026-11-30.md) bleibt als
 Ausgangspunkt erhalten. Eigene ColabFold-Läufe bleiben freiwillig.
 
-Die spätere Verbindung mit GENLAB erfolgt im vorhandenen Repository
-[GEN-PROTEINWERKSTATT](https://github.com/ekerzendorfer/GEN-PROTEINWERKSTATT).
-Hubname, Architektur und Forschungswege des Hubs bleiben mit dem Autor
-abzustimmen. COX-LAB wird separat bearbeitet.
+Die Verbindung mit GENLAB soll im vorhandenen Repository
+[GEN-PROTEINWERKSTATT](https://github.com/ekerzendorfer/GEN-PROTEINWERKSTATT)
+entstehen. Zuerst werden die vorhandenen Schnittstellen geprüft und ein
+konkreter Vorschlag zu Namen, Architektur und kleinem erstem Umfang mit dem
+Autor abgestimmt. COX-LAB wird weiterhin separat bearbeitet.
 
 ## Historische freigegebene Stände
 

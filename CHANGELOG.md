@@ -1,8 +1,10 @@
 # Änderungsprotokoll
 
-## V0.2b.3 – geführte H94N-Untersuchung, Prüffassung vom 05.12.2026
+## V0.2b.3 – geführte H94N-Untersuchung, freigegeben am 05.12.2026
 
-**Autorenabnahme offen. `main` bleibt beim freigegebenen Stand V0.2b.2.**
+**Autorenfreigabe: „1–4 bestanden, V0.2b.3 freigegeben.“**
+Die öffentliche Startdatei übernimmt den abgenommenen Code mit ausschließlich
+geändertem Titel und Versionshinweis; das Versionsarchiv bleibt bytegleich.
 
 - Optionaler Lernweg im Strukturvergleich mit Leitfrage, vier Schritten und
   getrennten Notizen: Vermuten, lokal beobachten, Rückgrat vergleichen,
@@ -26,7 +28,14 @@
 - **255 vorhandene Dateien geschützt**, darunter 13 Archive und der öffentliche
   B2-Index. Kuratierung, Fit-Mathematik, Viewer-Lebenszyklus und Funktionskarte
   bleiben bytegleich. Nur README und CHANGELOG weisen auf die Prüffassung hin.
-- Vier vollständige Autorenprüfgruppen sind ohne Download im Browser lesbar.
+- Alle vier realen Autorenprüfgruppen sind bestanden: Lernnavigation mit
+  sichtbaren Molekülen, lokale und globale Untersuchung, Rückwege, Quellen-
+  wechsel, Notizerhalt/Restore, Kopieren und isolierter Neustart. Die ursprünglichen
+  Anweisungsgruppen bleiben bytegleich im browserlesbaren Abnahmearchiv.
+  B3 enthielt keinen erneuten PNG-Abnahmepunkt; der B2-PNG-Nachweis bleibt separat.
+- Als nächster Schritt werden die vorhandenen Schnittstellen und das bestehende
+  Hub-Repository geprüft. Hubname, Architektur und erster Umfang bleiben gemäß
+  ursprünglichem Auftrag mit dem Autor abzustimmen.
 
 [Prüffassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4591c15b13e7ea751a0e41d44ae6a99c2fea98c1/versions/v0.2b.3/index.html) ·
 [Browser-Abnahme](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/962b0be0c128c5932636a45f7c0f1b64512fff11/docs/downloads/V0.2b.3_ABNAHME.html) ·

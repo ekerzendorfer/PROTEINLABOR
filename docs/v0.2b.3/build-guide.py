@@ -1,4 +1,4 @@
-"""Render the open V0.2b.3 acceptance checklist as a standalone browser document.
+"""Render the author-approved V0.2b.3 acceptance archive as a browser document.
 
 Run from any directory:
     python docs/v0.2b.3/build-guide.py
@@ -13,10 +13,12 @@ import json
 import re
 import subprocess
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "docs/V0.2b.3_ABNAHME.md"
 TARGET = REPO / "docs/downloads/V0.2b.3_ABNAHME.html"
+DOC_ROOT = "https://github.com/ekerzendorfer/PROTEINLABOR/blob/main/"
 
 
 def pandoc(content: str, source: str, target: str) -> str:
@@ -71,13 +73,15 @@ def transform(value):
     if value.get("t") == "Link":
         attrs, _, destination = value["c"]
         href = destination[0]
+        if not href.startswith("#") and not urlsplit(href).scheme:
+            destination[0] = urljoin(DOC_ROOT + "docs/", href)
         attrs[2].extend([["target", "_blank"], ["rel", "noopener noreferrer"]])
     return {key: transform(item) for key, item in value.items()}
 
 
 document = transform(document)
 assert [number for number, _ in groups] == list(range(1, 5))
-# Only link attributes and heading IDs change. Every instructional word remains.
+# Only link targets/attributes and heading IDs change. Every instructional word remains.
 assert plain(original["blocks"]) == plain(document["blocks"])
 body = pandoc(json.dumps(document, ensure_ascii=False), "json", "html5")
 body = body.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
@@ -87,7 +91,8 @@ navigation = "".join(
 )
 source_sha = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
 app_action = (
-    f'<a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Feste Prüffassung öffnen</a>'
+    '<a class="primary" href="https://ekerzendorfer.github.io/PROTEINLABOR/" target="_blank" rel="noopener noreferrer">PROTEINLABOR öffnen</a>'
+    + f'<a href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Feste abgenommene Codefassung öffnen</a>'
 )
 style = """
 :root{font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20333e;background:#edf2f5;color-scheme:light}
@@ -106,16 +111,17 @@ blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;backgro
 """
 result = f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Offene Autorenabnahme für PROTEINLABOR V0.2b.3: vier Schrittfolgen zur freiwilligen H94N-Lernbegleitung, zu eigenen Notizen, zum Quellenbezug und zum kopierbaren Forschungsprotokoll. Vollständig im Browser lesbar.">
-<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2b.3 – H94N-Lernweg · Autorenabnahme offen</title>
+<meta name="description" content="Abgeschlossene Autorenabnahme für PROTEINLABOR V0.2b.3: vier unverändert archivierte Prüfgruppen zur sichtbaren H94N-Lernbegleitung, zu eigenen Notizen, zum Quellenbezug und zum Forschungsprotokoll. Vollständig im Browser lesbar.">
+<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2b.3 – H94N-Lernweg · Autorenabnahme abgeschlossen</title>
 <style>{style}</style></head><body><div class="page">
-<header><p class="kicker">PROTEINLABOR · V0.2b.3 · H94N-Lernweg · Prüffassung</p>
-<p><strong>Die Autorenabnahme ist offen.</strong> Vier überschaubare Prüfgruppen führen durch die neue Lernbegleitung und ihren Notizablauf. Die Veröffentlichung auf <code>main</code> folgt erst auf die Autorenfreigabe.</p>
-<p>Die neue Leitfrage lautet: <strong>Reicht ein ähnliches Proteinrückgrat für gleiche Funktion?</strong> Vermuten, lokal beobachten, das Rückgrat vergleichen und begründen: Die vorhandenen CA2/H94N-Ansichten bleiben die Werkzeuge; neu sind die begleitenden Aufträge und das eigene Forschungsprotokoll.</p>
+<header><p class="kicker">PROTEINLABOR · V0.2b.3 · H94N-Lernweg · Vom Autor freigegeben</p>
+<p><strong>Alle vier Autorenprüfgruppen am 05.12.2026 bestanden.</strong> „1–4 bestanden, V0.2b.3 freigegeben.“</p>
+<p>Die reale Autorenprüfung bestätigt den Lernablauf mit sichtbaren CA2/H94N-Ansichten, eigenen Notizen, passenden Werkzeugwegen, eindeutiger Quellenzuordnung, Wiederherstellung und Forschungsprotokoll. Das gezielte Zurücksetzen erhält den übrigen Arbeitsstand. Die vier ursprünglichen Anweisungsgruppen bleiben unverändert archiviert.</p>
+<p class="small">Ein neuer PNG-Test war kein Bestandteil der B3-Abnahme. Die entsprechende reale B2-Abnahme bleibt separat dokumentiert.</p>
 <div class="actions">{app_action}<button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
-<p class="small">Vollständig im Browser lesbar. App und Anleitung in zwei Tabs öffnen; etwa 10–12 Minuten. Im selben App-Tab arbeiten und erst bei der entsprechenden Anweisung in Gruppe 3 neu laden. Die vier H94N-Notizen werden am Ende nach ausdrücklicher Bestätigung gelöscht; vorher über das Protokoll sichern.</p>
+<p class="small">Vollständig im Browser lesbar. Für einen erneuten Durchlauf App und Anleitung in zwei Tabs öffnen; etwa 10–12 Minuten. Erst bei der Anweisung in Gruppe 3 neu laden und eigene H94N-Notizen vor dem gezielten Zurücksetzen sichern. Der feste Codeversionslink erhält die geprüfte Datei mit ihrer damaligen Prüffassungskennung. Die leeren Kontrollkästchen bleiben als Teil der ursprünglichen Vorlage erhalten.</p>
 <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span>{navigation}</nav></header>
-<main>{body}</main><footer>Quelle: V0.2b.3_ABNAHME.md. Alle vier Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen. Der Versionslink verweist auf eine feste Codefassung.</footer>
+<main>{body}</main><footer>Quelle: <a href="{DOC_ROOT}docs/V0.2b.3_ABNAHME.md" target="_blank" rel="noopener noreferrer">V0.2b.3_ABNAHME.md im Repository</a>. Alle vier Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen. Der feste Versionslink bewahrt die abgenommene Codefassung.</footer>
 </div></body></html>'''
 TARGET.parent.mkdir(parents=True, exist_ok=True)
 TARGET.write_text(result)
