@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.2b.1</title>
+  <title>PROTEINLABOR V0.2b.2</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -215,13 +215,31 @@
     .h94nSources { display:flex; flex-wrap:wrap; gap:8px 18px; }
     #manualStructureSources { padding:10px 12px; margin:10px 0; border:var(--b); border-radius:10px; background:#fafcfd; }
     @media (max-width:700px) { .h94nActions { grid-template-columns:1fr; } }
+    /* V0.2b.2: dedicated, explicitly opened fit view. */
+    .h94nFitPanel { margin:16px 0 24px; padding:16px; border:2px solid #8aadb9; border-radius:12px; background:#fff; }
+    .h94nFitPanel h3 { margin:0 0 10px; font-size:19px; color:#204e5e; }
+    .h94nFitPanel p { font-size:14px; line-height:1.55; margin:9px 0; }
+    .h94nFitLegend,.h94nFitActions { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin:12px 0; }
+    .h94nFitActions { align-items:end; }
+    .h94nFitActions > * { flex:1 1 190px; min-width:0; }
+    .h94nFitActions button { min-height:40px; }
+    .h94nFitActions [aria-pressed="true"] { background:#e4edf3; border-color:#607d91; }
+    .fitRefColor { color:#1d6e9d; }
+    .fitMutColor { color:#bc4e1f; }
+    .h94nFitPanel .h94nFitViewer { height:clamp(340px,65vh,680px); max-width:1100px; margin:0 auto; }
+    .h94nFitPanel .h94nFitResult { font-weight:700; font-size:17px; color:#204e5e; padding:12px; background:#eef6f8; border-radius:8px; overflow-wrap:anywhere; }
+    .h94nFitPanel details { font-size:14px; line-height:1.55; margin:12px 0; }
+    .h94nFitPanel summary { cursor:pointer; font-weight:650; }
+    .h94nFitFooter { margin-top:16px; }
+    @media (max-width:600px) { .h94nFitPanel { padding:10px; } .h94nFitPanel .h94nFitViewer { height:360px; } }
+    /* V0.2b.2 fit view CSS end. */
   </style>
 </head>
 
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.2b.1 · Vom Autor freigegeben</span>
+    <span class="pill">V0.2b.2 · Vom Autor freigegeben</span>
     <span class="pill">Sequenz, Struktur und Funktion untersuchen</span><br/>
     Wähle den Bereich für deine Frage. Du kannst jederzeit wechseln; dein Arbeitsstand bleibt dabei erhalten.
   </div>
@@ -394,6 +412,7 @@
           <button id="btnLoadH94NPair">Geprüftes CA2/H94N-Paar laden</button>
           <button id="btnShowH94N94" disabled>Position 94 in beiden Strukturen zeigen</button>
           <button id="btnH94NFull" disabled>Gesamtansichten wiederherstellen</button>
+          <button id="btnFitH94N" aria-expanded="false" aria-controls="h94nFitPanel" disabled>CA2 und H94N ausrichten</button>
         </div>
         <p class="hint">Der Lade-Knopf ersetzt beide Strukturquellen, auch einen geöffneten Funktionskomplex. Eigene Sequenzen und Lernnotizen bleiben erhalten. Dieses Referenzpaar wird unabhängig von deiner Eingabesequenz geprüft.</p>
         <div id="h94nPairStatus" class="feedback" role="status" aria-live="polite">Bereit: Das Vergleichspaar wird erst mit dem Lade-Knopf geöffnet.</div>
@@ -404,14 +423,42 @@
           <p>Die Angabe H94N und die Erläuterungen beziehen sich auf die Referenzpositionen von P00918. Das Feld „Restnummer der Struktur“ erwartet dagegen die PDB-Restnummer. In beiden Ansichten gehört Referenzposition 94 zu PDB-Rest A94. Ab Referenzposition 126 liegt die PDB-Restnummer um eins höher; die übersprungene PDB-Nummer 126 ist kein fehlender Proteinrest.</p>
           <p>Gezeigt werden nur Proteinkette A, das ausgewählte AZM und das aktive Zink. Weitere AZM-Moleküle, Glycerol und Wasser aus 3HS4 sowie das zusätzliche Zink A263 und Wasser aus 2H4N bleiben ausgeblendet. Die Quelldateien bleiben unverändert.</p>
           <p><strong>Die Bilder allein messen keine Enzymaktivität.</strong> Die Strukturen stammen aus unterschiedlichen Experimenten, unter anderem mit verschiedenen Temperaturen und Auflösungen. Sichtbare Unterschiede lassen sich deshalb nicht vollständig der Mutation zuschreiben. Eine veränderte Bindungsstelle bedeutet auch nicht automatisch vollständigen Funktionsverlust.</p>
-          <p>Die Ansichten werden getrennt angezeigt. Die Kamerakopplung übernimmt Drehung und relative Zoomänderungen, behält aber das eigene Zentrum jeder Struktur. Hier wird keine rechnerische Überlagerung mit Strukturfit oder RMSD-Wert berechnet.</p>
+          <p>Die Einzelansichten behalten ihre Originalkoordinaten. Die Kamerakopplung übernimmt Drehung und relative Zoomänderungen, behält aber das eigene Zentrum jeder Struktur. Der eigene Knopf „CA2 und H94N ausrichten“ berechnet zusätzlich eine starre Cα-Ausrichtung in einer separaten gemeinsamen Ansicht mit RMSD-Wert.</p>
           <p class="h94nSources"><a href="https://www.rcsb.org/structure/3HS4" target="_blank" rel="noopener noreferrer">Experimentelle Quelle 3HS4</a><a href="https://www.rcsb.org/structure/2H4N" target="_blank" rel="noopener noreferrer">Experimentelle Quelle 2H4N</a><a href="https://www.uniprot.org/uniprotkb/P00918/entry" target="_blank" rel="noopener noreferrer">Referenzsequenz P00918</a><a href="https://pubmed.ncbi.nlm.nih.gov/9398308/" target="_blank" rel="noopener noreferrer">Studie zu den Varianten (Lesburg et al.)</a></p>
         </details>
       </section>
 
+      <section id="h94nFitPanel" class="h94nFitPanel" aria-labelledby="h94nFitHeading" hidden>
+        <h3 id="h94nFitHeading" tabindex="-1">CA2 und H94N räumlich vergleichen</h3>
+        <p>Hier wird eine Kopie von <strong>2H4N mit H94N</strong> gedreht und verschoben, bis die ausgewählten Cα-Atome möglichst gut zu <strong>3HS4</strong> passen. Die inneren Abstände und die beiden ursprünglichen Einzelansichten bleiben erhalten.</p>
+        <p><strong>Beobachtungsfrage:</strong> Wo stimmen die Proteinrückgrate gut überein? Welche Unterschiede erkennst du trotzdem an Position 94?</p>
+        <div class="h94nFitLegend"><span><b class="fitRefColor">Blau: 3HS4 · CA2 · HIS94</b></span><span><b class="fitMutColor">Kupferorange: 2H4N · H94N · ASN94</b></span></div>
+        <div class="h94nFitActions">
+          <button id="btnH94NFitFull" aria-pressed="false" disabled>Gesamtüberlagerung</button>
+          <button id="btnH94NFit94" aria-pressed="false" disabled>Position 94 im Vergleich</button>
+          <div><label for="h94nFitShow">Angezeigte Strukturen</label><select id="h94nFitShow" disabled><option value="both">Beide Strukturen</option><option value="wt">Nur 3HS4 · CA2</option><option value="mut">Nur 2H4N · H94N</option></select></div>
+        </div>
+        <div id="viewerH94NFit" class="viewer h94nFitViewer" aria-label="Starre Überlagerung von CA2 und H94N"></div>
+        <p class="hint">Rückgrat und Kohlenstoffatome an Rest 94 und AZM tragen die jeweilige Rollenfarbe. Stickstoff ist blau, Sauerstoff rot, Schwefel gelb; das aktive Zink ist violett. Blende bei verdeckten Teilen jeweils nur eine Struktur ein. Die Einzelansichten weiter unten haben eigene Darstellungs- und Kamerawerkzeuge.</p>
+        <div id="h94nFitStatus" class="feedback" role="status" aria-live="polite"></div>
+        <p id="h94nFitResult" class="h94nFitResult" role="status" aria-live="polite"></p>
+        <p>Der angezeigte Zahlenwert ist gerundet und beschreibt keine Messgenauigkeit. Der <strong>RMSD</strong> fasst die verbleibenden räumlichen Abstände der gepaarten Cα-Atome nach der Ausrichtung zusammen. Ein kleiner Wert beschreibt ähnliche Rückgratpositionen. Er misst <strong>keine Enzymaktivität und keine Bindungsaffinität</strong>. Die Anzeige bleibt beim Drehen, Zoomen und Einblenden einzelner Strukturen unverändert.</p>
+        <details>
+          <summary>Wie wird ausgerichtet – und was bedeutet der RMSD?</summary>
+          <p>Ein Cα-Atom ist das zentrale Kohlenstoffatom einer Aminosäure. Über die Referenzsequenz P00918 werden <strong>257 Cα-Paare an Position 4–260</strong> eindeutig zugeordnet. Position 94 ist enthalten. Alle Paare zählen gleich viel; kein Paar wird als Ausreißer entfernt.</p>
+          <p>Die Variante wird als Ganzes starr gedreht und verschoben: ohne Spiegelung, Vergrößerung oder Verformung. Minimiert wird die Summe der quadrierten Cα-Abstände. Der RMSD ist die Quadratwurzel aus deren Mittelwert. Die Einheit Å bedeutet Ångström: <strong>1 Å = 0,1 nm</strong>.</p>
+          <p><strong>Seitenketten, AZM und Zn sind keine zusätzlichen Fit-Paare.</strong> Sie werden mit ihrer Struktur mitbewegt. Der Wert beschreibt das gesamte ausgewählte Cα-Gerüst, auch wenn gerade Position 94 oder nur eine Quelle sichtbar ist. Er ist weder der Abstand zweier einzelner Atome noch ein Ähnlichkeitsprozentsatz.</p>
+          <p>Für alternative Atomlagen gilt dieselbe feste Auswahl wie in den Einzelansichten: gemeinsame Atome und Lage A. Das betrifft auch Cα an Referenzposition 238 in 3HS4; die deponierten Lagen A und B haben dort jeweils Besetzung 0,50. Eine Gewichtung nach Besetzung oder B-Faktor findet nicht statt.</p>
+          <p>Die Quellen stammen aus unterschiedlichen Experimenten: 3HS4 mit 1,1 Å, 2H4N mit 1,9 Å Auflösung; auch Temperatur und Kristallisationsbedingungen unterscheiden sich. Kleine geometrische Unterschiede lassen sich deshalb nicht vollständig der Mutation zuschreiben. Der RMSD ist kein Nachweis einer statistisch bedeutsamen Änderung und keine Messung der Unsicherheit.</p>
+          <p><a href="https://www.rcsb.org/structure/3HS4" target="_blank" rel="noopener noreferrer">Quelle 3HS4</a> · <a href="https://www.rcsb.org/structure/2H4N" target="_blank" rel="noopener noreferrer">Quelle 2H4N</a> · <a href="https://doi.org/10.1364/JOSAA.4.000629" target="_blank" rel="noopener noreferrer">Mathematische Methode: Horn (1987)</a></p>
+        </details>
+        <div class="h94nFitActions h94nFitFooter"><button id="btnShotH94NFit" disabled>Überlagerung als PNG</button><button id="btnCloseH94NFit">Überlagerung schließen</button></div>
+        <p class="hint">Das PNG enthält die aktuelle gemeinsame 3D-Ansicht mit Quellen- und RMSD-Beschriftung. Die Erläuterungen außerhalb des Bildes sind nicht Teil des PNG. Schließen entfernt nur diese gemeinsame Ansicht; Quellen, Einzelansichten, Sequenzen und Lernnotizen bleiben erhalten.</p>
+      </section>
+
       <div class="toolbar">
         <div>
-          <label for="style">Darstellung</label>
+          <label for="style">Darstellung der Einzelansichten</label>
           <select id="style">
             <option value="cartoon">Cartoon (Ribbon)</option>
             <option value="stick">Stick</option>
@@ -444,7 +491,7 @@
         </div>
       </div>
 
-      <div id="h94nOverlayHint" class="hint" hidden>Beim geprüften Referenzpaar bleibt die gemeinsame Rohkoordinaten-Anzeige gesperrt: Eine geometrische Ausrichtung wurde noch nicht berechnet. Bei verfügbarer 3D-Anzeige kannst du die getrennten Ansichten und die Kamerakopplung verwenden.</div>
+      <div id="h94nOverlayHint" class="hint" hidden>Die gemeinsame Rohkoordinaten-Anzeige bleibt für das geprüfte Paar gesperrt. Nutze dafür „CA2 und H94N ausrichten“: Diese eigene Ansicht berechnet eine starre Cα-Ausrichtung und erklärt den RMSD. Die Kamerakopplung darunter bedient weiterhin nur die Einzelansichten.</div>
       <details id="manualStructureSources">
         <summary>Eigene Strukturquellen laden</summary>
       <div class="row" style="margin-top:10px;">
@@ -506,7 +553,7 @@
       </div>
 
       <div class="hint">
-        Gemeinsame Anzeige verwendet unveränderte Rohkoordinaten, ohne Strukturfit. Kamerakopplung richtet Moleküle nicht geometrisch aus. PDB-Restnummern können von Sequenzpositionen abweichen.
+        „Rohstrukturen gemeinsam anzeigen“ verwendet bei eigenen Importen unveränderte Rohkoordinaten. Die Kamerakopplung richtet Moleküle nicht geometrisch aus. Für das geprüfte CA2/H94N-Paar gibt es oben eine eigene berechnete Überlagerung. PDB-Restnummern können von Sequenzpositionen abweichen.
       </div>
     </section>
 
@@ -838,7 +885,7 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v02b1.";
+const STORAGE_PREFIX = "chemki.proteinlab.v02b2.";
 const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut", "learning"]);
 const memoryStore = new Map();
 function storageUnavailable() {
@@ -1451,6 +1498,7 @@ function selectWorkArea(area, {focus=true}={}) {
     }
   }
   refreshControls();
+  resumeH94NFit();
   if (focus) {
     const heading = el(WORK_AREAS[area].heading);
     heading.focus({preventScroll:true}); heading.scrollIntoView?.({block:'start'});
@@ -1626,6 +1674,7 @@ function refreshControls() {
   el('btnExitComplex').disabled = !complex;
   updateCA2GuideControls();
   updateH94NControls();
+  updateH94NFitControls();
 }
 function persistWorkspace() {
   if (restoringWorkspace) return;
@@ -2151,6 +2200,232 @@ function wireH94NComparison() {
   }
 }
 /* V0.2b.1 curated comparison end. */
+
+/* V0.2b.2: an explicit rigid fit of copied curated structures. */
+let vH94NFit = null;
+let h94nFitState = null;
+const H94N_FIT_COLORS = Object.freeze({wt:'#1d6e9d',mut:'#bc4e1f'});
+
+// Horn's unit-quaternion least-squares rotation, solved by symmetric Jacobi.
+// All corresponding points have weight 1. No reflection, scaling or trimming.
+function computeRigidFit(reference, moving) {
+  if (!Array.isArray(reference) || !Array.isArray(moving) || reference.length !== moving.length || reference.length < 3) throw new Error('Die Ausrichtung benötigt mindestens drei eindeutig gepaarte Cα-Atome.');
+  const coordinates = points => points.map(p => {
+    const xyz = [p?.x,p?.y,p?.z];
+    if (!xyz.every(Number.isFinite)) throw new Error('Die Ausrichtung enthält ungültige Koordinaten.');
+    return xyz;
+  });
+  const ref = coordinates(reference), mob = coordinates(moving), n = ref.length;
+  const center = points => [0,1,2].map(k => points.reduce((sum,p) => sum + p[k],0)/n);
+  const cr = center(ref), cm = center(mob);
+  const r = ref.map(p=>p.map((x,k)=>x-cr[k])), m = mob.map(p=>p.map((x,k)=>x-cm[k]));
+  const norm2 = p => p.reduce((sum,x)=>sum+x*x,0);
+  const checkGeometry = points => {
+    const lengths = points.map(norm2), largest = Math.max(...lengths);
+    if (!Number.isFinite(largest) || largest <= 0) throw new Error('Die Cα-Punkte bestimmen keine räumliche Ausrichtung.');
+    const v = points[lengths.indexOf(largest)];
+    const cross2 = points.map(p=>norm2([v[1]*p[2]-v[2]*p[1],v[2]*p[0]-v[0]*p[2],v[0]*p[1]-v[1]*p[0]]));
+    if (Math.max(...cross2) <= largest*largest*1e-16) throw new Error('Die Cα-Punkte liegen auf einer Linie; eine eindeutige Ausrichtung ist nicht möglich.');
+  };
+  checkGeometry(r); checkGeometry(m);
+  const h = Array.from({length:3},()=>[0,0,0]);
+  for (let i=0;i<n;i++) for (let a=0;a<3;a++) for (let b=0;b<3;b++) h[a][b] += m[i][a]*r[i][b];
+  const scale = Math.max(...h.flat().map(Math.abs));
+  if (!Number.isFinite(scale) || scale <= 0) throw new Error('Die Cα-Paarung erlaubt keine stabile Ausrichtung.');
+  for (const row of h) for (let k=0;k<3;k++) row[k] /= scale;
+  const [a,b,c] = h, tr = a[0]+b[1]+c[2];
+  const matrix = [
+    [tr,b[2]-c[1],c[0]-a[2],a[1]-b[0]],
+    [b[2]-c[1],a[0]-b[1]-c[2],a[1]+b[0],a[2]+c[0]],
+    [c[0]-a[2],a[1]+b[0],-a[0]+b[1]-c[2],b[2]+c[1]],
+    [a[1]-b[0],a[2]+c[0],b[2]+c[1],-a[0]-b[1]+c[2]]
+  ];
+  const vectors = Array.from({length:4},(_,i)=>Array.from({length:4},(_,j)=>Number(i===j)));
+  let converged = false;
+  for (let iteration=0;iteration<120;iteration++) {
+    let p=0,q=1,largest=0;
+    for (let i=0;i<4;i++) for (let j=i+1;j<4;j++) if (Math.abs(matrix[i][j])>largest) {largest=Math.abs(matrix[i][j]);p=i;q=j;}
+    if (largest < 1e-14) {converged=true;break;}
+    const tau=(matrix[q][q]-matrix[p][p])/(2*matrix[p][q]);
+    const t=(tau<0?-1:1)/(Math.abs(tau)+Math.hypot(1,tau)), co=1/Math.hypot(1,t), si=t*co;
+    const pq=matrix[p][q]; matrix[p][p]-=t*pq; matrix[q][q]+=t*pq;
+    matrix[p][q]=matrix[q][p]=0;
+    for (let k=0;k<4;k++) {
+      if (k!==p && k!==q) {
+        const kp=matrix[k][p],kq=matrix[k][q];
+        matrix[k][p]=matrix[p][k]=co*kp-si*kq;
+        matrix[k][q]=matrix[q][k]=si*kp+co*kq;
+      }
+      const vp=vectors[k][p],vq=vectors[k][q];
+      vectors[k][p]=co*vp-si*vq; vectors[k][q]=si*vp+co*vq;
+    }
+  }
+  if (!converged) throw new Error('Die Ausrichtung ist numerisch nicht konvergiert.');
+  const order=[0,1,2,3].sort((i,j)=>matrix[j][j]-matrix[i][i]);
+  if (matrix[order[0]][order[0]]-matrix[order[1]][order[1]] < 1e-12) throw new Error('Die Cα-Paarung liefert keine eindeutige räumliche Drehung.');
+  const quat=vectors.map(row=>row[order[0]]), length=Math.hypot(...quat);
+  const [w,x,y,z]=quat.map(v=>v/length);
+  const rotation=[
+    [1-2*(y*y+z*z),2*(x*y-w*z),2*(x*z+w*y)],
+    [2*(x*y+w*z),1-2*(x*x+z*z),2*(y*z-w*x)],
+    [2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y)]
+  ];
+  const translation=rotation.map((row,k)=>cr[k]-row.reduce((sum,v,j)=>sum+v*cm[j],0));
+  const result={count:n,rotation,translation,referenceCenter:cr,movingCenter:cm};
+  result.residuals=mob.map((p,i)=>{
+    const transformed=transformFitPoint({x:p[0],y:p[1],z:p[2]},result);
+    return Math.hypot(...transformed.map((v,k)=>v-ref[i][k]));
+  });
+  result.rmsd=Math.sqrt(result.residuals.reduce((sum,d)=>sum+d*d,0)/n);
+  if (![...rotation.flat(),...translation,result.rmsd].every(Number.isFinite)) throw new Error('Die Ausrichtung lieferte kein endliches Ergebnis.');
+  return result;
+}
+function transformFitPoint(atom, result) {
+  return result.rotation.map((row,k)=>row[0]*atom.x+row[1]*atom.y+row[2]*atom.z+result.translation[k]);
+}
+function h94nCAPairs() {
+  if (!hasH94NPair()) throw new Error('Bitte zuerst das geprüfte CA2/H94N-Paar laden.');
+  const extract = side => {
+    const c=structureRecords[side].curated, seen=new Set();
+    if (c.residues.length!==257) throw new Error('Für die Ausrichtung fehlen zugeordnete Proteinreste.');
+    return c.residues.map((residue,i)=>{
+      if (residue.referencePosition!==i+4) throw new Error('Die Referenzzuordnung für die Ausrichtung ist nicht vollständig.');
+      const atoms=residue.atomIndices.map(index=>c.atoms.find(atom=>atom.index===index));
+      if (atoms.some(atom=>!atom || atom.hetflag || atom.chain!=='A' || atom.resi!==residue.resi || atom.icode!==residue.icode || atom.resn!==residue.resn)) throw new Error('Eine Restzuordnung enthält fremde oder fehlende Atome.');
+      const ca=atoms.filter(atom=>atom.atom==='CA' && atom.elem==='C');
+      if (ca.length!==1 || seen.has(ca[0].index) || ![ca[0].x,ca[0].y,ca[0].z].every(Number.isFinite)) throw new Error('Ein Cα-Atom fehlt, ist doppelt oder besitzt ungültige Koordinaten.');
+      seen.add(ca[0].index); return ca[0];
+    });
+  };
+  const reference=extract('wt'), moving=extract('mut');
+  return reference.map((atom,i)=>({referencePosition:i+4,reference:atom,moving:moving[i]}));
+}
+function h94nFitStateCurrent() {
+  return !!(h94nFitState && hasH94NPair() && h94nFitState.wtRecord===structureRecords.wt && h94nFitState.mutRecord===structureRecords.mut);
+}
+function closeH94NFit({focus=false}={}) {
+  h94nFitState=null;
+  if (vH94NFit) {try {vH94NFit.destroy();} catch (_) {try {vH94NFit.clear();} catch (_) {}}}
+  vH94NFit=null;
+  el('viewerH94NFit').replaceChildren?.();
+  el('h94nFitPanel').hidden=true;
+  el('h94nFitResult').textContent='';
+  el('h94nFitShow').value='both';
+  el('btnFitH94N').setAttribute('aria-expanded','false');
+  updateH94NFitControls();
+  if (focus) el('btnFitH94N').focus({preventScroll:true});
+}
+function updateH94NFitControls() {
+  if (h94nFitState && !h94nFitStateCurrent()) {closeH94NFit();return;}
+  const active=h94nFitStateCurrent(), visible=active && isDrawableContainer(el('viewerH94NFit'));
+  const ready=visible && h94nFitState.rendered;
+  el('btnFitH94N').disabled=!hasH94NPair() || activeWorkArea!=='comparison' || !!ready;
+  ['btnH94NFitFull','btnH94NFit94','h94nFitShow','btnShotH94NFit'].forEach(id=>el(id).disabled=!ready);
+  el('btnH94NFitFull').setAttribute('aria-pressed',String(active && h94nFitState.mode==='full'));
+  el('btnH94NFit94').setAttribute('aria-pressed',String(active && h94nFitState.mode==='site'));
+}
+function fitDisplayFailure(error) {
+  if (!h94nFitStateCurrent()) return;
+  h94nFitState.rendered=false;
+  try {vH94NFit?.destroy();} catch (_) {}
+  vH94NFit=null; el('viewerH94NFit').replaceChildren?.();
+  console.warn('H94N-Überlagerung: 3D-Anzeige fehlgeschlagen.',error);
+  feedback('h94nFitStatus','Ausrichtung berechnet; die gemeinsame 3D-Anzeige ist derzeit nicht verfügbar. Die Zahl bezieht sich auf die geprüften Quelldaten. Bitte die 3D-Unterstützung des Browsers prüfen. Für einen erneuten Anzeigeversuch „CA2 und H94N ausrichten“ wählen.','warn');
+  updateH94NFitControls();
+}
+function fitModelSelection(mode='full') {
+  return {or:['wt','mut'].map((side,index)=>{
+    const c=structureRecords[side].curated;
+    return {model:index,index:mode==='site'?[...c.residues.find(r=>r.referencePosition===94).atomIndices,...c.ligandIndices,...c.zincIndices]:c.allIndices};
+  })};
+}
+function styleH94NFit({refit=false}={}) {
+  if (!h94nFitStateCurrent() || !vH94NFit || !isDrawableContainer(el('viewerH94NFit'))) throw new Error('Die gemeinsame Ansicht ist nicht geöffnet.');
+  const state=h94nFitState, viewer=vH94NFit;
+  viewer.setStyle({},{}); viewer.removeAllLabels();
+  for (const [index,side] of ['wt','mut'].entries()) {
+    if (state.show!=='both' && state.show!==side) continue;
+    const c=structureRecords[side].curated, color=H94N_FIT_COLORS[side];
+    const elements={...$3Dmol.elementColors.Jmol,C:color};
+    viewer.setStyle({model:index,index:c.proteinIndices},{cartoon:{color,opacity:state.mode==='site'?.2:1}});
+    const residue=c.residues.find(r=>r.referencePosition===94);
+    viewer.setStyle({model:index,index:residue.atomIndices},{stick:{radius:.22,colorscheme:elements},sphere:{scale:.27,colorscheme:elements}});
+    viewer.setStyle({model:index,index:c.ligandIndices},{stick:{radius:.19,colorscheme:elements},sphere:{scale:.24,colorscheme:elements}});
+    viewer.setStyle({model:index,index:c.zincIndices},{sphere:{radius:.55,color:'#7c3aed'}});
+  }
+  const lines=[
+    'Cα-Fit · 3HS4 blau / 2H4N kupferorange',
+    `RMSD ${state.result.rmsd.toFixed(3).replace('.',',')} Å · 257 Paare (P00918 4–260)`,
+    state.show==='both'?'Beide Quellen · HIS94 / ASN94':state.show==='wt'?'Nur 3HS4 · CA2 · HIS94':'Nur 2H4N · H94N · ASN94'
+  ];
+  lines.forEach((text,i)=>viewer.addLabel(text,{useScreen:true,position:{x:8,y:8+i*17,z:0},fontSize:11,fontColor:'#1f2937',backgroundColor:'white',backgroundOpacity:.9}));
+  if (refit) viewer.zoomTo(fitModelSelection(state.mode));
+  viewer.render(); state.rendered=true;
+  feedback('h94nFitStatus',(state.mode==='site'?'Position 94 mit AZM und aktivem Zink. ':'Gesamtes Proteinrückgrat. ')+(state.show==='both'?'Beide Strukturen sind überlagert. ':state.show==='wt'?'Nur 3HS4 ist eingeblendet. ':'Nur die ausgerichtete 2H4N-Kopie ist eingeblendet. ')+'Drehen und Zoomen verändern die Ausrichtung und den RMSD nicht.','ok');
+  updateH94NFitControls();
+}
+function renderH94NFit() {
+  if (!h94nFitStateCurrent()) throw new Error('Das geprüfte Strukturpaar hat sich geändert. Bitte neu ausrichten.');
+  if (!isDrawableContainer(el('viewerH94NFit'))) return;
+  try {
+    if (!vH94NFit) vH94NFit=$3Dmol.createViewer(el('viewerH94NFit'),{backgroundColor:'#ffffff'});
+    const viewer=vH94NFit;
+    if (!viewer || typeof viewer.render!=='function') throw new Error('Kein nutzbarer 3D-Viewer.');
+    viewer.resize(); viewer.clear(); viewer.removeAllShapes(); viewer.removeAllLabels();
+    for (const [index,side] of ['wt','mut'].entries()) {
+      const record=structureRecords[side], c=record.curated;
+      const model=viewer.addModel(record.text,record.format,c.parseOptions);
+      const original=model.selectedAtoms({});
+      if (original.length!==c.atoms.length || original.some((a,i)=>a.index!==c.atoms[i].index || complexAtomKey(a)!==complexAtomKey(c.atoms[i]) || a.x!==c.atoms[i].x || a.y!==c.atoms[i].y || a.z!==c.atoms[i].z)) throw new Error('Die Modellkopie stimmt nicht mit ihrer geprüften Quelle überein.');
+      if (side==='mut') {
+        const coords=original.map(atom=>transformFitPoint(atom,h94nFitState.result));
+        const frames=model.setCoordinates([coords],'array');
+        const transformed=model.selectedAtoms({});
+        if (frames.length!==1 || transformed.length!==original.length || transformed.some((a,i)=>a.index!==original[i].index || complexAtomKey(a)!==complexAtomKey(original[i]) || ![a.x,a.y,a.z].every((v,k)=>Number.isFinite(v) && Math.abs(v-coords[i][k])<1e-8))) throw new Error('Die ausgerichtete Modellkopie konnte nicht vollständig erzeugt werden.');
+      }
+    }
+    styleH94NFit({refit:true});
+  } catch (error) {fitDisplayFailure(error);}
+}
+function openH94NFit() {
+  if (activeWorkArea!=='comparison') throw new Error('Bitte den Strukturvergleich öffnen.');
+  const pairs=h94nCAPairs(), result=computeRigidFit(pairs.map(p=>p.reference),pairs.map(p=>p.moving));
+  closeH94NFit();
+  h94nFitState={wtRecord:structureRecords.wt,mutRecord:structureRecords.mut,pairs,result,mode:'full',show:'both',rendered:false};
+  el('h94nFitPanel').hidden=false;
+  el('btnFitH94N').setAttribute('aria-expanded','true');
+  el('h94nFitResult').textContent=`Cα-RMSD: ${result.rmsd.toFixed(3).replace('.',',')} Å · ${result.count} Atompaare · P00918, Positionen 4–260`;
+  renderH94NFit(); updateH94NFitControls();
+  el('h94nFitHeading').focus({preventScroll:true}); el('h94nFitHeading').scrollIntoView?.({block:'start'});
+}
+function resumeH94NFit() {
+  if (!h94nFitStateCurrent() || !isDrawableContainer(el('viewerH94NFit'))) return;
+  if (h94nFitState.rendered && vH94NFit) {try {vH94NFit.resize();} catch(error) {fitDisplayFailure(error);}}
+}
+function wireH94NFit() {
+  el('btnFitH94N').addEventListener('click',()=>{try {openH94NFit();} catch(error) {setStatus('Ausrichtung nicht übernommen: '+error.message,'warn');}});
+  el('btnCloseH94NFit').addEventListener('click',()=>closeH94NFit({focus:true}));
+  for (const [id,mode] of [['btnH94NFitFull','full'],['btnH94NFit94','site']]) el(id).addEventListener('click',()=>{
+    if (!h94nFitStateCurrent() || !h94nFitState.rendered) return;
+    h94nFitState.mode=mode;
+    try {styleH94NFit({refit:true});} catch(error) {fitDisplayFailure(error);}
+  });
+  el('h94nFitShow').addEventListener('change',()=>{
+    if (!h94nFitStateCurrent() || !h94nFitState.rendered) return;
+    const show=el('h94nFitShow').value;
+    if (!['both','wt','mut'].includes(show)) return;
+    h94nFitState.show=show;
+    try {styleH94NFit();} catch(error) {fitDisplayFailure(error);}
+  });
+  el('btnShotH94NFit').addEventListener('click',async()=>{
+    try {
+      if (!h94nFitStateCurrent() || !h94nFitState.rendered || !isDrawableContainer(el('viewerH94NFit'))) throw new Error('Bitte zuerst die gemeinsame 3D-Ansicht öffnen.');
+      await screenshotViewer(vH94NFit,'CA2_H94N_Ueberlagerung.png');
+    } catch(error) {feedback('h94nFitStatus','PNG konnte nicht erstellt werden: '+error.message,'warn');}
+  });
+}
+/* V0.2b.2 rigid fit end. */
+
 
 /* V0.1b.3: the curated 3HS4 context is independent of sequence variants. */
 const COMPLEX_PARSE_OPTIONS = {multimodel:false, doAssembly:false, keepH:false, altLoc:'A'};
@@ -2712,7 +2987,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("btnOverlay").addEventListener("click", () => {
     if (hasCuratedStructure()) {
-      setStatus('Für das geprüfte Referenzpaar ist noch kein Strukturfit berechnet. Bitte die getrennten Ansichten verwenden.','warn');
+      setStatus('Die Rohansicht ist für das geprüfte Paar gesperrt. Bitte „CA2 und H94N ausrichten“ für die berechnete gemeinsame Ansicht verwenden.','warn');
       return;
     }
     try {
@@ -2758,6 +3033,7 @@ document.addEventListener("DOMContentLoaded", () => {
   wireCA2Guide();
   wireAZMTools();
   wireH94NComparison();
+  wireH94NFit();
 
   // Boot
   setModeUI();
