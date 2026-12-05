@@ -1,5 +1,31 @@
 # Änderungsprotokoll
 
+## V0.2a.3 – illustrierte Fachbegleitung, Prüffassung vom 05.12.2026
+
+**Autorenabnahme offen; veröffentlichte Startdatei bleibt V0.2a.2.**
+
+- Kompakte Erklärung direkt in **4. Begründen**: Alltagsbezug, Reaktion,
+  Begriffserklärungen und Bezug zwischen Zink und AZM.
+- Zwei native SVG-Schemata mit Textbeschriftungen und zugänglichen
+  Beschreibungen; Mechanismuswissen und 3HS4-Zuordnung ausdrücklich getrennt.
+- Freiwilliger Forscherblick ordnet die zusätzlichen Ergebnisse der
+  Originaluntersuchung ein; Primärquellen sind zum Weiterlesen verlinkt.
+- Fachwissen unter Aufgabe und eigenem Notizfeld über die verfügbare Breite.
+  Skizzen bis 760 Pixel untereinander. Rücksprung zum eigenen Begründungsfeld.
+- Vollständige Quellen- und Bildprüfung; Skriptlogik nach Normalisierung
+  von Versionsangaben und Speicherpräfix bytegleich mit der abgenommenen Basis.
+- Browserprüfung: lesbare Texte und Skizzen, fokussierender Rücksprung,
+  erhaltene Notizen beim Navigieren, keine Übernahme des Fachtexts als eigene
+  Antwort, vier Rahmenbreiten ohne horizontalen Überlauf. Keine neue CPU-Suite.
+- Die bekannte WebGL-Grenze des Prüfbrowsers bleibt ausdrücklich dokumentiert;
+  keine neu geprüften GPU-Pixel oder PNG-Bildinhalte behauptet.
+- Drei gezielte Autorenprüfgruppen mit vollständiger HTML-Anleitung.
+  Original, neun bisherige Versionsarchive und historische Prüfdateien erhalten.
+
+Einzelheiten: [Abnahme](docs/V0.2a.3_ABNAHME.md),
+[Prüfprotokoll](docs/V0.2a.3_PRUEFUNG.md),
+[vollständige Browseranleitung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/786e10660d065d9e309922e6ea28704d349f9bcc/docs/downloads/V0.2a.3_ABNAHME.html).
+
 ## V0.2a.2 – geführter CA2-Lernweg, freigegeben am 05.12.2026
 
 **Autorenfreigabe: „1–5 bestanden, V0.2a.2 freigegeben.“**

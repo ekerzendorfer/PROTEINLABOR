@@ -20,6 +20,31 @@ Die eingefrorene Datei behält ihre damalige Kennzeichnung
 „Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
 die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
 
+## Separate Prüffassung: V0.2a.3 – illustrierte Fachbegleitung
+
+**Autorenabnahme offen.** Die Veröffentlichung bleibt bei V0.2a.2.
+Der nächste kleine Schritt erklärt das Hintergrundwissen direkt in
+**4. Begründen → Fachwissen zum Gegenprüfen**: kurzer Kerntext für AHS,
+zwei beschriftete Schemata und ein freiwilliger Forscherblick zur Studie.
+Begriffe werden im Text erklärt; Originalquellen bleiben zur Vertiefung
+verlinkt. Der Rücksprung **Meine Begründung ergänzen** führt zum eigenen Feld.
+
+- **[V0.2a.3 am festen Codecommit öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/663962a827e0a287e51bbfbcd320c956f8dcf25c/versions/v0.2a.3/index.html)**
+- **[Vollständige Abnahmeanleitung direkt im Browser](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/786e10660d065d9e309922e6ea28704d349f9bcc/docs/downloads/V0.2a.3_ABNAHME.html)** – drei Gruppen, etwa 5–8 Minuten
+- [Abnahme als Markdown](docs/V0.2a.3_ABNAHME.md), [Prüfprotokoll](docs/V0.2a.3_PRUEFUNG.md) und [Fachnachweis](docs/v0.2a.3/SCIENCE_EDITORIAL.md)
+
+Die [Umfangsprüfung](docs/v0.2a.3/scope-check.json) weist nach: abgesehen von
+Versionsangaben und Speicherpräfix bleibt die gesamte Skriptlogik bytegleich
+mit V0.2a.2. Neue Inhalte und CSS sind auf die Fachbegleitung begrenzt.
+Browserprüfungen bestätigen Textnavigation, Notizerhalt und lesbare Skizzen
+ohne horizontalen Überlauf bei 390, 760, 761 und 1348 Pixel Rahmenbreite.
+Die große Referenzfläche behält bei gleicher Ausgangslage ihre Abmessungen.
+Die bekannten WebGL-Grenzen des Prüfbrowsers sind im Protokoll ausgewiesen;
+das Verhalten mit sichtbarer Molekülansicht bleibt Teil der Autorenprüfung.
+
+Die Freigaberückmeldung lautet nach erfolgreicher Prüfung:
+**„1–3 bestanden, V0.2a.3 freigegeben.“**
+
 ## Geführter CA2-Lernweg
 
 Der optionale Weg führt im Bereich **Struktur & Funktion** durch
@@ -152,10 +177,8 @@ gezielten technischen und drei realen Autorenprüfgruppen sowie V0.2a.1 mit
 
 ## Nächste Schritte
 
-Als nächster separater Schritt ist **V0.2a.3** vorgesehen: eine kompakte,
-illustrierte Fachbegleitung für AHS-Schülerinnen und -Schüler. Diese Ergänzung
-wird eigens vorbereitet und abgenommen; sie gehört nicht zum jetzt
-freigegebenen Code. Weiterführende Vergleichsbeispiele bleiben ein eigener
+Die separate **V0.2a.3-Fachbegleitung** ist zur Autorenprüfung vorbereitet
+(Links oben). Weiterführende Vergleichsbeispiele bleiben ein eigener
 Versionsschritt. Hubname, Architektur und Forschungswege sind mit dem Autor
 abzustimmen. COX-LAB wird separat bearbeitet.
 
