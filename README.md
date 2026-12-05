@@ -3,35 +3,62 @@
 Browseranwendung für den Chemie- und Biologieunterricht. Die Entwicklung erfolgt
 in kleinen, fachlich geprüften und vom Autor abgenommenen Schritten.
 
-## Aktueller freigegebener Stand: V0.2a.4 – AZM als Molekül und Arzneistoff
+## Aktueller freigegebener Stand: V0.2b.1 – CA2 und H94N vergleichen
 
-**Autorenfreigabe am 05.12.2026: „1–4 bestanden, V0.2a.4 freigegeben.“**
-Alle vier realen Prüfgruppen sind abgeschlossen, einschließlich der
-Übernahme in MOLLAB-PRO und der dort gesondert ausgelösten 3D-Erzeugung.
-Die Startdatei übernimmt den geprüften Code mit ausschließlich angepasstem
-Seitentitel und Versionskennzeichnung.
+**Autorenfreigabe am 05.12.2026: „1–4 bestanden, V0.2b.1 freigegeben.“**
+Alle vier Prüfgruppen sind abgeschlossen: beide realen Molekülansichten,
+HIS94/ASN94-Markierung, Darstellungs- und Kamerabedienung sowie Kontextwechsel
+bei erhaltenen eigenen Sequenzen und Lernnotizen. Die öffentliche Startdatei
+übernimmt exakt den abgenommenen Code mit angepasstem Titel und Versionshinweis.
 
-- **[PROTEINLABOR V0.2a.4 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
-- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2a.4_ABNAHME.html)
-- [Abnahmearchiv](docs/V0.2a.4_ABNAHME.md) und [Prüfprotokoll mit Freigabe](docs/V0.2a.4_PRUEFUNG.md)
-- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2a.4.md)
-- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4ba1d2cdb7495aa4df4346588f61eefa3231e2e2/versions/v0.2a.4/index.html)
+- **[PROTEINLABOR V0.2b.1 öffnen](https://ekerzendorfer.github.io/PROTEINLABOR/)**
+- [Abgeschlossene Autorenabnahme direkt im Browser](https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2b.1_ABNAHME.html)
+- [Abnahmearchiv](docs/V0.2b.1_ABNAHME.md), [Prüfprotokoll mit Freigabe](docs/V0.2b.1_PRUEFUNG.md) und [Fachprüfung der Quelldaten](docs/v0.2b.1/curation/README.md)
+- [Übergabe für den Artikelchat – zur Weitergabe durch den Autor](docs/ARTIKELCHAT_UEBERGABE_V0.2b.1.md)
+- [Unveränderte Abnahmefassung am festen Codecommit](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/bd1e798ad76e4300070f465a976c5f9196ccc0ac/versions/v0.2b.1/index.html)
 
-Schritt 1 enthält einen kurzen medizinischen Einstieg mit dem Beispiel
-Bergkrankheit. Schritt 2 erklärt das einzelne AZM-Molekül: genaue
-Strukturzeichnung, funktionelle Gruppen, Polarität, pH-abhängige Ladung und
-mögliche Kontakte. Eine eigene Vermutung bleibt offen; die konkrete
-AZM–CA2-Erklärung folgt in Schritt 4.
+Im Bereich **Strukturvergleich** lädt **Geprüftes CA2/H94N-Paar laden** die
+experimentellen Quellen **3HS4 mit Histidin 94** und **2H4N mit Asparagin 94**.
+Beide Quellen werden gegen feste Prüfsummen und Restzuordnungen geprüft und
+anschließend gemeinsam übernommen. Angezeigt werden die Proteinkette A,
+genau ein ausgewähltes AZM und das aktive Zink. Eigene Sequenzen und
+Lernnotizen bleiben von diesem Referenzbeispiel unabhängig.
 
-Der neutrale SMILES lässt sich separat kopieren oder mit dem vorhandenen
-Übergabelink in MOLLAB-PRO öffnen. Dessen 3D-Modell wird dort ausdrücklich
-erzeugt und ist keine automatisch experimentelle Bindelage in CA2.
-Die vom Autor bestätigte vollständige Übernahme ist im Prüfbericht getrennt
-von der früheren WebGL-Grenze des entfernten Testbrowsers dokumentiert.
+**Position 94 in beiden Strukturen zeigen** markiert die Reste hellgrün und
+zentriert ihre Umgebung mit AZM und Zn. Stil- und Farbwechsel erhalten die
+Markierung und die lokalen Kameras. **Gesamtansichten wiederherstellen**
+beendet die Kopplung, entfernt die Markierung und passt die Proteine ein.
+Kamerakopplung überträgt Drehung und relativen Zoom; ein Strukturfit und eine
+RMSD-Berechnung gehören noch nicht zu diesem freigegebenen Schritt.
+
+**13/13 gezielte technische Tests**, Datenkuratierung und Umfangsprüfung
+sind bestanden. Die [Browserbelege](docs/v0.2b.1/browser-check.json) behalten
+die damalige WebGL-Grenze des entfernten Prüfbrowsers ausdrücklich bei.
+Davon getrennt bestätigt die nun bestandene Autorenabnahme den realen
+3D-Durchlauf auf dem eingesetzten Gerät. Ein zusätzlicher PNG-Test war kein
+Punkt der vier Abnahmegruppen und wird durch die Freigabe nicht nachträglich
+behauptet.
 
 Die eingefrorene Abnahmefassung behält ihre damalige Kennzeichnung
 „Prüffassung – Autorenabnahme offen“. Sie bewahrt exakt den getesteten Code;
 die inzwischen erteilte Freigabe ist hier und im Prüfprotokoll dokumentiert.
+
+## Nächster beauftragter Schritt: V0.2b.2
+
+Als eigene kleine Revision wird die starre Ausrichtung des geprüften Paars
+an gemeinsamen Cα-Atomen mit verständlich erklärtem RMSD vorbereitet.
+Die neue Funktion erhält eine separate Prüffassung und Autorenabnahme.
+Sie ist nicht Bestandteil der V0.2b.1-Freigabe.
+
+## Vorheriger freigegebener Schritt: V0.2a.4 – AZM kennenlernen
+
+Der medizinische Einstieg mit dem Beispiel Bergkrankheit, das genaue
+AZM-Molekülporträt sowie SMILES-Kopieren und die Übergabe an MOLLAB-PRO
+bleiben im bisherigen CA2-Lernweg enthalten. Die vollständige Übernahme
+und dort gesondert ausgelöste 3D-Erzeugung wurden vom Autor bestätigt.
+
+- [V0.2a.4 unverändert öffnen](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/4ba1d2cdb7495aa4df4346588f61eefa3231e2e2/versions/v0.2a.4/index.html)
+- [Abnahmearchiv V0.2a.4](docs/V0.2a.4_ABNAHME.md) und [Prüfprotokoll](docs/V0.2a.4_PRUEFUNG.md)
 
 ## Fachwissen direkt im Lernweg
 
@@ -223,12 +250,10 @@ gezielten technischen und drei realen Autorenprüfgruppen sowie V0.2a.1 mit
 Der Autor hat **H94N als Beispiel für den vorbereiteten Strukturvergleich**
 und die vorgeschlagene schrittweise Entwicklung am 05.12.2026 befürwortet.
 Nach der abgenommenen AZM-Ergänzung beginnt **V0.2b.1** als eigener kleiner Schritt:
-Ausgangsprotein und H94N-Variante fachlich kuratieren, Sequenzpositionen und
-modellierte Reste zuordnen und beide Quellen bewusst ladbar machen.
-Experimentelle Herkunft, Liganden/Metalle und fehlende Koordinaten müssen
-sichtbar auseinandergehalten werden. H94N ist damit als Entwicklungsziel
-abgestimmt; eine fertige Mutantenfunktion oder ein konkretes Strukturpaar
-wird durch die aktuelle Freigabe noch nicht bestätigt.
+Das fachlich kuratierte Strukturpaar ist jetzt in der separaten Prüffassung
+vorbereitet. Herkunft, Liganden/Metalle und fehlende Koordinaten werden in den
+Datenkarten und Erläuterungen unterschieden. Die Freigabe von V0.2a.4 umfasst
+diese neue Vergleichsfunktion nicht; die eigene V0.2b.1-Autorenabnahme bleibt offen.
 
 Die echte räumliche Ausrichtung mit nachvollziehbarer Vergleichsgröße und
 der weitere geführte Mutationsweg folgen in getrennten Revisionen mit eigener

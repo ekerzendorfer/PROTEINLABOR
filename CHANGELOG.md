@@ -1,5 +1,56 @@
 # Änderungsprotokoll
 
+## V0.2b.1 – geprüftes CA2/H94N-Strukturpaar, freigegeben am 05.12.2026
+
+**Autorenfreigabe: „1–4 bestanden, V0.2b.1 freigegeben.“**
+Die öffentliche Startdatei übernimmt den abgenommenen Code mit ausschließlich
+geändertem Titel und Versionshinweis; das Versionsarchiv bleibt bytegleich.
+
+- Fachlich kuratiertes experimentelles Paar: 3HS4 ohne H94N und 2H4N mit
+  H94N, jeweils Proteinkette A, ein ausgewähltes AZM und das aktive Zink.
+  Unveränderte Original-PDBs, Prüfsummen, 257 explizite Restzuordnungen je
+  Struktur und Belege sind in einem festen Datencommit hinterlegt.
+- Gemeinsame Übernahme erst nach erfolgreicher Prüfung beider Quellen;
+  Download-/Integritätsfehler erhalten die bisherigen Quellen und Ansichten.
+  Verspätete Antworten überschreiben keine neueren Quellen- oder Sequenzaktionen.
+- Eigene Sequenzen und Lernnotizen bleiben unabhängig. Quellenkarten erklären
+  Auflösung, deponierte und modellierte Reste, Nummerierung und Ausschlüsse,
+  insbesondere das zusätzliche Zn A263 in 2H4N.
+- Position 94 auf beiden Seiten hellgrün markieren und mit AZM/Zn betrachten;
+  Stil- und Farbwechsel erhalten Markierung und lokale Kameras. Kamerakopplung
+  übernimmt Drehung und relativen Zoom, ohne einen Strukturfit zu behaupten.
+- Gemeinsame Rohansicht, Rollentausch und Kettenwechsel sind für die
+  kuratierten Quellen gesperrt. Keine RMSD-, Aktivitäts- oder Affinitätsberechnung.
+- 13/13 gezielte technische Tests bestanden; echte 3Dmol-Parser-, Kamera- und
+  CPU-Geometriefunktionen sowie Web Crypto, bei simuliertem DOM, Transport und
+  GPU-Ausgabe. Datenreproduktion und Umfangsprüfung bestanden: 201 geschützte
+  Dateien unverändert, darunter elf Versionsarchive, 99 historische Dokumente,
+  90 Testdateien und die öffentliche V0.2a.4-Startdatei.
+- Live-Browserprüfung bestätigt beide fixierten Quellen und korrekte Karten
+  in der endgültigen App. Navigation, AZM-Inhalte und Notizerhalt wurden
+  auf `447a714` geprüft und im unveränderten Lernweg übernommen. Die
+  WebGL-Initialisierung scheitert im entfernten Prüfbrowser; fehlende
+  3D-Anzeigen und deaktivierte Werkzeuge werden korrekt ausgewiesen.
+  Kein bestandener 3D-/PNG-Nachweis daraus.
+- Die endgültige Fassung wurde bei 390, 560, 900 und 1348 px eingestellter
+  Rahmenbreite geprüft: kein horizontaler Überlauf, passende Anordnung der
+  Schaltflächen und Anzeigefelder auch bei geöffneten Quellenhinweisen und
+  Warnmeldungen.
+- Onlineprüfung der Anleitung bestanden: vier vollständige Prüfgruppen,
+  vier aktive, unmarkierte Kontrollkästchen, funktionierende Sprungmarken
+  und korrekter Link zur endgültigen App.
+- Der Autor hat anschließend alle vier realen Prüfgruppen bestanden: beide
+  Molekülansichten, Markierung, Darstellungs-/Kamerabedienung und Kontextwechsel
+  mit erhaltenen Sequenzen und Notizen. Der historische Cloud-WebGL-Befund
+  bleibt als eigener Nachweis erhalten. PNG war kein eigener Abnahmepunkt.
+- V0.2b.2 mit starrer Cα-Ausrichtung und RMSD ist als nächster separater
+  Entwicklungsschritt beauftragt; keine vorweggenommene Funktionsfreigabe.
+
+Einzelheiten: [feste abgenommene Codefassung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/bd1e798ad76e4300070f465a976c5f9196ccc0ac/versions/v0.2b.1/index.html),
+[Prüfprotokoll](docs/V0.2b.1_PRUEFUNG.md),
+[Browsernachweis](docs/v0.2b.1/browser-check.json),
+[Fachprüfung und Reproduktion](docs/v0.2b.1/curation/README.md).
+
 ## V0.2a.4 – AZM als Molekül und Arzneistoff, freigegeben am 05.12.2026
 
 **Autorenfreigabe: „1–4 bestanden, V0.2a.4 freigegeben.“**

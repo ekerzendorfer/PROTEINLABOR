@@ -1,0 +1,3362 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "ca2-h94n-v1",
+  "checkedOn": "2026-12-05",
+  "reference": {
+    "accession": "P00918",
+    "sequenceVersion": 2,
+    "length": 260,
+    "sequence": "MSHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFHFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK",
+    "sequenceSha256": "e6a24c903c1ef211037c64a6835a8a484f48b17be1cae50d6998913f21acf7d4",
+    "sourceUrl": "https://rest.uniprot.org/uniprotkb/P00918.fasta"
+  },
+  "structures": {
+    "wt": {
+      "pdbId": "3HS4",
+      "file": "3HS4.pdb",
+      "sourceUrl": "https://files.rcsb.org/download/3HS4.pdb",
+      "entryUrl": "https://www.rcsb.org/structure/3HS4",
+      "bytes": 436185,
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb",
+      "downloadedAtUTC": "2026-12-05T10:35:39Z",
+      "checkedOn": "2026-12-05",
+      "method": "X-RAY DIFFRACTION",
+      "resolutionAngstrom": 1.1,
+      "chain": "A",
+      "parseOptions": {
+        "keepH": false,
+        "altLoc": "A",
+        "multimodel": false,
+        "doAssembly": false
+      },
+      "deposited": {
+        "count": 260,
+        "referenceStart": 1,
+        "referenceEnd": 260,
+        "sequence": "MSHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFHFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK",
+        "notDepositedReferencePositions": [],
+        "unmodeledReferencePositions": [
+          1,
+          2,
+          3
+        ]
+      },
+      "modeled": {
+        "count": 257,
+        "mapping": [
+          {
+            "referencePosition": 4,
+            "resi": 4,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 5,
+            "resi": 5,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 6,
+            "resi": 6,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 7,
+            "resi": 7,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 8,
+            "resi": 8,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 9,
+            "resi": 9,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 10,
+            "resi": 10,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 11,
+            "resi": 11,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 12,
+            "resi": 12,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 13,
+            "resi": 13,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 14,
+            "resi": 14,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 15,
+            "resi": 15,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 16,
+            "resi": 16,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 17,
+            "resi": 17,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 18,
+            "resi": 18,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 19,
+            "resi": 19,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 20,
+            "resi": 20,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 21,
+            "resi": 21,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 22,
+            "resi": 22,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 23,
+            "resi": 23,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 24,
+            "resi": 24,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 25,
+            "resi": 25,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 26,
+            "resi": 26,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 27,
+            "resi": 27,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 28,
+            "resi": 28,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 29,
+            "resi": 29,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 30,
+            "resi": 30,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 31,
+            "resi": 31,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 32,
+            "resi": 32,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 33,
+            "resi": 33,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 34,
+            "resi": 34,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 35,
+            "resi": 35,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 36,
+            "resi": 36,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 37,
+            "resi": 37,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 38,
+            "resi": 38,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 39,
+            "resi": 39,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 40,
+            "resi": 40,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 41,
+            "resi": 41,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 42,
+            "resi": 42,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 43,
+            "resi": 43,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 44,
+            "resi": 44,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 45,
+            "resi": 45,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 46,
+            "resi": 46,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 47,
+            "resi": 47,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 48,
+            "resi": 48,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 49,
+            "resi": 49,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 50,
+            "resi": 50,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 51,
+            "resi": 51,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 52,
+            "resi": 52,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 53,
+            "resi": 53,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 54,
+            "resi": 54,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 55,
+            "resi": 55,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 56,
+            "resi": 56,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 57,
+            "resi": 57,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 58,
+            "resi": 58,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 59,
+            "resi": 59,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 60,
+            "resi": 60,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 61,
+            "resi": 61,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 62,
+            "resi": 62,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 63,
+            "resi": 63,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 64,
+            "resi": 64,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 65,
+            "resi": 65,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 66,
+            "resi": 66,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 67,
+            "resi": 67,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 68,
+            "resi": 68,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 69,
+            "resi": 69,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 70,
+            "resi": 70,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 71,
+            "resi": 71,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 72,
+            "resi": 72,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 73,
+            "resi": 73,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 74,
+            "resi": 74,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 75,
+            "resi": 75,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 76,
+            "resi": 76,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 77,
+            "resi": 77,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 78,
+            "resi": 78,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 79,
+            "resi": 79,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 80,
+            "resi": 80,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 81,
+            "resi": 81,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 82,
+            "resi": 82,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 83,
+            "resi": 83,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 84,
+            "resi": 84,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 85,
+            "resi": 85,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 86,
+            "resi": 86,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 87,
+            "resi": 87,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 88,
+            "resi": 88,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 89,
+            "resi": 89,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 90,
+            "resi": 90,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 91,
+            "resi": 91,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 92,
+            "resi": 92,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 93,
+            "resi": 93,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 94,
+            "resi": 94,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 95,
+            "resi": 95,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 96,
+            "resi": 96,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 97,
+            "resi": 97,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 98,
+            "resi": 98,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 99,
+            "resi": 99,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 100,
+            "resi": 100,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 101,
+            "resi": 101,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 102,
+            "resi": 102,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 103,
+            "resi": 103,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 104,
+            "resi": 104,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 105,
+            "resi": 105,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 106,
+            "resi": 106,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 107,
+            "resi": 107,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 108,
+            "resi": 108,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 109,
+            "resi": 109,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 110,
+            "resi": 110,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 111,
+            "resi": 111,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 112,
+            "resi": 112,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 113,
+            "resi": 113,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 114,
+            "resi": 114,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 115,
+            "resi": 115,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 116,
+            "resi": 116,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 117,
+            "resi": 117,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 118,
+            "resi": 118,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 119,
+            "resi": 119,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 120,
+            "resi": 120,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 121,
+            "resi": 121,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 122,
+            "resi": 122,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 123,
+            "resi": 123,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 124,
+            "resi": 124,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 125,
+            "resi": 125,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 126,
+            "resi": 127,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 127,
+            "resi": 128,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 128,
+            "resi": 129,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 129,
+            "resi": 130,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 130,
+            "resi": 131,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 131,
+            "resi": 132,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 132,
+            "resi": 133,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 133,
+            "resi": 134,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 134,
+            "resi": 135,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 135,
+            "resi": 136,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 136,
+            "resi": 137,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 137,
+            "resi": 138,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 138,
+            "resi": 139,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 139,
+            "resi": 140,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 140,
+            "resi": 141,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 141,
+            "resi": 142,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 142,
+            "resi": 143,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 143,
+            "resi": 144,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 144,
+            "resi": 145,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 145,
+            "resi": 146,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 146,
+            "resi": 147,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 147,
+            "resi": 148,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 148,
+            "resi": 149,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 149,
+            "resi": 150,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 150,
+            "resi": 151,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 151,
+            "resi": 152,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 152,
+            "resi": 153,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 153,
+            "resi": 154,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 154,
+            "resi": 155,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 155,
+            "resi": 156,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 156,
+            "resi": 157,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 157,
+            "resi": 158,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 158,
+            "resi": 159,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 159,
+            "resi": 160,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 160,
+            "resi": 161,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 161,
+            "resi": 162,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 162,
+            "resi": 163,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 163,
+            "resi": 164,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 164,
+            "resi": 165,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 165,
+            "resi": 166,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 166,
+            "resi": 167,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 167,
+            "resi": 168,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 168,
+            "resi": 169,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 169,
+            "resi": 170,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 170,
+            "resi": 171,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 171,
+            "resi": 172,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 172,
+            "resi": 173,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 173,
+            "resi": 174,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 174,
+            "resi": 175,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 175,
+            "resi": 176,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 176,
+            "resi": 177,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 177,
+            "resi": 178,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 178,
+            "resi": 179,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 179,
+            "resi": 180,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 180,
+            "resi": 181,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 181,
+            "resi": 182,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 182,
+            "resi": 183,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 183,
+            "resi": 184,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 184,
+            "resi": 185,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 185,
+            "resi": 186,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 186,
+            "resi": 187,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 187,
+            "resi": 188,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 188,
+            "resi": 189,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 189,
+            "resi": 190,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 190,
+            "resi": 191,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 191,
+            "resi": 192,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 192,
+            "resi": 193,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 193,
+            "resi": 194,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 194,
+            "resi": 195,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 195,
+            "resi": 196,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 196,
+            "resi": 197,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 197,
+            "resi": 198,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 198,
+            "resi": 199,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 199,
+            "resi": 200,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 200,
+            "resi": 201,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 201,
+            "resi": 202,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 202,
+            "resi": 203,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 203,
+            "resi": 204,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 204,
+            "resi": 205,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 205,
+            "resi": 206,
+            "icode": "",
+            "resn": "CYS"
+          },
+          {
+            "referencePosition": 206,
+            "resi": 207,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 207,
+            "resi": 208,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 208,
+            "resi": 209,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 209,
+            "resi": 210,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 210,
+            "resi": 211,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 211,
+            "resi": 212,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 212,
+            "resi": 213,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 213,
+            "resi": 214,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 214,
+            "resi": 215,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 215,
+            "resi": 216,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 216,
+            "resi": 217,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 217,
+            "resi": 218,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 218,
+            "resi": 219,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 219,
+            "resi": 220,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 220,
+            "resi": 221,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 221,
+            "resi": 222,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 222,
+            "resi": 223,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 223,
+            "resi": 224,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 224,
+            "resi": 225,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 225,
+            "resi": 226,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 226,
+            "resi": 227,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 227,
+            "resi": 228,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 228,
+            "resi": 229,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 229,
+            "resi": 230,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 230,
+            "resi": 231,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 231,
+            "resi": 232,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 232,
+            "resi": 233,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 233,
+            "resi": 234,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 234,
+            "resi": 235,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 235,
+            "resi": 236,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 236,
+            "resi": 237,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 237,
+            "resi": 238,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 238,
+            "resi": 239,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 239,
+            "resi": 240,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 240,
+            "resi": 241,
+            "icode": "",
+            "resn": "MET"
+          },
+          {
+            "referencePosition": 241,
+            "resi": 242,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 242,
+            "resi": 243,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 243,
+            "resi": 244,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 244,
+            "resi": 245,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 245,
+            "resi": 246,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 246,
+            "resi": 247,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 247,
+            "resi": 248,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 248,
+            "resi": 249,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 249,
+            "resi": 250,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 250,
+            "resi": 251,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 251,
+            "resi": 252,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 252,
+            "resi": 253,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 253,
+            "resi": 254,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 254,
+            "resi": 255,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 255,
+            "resi": 256,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 256,
+            "resi": 257,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 257,
+            "resi": 258,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 258,
+            "resi": 259,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 259,
+            "resi": 260,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 260,
+            "resi": 261,
+            "icode": "",
+            "resn": "LYS"
+          }
+        ]
+      },
+      "expectedSubstitutions": [],
+      "sourceAtomRecordCount": 2536,
+      "expectedParsedAtomCount": 2494,
+      "proteinAtomCount": 2049,
+      "selectedAtomCount": 2063,
+      "ligand": {
+        "resn": "AZM",
+        "chain": "A",
+        "resi": 701,
+        "icode": "",
+        "atomCount": 13,
+        "atoms": {
+          "C1": "C",
+          "C2": "C",
+          "C3": "C",
+          "C4": "C",
+          "N1": "N",
+          "N2": "N",
+          "N3": "N",
+          "N4": "N",
+          "O1": "O",
+          "O2": "O",
+          "O3": "O",
+          "S1": "S",
+          "S2": "S"
+        }
+      },
+      "zinc": {
+        "resn": "ZN",
+        "chain": "A",
+        "resi": 301,
+        "icode": "",
+        "atom": "ZN",
+        "atomCount": 1
+      },
+      "exclusions": {
+        "water": true,
+        "waterAtomCountInSource": 404,
+        "additionalComponents": [
+          {
+            "resn": "GOL",
+            "chain": "A",
+            "resi": 400,
+            "icode": "",
+            "atomCount": 6
+          },
+          {
+            "resn": "AZM",
+            "chain": "A",
+            "resi": 702,
+            "icode": "",
+            "atomCount": 13
+          },
+          {
+            "resn": "AZM",
+            "chain": "A",
+            "resi": 703,
+            "icode": "",
+            "atomCount": 13
+          }
+        ],
+        "alternativeLocations": [
+          "B"
+        ],
+        "symmetryMates": true
+      },
+      "depositedMetalLinks": [
+        {
+          "chain": "A",
+          "resi": 94,
+          "icode": "",
+          "resn": "HIS",
+          "atom": "NE2",
+          "distanceAngstrom": 1.991
+        },
+        {
+          "chain": "A",
+          "resi": 96,
+          "icode": "",
+          "resn": "HIS",
+          "atom": "NE2",
+          "distanceAngstrom": 1.987
+        },
+        {
+          "chain": "A",
+          "resi": 119,
+          "icode": "",
+          "resn": "HIS",
+          "atom": "ND1",
+          "distanceAngstrom": 2.014
+        },
+        {
+          "chain": "A",
+          "resi": 701,
+          "icode": "",
+          "resn": "AZM",
+          "atom": "N1",
+          "distanceAngstrom": 1.94
+        }
+      ]
+    },
+    "h94n": {
+      "pdbId": "2H4N",
+      "file": "2H4N.pdb",
+      "sourceUrl": "https://files.rcsb.org/download/2H4N.pdb",
+      "entryUrl": "https://www.rcsb.org/structure/2H4N",
+      "bytes": 202905,
+      "sha256": "7ed9d71f2028945818e2cea210d3da2713859c8fd2924ba3f46885e32bba6067",
+      "downloadedAtUTC": "2026-12-05T10:35:39Z",
+      "checkedOn": "2026-12-05",
+      "method": "X-RAY DIFFRACTION",
+      "resolutionAngstrom": 1.9,
+      "chain": "A",
+      "parseOptions": {
+        "keepH": false,
+        "altLoc": "A",
+        "multimodel": false,
+        "doAssembly": false
+      },
+      "deposited": {
+        "count": 259,
+        "referenceStart": 2,
+        "referenceEnd": 260,
+        "sequence": "SHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFNFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK",
+        "notDepositedReferencePositions": [
+          1
+        ],
+        "unmodeledReferencePositions": [
+          2,
+          3
+        ]
+      },
+      "modeled": {
+        "count": 257,
+        "mapping": [
+          {
+            "referencePosition": 4,
+            "resi": 4,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 5,
+            "resi": 5,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 6,
+            "resi": 6,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 7,
+            "resi": 7,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 8,
+            "resi": 8,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 9,
+            "resi": 9,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 10,
+            "resi": 10,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 11,
+            "resi": 11,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 12,
+            "resi": 12,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 13,
+            "resi": 13,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 14,
+            "resi": 14,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 15,
+            "resi": 15,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 16,
+            "resi": 16,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 17,
+            "resi": 17,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 18,
+            "resi": 18,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 19,
+            "resi": 19,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 20,
+            "resi": 20,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 21,
+            "resi": 21,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 22,
+            "resi": 22,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 23,
+            "resi": 23,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 24,
+            "resi": 24,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 25,
+            "resi": 25,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 26,
+            "resi": 26,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 27,
+            "resi": 27,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 28,
+            "resi": 28,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 29,
+            "resi": 29,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 30,
+            "resi": 30,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 31,
+            "resi": 31,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 32,
+            "resi": 32,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 33,
+            "resi": 33,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 34,
+            "resi": 34,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 35,
+            "resi": 35,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 36,
+            "resi": 36,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 37,
+            "resi": 37,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 38,
+            "resi": 38,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 39,
+            "resi": 39,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 40,
+            "resi": 40,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 41,
+            "resi": 41,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 42,
+            "resi": 42,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 43,
+            "resi": 43,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 44,
+            "resi": 44,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 45,
+            "resi": 45,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 46,
+            "resi": 46,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 47,
+            "resi": 47,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 48,
+            "resi": 48,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 49,
+            "resi": 49,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 50,
+            "resi": 50,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 51,
+            "resi": 51,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 52,
+            "resi": 52,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 53,
+            "resi": 53,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 54,
+            "resi": 54,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 55,
+            "resi": 55,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 56,
+            "resi": 56,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 57,
+            "resi": 57,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 58,
+            "resi": 58,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 59,
+            "resi": 59,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 60,
+            "resi": 60,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 61,
+            "resi": 61,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 62,
+            "resi": 62,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 63,
+            "resi": 63,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 64,
+            "resi": 64,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 65,
+            "resi": 65,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 66,
+            "resi": 66,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 67,
+            "resi": 67,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 68,
+            "resi": 68,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 69,
+            "resi": 69,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 70,
+            "resi": 70,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 71,
+            "resi": 71,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 72,
+            "resi": 72,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 73,
+            "resi": 73,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 74,
+            "resi": 74,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 75,
+            "resi": 75,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 76,
+            "resi": 76,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 77,
+            "resi": 77,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 78,
+            "resi": 78,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 79,
+            "resi": 79,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 80,
+            "resi": 80,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 81,
+            "resi": 81,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 82,
+            "resi": 82,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 83,
+            "resi": 83,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 84,
+            "resi": 84,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 85,
+            "resi": 85,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 86,
+            "resi": 86,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 87,
+            "resi": 87,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 88,
+            "resi": 88,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 89,
+            "resi": 89,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 90,
+            "resi": 90,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 91,
+            "resi": 91,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 92,
+            "resi": 92,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 93,
+            "resi": 93,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 94,
+            "resi": 94,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 95,
+            "resi": 95,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 96,
+            "resi": 96,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 97,
+            "resi": 97,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 98,
+            "resi": 98,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 99,
+            "resi": 99,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 100,
+            "resi": 100,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 101,
+            "resi": 101,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 102,
+            "resi": 102,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 103,
+            "resi": 103,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 104,
+            "resi": 104,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 105,
+            "resi": 105,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 106,
+            "resi": 106,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 107,
+            "resi": 107,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 108,
+            "resi": 108,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 109,
+            "resi": 109,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 110,
+            "resi": 110,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 111,
+            "resi": 111,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 112,
+            "resi": 112,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 113,
+            "resi": 113,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 114,
+            "resi": 114,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 115,
+            "resi": 115,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 116,
+            "resi": 116,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 117,
+            "resi": 117,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 118,
+            "resi": 118,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 119,
+            "resi": 119,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 120,
+            "resi": 120,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 121,
+            "resi": 121,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 122,
+            "resi": 122,
+            "icode": "",
+            "resn": "HIS"
+          },
+          {
+            "referencePosition": 123,
+            "resi": 123,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 124,
+            "resi": 124,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 125,
+            "resi": 125,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 126,
+            "resi": 127,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 127,
+            "resi": 128,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 128,
+            "resi": 129,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 129,
+            "resi": 130,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 130,
+            "resi": 131,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 131,
+            "resi": 132,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 132,
+            "resi": 133,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 133,
+            "resi": 134,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 134,
+            "resi": 135,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 135,
+            "resi": 136,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 136,
+            "resi": 137,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 137,
+            "resi": 138,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 138,
+            "resi": 139,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 139,
+            "resi": 140,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 140,
+            "resi": 141,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 141,
+            "resi": 142,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 142,
+            "resi": 143,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 143,
+            "resi": 144,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 144,
+            "resi": 145,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 145,
+            "resi": 146,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 146,
+            "resi": 147,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 147,
+            "resi": 148,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 148,
+            "resi": 149,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 149,
+            "resi": 150,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 150,
+            "resi": 151,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 151,
+            "resi": 152,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 152,
+            "resi": 153,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 153,
+            "resi": 154,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 154,
+            "resi": 155,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 155,
+            "resi": 156,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 156,
+            "resi": 157,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 157,
+            "resi": 158,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 158,
+            "resi": 159,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 159,
+            "resi": 160,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 160,
+            "resi": 161,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 161,
+            "resi": 162,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 162,
+            "resi": 163,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 163,
+            "resi": 164,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 164,
+            "resi": 165,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 165,
+            "resi": 166,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 166,
+            "resi": 167,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 167,
+            "resi": 168,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 168,
+            "resi": 169,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 169,
+            "resi": 170,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 170,
+            "resi": 171,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 171,
+            "resi": 172,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 172,
+            "resi": 173,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 173,
+            "resi": 174,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 174,
+            "resi": 175,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 175,
+            "resi": 176,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 176,
+            "resi": 177,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 177,
+            "resi": 178,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 178,
+            "resi": 179,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 179,
+            "resi": 180,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 180,
+            "resi": 181,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 181,
+            "resi": 182,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 182,
+            "resi": 183,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 183,
+            "resi": 184,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 184,
+            "resi": 185,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 185,
+            "resi": 186,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 186,
+            "resi": 187,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 187,
+            "resi": 188,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 188,
+            "resi": 189,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 189,
+            "resi": 190,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 190,
+            "resi": 191,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 191,
+            "resi": 192,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 192,
+            "resi": 193,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 193,
+            "resi": 194,
+            "icode": "",
+            "resn": "TYR"
+          },
+          {
+            "referencePosition": 194,
+            "resi": 195,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 195,
+            "resi": 196,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 196,
+            "resi": 197,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 197,
+            "resi": 198,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 198,
+            "resi": 199,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 199,
+            "resi": 200,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 200,
+            "resi": 201,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 201,
+            "resi": 202,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 202,
+            "resi": 203,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 203,
+            "resi": 204,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 204,
+            "resi": 205,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 205,
+            "resi": 206,
+            "icode": "",
+            "resn": "CYS"
+          },
+          {
+            "referencePosition": 206,
+            "resi": 207,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 207,
+            "resi": 208,
+            "icode": "",
+            "resn": "THR"
+          },
+          {
+            "referencePosition": 208,
+            "resi": 209,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 209,
+            "resi": 210,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 210,
+            "resi": 211,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 211,
+            "resi": 212,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 212,
+            "resi": 213,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 213,
+            "resi": 214,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 214,
+            "resi": 215,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 215,
+            "resi": 216,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 216,
+            "resi": 217,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 217,
+            "resi": 218,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 218,
+            "resi": 219,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 219,
+            "resi": 220,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 220,
+            "resi": 221,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 221,
+            "resi": 222,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 222,
+            "resi": 223,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 223,
+            "resi": 224,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 224,
+            "resi": 225,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 225,
+            "resi": 226,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 226,
+            "resi": 227,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 227,
+            "resi": 228,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 228,
+            "resi": 229,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 229,
+            "resi": 230,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 230,
+            "resi": 231,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 231,
+            "resi": 232,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 232,
+            "resi": 233,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 233,
+            "resi": 234,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 234,
+            "resi": 235,
+            "icode": "",
+            "resn": "GLY"
+          },
+          {
+            "referencePosition": 235,
+            "resi": 236,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 236,
+            "resi": 237,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 237,
+            "resi": 238,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 238,
+            "resi": 239,
+            "icode": "",
+            "resn": "GLU"
+          },
+          {
+            "referencePosition": 239,
+            "resi": 240,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 240,
+            "resi": 241,
+            "icode": "",
+            "resn": "MET"
+          },
+          {
+            "referencePosition": 241,
+            "resi": 242,
+            "icode": "",
+            "resn": "VAL"
+          },
+          {
+            "referencePosition": 242,
+            "resi": 243,
+            "icode": "",
+            "resn": "ASP"
+          },
+          {
+            "referencePosition": 243,
+            "resi": 244,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 244,
+            "resi": 245,
+            "icode": "",
+            "resn": "TRP"
+          },
+          {
+            "referencePosition": 245,
+            "resi": 246,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 246,
+            "resi": 247,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 247,
+            "resi": 248,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 248,
+            "resi": 249,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 249,
+            "resi": 250,
+            "icode": "",
+            "resn": "PRO"
+          },
+          {
+            "referencePosition": 250,
+            "resi": 251,
+            "icode": "",
+            "resn": "LEU"
+          },
+          {
+            "referencePosition": 251,
+            "resi": 252,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 252,
+            "resi": 253,
+            "icode": "",
+            "resn": "ASN"
+          },
+          {
+            "referencePosition": 253,
+            "resi": 254,
+            "icode": "",
+            "resn": "ARG"
+          },
+          {
+            "referencePosition": 254,
+            "resi": 255,
+            "icode": "",
+            "resn": "GLN"
+          },
+          {
+            "referencePosition": 255,
+            "resi": 256,
+            "icode": "",
+            "resn": "ILE"
+          },
+          {
+            "referencePosition": 256,
+            "resi": 257,
+            "icode": "",
+            "resn": "LYS"
+          },
+          {
+            "referencePosition": 257,
+            "resi": 258,
+            "icode": "",
+            "resn": "ALA"
+          },
+          {
+            "referencePosition": 258,
+            "resi": 259,
+            "icode": "",
+            "resn": "SER"
+          },
+          {
+            "referencePosition": 259,
+            "resi": 260,
+            "icode": "",
+            "resn": "PHE"
+          },
+          {
+            "referencePosition": 260,
+            "resi": 261,
+            "icode": "",
+            "resn": "LYS"
+          }
+        ]
+      },
+      "expectedSubstitutions": [
+        {
+          "referencePosition": 94,
+          "from": "H",
+          "to": "N"
+        }
+      ],
+      "sourceAtomRecordCount": 2110,
+      "expectedParsedAtomCount": 2110,
+      "proteinAtomCount": 2046,
+      "selectedAtomCount": 2060,
+      "ligand": {
+        "resn": "AZM",
+        "chain": "A",
+        "resi": 264,
+        "icode": "",
+        "atomCount": 13,
+        "atoms": {
+          "C1": "C",
+          "C2": "C",
+          "C3": "C",
+          "C4": "C",
+          "N1": "N",
+          "N2": "N",
+          "N3": "N",
+          "N4": "N",
+          "O1": "O",
+          "O2": "O",
+          "O3": "O",
+          "S1": "S",
+          "S2": "S"
+        }
+      },
+      "zinc": {
+        "resn": "ZN",
+        "chain": "A",
+        "resi": 262,
+        "icode": "",
+        "atom": "ZN",
+        "atomCount": 1
+      },
+      "exclusions": {
+        "water": true,
+        "waterAtomCountInSource": 49,
+        "additionalComponents": [
+          {
+            "resn": "ZN",
+            "chain": "A",
+            "resi": 263,
+            "icode": "",
+            "atomCount": 1
+          }
+        ],
+        "alternativeLocations": [],
+        "symmetryMates": true
+      },
+      "depositedMetalLinks": [
+        {
+          "chain": "A",
+          "resi": 94,
+          "icode": "",
+          "resn": "ASN",
+          "atom": "OD1",
+          "distanceAngstrom": 1.98
+        },
+        {
+          "chain": "A",
+          "resi": 96,
+          "icode": "",
+          "resn": "HIS",
+          "atom": "NE2",
+          "distanceAngstrom": 2.022
+        },
+        {
+          "chain": "A",
+          "resi": 119,
+          "icode": "",
+          "resn": "HIS",
+          "atom": "ND1",
+          "distanceAngstrom": 2.008
+        },
+        {
+          "chain": "A",
+          "resi": 264,
+          "icode": "",
+          "resn": "AZM",
+          "atom": "N1",
+          "distanceAngstrom": 2.112
+        }
+      ]
+    }
+  }
+}

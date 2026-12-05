@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.2a.4</title>
+  <title>PROTEINLABOR V0.2b.1</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -202,13 +202,26 @@
       .complexActions { grid-template-columns:1fr; }
       .workAreaNav { grid-template-columns:1fr; }
     }
+    /* V0.2b.1: compact, deliberate entry to the curated comparison. */
+    .h94nIntro { margin:12px 0; padding:16px; border:1px solid #b8d2dc; border-radius:12px; background:#f4f9fb; }
+    .h94nIntro h3 { margin:0 0 8px; font-size:17px; color:#204e5e; }
+    .h94nIntro p { margin:7px 0; font-size:14px; line-height:1.55; }
+    .h94nActions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0 6px; }
+    .h94nActions button { background:white; }
+    #btnLoadH94NPair { background:#e4edf3; border-color:#607d91; }
+    .h94nIntro details { margin-top:10px; font-size:13px; line-height:1.5; }
+    .h94nIntro details p { font-size:13px; }
+    .h94nIntro summary, #manualStructureSources summary { cursor:pointer; font-weight:650; }
+    .h94nSources { display:flex; flex-wrap:wrap; gap:8px 18px; }
+    #manualStructureSources { padding:10px 12px; margin:10px 0; border:var(--b); border-radius:10px; background:#fafcfd; }
+    @media (max-width:700px) { .h94nActions { grid-template-columns:1fr; } }
   </style>
 </head>
 
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.2a.4 · Vom Autor freigegeben</span>
+    <span class="pill">V0.2b.1 · Vom Autor freigegeben</span>
     <span class="pill">Sequenz, Struktur und Funktion untersuchen</span><br/>
     Wähle den Bereich für deine Frage. Du kannst jederzeit wechseln; dein Arbeitsstand bleibt dabei erhalten.
   </div>
@@ -222,7 +235,7 @@
   <section id="workAreaIntro" class="workAreaIntro" aria-labelledby="entryHeading">
     <h2 id="entryHeading">Womit möchtest du beginnen?</h2>
     <p>Für eine erste Molekülbetrachtung wähle <b>Struktur &amp; Funktion</b>. Dort kannst du den geprüften CA2-Komplex laden, ohne vorher eine Sequenz einzugeben.</p>
-    <p><b>Sequenz &amp; Mutation</b> enthält die vollständige CA2-Referenz, DNA-Übersetzung und eigene Sequenzen. Unter <b>Strukturvergleich</b> kannst du eigene Strukturdateien oder PDB-Einträge untersuchen.</p>
+    <p><b>Sequenz &amp; Mutation</b> enthält die vollständige CA2-Referenz, DNA-Übersetzung und eigene Sequenzen. Unter <b>Strukturvergleich</b> kannst du das geprüfte CA2/H94N-Paar öffnen oder eigene Strukturdateien und PDB-Einträge untersuchen.</p>
     <div class="hint">Eine Sequenzänderung berechnet keine neue Faltung. ColabFold bleibt eine freiwillige externe Vertiefung im Sequenzbereich.</div>
   </section>
 
@@ -372,7 +385,29 @@
     <section id="workAreaComparison" class="card span12 workArea" aria-labelledby="headingComparison" hidden>
       <h2 id="headingComparison" tabindex="-1">Strukturvergleich</h2>
       <p class="hint">Welche Strukturen sind geladen und was lässt sich vergleichen? Die Datenkarten zeigen Quelle, Kette und Zuordnung. Der Bereichswechsel verändert keine Daten.</p>
-      <div id="viewerNotice" class="feedback" role="status" aria-live="polite">Strukturquelle und Sequenzzuordnung werden getrennt geprüft. Nur eine vollständig gleiche modellierte Kettensequenz wird bestätigt; fehlende Reste werden hier nicht ergänzt. Eine neue Sequenz berechnet keine Faltung.</div>
+      <div id="viewerNotice" class="feedback" role="status" aria-live="polite">Für eigene Strukturimporte werden Quelle und Sequenzzuordnung getrennt geprüft. Nur eine vollständig gleiche modellierte Kettensequenz wird bestätigt; fehlende Reste werden hier nicht ergänzt. Eine neue Sequenz berechnet keine Faltung.</div>
+
+      <section id="h94nIntro" class="h94nIntro" aria-labelledby="h94nHeading">
+        <h3 id="h94nHeading">Was verändert H94N an der Bindungsstelle?</h3>
+        <p><strong>H94N bedeutet: An Position 94 wurde Histidin (H) durch Asparagin (N) ersetzt.</strong> Vergleiche zwei experimentell bestimmte CA2-Strukturen mit gebundenem Acetazolamid: links <strong>3HS4 ohne H94N</strong>, rechts <strong>2H4N mit H94N</strong>. Das N im Mutationscode steht für die Aminosäure Asparagin.</p>
+        <div class="h94nActions">
+          <button id="btnLoadH94NPair">Geprüftes CA2/H94N-Paar laden</button>
+          <button id="btnShowH94N94" disabled>Position 94 in beiden Strukturen zeigen</button>
+          <button id="btnH94NFull" disabled>Gesamtansichten wiederherstellen</button>
+        </div>
+        <p class="hint">Der Lade-Knopf ersetzt beide Strukturquellen, auch einen geöffneten Funktionskomplex. Eigene Sequenzen und Lernnotizen bleiben erhalten. Dieses Referenzpaar wird unabhängig von deiner Eingabesequenz geprüft.</p>
+        <div id="h94nPairStatus" class="feedback" role="status" aria-live="polite">Bereit: Das Vergleichspaar wird erst mit dem Lade-Knopf geöffnet.</div>
+        <p><strong>Beobachtungsfrage:</strong> Welche Unterschiede erkennst du zwischen den hellgrünen Resten, besonders ihren Seitenketten, in der Nähe von AZM und dem violetten Zink? Histidin besitzt einen Ring mit zwei Stickstoffatomen, Asparagin eine Amidgruppe. Drehe beide Ansichten, um die räumliche Anordnung zu untersuchen.</p>
+        <details>
+          <summary>Was zeigen die Quellen – und wo liegen die Grenzen?</summary>
+          <p>Beide Modelle enthalten 257 räumlich modellierte Proteinreste: Position 4–260 der Referenzsequenz <strong>P00918</strong>. Deponiert sind bei 3HS4 insgesamt 260, bei 2H4N 259 Aminosäuren. Bei 2H4N ist das erste Methionin nicht Teil der deponierten Kette; das ist keine zweite gezielt eingeführte Mutation. Positionen 2 und 3 sind dort deponiert, besitzen aber keine Koordinaten.</p>
+          <p>Die Angabe H94N und die Erläuterungen beziehen sich auf die Referenzpositionen von P00918. Das Feld „Restnummer der Struktur“ erwartet dagegen die PDB-Restnummer. In beiden Ansichten gehört Referenzposition 94 zu PDB-Rest A94. Ab Referenzposition 126 liegt die PDB-Restnummer um eins höher; die übersprungene PDB-Nummer 126 ist kein fehlender Proteinrest.</p>
+          <p>Gezeigt werden nur Proteinkette A, das ausgewählte AZM und das aktive Zink. Weitere AZM-Moleküle, Glycerol und Wasser aus 3HS4 sowie das zusätzliche Zink A263 und Wasser aus 2H4N bleiben ausgeblendet. Die Quelldateien bleiben unverändert.</p>
+          <p><strong>Die Bilder allein messen keine Enzymaktivität.</strong> Die Strukturen stammen aus unterschiedlichen Experimenten, unter anderem mit verschiedenen Temperaturen und Auflösungen. Sichtbare Unterschiede lassen sich deshalb nicht vollständig der Mutation zuschreiben. Eine veränderte Bindungsstelle bedeutet auch nicht automatisch vollständigen Funktionsverlust.</p>
+          <p>Die Ansichten werden getrennt angezeigt. Die Kamerakopplung übernimmt Drehung und relative Zoomänderungen, behält aber das eigene Zentrum jeder Struktur. Hier wird keine rechnerische Überlagerung mit Strukturfit oder RMSD-Wert berechnet.</p>
+          <p class="h94nSources"><a href="https://www.rcsb.org/structure/3HS4" target="_blank" rel="noopener noreferrer">Experimentelle Quelle 3HS4</a><a href="https://www.rcsb.org/structure/2H4N" target="_blank" rel="noopener noreferrer">Experimentelle Quelle 2H4N</a><a href="https://www.uniprot.org/uniprotkb/P00918/entry" target="_blank" rel="noopener noreferrer">Referenzsequenz P00918</a><a href="https://pubmed.ncbi.nlm.nih.gov/9398308/" target="_blank" rel="noopener noreferrer">Studie zu den Varianten (Lesburg et al.)</a></p>
+        </details>
+      </section>
 
       <div class="toolbar">
         <div>
@@ -387,7 +422,8 @@
         <div>
           <label for="color">Färbung</label>
           <select id="color">
-            <option value="spectrum">Spectrum</option>
+            <option value="neutral">Hellgrau (Übersicht)</option>
+            <option value="spectrum" selected>Spectrum</option>
             <option value="chain">Chain</option>
             <option value="residue" disabled>Residue (derzeit nicht verfügbar)</option>
             <option value="bfactor" disabled>B-Faktor (derzeit nicht verfügbar)</option>
@@ -408,6 +444,9 @@
         </div>
       </div>
 
+      <div id="h94nOverlayHint" class="hint" hidden>Beim geprüften Referenzpaar bleibt die gemeinsame Rohkoordinaten-Anzeige gesperrt: Eine geometrische Ausrichtung wurde noch nicht berechnet. Bei verfügbarer 3D-Anzeige kannst du die getrennten Ansichten und die Kamerakopplung verwenden.</div>
+      <details id="manualStructureSources">
+        <summary>Eigene Strukturquellen laden</summary>
       <div class="row" style="margin-top:10px;">
         <div>
           <label for="pdbWT">Ausgangsstruktur: PDB-ID</label>
@@ -429,6 +468,7 @@
         </div>
       </div>
 
+      </details>
       <div class="row" style="margin-top:10px;">
         <div>
           <label for="sync">Ansichten koppeln (Kamera)</label>
@@ -798,7 +838,7 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v02a4.";
+const STORAGE_PREFIX = "chemki.proteinlab.v02b1.";
 const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut", "learning"]);
 const memoryStore = new Map();
 function storageUnavailable() {
@@ -978,6 +1018,7 @@ function ensureViewers() {
 function colorSpecFromUI() {
   const c = document.getElementById("color").value;
   return (
+    c === "neutral" ? { color: "#b8c2c8" } :
     c === "spectrum" ? { color: "spectrum" } :
     c === "chain"    ? { colorscheme: "chain" } :
     c === "residue"  ? { colorscheme: "residue" } :
@@ -997,7 +1038,9 @@ function styleObjFromUI() {
 
 function applyStyleBoth() {
   if (inComplexContext()) return;
+  const views = hasCuratedStructure() ? ['wt','mut'].map(side=>({side,view:structureRendered[side] ? viewerFor(side)?.getView().slice() : null})) : [];
   stopComparisonView(); renderPair(); updateStructureCards();
+  for (const {side,view} of views) if (view && structureRendered[side]) viewerFor(side).setView(view,true);
 }
 function highlightBoth(resi) {
   if (String(resi).trim() === '') return;
@@ -1013,10 +1056,15 @@ function highlightBoth(resi) {
     const residues = chain.residues.filter(r => Number(r.resi) === number);
     if (residues.length > 1) throw new Error('Diese Restnummer hat mehrere Insertionscodes. Eine eindeutige Markierung ist hier noch nicht verfügbar.');
     if (residues.length === 1) {
-      const sel = {chain: chain.id, resi: number};
-      if (residues[0].icode) sel.icode = residues[0].icode;
+      const curatedResidue = record.curated?.residues.find(r=>r.resi === number && r.icode === String(residues[0].icode || '').trim());
+      if (record.curated) ensureCuratedDisplay(side);
+      const sel = record.curated ? {model:0,index:curatedResidue?.atomIndices || []} : {chain:chain.id,resi:number};
+      if (!record.curated && residues[0].icode) sel.icode = residues[0].icode;
       if (!viewer.selectedAtoms(sel).length) throw new Error('Der Strukturrest konnte im angezeigten Modell nicht eindeutig ausgewählt werden.');
-      viewer.setStyle(sel, {stick:{color:'magenta'}, sphere:{scale:0.35,color:'magenta'}}); viewer.render(); marked++;
+      const markedStyle = record.curated ? {stick:{radius:.23,color:'#65a30d'},sphere:{scale:.28,color:'#65a30d'}} : {stick:{color:'magenta'},sphere:{scale:.35,color:'magenta'}};
+      viewer.setStyle(sel,markedStyle);
+      if (record.curated) labelCuratedView(side,curatedResidue);
+      viewer.render(); marked++;
     }
   }
   if (!marked) throw new Error('Diese Restnummer ist in den gewählten Ketten nicht vorhanden. Sie ist keine automatisch zugeordnete Sequenzposition.');
@@ -1043,9 +1091,7 @@ function setupSync() {
     if (overlayActive) { overlayActive = false; renderPair(); }
     if (!structureRendered.wt || !structureRendered.mut) throw new Error("Eine 3D-Ansicht ist nicht verfügbar.");
     for (const [side, viewer] of [["wt", vWT], ["mut", vMut]]) {
-      const record = structureRecords[side];
-      const chain = record.inspection.chains[record.selectedChain];
-      viewer.zoomTo(chain ? {chain: chain.id} : {});
+      viewer.zoomTo(comparisonSelection(side));
     }
     const source = mode === "wt_to_mut" ? vWT : vMut;
     const target = mode === "wt_to_mut" ? vMut : vWT;
@@ -1432,6 +1478,7 @@ function associationFor(side) {
   const record = structureRecords[side];
   if (!record) return { status: 'unassigned', message: 'Noch keine Struktur geladen.' };
   if (record.context === 'complex') return { status: 'reference', message: 'Eigenständiger experimenteller Referenzkomplex. Nicht der eingegebenen Sequenz oder ihrer Variante zugeordnet.' };
+  if (record.curated) return {status:'reference',message:'Geprüfte Zuordnung zur CA2-Referenz P00918; eigenständiges experimentelles Vergleichsbeispiel. Keine Zuordnung zu deiner eingegebenen Sequenz.'};
   return assessStructure(record.inspection, sideSequence(side), record.selectedChain);
 }
 function updateStructureCard(side) {
@@ -1449,10 +1496,10 @@ function updateStructureCard(side) {
     select.appendChild(option);
   });
   select.value = record.selectedChain === null ? '' : String(record.selectedChain);
-  select.disabled = record.context === 'complex';
+  select.disabled = record.context === 'complex' || !!record.curated;
   const chain = record.inspection.chains[record.selectedChain];
   const association = associationFor(side);
-  el('modelData' + suffix).textContent = [
+  el('modelData' + suffix).textContent = record.curated ? curatedSourceText(record) : [
     `Quelle: ${record.source.name}`,
     `${record.format === 'pdb' ? 'PDB' : 'mmCIF'} · ein Modell · ${record.inspection.atomCount} Atome · ${record.inspection.chains.length} Proteinkette(n)`,
     `Strukturmethode laut Datei: ${record.inspection.method || 'nicht angegeben / nicht verifiziert'}`,
@@ -1513,10 +1560,12 @@ function renderStructure(side) {
     // A resize failure follows the same failed-render path as a drawing failure.
     if (typeof viewer.resize === 'function') viewer.resize();
     viewer.clear(); viewer.removeAllShapes(); viewer.removeAllLabels();
-    viewer.addModel(record.text, record.format, record.reference ? COMPLEX_PARSE_OPTIONS : undefined);
+    viewer.addModel(record.text, record.format, record.curated ? record.curated.parseOptions : record.reference ? COMPLEX_PARSE_OPTIONS : undefined);
     if (side === 'wt' && record.context === 'complex' && record.reference) {
       // Immediate and deferred imports share exactly the same reference end state.
       renderComplexView({refit:true});
+    } else if (record.curated) {
+      renderCuratedStructure(side);
     } else {
       viewer.setStyle({}, {});
       const chain = record.inspection.chains[record.selectedChain];
@@ -1524,7 +1573,7 @@ function renderStructure(side) {
       viewer.zoomTo(chain ? {chain: chain.id} : {}); viewer.render();
     }
     structureRendered[side] = true;
-    feedback('modelStatus' + sideSuffix(side), 'Struktur separat angezeigt. ' + associationFor(side).message, associationFor(side).status === 'exact' ? 'ok' : 'warn');
+    feedback('modelStatus' + sideSuffix(side), 'Struktur separat angezeigt. ' + associationFor(side).message, ['exact','reference'].includes(associationFor(side).status) ? 'ok' : 'warn');
     if (record.context === 'complex') complexFeedback('3HS4 geladen: AZM A701 und Zn A301 sind eindeutig geprüft. Gesamtansicht bereit.');
     return true;
   } catch (error) {
@@ -1563,10 +1612,10 @@ function refreshControls() {
   ['btnCopyWT', 'btnCopyWTSeq', 'btnApplyMutation'].forEach(id => el(id).disabled = !baseRecord);
   ['btnCopyMut', 'btnCopyMutSeq'].forEach(id => el(id).disabled = !mutantRecord);
   const complex = inComplexContext();
-  el('btnSwapWTMut').disabled = !baseRecord || !mutantRecord || complex;
-  el('swapHint').textContent = complex ? 'Der eigenständige Referenzkomplex wird nicht als Sequenzvariante getauscht. Zuerst „Komplexansicht beenden“ wählen.' : 'Tauscht beide Sequenzen samt FASTA, Herkunft und geladenen Strukturen. Die Mutationsrichtung wird umgekehrt.';
+  el('btnSwapWTMut').disabled = !baseRecord || !mutantRecord || complex || hasCuratedStructure();
+  el('swapHint').textContent = hasCuratedStructure() ? 'Das geprüfte Referenzpaar ist unabhängig von deiner Sequenzarbeit. Solange eine dieser Quellen geladen ist, werden Sequenzen und Strukturquellen nicht gemeinsam getauscht.' : complex ? 'Der eigenständige Referenzkomplex wird nicht als Sequenzvariante getauscht. Zuerst „Komplexansicht beenden“ wählen.' : 'Tauscht beide Sequenzen samt FASTA, Herkunft und geladenen Strukturen. Die Mutationsrichtung wird umgekehrt.';
   const pair = !!(structureRecords.wt && structureRecords.mut && !complex && structureRendered.wt && structureRendered.mut);
-  el('btnOverlay').disabled = !pair;
+  el('btnOverlay').disabled = !pair || hasCuratedStructure();
   el('sync').disabled = !pair;
   ['style', 'color', 'hlResi', 'btnHighlight'].forEach(id => el(id).disabled = complex || !(structureRecords.wt || structureRecords.mut));
   el('btnShotWT').disabled = complex || !structureRecords.wt || !structureRendered.wt || !isViewerVisible('wt');
@@ -1576,6 +1625,7 @@ function refreshControls() {
   ['btnShowPocket', 'btnShowFullComplex', 'btnZoomLigand', 'btnToggleContacts', 'btnToggleHBonds', 'btnToggleCoordination', 'btnClearDrawings', 'pocketRadius', 'pocketStyle', 'proteinFade', 'btnResetProteinFade', 'referencePos', 'btnMapReference', 'btnClearReference'].forEach(id => el(id).disabled = !complexReady);
   el('btnExitComplex').disabled = !complex;
   updateCA2GuideControls();
+  updateH94NControls();
 }
 function persistWorkspace() {
   if (restoringWorkspace) return;
@@ -1610,6 +1660,7 @@ function setMutationChoice(change) {
   updateMutInfo();
 }
 function swapVariants() {
+  if (hasCuratedStructure()) throw new Error('Das geprüfte Referenzpaar wird nicht zusammen mit eigenen Sequenzen getauscht. Bitte zuerst andere Strukturquellen wählen oder den Arbeitsstand zurücksetzen.');
   const oldBase = verifiedBase();
   if (inComplexContext()) throw new Error('Bitte zuerst die eigenständige Komplexansicht beenden.');
   if (!mutantRecord || mutantRecord.baseSeq !== oldBase.seq || parseFASTA(el('fastaMut').value).seq !== mutantRecord.seq || parseFASTA(el('fastaMut').value).header !== mutantRecord.header) throw new Error('Bitte zuerst eine aktuelle Punktmutation erzeugen.');
@@ -1688,9 +1739,10 @@ function structureInputChanged(side, inputKind) {
   const suffix = sideSuffix(side);
   el((inputKind === 'file' ? 'pdb' : 'file') + suffix).value = '';
   feedback('modelStatus' + suffix, 'Neue Importquelle gewählt. Zum Übernehmen die Struktur laden.' + (structureRecords[side] ? ' Bisherige Datenkarte und Darstellung gehören noch zur zuvor geladenen Quelle.' : ''));
+  refreshControls();
 }
 function chooseChain(side) {
-  const record = structureRecords[side]; if (!record || record.context !== 'comparison') return;
+  const record = structureRecords[side]; if (!record || record.context !== 'comparison' || record.curated) return;
   structureEpoch[side]++;
   const value = el('chain' + sideSuffix(side)).value;
   record.selectedChain = value === '' ? null : Number(value);
@@ -1893,6 +1945,212 @@ async function copyResult(side, sequenceOnly) {
     feedback(statusId, "Automatisches Kopieren ist nicht verfügbar. Der vorbereitete Text ist markiert: mit Strg+C / ⌘C kopieren.", "warn");
   }
 }
+
+/* V0.2b.1: an audited, immutable experimental pair, independent of user sequences. */
+const H94N_DATA_BASE = 'https://raw.githubusercontent.com/ekerzendorfer/PROTEINLABOR/2c3487e903fdf6184171ec57a42280d4e8241f16/data/ca2-h94n-v1/';
+const H94N_MANIFEST = {"schemaVersion":1,"datasetId":"ca2-h94n-v1","checkedOn":"2026-12-05","reference":{"accession":"P00918","sequenceVersion":2,"length":260,"sequence":"MSHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFHFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK","sequenceSha256":"e6a24c903c1ef211037c64a6835a8a484f48b17be1cae50d6998913f21acf7d4","sourceUrl":"https://rest.uniprot.org/uniprotkb/P00918.fasta"},"structures":{"wt":{"pdbId":"3HS4","file":"3HS4.pdb","sourceUrl":"https://files.rcsb.org/download/3HS4.pdb","entryUrl":"https://www.rcsb.org/structure/3HS4","bytes":436185,"sha256":"318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb","downloadedAtUTC":"2026-12-05T10:35:39Z","checkedOn":"2026-12-05","method":"X-RAY DIFFRACTION","resolutionAngstrom":1.1,"chain":"A","parseOptions":{"keepH":false,"altLoc":"A","multimodel":false,"doAssembly":false},"deposited":{"count":260,"referenceStart":1,"referenceEnd":260,"sequence":"MSHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFHFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK","notDepositedReferencePositions":[],"unmodeledReferencePositions":[1,2,3]},"modeled":{"count":257,"mapping":[{"referencePosition":4,"resi":4,"icode":"","resn":"HIS"},{"referencePosition":5,"resi":5,"icode":"","resn":"TRP"},{"referencePosition":6,"resi":6,"icode":"","resn":"GLY"},{"referencePosition":7,"resi":7,"icode":"","resn":"TYR"},{"referencePosition":8,"resi":8,"icode":"","resn":"GLY"},{"referencePosition":9,"resi":9,"icode":"","resn":"LYS"},{"referencePosition":10,"resi":10,"icode":"","resn":"HIS"},{"referencePosition":11,"resi":11,"icode":"","resn":"ASN"},{"referencePosition":12,"resi":12,"icode":"","resn":"GLY"},{"referencePosition":13,"resi":13,"icode":"","resn":"PRO"},{"referencePosition":14,"resi":14,"icode":"","resn":"GLU"},{"referencePosition":15,"resi":15,"icode":"","resn":"HIS"},{"referencePosition":16,"resi":16,"icode":"","resn":"TRP"},{"referencePosition":17,"resi":17,"icode":"","resn":"HIS"},{"referencePosition":18,"resi":18,"icode":"","resn":"LYS"},{"referencePosition":19,"resi":19,"icode":"","resn":"ASP"},{"referencePosition":20,"resi":20,"icode":"","resn":"PHE"},{"referencePosition":21,"resi":21,"icode":"","resn":"PRO"},{"referencePosition":22,"resi":22,"icode":"","resn":"ILE"},{"referencePosition":23,"resi":23,"icode":"","resn":"ALA"},{"referencePosition":24,"resi":24,"icode":"","resn":"LYS"},{"referencePosition":25,"resi":25,"icode":"","resn":"GLY"},{"referencePosition":26,"resi":26,"icode":"","resn":"GLU"},{"referencePosition":27,"resi":27,"icode":"","resn":"ARG"},{"referencePosition":28,"resi":28,"icode":"","resn":"GLN"},{"referencePosition":29,"resi":29,"icode":"","resn":"SER"},{"referencePosition":30,"resi":30,"icode":"","resn":"PRO"},{"referencePosition":31,"resi":31,"icode":"","resn":"VAL"},{"referencePosition":32,"resi":32,"icode":"","resn":"ASP"},{"referencePosition":33,"resi":33,"icode":"","resn":"ILE"},{"referencePosition":34,"resi":34,"icode":"","resn":"ASP"},{"referencePosition":35,"resi":35,"icode":"","resn":"THR"},{"referencePosition":36,"resi":36,"icode":"","resn":"HIS"},{"referencePosition":37,"resi":37,"icode":"","resn":"THR"},{"referencePosition":38,"resi":38,"icode":"","resn":"ALA"},{"referencePosition":39,"resi":39,"icode":"","resn":"LYS"},{"referencePosition":40,"resi":40,"icode":"","resn":"TYR"},{"referencePosition":41,"resi":41,"icode":"","resn":"ASP"},{"referencePosition":42,"resi":42,"icode":"","resn":"PRO"},{"referencePosition":43,"resi":43,"icode":"","resn":"SER"},{"referencePosition":44,"resi":44,"icode":"","resn":"LEU"},{"referencePosition":45,"resi":45,"icode":"","resn":"LYS"},{"referencePosition":46,"resi":46,"icode":"","resn":"PRO"},{"referencePosition":47,"resi":47,"icode":"","resn":"LEU"},{"referencePosition":48,"resi":48,"icode":"","resn":"SER"},{"referencePosition":49,"resi":49,"icode":"","resn":"VAL"},{"referencePosition":50,"resi":50,"icode":"","resn":"SER"},{"referencePosition":51,"resi":51,"icode":"","resn":"TYR"},{"referencePosition":52,"resi":52,"icode":"","resn":"ASP"},{"referencePosition":53,"resi":53,"icode":"","resn":"GLN"},{"referencePosition":54,"resi":54,"icode":"","resn":"ALA"},{"referencePosition":55,"resi":55,"icode":"","resn":"THR"},{"referencePosition":56,"resi":56,"icode":"","resn":"SER"},{"referencePosition":57,"resi":57,"icode":"","resn":"LEU"},{"referencePosition":58,"resi":58,"icode":"","resn":"ARG"},{"referencePosition":59,"resi":59,"icode":"","resn":"ILE"},{"referencePosition":60,"resi":60,"icode":"","resn":"LEU"},{"referencePosition":61,"resi":61,"icode":"","resn":"ASN"},{"referencePosition":62,"resi":62,"icode":"","resn":"ASN"},{"referencePosition":63,"resi":63,"icode":"","resn":"GLY"},{"referencePosition":64,"resi":64,"icode":"","resn":"HIS"},{"referencePosition":65,"resi":65,"icode":"","resn":"ALA"},{"referencePosition":66,"resi":66,"icode":"","resn":"PHE"},{"referencePosition":67,"resi":67,"icode":"","resn":"ASN"},{"referencePosition":68,"resi":68,"icode":"","resn":"VAL"},{"referencePosition":69,"resi":69,"icode":"","resn":"GLU"},{"referencePosition":70,"resi":70,"icode":"","resn":"PHE"},{"referencePosition":71,"resi":71,"icode":"","resn":"ASP"},{"referencePosition":72,"resi":72,"icode":"","resn":"ASP"},{"referencePosition":73,"resi":73,"icode":"","resn":"SER"},{"referencePosition":74,"resi":74,"icode":"","resn":"GLN"},{"referencePosition":75,"resi":75,"icode":"","resn":"ASP"},{"referencePosition":76,"resi":76,"icode":"","resn":"LYS"},{"referencePosition":77,"resi":77,"icode":"","resn":"ALA"},{"referencePosition":78,"resi":78,"icode":"","resn":"VAL"},{"referencePosition":79,"resi":79,"icode":"","resn":"LEU"},{"referencePosition":80,"resi":80,"icode":"","resn":"LYS"},{"referencePosition":81,"resi":81,"icode":"","resn":"GLY"},{"referencePosition":82,"resi":82,"icode":"","resn":"GLY"},{"referencePosition":83,"resi":83,"icode":"","resn":"PRO"},{"referencePosition":84,"resi":84,"icode":"","resn":"LEU"},{"referencePosition":85,"resi":85,"icode":"","resn":"ASP"},{"referencePosition":86,"resi":86,"icode":"","resn":"GLY"},{"referencePosition":87,"resi":87,"icode":"","resn":"THR"},{"referencePosition":88,"resi":88,"icode":"","resn":"TYR"},{"referencePosition":89,"resi":89,"icode":"","resn":"ARG"},{"referencePosition":90,"resi":90,"icode":"","resn":"LEU"},{"referencePosition":91,"resi":91,"icode":"","resn":"ILE"},{"referencePosition":92,"resi":92,"icode":"","resn":"GLN"},{"referencePosition":93,"resi":93,"icode":"","resn":"PHE"},{"referencePosition":94,"resi":94,"icode":"","resn":"HIS"},{"referencePosition":95,"resi":95,"icode":"","resn":"PHE"},{"referencePosition":96,"resi":96,"icode":"","resn":"HIS"},{"referencePosition":97,"resi":97,"icode":"","resn":"TRP"},{"referencePosition":98,"resi":98,"icode":"","resn":"GLY"},{"referencePosition":99,"resi":99,"icode":"","resn":"SER"},{"referencePosition":100,"resi":100,"icode":"","resn":"LEU"},{"referencePosition":101,"resi":101,"icode":"","resn":"ASP"},{"referencePosition":102,"resi":102,"icode":"","resn":"GLY"},{"referencePosition":103,"resi":103,"icode":"","resn":"GLN"},{"referencePosition":104,"resi":104,"icode":"","resn":"GLY"},{"referencePosition":105,"resi":105,"icode":"","resn":"SER"},{"referencePosition":106,"resi":106,"icode":"","resn":"GLU"},{"referencePosition":107,"resi":107,"icode":"","resn":"HIS"},{"referencePosition":108,"resi":108,"icode":"","resn":"THR"},{"referencePosition":109,"resi":109,"icode":"","resn":"VAL"},{"referencePosition":110,"resi":110,"icode":"","resn":"ASP"},{"referencePosition":111,"resi":111,"icode":"","resn":"LYS"},{"referencePosition":112,"resi":112,"icode":"","resn":"LYS"},{"referencePosition":113,"resi":113,"icode":"","resn":"LYS"},{"referencePosition":114,"resi":114,"icode":"","resn":"TYR"},{"referencePosition":115,"resi":115,"icode":"","resn":"ALA"},{"referencePosition":116,"resi":116,"icode":"","resn":"ALA"},{"referencePosition":117,"resi":117,"icode":"","resn":"GLU"},{"referencePosition":118,"resi":118,"icode":"","resn":"LEU"},{"referencePosition":119,"resi":119,"icode":"","resn":"HIS"},{"referencePosition":120,"resi":120,"icode":"","resn":"LEU"},{"referencePosition":121,"resi":121,"icode":"","resn":"VAL"},{"referencePosition":122,"resi":122,"icode":"","resn":"HIS"},{"referencePosition":123,"resi":123,"icode":"","resn":"TRP"},{"referencePosition":124,"resi":124,"icode":"","resn":"ASN"},{"referencePosition":125,"resi":125,"icode":"","resn":"THR"},{"referencePosition":126,"resi":127,"icode":"","resn":"LYS"},{"referencePosition":127,"resi":128,"icode":"","resn":"TYR"},{"referencePosition":128,"resi":129,"icode":"","resn":"GLY"},{"referencePosition":129,"resi":130,"icode":"","resn":"ASP"},{"referencePosition":130,"resi":131,"icode":"","resn":"PHE"},{"referencePosition":131,"resi":132,"icode":"","resn":"GLY"},{"referencePosition":132,"resi":133,"icode":"","resn":"LYS"},{"referencePosition":133,"resi":134,"icode":"","resn":"ALA"},{"referencePosition":134,"resi":135,"icode":"","resn":"VAL"},{"referencePosition":135,"resi":136,"icode":"","resn":"GLN"},{"referencePosition":136,"resi":137,"icode":"","resn":"GLN"},{"referencePosition":137,"resi":138,"icode":"","resn":"PRO"},{"referencePosition":138,"resi":139,"icode":"","resn":"ASP"},{"referencePosition":139,"resi":140,"icode":"","resn":"GLY"},{"referencePosition":140,"resi":141,"icode":"","resn":"LEU"},{"referencePosition":141,"resi":142,"icode":"","resn":"ALA"},{"referencePosition":142,"resi":143,"icode":"","resn":"VAL"},{"referencePosition":143,"resi":144,"icode":"","resn":"LEU"},{"referencePosition":144,"resi":145,"icode":"","resn":"GLY"},{"referencePosition":145,"resi":146,"icode":"","resn":"ILE"},{"referencePosition":146,"resi":147,"icode":"","resn":"PHE"},{"referencePosition":147,"resi":148,"icode":"","resn":"LEU"},{"referencePosition":148,"resi":149,"icode":"","resn":"LYS"},{"referencePosition":149,"resi":150,"icode":"","resn":"VAL"},{"referencePosition":150,"resi":151,"icode":"","resn":"GLY"},{"referencePosition":151,"resi":152,"icode":"","resn":"SER"},{"referencePosition":152,"resi":153,"icode":"","resn":"ALA"},{"referencePosition":153,"resi":154,"icode":"","resn":"LYS"},{"referencePosition":154,"resi":155,"icode":"","resn":"PRO"},{"referencePosition":155,"resi":156,"icode":"","resn":"GLY"},{"referencePosition":156,"resi":157,"icode":"","resn":"LEU"},{"referencePosition":157,"resi":158,"icode":"","resn":"GLN"},{"referencePosition":158,"resi":159,"icode":"","resn":"LYS"},{"referencePosition":159,"resi":160,"icode":"","resn":"VAL"},{"referencePosition":160,"resi":161,"icode":"","resn":"VAL"},{"referencePosition":161,"resi":162,"icode":"","resn":"ASP"},{"referencePosition":162,"resi":163,"icode":"","resn":"VAL"},{"referencePosition":163,"resi":164,"icode":"","resn":"LEU"},{"referencePosition":164,"resi":165,"icode":"","resn":"ASP"},{"referencePosition":165,"resi":166,"icode":"","resn":"SER"},{"referencePosition":166,"resi":167,"icode":"","resn":"ILE"},{"referencePosition":167,"resi":168,"icode":"","resn":"LYS"},{"referencePosition":168,"resi":169,"icode":"","resn":"THR"},{"referencePosition":169,"resi":170,"icode":"","resn":"LYS"},{"referencePosition":170,"resi":171,"icode":"","resn":"GLY"},{"referencePosition":171,"resi":172,"icode":"","resn":"LYS"},{"referencePosition":172,"resi":173,"icode":"","resn":"SER"},{"referencePosition":173,"resi":174,"icode":"","resn":"ALA"},{"referencePosition":174,"resi":175,"icode":"","resn":"ASP"},{"referencePosition":175,"resi":176,"icode":"","resn":"PHE"},{"referencePosition":176,"resi":177,"icode":"","resn":"THR"},{"referencePosition":177,"resi":178,"icode":"","resn":"ASN"},{"referencePosition":178,"resi":179,"icode":"","resn":"PHE"},{"referencePosition":179,"resi":180,"icode":"","resn":"ASP"},{"referencePosition":180,"resi":181,"icode":"","resn":"PRO"},{"referencePosition":181,"resi":182,"icode":"","resn":"ARG"},{"referencePosition":182,"resi":183,"icode":"","resn":"GLY"},{"referencePosition":183,"resi":184,"icode":"","resn":"LEU"},{"referencePosition":184,"resi":185,"icode":"","resn":"LEU"},{"referencePosition":185,"resi":186,"icode":"","resn":"PRO"},{"referencePosition":186,"resi":187,"icode":"","resn":"GLU"},{"referencePosition":187,"resi":188,"icode":"","resn":"SER"},{"referencePosition":188,"resi":189,"icode":"","resn":"LEU"},{"referencePosition":189,"resi":190,"icode":"","resn":"ASP"},{"referencePosition":190,"resi":191,"icode":"","resn":"TYR"},{"referencePosition":191,"resi":192,"icode":"","resn":"TRP"},{"referencePosition":192,"resi":193,"icode":"","resn":"THR"},{"referencePosition":193,"resi":194,"icode":"","resn":"TYR"},{"referencePosition":194,"resi":195,"icode":"","resn":"PRO"},{"referencePosition":195,"resi":196,"icode":"","resn":"GLY"},{"referencePosition":196,"resi":197,"icode":"","resn":"SER"},{"referencePosition":197,"resi":198,"icode":"","resn":"LEU"},{"referencePosition":198,"resi":199,"icode":"","resn":"THR"},{"referencePosition":199,"resi":200,"icode":"","resn":"THR"},{"referencePosition":200,"resi":201,"icode":"","resn":"PRO"},{"referencePosition":201,"resi":202,"icode":"","resn":"PRO"},{"referencePosition":202,"resi":203,"icode":"","resn":"LEU"},{"referencePosition":203,"resi":204,"icode":"","resn":"LEU"},{"referencePosition":204,"resi":205,"icode":"","resn":"GLU"},{"referencePosition":205,"resi":206,"icode":"","resn":"CYS"},{"referencePosition":206,"resi":207,"icode":"","resn":"VAL"},{"referencePosition":207,"resi":208,"icode":"","resn":"THR"},{"referencePosition":208,"resi":209,"icode":"","resn":"TRP"},{"referencePosition":209,"resi":210,"icode":"","resn":"ILE"},{"referencePosition":210,"resi":211,"icode":"","resn":"VAL"},{"referencePosition":211,"resi":212,"icode":"","resn":"LEU"},{"referencePosition":212,"resi":213,"icode":"","resn":"LYS"},{"referencePosition":213,"resi":214,"icode":"","resn":"GLU"},{"referencePosition":214,"resi":215,"icode":"","resn":"PRO"},{"referencePosition":215,"resi":216,"icode":"","resn":"ILE"},{"referencePosition":216,"resi":217,"icode":"","resn":"SER"},{"referencePosition":217,"resi":218,"icode":"","resn":"VAL"},{"referencePosition":218,"resi":219,"icode":"","resn":"SER"},{"referencePosition":219,"resi":220,"icode":"","resn":"SER"},{"referencePosition":220,"resi":221,"icode":"","resn":"GLU"},{"referencePosition":221,"resi":222,"icode":"","resn":"GLN"},{"referencePosition":222,"resi":223,"icode":"","resn":"VAL"},{"referencePosition":223,"resi":224,"icode":"","resn":"LEU"},{"referencePosition":224,"resi":225,"icode":"","resn":"LYS"},{"referencePosition":225,"resi":226,"icode":"","resn":"PHE"},{"referencePosition":226,"resi":227,"icode":"","resn":"ARG"},{"referencePosition":227,"resi":228,"icode":"","resn":"LYS"},{"referencePosition":228,"resi":229,"icode":"","resn":"LEU"},{"referencePosition":229,"resi":230,"icode":"","resn":"ASN"},{"referencePosition":230,"resi":231,"icode":"","resn":"PHE"},{"referencePosition":231,"resi":232,"icode":"","resn":"ASN"},{"referencePosition":232,"resi":233,"icode":"","resn":"GLY"},{"referencePosition":233,"resi":234,"icode":"","resn":"GLU"},{"referencePosition":234,"resi":235,"icode":"","resn":"GLY"},{"referencePosition":235,"resi":236,"icode":"","resn":"GLU"},{"referencePosition":236,"resi":237,"icode":"","resn":"PRO"},{"referencePosition":237,"resi":238,"icode":"","resn":"GLU"},{"referencePosition":238,"resi":239,"icode":"","resn":"GLU"},{"referencePosition":239,"resi":240,"icode":"","resn":"LEU"},{"referencePosition":240,"resi":241,"icode":"","resn":"MET"},{"referencePosition":241,"resi":242,"icode":"","resn":"VAL"},{"referencePosition":242,"resi":243,"icode":"","resn":"ASP"},{"referencePosition":243,"resi":244,"icode":"","resn":"ASN"},{"referencePosition":244,"resi":245,"icode":"","resn":"TRP"},{"referencePosition":245,"resi":246,"icode":"","resn":"ARG"},{"referencePosition":246,"resi":247,"icode":"","resn":"PRO"},{"referencePosition":247,"resi":248,"icode":"","resn":"ALA"},{"referencePosition":248,"resi":249,"icode":"","resn":"GLN"},{"referencePosition":249,"resi":250,"icode":"","resn":"PRO"},{"referencePosition":250,"resi":251,"icode":"","resn":"LEU"},{"referencePosition":251,"resi":252,"icode":"","resn":"LYS"},{"referencePosition":252,"resi":253,"icode":"","resn":"ASN"},{"referencePosition":253,"resi":254,"icode":"","resn":"ARG"},{"referencePosition":254,"resi":255,"icode":"","resn":"GLN"},{"referencePosition":255,"resi":256,"icode":"","resn":"ILE"},{"referencePosition":256,"resi":257,"icode":"","resn":"LYS"},{"referencePosition":257,"resi":258,"icode":"","resn":"ALA"},{"referencePosition":258,"resi":259,"icode":"","resn":"SER"},{"referencePosition":259,"resi":260,"icode":"","resn":"PHE"},{"referencePosition":260,"resi":261,"icode":"","resn":"LYS"}]},"expectedSubstitutions":[],"sourceAtomRecordCount":2536,"expectedParsedAtomCount":2494,"proteinAtomCount":2049,"selectedAtomCount":2063,"ligand":{"resn":"AZM","chain":"A","resi":701,"icode":"","atomCount":13,"atoms":{"C1":"C","C2":"C","C3":"C","C4":"C","N1":"N","N2":"N","N3":"N","N4":"N","O1":"O","O2":"O","O3":"O","S1":"S","S2":"S"}},"zinc":{"resn":"ZN","chain":"A","resi":301,"icode":"","atom":"ZN","atomCount":1},"exclusions":{"water":true,"waterAtomCountInSource":404,"additionalComponents":[{"resn":"GOL","chain":"A","resi":400,"icode":"","atomCount":6},{"resn":"AZM","chain":"A","resi":702,"icode":"","atomCount":13},{"resn":"AZM","chain":"A","resi":703,"icode":"","atomCount":13}],"alternativeLocations":["B"],"symmetryMates":true},"depositedMetalLinks":[{"chain":"A","resi":94,"icode":"","resn":"HIS","atom":"NE2","distanceAngstrom":1.991},{"chain":"A","resi":96,"icode":"","resn":"HIS","atom":"NE2","distanceAngstrom":1.987},{"chain":"A","resi":119,"icode":"","resn":"HIS","atom":"ND1","distanceAngstrom":2.014},{"chain":"A","resi":701,"icode":"","resn":"AZM","atom":"N1","distanceAngstrom":1.94}]},"h94n":{"pdbId":"2H4N","file":"2H4N.pdb","sourceUrl":"https://files.rcsb.org/download/2H4N.pdb","entryUrl":"https://www.rcsb.org/structure/2H4N","bytes":202905,"sha256":"7ed9d71f2028945818e2cea210d3da2713859c8fd2924ba3f46885e32bba6067","downloadedAtUTC":"2026-12-05T10:35:39Z","checkedOn":"2026-12-05","method":"X-RAY DIFFRACTION","resolutionAngstrom":1.9,"chain":"A","parseOptions":{"keepH":false,"altLoc":"A","multimodel":false,"doAssembly":false},"deposited":{"count":259,"referenceStart":2,"referenceEnd":260,"sequence":"SHHWGYGKHNGPEHWHKDFPIAKGERQSPVDIDTHTAKYDPSLKPLSVSYDQATSLRILNNGHAFNVEFDDSQDKAVLKGGPLDGTYRLIQFNFHWGSLDGQGSEHTVDKKKYAAELHLVHWNTKYGDFGKAVQQPDGLAVLGIFLKVGSAKPGLQKVVDVLDSIKTKGKSADFTNFDPRGLLPESLDYWTYPGSLTTPPLLECVTWIVLKEPISVSSEQVLKFRKLNFNGEGEPEELMVDNWRPAQPLKNRQIKASFK","notDepositedReferencePositions":[1],"unmodeledReferencePositions":[2,3]},"modeled":{"count":257,"mapping":[{"referencePosition":4,"resi":4,"icode":"","resn":"HIS"},{"referencePosition":5,"resi":5,"icode":"","resn":"TRP"},{"referencePosition":6,"resi":6,"icode":"","resn":"GLY"},{"referencePosition":7,"resi":7,"icode":"","resn":"TYR"},{"referencePosition":8,"resi":8,"icode":"","resn":"GLY"},{"referencePosition":9,"resi":9,"icode":"","resn":"LYS"},{"referencePosition":10,"resi":10,"icode":"","resn":"HIS"},{"referencePosition":11,"resi":11,"icode":"","resn":"ASN"},{"referencePosition":12,"resi":12,"icode":"","resn":"GLY"},{"referencePosition":13,"resi":13,"icode":"","resn":"PRO"},{"referencePosition":14,"resi":14,"icode":"","resn":"GLU"},{"referencePosition":15,"resi":15,"icode":"","resn":"HIS"},{"referencePosition":16,"resi":16,"icode":"","resn":"TRP"},{"referencePosition":17,"resi":17,"icode":"","resn":"HIS"},{"referencePosition":18,"resi":18,"icode":"","resn":"LYS"},{"referencePosition":19,"resi":19,"icode":"","resn":"ASP"},{"referencePosition":20,"resi":20,"icode":"","resn":"PHE"},{"referencePosition":21,"resi":21,"icode":"","resn":"PRO"},{"referencePosition":22,"resi":22,"icode":"","resn":"ILE"},{"referencePosition":23,"resi":23,"icode":"","resn":"ALA"},{"referencePosition":24,"resi":24,"icode":"","resn":"LYS"},{"referencePosition":25,"resi":25,"icode":"","resn":"GLY"},{"referencePosition":26,"resi":26,"icode":"","resn":"GLU"},{"referencePosition":27,"resi":27,"icode":"","resn":"ARG"},{"referencePosition":28,"resi":28,"icode":"","resn":"GLN"},{"referencePosition":29,"resi":29,"icode":"","resn":"SER"},{"referencePosition":30,"resi":30,"icode":"","resn":"PRO"},{"referencePosition":31,"resi":31,"icode":"","resn":"VAL"},{"referencePosition":32,"resi":32,"icode":"","resn":"ASP"},{"referencePosition":33,"resi":33,"icode":"","resn":"ILE"},{"referencePosition":34,"resi":34,"icode":"","resn":"ASP"},{"referencePosition":35,"resi":35,"icode":"","resn":"THR"},{"referencePosition":36,"resi":36,"icode":"","resn":"HIS"},{"referencePosition":37,"resi":37,"icode":"","resn":"THR"},{"referencePosition":38,"resi":38,"icode":"","resn":"ALA"},{"referencePosition":39,"resi":39,"icode":"","resn":"LYS"},{"referencePosition":40,"resi":40,"icode":"","resn":"TYR"},{"referencePosition":41,"resi":41,"icode":"","resn":"ASP"},{"referencePosition":42,"resi":42,"icode":"","resn":"PRO"},{"referencePosition":43,"resi":43,"icode":"","resn":"SER"},{"referencePosition":44,"resi":44,"icode":"","resn":"LEU"},{"referencePosition":45,"resi":45,"icode":"","resn":"LYS"},{"referencePosition":46,"resi":46,"icode":"","resn":"PRO"},{"referencePosition":47,"resi":47,"icode":"","resn":"LEU"},{"referencePosition":48,"resi":48,"icode":"","resn":"SER"},{"referencePosition":49,"resi":49,"icode":"","resn":"VAL"},{"referencePosition":50,"resi":50,"icode":"","resn":"SER"},{"referencePosition":51,"resi":51,"icode":"","resn":"TYR"},{"referencePosition":52,"resi":52,"icode":"","resn":"ASP"},{"referencePosition":53,"resi":53,"icode":"","resn":"GLN"},{"referencePosition":54,"resi":54,"icode":"","resn":"ALA"},{"referencePosition":55,"resi":55,"icode":"","resn":"THR"},{"referencePosition":56,"resi":56,"icode":"","resn":"SER"},{"referencePosition":57,"resi":57,"icode":"","resn":"LEU"},{"referencePosition":58,"resi":58,"icode":"","resn":"ARG"},{"referencePosition":59,"resi":59,"icode":"","resn":"ILE"},{"referencePosition":60,"resi":60,"icode":"","resn":"LEU"},{"referencePosition":61,"resi":61,"icode":"","resn":"ASN"},{"referencePosition":62,"resi":62,"icode":"","resn":"ASN"},{"referencePosition":63,"resi":63,"icode":"","resn":"GLY"},{"referencePosition":64,"resi":64,"icode":"","resn":"HIS"},{"referencePosition":65,"resi":65,"icode":"","resn":"ALA"},{"referencePosition":66,"resi":66,"icode":"","resn":"PHE"},{"referencePosition":67,"resi":67,"icode":"","resn":"ASN"},{"referencePosition":68,"resi":68,"icode":"","resn":"VAL"},{"referencePosition":69,"resi":69,"icode":"","resn":"GLU"},{"referencePosition":70,"resi":70,"icode":"","resn":"PHE"},{"referencePosition":71,"resi":71,"icode":"","resn":"ASP"},{"referencePosition":72,"resi":72,"icode":"","resn":"ASP"},{"referencePosition":73,"resi":73,"icode":"","resn":"SER"},{"referencePosition":74,"resi":74,"icode":"","resn":"GLN"},{"referencePosition":75,"resi":75,"icode":"","resn":"ASP"},{"referencePosition":76,"resi":76,"icode":"","resn":"LYS"},{"referencePosition":77,"resi":77,"icode":"","resn":"ALA"},{"referencePosition":78,"resi":78,"icode":"","resn":"VAL"},{"referencePosition":79,"resi":79,"icode":"","resn":"LEU"},{"referencePosition":80,"resi":80,"icode":"","resn":"LYS"},{"referencePosition":81,"resi":81,"icode":"","resn":"GLY"},{"referencePosition":82,"resi":82,"icode":"","resn":"GLY"},{"referencePosition":83,"resi":83,"icode":"","resn":"PRO"},{"referencePosition":84,"resi":84,"icode":"","resn":"LEU"},{"referencePosition":85,"resi":85,"icode":"","resn":"ASP"},{"referencePosition":86,"resi":86,"icode":"","resn":"GLY"},{"referencePosition":87,"resi":87,"icode":"","resn":"THR"},{"referencePosition":88,"resi":88,"icode":"","resn":"TYR"},{"referencePosition":89,"resi":89,"icode":"","resn":"ARG"},{"referencePosition":90,"resi":90,"icode":"","resn":"LEU"},{"referencePosition":91,"resi":91,"icode":"","resn":"ILE"},{"referencePosition":92,"resi":92,"icode":"","resn":"GLN"},{"referencePosition":93,"resi":93,"icode":"","resn":"PHE"},{"referencePosition":94,"resi":94,"icode":"","resn":"ASN"},{"referencePosition":95,"resi":95,"icode":"","resn":"PHE"},{"referencePosition":96,"resi":96,"icode":"","resn":"HIS"},{"referencePosition":97,"resi":97,"icode":"","resn":"TRP"},{"referencePosition":98,"resi":98,"icode":"","resn":"GLY"},{"referencePosition":99,"resi":99,"icode":"","resn":"SER"},{"referencePosition":100,"resi":100,"icode":"","resn":"LEU"},{"referencePosition":101,"resi":101,"icode":"","resn":"ASP"},{"referencePosition":102,"resi":102,"icode":"","resn":"GLY"},{"referencePosition":103,"resi":103,"icode":"","resn":"GLN"},{"referencePosition":104,"resi":104,"icode":"","resn":"GLY"},{"referencePosition":105,"resi":105,"icode":"","resn":"SER"},{"referencePosition":106,"resi":106,"icode":"","resn":"GLU"},{"referencePosition":107,"resi":107,"icode":"","resn":"HIS"},{"referencePosition":108,"resi":108,"icode":"","resn":"THR"},{"referencePosition":109,"resi":109,"icode":"","resn":"VAL"},{"referencePosition":110,"resi":110,"icode":"","resn":"ASP"},{"referencePosition":111,"resi":111,"icode":"","resn":"LYS"},{"referencePosition":112,"resi":112,"icode":"","resn":"LYS"},{"referencePosition":113,"resi":113,"icode":"","resn":"LYS"},{"referencePosition":114,"resi":114,"icode":"","resn":"TYR"},{"referencePosition":115,"resi":115,"icode":"","resn":"ALA"},{"referencePosition":116,"resi":116,"icode":"","resn":"ALA"},{"referencePosition":117,"resi":117,"icode":"","resn":"GLU"},{"referencePosition":118,"resi":118,"icode":"","resn":"LEU"},{"referencePosition":119,"resi":119,"icode":"","resn":"HIS"},{"referencePosition":120,"resi":120,"icode":"","resn":"LEU"},{"referencePosition":121,"resi":121,"icode":"","resn":"VAL"},{"referencePosition":122,"resi":122,"icode":"","resn":"HIS"},{"referencePosition":123,"resi":123,"icode":"","resn":"TRP"},{"referencePosition":124,"resi":124,"icode":"","resn":"ASN"},{"referencePosition":125,"resi":125,"icode":"","resn":"THR"},{"referencePosition":126,"resi":127,"icode":"","resn":"LYS"},{"referencePosition":127,"resi":128,"icode":"","resn":"TYR"},{"referencePosition":128,"resi":129,"icode":"","resn":"GLY"},{"referencePosition":129,"resi":130,"icode":"","resn":"ASP"},{"referencePosition":130,"resi":131,"icode":"","resn":"PHE"},{"referencePosition":131,"resi":132,"icode":"","resn":"GLY"},{"referencePosition":132,"resi":133,"icode":"","resn":"LYS"},{"referencePosition":133,"resi":134,"icode":"","resn":"ALA"},{"referencePosition":134,"resi":135,"icode":"","resn":"VAL"},{"referencePosition":135,"resi":136,"icode":"","resn":"GLN"},{"referencePosition":136,"resi":137,"icode":"","resn":"GLN"},{"referencePosition":137,"resi":138,"icode":"","resn":"PRO"},{"referencePosition":138,"resi":139,"icode":"","resn":"ASP"},{"referencePosition":139,"resi":140,"icode":"","resn":"GLY"},{"referencePosition":140,"resi":141,"icode":"","resn":"LEU"},{"referencePosition":141,"resi":142,"icode":"","resn":"ALA"},{"referencePosition":142,"resi":143,"icode":"","resn":"VAL"},{"referencePosition":143,"resi":144,"icode":"","resn":"LEU"},{"referencePosition":144,"resi":145,"icode":"","resn":"GLY"},{"referencePosition":145,"resi":146,"icode":"","resn":"ILE"},{"referencePosition":146,"resi":147,"icode":"","resn":"PHE"},{"referencePosition":147,"resi":148,"icode":"","resn":"LEU"},{"referencePosition":148,"resi":149,"icode":"","resn":"LYS"},{"referencePosition":149,"resi":150,"icode":"","resn":"VAL"},{"referencePosition":150,"resi":151,"icode":"","resn":"GLY"},{"referencePosition":151,"resi":152,"icode":"","resn":"SER"},{"referencePosition":152,"resi":153,"icode":"","resn":"ALA"},{"referencePosition":153,"resi":154,"icode":"","resn":"LYS"},{"referencePosition":154,"resi":155,"icode":"","resn":"PRO"},{"referencePosition":155,"resi":156,"icode":"","resn":"GLY"},{"referencePosition":156,"resi":157,"icode":"","resn":"LEU"},{"referencePosition":157,"resi":158,"icode":"","resn":"GLN"},{"referencePosition":158,"resi":159,"icode":"","resn":"LYS"},{"referencePosition":159,"resi":160,"icode":"","resn":"VAL"},{"referencePosition":160,"resi":161,"icode":"","resn":"VAL"},{"referencePosition":161,"resi":162,"icode":"","resn":"ASP"},{"referencePosition":162,"resi":163,"icode":"","resn":"VAL"},{"referencePosition":163,"resi":164,"icode":"","resn":"LEU"},{"referencePosition":164,"resi":165,"icode":"","resn":"ASP"},{"referencePosition":165,"resi":166,"icode":"","resn":"SER"},{"referencePosition":166,"resi":167,"icode":"","resn":"ILE"},{"referencePosition":167,"resi":168,"icode":"","resn":"LYS"},{"referencePosition":168,"resi":169,"icode":"","resn":"THR"},{"referencePosition":169,"resi":170,"icode":"","resn":"LYS"},{"referencePosition":170,"resi":171,"icode":"","resn":"GLY"},{"referencePosition":171,"resi":172,"icode":"","resn":"LYS"},{"referencePosition":172,"resi":173,"icode":"","resn":"SER"},{"referencePosition":173,"resi":174,"icode":"","resn":"ALA"},{"referencePosition":174,"resi":175,"icode":"","resn":"ASP"},{"referencePosition":175,"resi":176,"icode":"","resn":"PHE"},{"referencePosition":176,"resi":177,"icode":"","resn":"THR"},{"referencePosition":177,"resi":178,"icode":"","resn":"ASN"},{"referencePosition":178,"resi":179,"icode":"","resn":"PHE"},{"referencePosition":179,"resi":180,"icode":"","resn":"ASP"},{"referencePosition":180,"resi":181,"icode":"","resn":"PRO"},{"referencePosition":181,"resi":182,"icode":"","resn":"ARG"},{"referencePosition":182,"resi":183,"icode":"","resn":"GLY"},{"referencePosition":183,"resi":184,"icode":"","resn":"LEU"},{"referencePosition":184,"resi":185,"icode":"","resn":"LEU"},{"referencePosition":185,"resi":186,"icode":"","resn":"PRO"},{"referencePosition":186,"resi":187,"icode":"","resn":"GLU"},{"referencePosition":187,"resi":188,"icode":"","resn":"SER"},{"referencePosition":188,"resi":189,"icode":"","resn":"LEU"},{"referencePosition":189,"resi":190,"icode":"","resn":"ASP"},{"referencePosition":190,"resi":191,"icode":"","resn":"TYR"},{"referencePosition":191,"resi":192,"icode":"","resn":"TRP"},{"referencePosition":192,"resi":193,"icode":"","resn":"THR"},{"referencePosition":193,"resi":194,"icode":"","resn":"TYR"},{"referencePosition":194,"resi":195,"icode":"","resn":"PRO"},{"referencePosition":195,"resi":196,"icode":"","resn":"GLY"},{"referencePosition":196,"resi":197,"icode":"","resn":"SER"},{"referencePosition":197,"resi":198,"icode":"","resn":"LEU"},{"referencePosition":198,"resi":199,"icode":"","resn":"THR"},{"referencePosition":199,"resi":200,"icode":"","resn":"THR"},{"referencePosition":200,"resi":201,"icode":"","resn":"PRO"},{"referencePosition":201,"resi":202,"icode":"","resn":"PRO"},{"referencePosition":202,"resi":203,"icode":"","resn":"LEU"},{"referencePosition":203,"resi":204,"icode":"","resn":"LEU"},{"referencePosition":204,"resi":205,"icode":"","resn":"GLU"},{"referencePosition":205,"resi":206,"icode":"","resn":"CYS"},{"referencePosition":206,"resi":207,"icode":"","resn":"VAL"},{"referencePosition":207,"resi":208,"icode":"","resn":"THR"},{"referencePosition":208,"resi":209,"icode":"","resn":"TRP"},{"referencePosition":209,"resi":210,"icode":"","resn":"ILE"},{"referencePosition":210,"resi":211,"icode":"","resn":"VAL"},{"referencePosition":211,"resi":212,"icode":"","resn":"LEU"},{"referencePosition":212,"resi":213,"icode":"","resn":"LYS"},{"referencePosition":213,"resi":214,"icode":"","resn":"GLU"},{"referencePosition":214,"resi":215,"icode":"","resn":"PRO"},{"referencePosition":215,"resi":216,"icode":"","resn":"ILE"},{"referencePosition":216,"resi":217,"icode":"","resn":"SER"},{"referencePosition":217,"resi":218,"icode":"","resn":"VAL"},{"referencePosition":218,"resi":219,"icode":"","resn":"SER"},{"referencePosition":219,"resi":220,"icode":"","resn":"SER"},{"referencePosition":220,"resi":221,"icode":"","resn":"GLU"},{"referencePosition":221,"resi":222,"icode":"","resn":"GLN"},{"referencePosition":222,"resi":223,"icode":"","resn":"VAL"},{"referencePosition":223,"resi":224,"icode":"","resn":"LEU"},{"referencePosition":224,"resi":225,"icode":"","resn":"LYS"},{"referencePosition":225,"resi":226,"icode":"","resn":"PHE"},{"referencePosition":226,"resi":227,"icode":"","resn":"ARG"},{"referencePosition":227,"resi":228,"icode":"","resn":"LYS"},{"referencePosition":228,"resi":229,"icode":"","resn":"LEU"},{"referencePosition":229,"resi":230,"icode":"","resn":"ASN"},{"referencePosition":230,"resi":231,"icode":"","resn":"PHE"},{"referencePosition":231,"resi":232,"icode":"","resn":"ASN"},{"referencePosition":232,"resi":233,"icode":"","resn":"GLY"},{"referencePosition":233,"resi":234,"icode":"","resn":"GLU"},{"referencePosition":234,"resi":235,"icode":"","resn":"GLY"},{"referencePosition":235,"resi":236,"icode":"","resn":"GLU"},{"referencePosition":236,"resi":237,"icode":"","resn":"PRO"},{"referencePosition":237,"resi":238,"icode":"","resn":"GLU"},{"referencePosition":238,"resi":239,"icode":"","resn":"GLU"},{"referencePosition":239,"resi":240,"icode":"","resn":"LEU"},{"referencePosition":240,"resi":241,"icode":"","resn":"MET"},{"referencePosition":241,"resi":242,"icode":"","resn":"VAL"},{"referencePosition":242,"resi":243,"icode":"","resn":"ASP"},{"referencePosition":243,"resi":244,"icode":"","resn":"ASN"},{"referencePosition":244,"resi":245,"icode":"","resn":"TRP"},{"referencePosition":245,"resi":246,"icode":"","resn":"ARG"},{"referencePosition":246,"resi":247,"icode":"","resn":"PRO"},{"referencePosition":247,"resi":248,"icode":"","resn":"ALA"},{"referencePosition":248,"resi":249,"icode":"","resn":"GLN"},{"referencePosition":249,"resi":250,"icode":"","resn":"PRO"},{"referencePosition":250,"resi":251,"icode":"","resn":"LEU"},{"referencePosition":251,"resi":252,"icode":"","resn":"LYS"},{"referencePosition":252,"resi":253,"icode":"","resn":"ASN"},{"referencePosition":253,"resi":254,"icode":"","resn":"ARG"},{"referencePosition":254,"resi":255,"icode":"","resn":"GLN"},{"referencePosition":255,"resi":256,"icode":"","resn":"ILE"},{"referencePosition":256,"resi":257,"icode":"","resn":"LYS"},{"referencePosition":257,"resi":258,"icode":"","resn":"ALA"},{"referencePosition":258,"resi":259,"icode":"","resn":"SER"},{"referencePosition":259,"resi":260,"icode":"","resn":"PHE"},{"referencePosition":260,"resi":261,"icode":"","resn":"LYS"}]},"expectedSubstitutions":[{"referencePosition":94,"from":"H","to":"N"}],"sourceAtomRecordCount":2110,"expectedParsedAtomCount":2110,"proteinAtomCount":2046,"selectedAtomCount":2060,"ligand":{"resn":"AZM","chain":"A","resi":264,"icode":"","atomCount":13,"atoms":{"C1":"C","C2":"C","C3":"C","C4":"C","N1":"N","N2":"N","N3":"N","N4":"N","O1":"O","O2":"O","O3":"O","S1":"S","S2":"S"}},"zinc":{"resn":"ZN","chain":"A","resi":262,"icode":"","atom":"ZN","atomCount":1},"exclusions":{"water":true,"waterAtomCountInSource":49,"additionalComponents":[{"resn":"ZN","chain":"A","resi":263,"icode":"","atomCount":1}],"alternativeLocations":[],"symmetryMates":true},"depositedMetalLinks":[{"chain":"A","resi":94,"icode":"","resn":"ASN","atom":"OD1","distanceAngstrom":1.98},{"chain":"A","resi":96,"icode":"","resn":"HIS","atom":"NE2","distanceAngstrom":2.022},{"chain":"A","resi":119,"icode":"","resn":"HIS","atom":"ND1","distanceAngstrom":2.008},{"chain":"A","resi":264,"icode":"","resn":"AZM","atom":"N1","distanceAngstrom":2.112}]}}};
+let h94nLoadRequest = null, h94nMessage = null;
+const hasCuratedStructure = () => !!(structureRecords.wt?.curated || structureRecords.mut?.curated);
+const hasH94NPair = () => structureRecords.wt?.curated?.entry === '3HS4' && structureRecords.wt.curated.role === 'reference' &&
+  structureRecords.mut?.curated?.entry === '2H4N' && structureRecords.mut.curated.role === 'H94N';
+const currentPairRequest = request => !!request && request.wt === structureEpoch.wt && request.mut === structureEpoch.mut;
+
+function comparisonSelection(side) {
+  const record = structureRecords[side];
+  if (record?.curated) return {model:0, index:[...record.curated.allIndices]};
+  const chain = record?.inspection.chains[record.selectedChain];
+  return chain ? {chain:chain.id} : {};
+}
+
+function validateCuratedStructure(loaded, spec, role) {
+  const fail = message => {throw new Error(spec.pdbId + ': ' + message);};
+  if (!loaded || loaded.format !== 'pdb' || loaded.source?.id !== spec.pdbId) fail('Die erwartete Originalquelle fehlt.');
+  if (!['reference','H94N'].includes(role) || spec.pdbId !== (role === 'reference' ? '3HS4' : '2H4N')) fail('Die Rolle der Vergleichsquelle ist nicht eindeutig.');
+  if (H94N_MANIFEST.reference.accession !== 'P00918' || H94N_MANIFEST.reference.sequence !== DEFAULTS.seqWT) fail('Die geprüfte CA2-Referenzfolge stimmt nicht überein.');
+  const inspection = loaded.inspection;
+  if (!inspection || inspection.chains.length !== 1) fail('Erwartet wird genau eine Proteinkette.');
+  const chain = inspection.chains[0], mapping = spec.modeled.mapping;
+  if (chain.id !== spec.chain || !chain.canonical || chain.residues.length !== spec.modeled.count || mapping.length !== 257) fail('Die modellierte Kette stimmt nicht mit dem geprüften Umfang überein.');
+  for (let i=0; i<mapping.length; i++) {
+    const mapped = mapping[i], actual = chain.residues[i], position = i + 4;
+    const letter = role === 'H94N' && position === 94 ? 'N' : H94N_MANIFEST.reference.sequence[position-1];
+    if (mapped.referencePosition !== position || mapped.resn !== REFERENCE_AA_NAMES[letter] ||
+        actual.resi !== mapped.resi || String(actual.icode || '').trim() !== mapped.icode || actual.resn !== mapped.resn || actual.letter !== letter) {
+      fail('Die Restzuordnung zu P00918-Position ' + position + ' ist nicht erfüllt.');
+    }
+  }
+  const model = new $3Dmol.GLModel(0, {});
+  model.addMolData(loaded.text, 'pdb', spec.parseOptions);
+  const atoms = model.selectedAtoms({}).map(a => ({index:a.index, atom:a.atom, elem:a.elem, resn:a.resn,
+    chain:String(a.chain || '').trim(), resi:a.resi, icode:String(a.icode || '').trim(), hetflag:!!a.hetflag, x:a.x, y:a.y, z:a.z}));
+  const unique = new Set();
+  for (const atom of atoms) {
+    if (!Number.isInteger(atom.index) || ![atom.x,atom.y,atom.z].every(Number.isFinite) || unique.has(complexAtomKey(atom))) fail('Mehrdeutige Atome oder ungültige Koordinaten.');
+    unique.add(complexAtomKey(atom));
+  }
+  if (atoms.length !== inspection.atomCount || atoms.length !== spec.expectedParsedAtomCount) fail('Die beiden Strukturprüfungen liefern unterschiedliche Atommengen.');
+  const exact = group => atoms.filter(a => a.chain === group.chain && a.resi === group.resi && a.icode === group.icode && a.resn === group.resn);
+  const ligand = exact(spec.ligand), zinc = exact(spec.zinc);
+  const ligandNames = ['C1','C2','C3','C4','N1','N2','N3','N4','O1','O2','O3','S1','S2'];
+  if (ligand.length !== spec.ligand.atomCount || ligand.length !== 13 ||
+      ligandNames.some(name => ligand.filter(a => a.atom === name && a.hetflag && a.elem.toUpperCase() === name[0]).length !== 1)) fail('Das ausgewählte AZM ist nicht mit seinen 13 erwarteten Schweratomen vorhanden.');
+  if (zinc.length !== 1 || zinc[0].atom !== 'ZN' || zinc[0].elem.toUpperCase() !== 'ZN' || !zinc[0].hetflag) fail('Das ausgewählte aktive Zinkion fehlt oder ist mehrdeutig.');
+  const residues = mapping.map(mapped => {
+    const group = exact({...mapped, chain:spec.chain}).filter(a => !a.hetflag);
+    if (!group.length) fail('Ein zugeordneter Proteinrest besitzt keine eindeutigen Atome.');
+    return {...mapped, chain:spec.chain, atomIndices:group.map(a=>a.index)};
+  });
+  const proteinIndices = residues.flatMap(r=>r.atomIndices), ligandIndices = ligand.map(a=>a.index), zincIndices = zinc.map(a=>a.index);
+  if (proteinIndices.length !== spec.proteinAtomCount || atoms.filter(a=>!a.hetflag).length !== proteinIndices.length) fail('Die Proteinatomzahl weicht vom geprüften Datensatz ab.');
+  if (proteinIndices.length + ligandIndices.length + zincIndices.length !== spec.selectedAtomCount) fail('Die sichtbare Atomauswahl weicht vom geprüften Datensatz ab.');
+  return {...loaded, context:'comparison', selectedChain:0, curated:{pairId:'ca2-h94n-v1', entry:spec.pdbId, role,
+    accession:'P00918', chain:spec.chain, parseOptions:{...spec.parseOptions}, spec, atoms, residues,
+    proteinIndices, ligandIndices, zincIndices, allIndices:[...proteinIndices,...ligandIndices,...zincIndices]}};
+}
+
+async function readCuratedSource(spec, isCurrent) {
+  if (!globalThis.crypto?.subtle) throw new Error('Die Quellenprüfung benötigt einen Browser mit Web Crypto über HTTPS. Bitte den Versionslink verwenden.');
+  const response = await fetch(H94N_DATA_BASE + spec.file);
+  if (!isCurrent()) return null;
+  if (!response.ok) throw new Error(spec.pdbId + ': Download fehlgeschlagen (' + response.status + ').');
+  const text = await response.text();
+  if (!isCurrent()) return null;
+  const bytes = new TextEncoder().encode(text);
+  if (bytes.length !== spec.bytes) throw new Error(spec.pdbId + ': Die Dateigröße stimmt nicht mit der geprüften Quelle überein.');
+  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if (!isCurrent()) return null;
+  if (hash !== spec.sha256) throw new Error(spec.pdbId + ': Die Datei stimmt nicht mit der fachlich geprüften Originalquelle überein.');
+  return {text, format:'pdb', source:{type:'curated-pdb', id:spec.pdbId, name:'RCSB/PDB ' + spec.pdbId + ' · geprüfter Vergleichsdatensatz'}, inspection:inspectStructureText(text,'pdb')};
+}
+
+async function loadH94NPair() {
+  const request = {wt:++structureEpoch.wt, mut:++structureEpoch.mut};
+  h94nLoadRequest = request; h94nMessage = null;
+  const isCurrent = () => currentPairRequest(request);
+  refreshControls();
+  try {
+    const specs = H94N_MANIFEST.structures;
+    const loaded = await Promise.all([readCuratedSource(specs.wt,isCurrent), readCuratedSource(specs.h94n,isCurrent)]);
+    if (!isCurrent() || loaded.some(record=>!record)) return;
+    // Prepare and validate both records without touching either live scene.
+    const left = validateCuratedStructure(loaded[0],specs.wt,'reference');
+    const right = validateCuratedStructure(loaded[1],specs.h94n,'H94N');
+    if (!isCurrent()) return;
+    // Synchronous commit: never leave one newly imported source beside an old one.
+    structureRecords.wt = left; structureRecords.mut = right;
+    structureRendered.wt = structureRendered.mut = false;
+    renderDeferred.wt = renderDeferred.mut = false;
+    h94nLoadRequest = null;
+    stopComparisonView(); alignRawSlots(); updateStructureCards(); syncReferenceLayout();
+    el('style').value = 'cartoon'; el('color').value = 'neutral';
+    renderPair();
+    setStatus('Beide experimentellen Vergleichsquellen gemeinsam geprüft und übernommen. Eigene Sequenzen und Lernnotizen bleiben erhalten. Die 3D-Verfügbarkeit steht bei jeder Ansicht.');
+  } catch (error) {
+    if (!isCurrent()) return;
+    h94nMessage = {...request, text:'Vergleichspaar nicht übernommen: ' + error.message + ' Beide bisherigen Strukturquellen bleiben erhalten. Erneut laden versucht denselben geprüften Datenstand.'};
+  } finally {
+    if (h94nLoadRequest === request) h94nLoadRequest = null;
+    refreshControls();
+  }
+}
+
+function updateH94NControls() {
+  const pair = hasH94NPair();
+  const visiblePair = pair && structureRendered.wt && structureRendered.mut && isViewerVisible('wt') && isViewerVisible('mut');
+  el('btnShowH94N94').disabled = !visiblePair;
+  el('btnH94NFull').disabled = !visiblePair;
+  el('h94nOverlayHint').hidden = !hasCuratedStructure();
+  if (h94nLoadRequest && !currentPairRequest(h94nLoadRequest)) {
+    h94nLoadRequest = null;
+    h94nMessage = {wt:structureEpoch.wt,mut:structureEpoch.mut,text:'Der laufende Paarauftrag wurde durch eine neuere Quellen- oder Sequenzaktion ersetzt. Die Datenkarten zeigen weiterhin die tatsächlich geladenen Quellen.'};
+  }
+  if (currentPairRequest(h94nLoadRequest)) {
+    feedback('h94nPairStatus','3HS4 und 2H4N werden heruntergeladen und gemeinsam geprüft. Bis dahin bleiben die bisherigen Quellen und Ansichten erhalten.');
+  } else if (currentPairRequest(h94nMessage)) {
+    feedback('h94nPairStatus',h94nMessage.text,'warn');
+  } else if (pair) {
+    const display = side => structureRendered[side] ? '3D angezeigt' : renderDeferred[side] ? '3D beim Öffnen des Strukturvergleichs' : '3D derzeit nicht verfügbar';
+    feedback('h94nPairStatus',`Referenzpaar geprüft: links 3HS4, rechts 2H4N. Links: ${display('wt')}; rechts: ${display('mut')}. Keine Zuordnung zu deiner Eingabesequenz.`,structureRendered.wt && structureRendered.mut ? 'ok' : 'warn');
+  } else if (hasCuratedStructure()) {
+    feedback('h94nPairStatus','Derzeit ist nur ein Teil des vorbereiteten Referenzpaars geladen. Für den H94N-Vergleich das Paar erneut gemeinsam laden. Die Datenkarten nennen die aktuellen Quellen.');
+  } else {
+    feedback('h94nPairStatus','Bereit: Das Vergleichspaar wird erst mit dem Lade-Knopf geöffnet.');
+  }
+}
+
+function curatedSourceText(record) {
+  const c = record.curated, s = c.spec;
+  return [
+    `Quelle: RCSB/PDB ${c.entry} · ${c.role === 'reference' ? 'CA2 ohne H94N' : 'CA2 mit H94N'}`,
+    `Röntgenbeugung · Auflösung ${s.resolutionAngstrom.toFixed(2).replace('.',',')} Å · Proteinkette A`,
+    `Deponiert: ${s.deposited.count} AS · modelliert: ${s.modeled.count} Reste (P00918 4–260)`,
+    `Auswahl: Protein A · AZM A${s.ligand.resi} · Zn A${s.zinc.resi} (violett)`,
+    `P00918-Position 94 → A ${c.role === 'reference' ? 'HIS94 (Histidin)' : 'ASN94 (Asparagin)'}; Markierungsfarbe: hellgrün`,
+    c.entry === '3HS4' ? 'Ausgeblendet: AZM A702/A703, Glycerol und Wasser. Bei alternativen Atomlagen wird nur Lage A gezeigt.' : 'Ausgeblendet: zusätzliches Zn A263 und Wasser. M1 ist nicht Teil der deponierten Kette.',
+    'Geprüfte CA2-Referenzzuordnung; unabhängig von deiner Eingabesequenz.'
+  ].join('\n');
+}
+
+function ensureCuratedDisplay(side) {
+  const c = structureRecords[side]?.curated, viewer = viewerFor(side);
+  if (!c || !viewer) throw new Error('Die geprüfte Vergleichsansicht fehlt. Bitte das Paar erneut laden.');
+  const actual = viewer.selectedAtoms({model:0});
+  if (actual.length !== c.atoms.length || actual.some((a,i)=>a.index !== c.atoms[i].index || complexAtomKey(a) !== complexAtomKey(c.atoms[i]) ||
+      a.elem !== c.atoms[i].elem || !!a.hetflag !== c.atoms[i].hetflag || a.x !== c.atoms[i].x || a.y !== c.atoms[i].y || a.z !== c.atoms[i].z)) {
+    throw new Error('Die angezeigten Atome stimmen nicht mit der geprüften Vergleichsquelle überein. Bitte das Paar erneut laden.');
+  }
+  return c;
+}
+
+function labelCuratedView(side, residue=null) {
+  const viewer = viewerFor(side), c = structureRecords[side].curated;
+  viewer.removeAllLabels();
+  if (typeof viewer.addLabel !== 'function') return;
+  const lines = [`${c.entry} · ${c.role === 'reference' ? 'CA2 ohne H94N' : 'CA2 H94N'} · AZM A${c.spec.ligand.resi} · Zn A${c.spec.zinc.resi}`];
+  if (residue) lines.push(`Hellgrün: P00918-Position ${residue.referencePosition} → A ${residue.resn}${residue.resi}`);
+  lines.forEach((text,i)=>viewer.addLabel(text,{useScreen:true,position:{x:8,y:8+i*18,z:0},fontSize:12,fontColor:'#1f2937',backgroundColor:'white',backgroundOpacity:.85}));
+}
+
+function renderCuratedStructure(side) {
+  const c = ensureCuratedDisplay(side), viewer = viewerFor(side);
+  viewer.setStyle({},{});
+  viewer.setStyle({model:0,index:c.proteinIndices},styleObjFromUI());
+  viewer.setStyle({model:0,index:c.ligandIndices},{stick:{radius:.24,colorscheme:'Jmol'},sphere:{scale:.28,colorscheme:'Jmol'}});
+  viewer.setStyle({model:0,index:c.zincIndices},{sphere:{radius:.65,color:'#7c3aed'}});
+  labelCuratedView(side);
+  viewer.zoomTo(comparisonSelection(side)); viewer.render();
+}
+
+function showH94N94() {
+  if (!hasH94NPair() || !structureRendered.wt || !structureRendered.mut || !isViewerVisible('wt') || !isViewerVisible('mut')) throw new Error('Bitte zuerst das geprüfte Paar im Strukturvergleich mit beiden 3D-Ansichten laden.');
+  const targets = ['wt','mut'].map(side => {
+    const c = ensureCuratedDisplay(side), residue = c.residues.find(r=>r.referencePosition === 94);
+    if (!residue || residue.resn !== (side === 'wt' ? 'HIS' : 'ASN')) throw new Error('Position 94 ist nicht eindeutig zugeordnet.');
+    return {side, c, residue};
+  });
+  stopComparisonView(); renderPair();
+  if (!structureRendered.wt || !structureRendered.mut) throw new Error('Eine 3D-Ansicht konnte nicht erneuert werden. Die geprüften Datenquellen bleiben erhalten.');
+  el('hlResi').value = '94'; highlightBoth('94');
+  for (const {side,c,residue} of targets) {
+    const viewer = viewerFor(side);
+    viewer.zoomTo({model:0,index:[...residue.atomIndices,...c.ligandIndices,...c.zincIndices]}); viewer.render();
+  }
+  setStatus('P00918-Position 94: links Histidin (HIS94), rechts Asparagin (ASN94), jeweils hellgrün. Die Ansichten sind einzeln auf Rest 94, AZM und das aktive Zink zentriert. Kein Strukturfit; eine Aktivitätsänderung wird hier nicht gemessen.','ok');
+}
+
+function restoreH94NFull() {
+  if (!hasH94NPair()) throw new Error('Bitte zuerst das vollständige geprüfte Vergleichspaar laden.');
+  stopComparisonView(); renderPair();
+  setStatus('Gesamtansichten mit dem ausgewählten AZM und aktiven Zink wiederhergestellt. Markierung und Kamerakopplung sind zurückgesetzt.');
+}
+
+function wireH94NComparison() {
+  el('btnLoadH94NPair').addEventListener('click',loadH94NPair);
+  for (const [id,action] of [['btnShowH94N94',showH94N94],['btnH94NFull',restoreH94NFull]]) {
+    el(id).addEventListener('click',()=>{try {action();} catch(error) {setStatus(error.message,'warn');}});
+  }
+}
+/* V0.2b.1 curated comparison end. */
 
 /* V0.1b.3: the curated 3HS4 context is independent of sequence variants. */
 const COMPLEX_PARSE_OPTIONS = {multimodel:false, doAssembly:false, keepH:false, altLoc:'A'};
@@ -2213,7 +2471,7 @@ function resetCA2Guide(active=false) {
 }
 function ca2GuideReport() {
   const note=key=>ca2GuideState[key].trim() || '(noch keine eigene Notiz)';
-  return ['PROTEINLABOR V0.2a.4 – CA2-Lernnotizen',
+  return ['PROTEINLABOR V0.2b.1 – CA2-Lernnotizen',
     'Referenzbeispiel: experimentelle Röntgenstruktur 3HS4, Proteinkette A, AZM A701, Zn A301.',
     'Eigene Einträge; keine automatische fachliche Bewertung.',
     '', 'MEINE VERMUTUNG',note('hypothesis'),'', 'MEINE BEOBACHTUNG',note('observation'),'',
@@ -2453,6 +2711,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.getElementById("btnOverlay").addEventListener("click", () => {
+    if (hasCuratedStructure()) {
+      setStatus('Für das geprüfte Referenzpaar ist noch kein Strukturfit berechnet. Bitte die getrennten Ansichten verwenden.','warn');
+      return;
+    }
     try {
       ensureViewers();
       if (!wtRaw || !mutRaw || inComplexContext()) {
@@ -2495,7 +2757,7 @@ document.addEventListener("DOMContentLoaded", () => {
   wireComplexUI();
   wireCA2Guide();
   wireAZMTools();
-
+  wireH94NComparison();
 
   // Boot
   setModeUI();
