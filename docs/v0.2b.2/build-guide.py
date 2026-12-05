@@ -1,6 +1,6 @@
-"""Render the repository acceptance guide as a standalone browser document.
+"""Render the author-approved acceptance archive as a standalone browser document.
 
-Run from any directory. Commit placeholders render as inactive draft links:
+Run from any directory:
     python docs/v0.2b.2/build-guide.py
 Requires pandoc. The Markdown remains the complete content source.
 """
@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "docs/V0.2b.2_ABNAHME.md"
 TARGET = REPO / "docs/downloads/V0.2b.2_ABNAHME.html"
-DOC_ROOT = "https://github.com/ekerzendorfer/PROTEINLABOR/blob/review/proteinlabor-v0.2b.2/"
+DOC_ROOT = "https://github.com/ekerzendorfer/PROTEINLABOR/blob/main/"
 PENDING_MARKERS = ("PLACEHOLDER_B2_CODE_COMMIT", "PLACEHOLDER_B2_GUIDE_COMMIT")
 
 
@@ -96,8 +96,8 @@ navigation = "".join(
 )
 source_sha = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
 app_action = (
-    f'<a class="primary" href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">V0.2b.2-Prüffassung öffnen</a>'
-    if app_url else '<span class="link-pending">Fester Versionslink wird vor der Autorenprüfung ergänzt</span>'
+    '<a class="primary" href="https://ekerzendorfer.github.io/PROTEINLABOR/" target="_blank" rel="noopener noreferrer">PROTEINLABOR öffnen</a>'
+    + f'<a href="{html.escape(app_url, quote=True)}" target="_blank" rel="noopener noreferrer">Feste abgenommene Codefassung öffnen</a>'
 )
 style = """
 :root{font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20333e;background:#edf2f5;color-scheme:light}
@@ -116,16 +116,16 @@ blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;backgro
 """
 result = f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Offene Autorenabnahme für PROTEINLABOR V0.2b.2: vier geführte Prüfgruppen zur separaten CA2/H94N-Überlagerung, zum RMSD, zum PNG-Export und zur Rückkehr zu unveränderten Originalansichten. Vollständig im Browser lesbar.">
-<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2b.2 – CA2 und H94N überlagern · Autorenabnahme offen</title>
+<meta name="description" content="Abgeschlossene Autorenabnahme für PROTEINLABOR V0.2b.2: vier unverändert archivierte Prüfgruppen zur separaten CA2/H94N-Überlagerung, zum RMSD, zum bestätigten PNG-Export und zum Erhalt der Originalansichten. Vollständig im Browser lesbar.">
+<meta name="source-sha256" content="{source_sha}"><title>PROTEINLABOR V0.2b.2 – CA2 und H94N überlagern · Autorenabnahme abgeschlossen</title>
 <style>{style}</style></head><body><div class="page">
-<header><p class="kicker">PROTEINLABOR · V0.2b.2 · Starre Überlagerung und RMSD · Prüffassung</p>
-<p><strong>Autorenabnahme offen.</strong> Vier Gruppen mit genauer Bedienfolge und erwarteten Ergebnissen.</p>
-<p>Geprüft werden die neue separate Überlagerung, der Vergleich von Gerüst und Position 94, der PNG-Export, die RMSD-Erklärung und der Erhalt der Originalansichten. Ein berechneter Wert ersetzt keine tatsächlich sichtbare 3D-Prüfung.</p>
+<header><p class="kicker">PROTEINLABOR · V0.2b.2 · Starre Überlagerung und RMSD · Vom Autor freigegeben</p>
+<p><strong>Alle vier Autorenprüfgruppen am 05.12.2026 bestanden.</strong> „1–4 bestanden, V0.2b.2 freigegeben.“</p>
+<p>Die reale Autorenprüfung bestätigt die sichtbare separate Überlagerung, Rollenfarben und Strukturauswahl, den PNG-Export mit Quellen-/RMSD-Beschriftung, die verständliche RMSD-Erklärung und den Erhalt der Originalansichten und Lernnotizen. Die vier ursprünglichen Anweisungsgruppen bleiben unverändert als Archiv erhalten.</p>
 <div class="actions">{app_action}<button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
-<p class="small">Vollständig im Browser lesbar. App und Anleitung in zwei Tabs öffnen; etwa 8–10 Minuten. Der veröffentlichte Stand bleibt bis zur Freigabe V0.2b.1. Der PNG-Export gehört ausdrücklich zu dieser Abnahme.</p>
+<p class="small">Vollständig im Browser lesbar. Für einen erneuten Durchlauf App und Anleitung in zwei Tabs öffnen; etwa 8–10 Minuten. Der feste Codeversionslink erhält die geprüfte Datei mit ihrer damaligen Prüffassungskennung. Die leeren Kontrollkästchen bleiben als Teil der ursprünglichen Vorlage erhalten.</p>
 <nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span>{navigation}</nav></header>
-<main>{body}</main><footer>Quelle: <a href="{DOC_ROOT}docs/V0.2b.2_ABNAHME.md" target="_blank" rel="noopener noreferrer">V0.2b.2_ABNAHME.md im Reviewbranch</a>. Alle vier Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
+<main>{body}</main><footer>Quelle: <a href="{DOC_ROOT}docs/V0.2b.2_ABNAHME.md" target="_blank" rel="noopener noreferrer">V0.2b.2_ABNAHME.md im Repository</a>. Alle vier Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
 </div></body></html>'''
 TARGET.parent.mkdir(parents=True, exist_ok=True)
 TARGET.write_text(result)

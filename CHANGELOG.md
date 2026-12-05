@@ -1,8 +1,10 @@
 # Änderungsprotokoll
 
-## V0.2b.2 – starre CA2/H94N-Überlagerung, Prüffassung vom 05.12.2026
+## V0.2b.2 – starre CA2/H94N-Überlagerung, freigegeben am 05.12.2026
 
-**Autorenabnahme offen.** Öffentlicher Einstieg weiterhin V0.2b.1; eigener Reviewzweig.
+**Autorenfreigabe: „1–4 bestanden, V0.2b.2 freigegeben.“**
+Die öffentliche Startdatei übernimmt den abgenommenen Code mit ausschließlich
+geändertem Titel und Versionshinweis; das Versionsarchiv bleibt bytegleich.
 
 - Bewusst aufrufbare separate gemeinsame Ansicht mit blauem 3HS4 und
   kupferorangem 2H4N. Unveränderte Originalansichten behalten ihre Kameras,
@@ -26,8 +28,13 @@
 - Browser bestätigt Quellenprüfung, 0,293 Å / 257 Paare, Erklärung und Schließen.
   Layout bei 390, 560, 900 und 1348 px Rahmenbreite ohne horizontalen Überlauf.
   Bekannte Cloud-WebGL-Grenze bleibt: keine sichtbare 3D-/PNG-Abnahme behauptet.
-- Vollständige Browseranleitung mit vier offenen Gruppen und festen Links;
-  PNG ist diesmal ausdrücklich ein Autorenprüfschritt.
+- Die vollständige Browseranleitung erhält alle vier ursprünglichen Gruppen
+  bytegleich als Archiv. Der Autor hat anschließend alle vier realen Gruppen
+  einschließlich sichtbarer Überlagerung, Rollenfarben, Quellenwahl,
+  beschriftetem PNG, RMSD-Erklärung und unveränderten Originalansichten
+  bestätigt. Die historische Cloud-WebGL-Grenze bleibt dokumentiert.
+- V0.2b.3 mit geführter Mutationsuntersuchung ist als nächster separater
+  Entwicklungsschritt beauftragt; keine vorweggenommene Funktionsfreigabe.
 
 Details: [Prüfbericht](docs/V0.2b.2_PRUEFUNG.md),
 [Browseranleitung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/e87ca3a605d329c21eed3afa35839e4d234dd54b/docs/downloads/V0.2b.2_ABNAHME.html).

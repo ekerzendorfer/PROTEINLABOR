@@ -1,0 +1,48 @@
+{
+  "version": "V0.2b.2",
+  "date": "2026-12-05",
+  "status": "PASS",
+  "authorization": "1–4 bestanden, V0.2b.2 freigegeben.",
+  "review_commit": "beb5a4b63bfc7e2b7b41bb307d3d90073e3235c4",
+  "accepted_code_commit": "ce22ac707fb4a3300c346ab1219e79901047e3ce",
+  "archive_sha256": "f445e8a64187f14db0a5636dff865f5e80786022fb4a5210e7bb53a650402095",
+  "published_index_sha256": "4eaff36ffb9ad65b45724c7f62617be3b7c294b3fa50189708f69549c9bff47b",
+  "allowed_release_changes": [
+    {
+      "from": "<title>PROTEINLABOR V0.2b.2 – CA2/H94N ausrichten · Prüffassung</title>",
+      "to": "<title>PROTEINLABOR V0.2b.2</title>"
+    },
+    {
+      "from": "V0.2b.2 · CA2/H94N: Ausrichtung und RMSD · Prüffassung – Autorenabnahme offen",
+      "to": "V0.2b.2 · Vom Autor freigegeben"
+    }
+  ],
+  "all_script_blocks_byte_identical": true,
+  "preserved_existing_files": 248,
+  "preserved_version_archives": 13,
+  "changed_existing_files": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/V0.2b.2_ABNAHME.md",
+    "docs/V0.2b.2_PRUEFUNG.md",
+    "docs/downloads/V0.2b.2_ABNAHME.html",
+    "docs/v0.2b.2/build-guide.py",
+    "index.html"
+  ],
+  "acceptance_instruction_groups_byte_identical": true,
+  "acceptance_block_sha256": "e1ff99bc284b6bcb560776ba10496832549fcce84dd53672d9a2e48ba8cbd901",
+  "acceptance_markdown_sha256": "49348c5752ce619eb142458c00a5ddb1c38034cc16d632790c920de7c555f2c8",
+  "acceptance_html_sha256": "c0ab275a988aecd346169b312f96c1a342b78219b12c9ee626112d6f860cdad7",
+  "author_acceptance_includes": [
+    "visible original and aligned views",
+    "full/site view and visibility choices",
+    "actual PNG export including labels",
+    "method and 257 C-alpha RMSD interpretation",
+    "close/reopen, responsive layout and state preservation"
+  ],
+  "historical_cloud_webgl_limit_preserved": true,
+  "new_files": [
+    "docs/ARTIKELCHAT_UEBERGABE_V0.2b.2.md",
+    "docs/v0.2b.2/release-check.json"
+  ]
+}
