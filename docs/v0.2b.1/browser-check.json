@@ -1,0 +1,138 @@
+{
+  "checkedOn": "2026-12-05",
+  "userTimezone": "Europe/Vienna",
+  "status": "PASS_WITH_GPU_LIMITATION",
+  "method": "Direct cloud Chrome interactions, visible DOM and screenshots; layout through the unchanged final app in a real iframe. No app state injection or GPU workaround.",
+  "app": {
+    "codeCommit": "bd1e798ad76e4300070f465a976c5f9196ccc0ac",
+    "url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/bd1e798ad76e4300070f465a976c5f9196ccc0ac/versions/v0.2b.1/index.html",
+    "sha256": "eaee51ca7431394e3c3be2618463563c598573f3f84887f5d9b67ea25460cbcd",
+    "title": "PROTEINLABOR V0.2b.1 – CA2 und H94N vergleichen · Prüffassung",
+    "authorAcceptance": "open"
+  },
+  "publishedA4": {
+    "status": "PASS",
+    "mainCommit": "ad6dd8674f24c7e149007c267740018f8742dc8b",
+    "pullRequest": 9,
+    "pagesWorkflowRun": 47510491201,
+    "deploymentConclusion": "success",
+    "url": "https://ekerzendorfer.github.io/PROTEINLABOR/",
+    "observedTitle": "PROTEINLABOR V0.2a.4",
+    "observedBadge": "V0.2a.4 · Vom Autor freigegeben",
+    "guideUrl": "https://ekerzendorfer.github.io/PROTEINLABOR/docs/downloads/V0.2a.4_ABNAHME.html",
+    "observedGuide": "Autorenabnahme abgeschlossen; alle vier Prüfgruppen am 05.12.2026 bestanden."
+  },
+  "finalLiveSourceLoad": {
+    "status": "PASS",
+    "surface": "Final bd1e798 app in tests/v0.2b.1/layout.html",
+    "action": "Geprüftes CA2/H94N-Paar laden",
+    "proof": "Both immutable source downloads completed, byte/SHA checks and semantic validation passed, and both source cards appeared. The application separately reported unavailable 3D.",
+    "left": {
+      "entry": "3HS4",
+      "depositedResidues": 260,
+      "modeledResidues": 257,
+      "referenceRange": "P00918 4–260",
+      "residue94": "HIS A94",
+      "ligand": "AZM A701",
+      "zinc": "ZN A301"
+    },
+    "right": {
+      "entry": "2H4N",
+      "depositedResidues": 259,
+      "modeledResidues": 257,
+      "referenceRange": "P00918 4–260",
+      "residue94": "ASN A94",
+      "ligand": "AZM A264",
+      "zinc": "ZN A262"
+    },
+    "observedStatus": "Referenzpaar geprüft: links 3HS4, rechts 2H4N. Links: 3D derzeit nicht verfügbar; rechts: 3D derzeit nicht verfügbar. Keine Zuordnung zu deiner Eingabesequenz.",
+    "honestFailureControls": [
+      "Position-94 button disabled",
+      "Full-view button disabled",
+      "Camera coupling disabled",
+      "PNG buttons disabled",
+      "Source cards preserved",
+      "Final cards say Auswahl, not a successful 3D rendering claim"
+    ]
+  },
+  "learningContinuity": {
+    "status": "PASS_ON_PRECEDING_UI_COPY",
+    "checkedCommit": "447a714318c678e50257da071dacdb4dc2c14fab",
+    "observed": [
+      "Medical AZM introduction visible in step 1",
+      "AZM portrait, exact neutral SMILES and MOLLAB-PRO link visible in step 2",
+      "Synthetic hypothesis retained across function → comparison → function navigation",
+      "Synthetic note cleared after checking"
+    ],
+    "finalContinuityEvidence": "The subsequent final changes only clarified entry/import/display-failure wording. The accepted learning-area HTML, AZM CSS/JS and general association function are byte-identical by scope-check.json; the final focused suite also checks note preservation."
+  },
+  "layout": {
+    "status": "PASS",
+    "url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/bd1e798ad76e4300070f465a976c5f9196ccc0ac/tests/v0.2b.1/layout.html",
+    "state": "Comparison open, both source cards populated, source-help disclosure expanded and 3D-unavailable messages visible.",
+    "widths": [
+      {
+        "frameCSSWidth": 390,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "actions": "stacked",
+        "viewers": "stacked"
+      },
+      {
+        "frameCSSWidth": 560,
+        "clientWidth": 545,
+        "scrollWidth": 545,
+        "actions": "stacked",
+        "viewers": "stacked"
+      },
+      {
+        "frameCSSWidth": 900,
+        "clientWidth": 885,
+        "scrollWidth": 885,
+        "actions": "side by side",
+        "viewers": "stacked"
+      },
+      {
+        "frameCSSWidth": 1348,
+        "clientWidth": 1333,
+        "scrollWidth": 1333,
+        "actions": "side by side",
+        "viewers": "side by side"
+      }
+    ],
+    "note": "The 15 px difference is the iframe document vertical scrollbar. No horizontal document overflow at any measured width. Screenshot and DOM rectangles inspected; this is not GPU pixel validation."
+  },
+  "acceptanceGuide": {
+    "status": "PASS",
+    "commit": "f4f55deb7b1ee12d3501f1b431324eb59ae71192",
+    "url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/review/proteinlabor-v0.2b.1/docs/downloads/V0.2b.1_ABNAHME.html",
+    "title": "PROTEINLABOR V0.2b.1 – CA2 und H94N vergleichen · Autorenabnahme offen",
+    "sha256": "5603dd504cf4283752a64aaa7020309dca22ac8cff44141b81f1a5ab44cf6c2d",
+    "markdownSha256": "a58bb86aa1269d8075412210bdbeb81075e173a8bb51c7e120fd8413d5dbbc0a",
+    "groups": 4,
+    "uncheckedEnabledCheckboxes": 4,
+    "testedAnchors": [
+      "pruefung-4",
+      "pruefung-1"
+    ],
+    "appLinkMatchesFinalCommit": true,
+    "clientWidth": 1348,
+    "scrollWidth": 1348,
+    "printButtonPresent": true,
+    "downloadRequired": false
+  },
+  "gpu": {
+    "status": "BLOCKED_BY_REMOTE_WEBGL_ENVIRONMENT",
+    "observedError": "TypeError: Cannot read properties of null (reading 'getParameter') at Renderer.initGL",
+    "renderer": "Pinned 3Dmol.js 3.0.0",
+    "samePreviouslyObservedObstacle": true,
+    "notClaimed": [
+      "Successful real GPU rendering",
+      "Visual recognition of HIS94 versus ASN94",
+      "Physical mouse/trackpad rotation and zoom coupling with visible molecules",
+      "Rendered PNG output"
+    ],
+    "separateEvidence": "13/13 focused tests use the actual pinned parser, CPU geometry, camera methods and actual Web Crypto, with simulated DOM/network/GPU. Author acceptance on the real device remains open."
+  },
+  "remainingAuthorGate": "Four defined acceptance groups with actually visible molecules; no V0.2b.1 main publication before explicit author acceptance."
+}
