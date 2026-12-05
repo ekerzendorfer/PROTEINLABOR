@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROTEINLABOR V0.2a.3 – Layoutprüfung</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:16px; font:15px/1.45 system-ui,sans-serif; color:#20333e; }
+  h1 { font-size:20px; margin:0 0 8px; }
+  .tools { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:12px 0; }
+  label { display:grid; gap:4px; }
+  select,button { padding:7px; font:inherit; }
+  #stage { overflow:auto; max-height:72vh; border:2px solid #52616c; background:#edf2f5; }
+  iframe { display:block; height:1800px; border:0; background:white; }
+  pre { background:#f4f7f9; padding:12px; white-space:pre-wrap; overflow-wrap:anywhere; }
+</style>
+<h1>Layoutprüfung von Fachbegleitung und Schemaskizzen</h1>
+<p>Die echte App läuft unverändert im Rahmen. Die gewählte Rahmenbreite ist ihr CSS-Viewport;
+  damit lassen sich beide Seiten des 900-Pixel-Umbruchs ohne Browser-Emulation prüfen.
+  In der App <b>Struktur &amp; Funktion</b> öffnen und bei Bedarf den Referenzkomplex laden.</p>
+<div class="tools">
+  <label for="version">Fassung
+    <select id="version">
+      <option value="v0.2a.3">V0.2a.3 – Fachbegleitung</option>
+      <option value="v0.2a.2">V0.2a.2 – abgenommene Basis</option>
+    </select>
+  </label>
+  <label for="width">Breite in CSS-Pixeln
+    <select id="width">
+      <option>390</option><option>760</option><option>761</option><option>560</option><option>700</option><option>701</option><option>900</option><option>901</option>
+      <option selected>1348</option><option>1900</option><option>2560</option>
+    </select>
+  </label>
+  <button id="measure" type="button">Sichtbare Flächen messen</button>
+</div>
+<div id="stage"><iframe id="app" title="PROTEINLABOR in gewählter Breite"
+  src="../../versions/v0.2a.3/index.html" style="width:1348px"></iframe></div>
+<pre id="result" role="status">Einen Arbeitsbereich öffnen und dann messen.</pre>
+<script>
+  const frame=document.getElementById('app');
+  const output=document.getElementById('result');
+  function measure() {
+    const doc=frame.contentDocument;
+    if (!doc?.querySelector('.complexWorkspace')) { output.textContent='App wird geladen.'; return; }
+    const rect=selector=>{
+      const element=doc.querySelector(selector), box=element?.getBoundingClientRect();
+      return box?{x:box.x,y:box.y,width:box.width,height:box.height,bottom:box.bottom}:null;
+    };
+    const scene=rect('.complexScene'), controls=rect('.complexControls');
+    const rows={version:document.getElementById('version').value,
+      viewportWidth:doc.documentElement.clientWidth,scrollWidth:doc.documentElement.scrollWidth,
+      workspace:rect('.complexWorkspace'),scene,controls,host:rect('#complexViewerHost'),
+      guide:rect('#ca2Guide'),guidePanel:rect('#ca2GuidePanel'),science:rect('#guideScience'),scienceContent:rect('.ca2ScienceContent'),explanation:rect('#guideExplanation'),diagrams:[rect('.ca2ScienceFigures figure:first-child'),rect('.ca2ScienceFigures figure:last-child')],scienceOpen:doc.getElementById('guideScience')?.open,researchOpen:doc.getElementById('guideResearch')?.open,guideTitle:doc.getElementById('guideStepTitle')?.textContent,
+      visibleSteps:[0,1,2,3].filter(i=>doc.getElementById('guideStep'+i)?.getClientRects().length),
+      viewer:rect('#viewerWT'),placeholder:rect('#complexViewerPlaceholder'),
+      sceneBottomDifference:scene&&controls?scene.bottom-controls.bottom:null,
+      referenceStatus:doc.getElementById('complexStatus')?.textContent};
+    output.textContent=JSON.stringify(rows,null,2);
+  }
+  document.getElementById('width').addEventListener('change',event=>{
+    frame.style.width=event.target.value+'px';
+    requestAnimationFrame(()=>requestAnimationFrame(measure));
+  });
+  document.getElementById('version').addEventListener('change',event=>{
+    frame.src='../../versions/'+event.target.value+'/index.html';
+    output.textContent='App wird geladen.';
+  });
+  document.getElementById('measure').addEventListener('click',measure);
+</script>
+</html>

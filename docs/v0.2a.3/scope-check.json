@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-05",
+  "status": "PASS",
+  "scope": "Static content and markup revision; no new computational test suite",
+  "approved_main_commit": "3dc2a33346beb5525b2085e30fac03732abd79da",
+  "candidate_code_commit": "663962a827e0a287e51bbfbcd320c956f8dcf25c",
+  "candidate": {
+    "path": "versions/v0.2a.3/index.html",
+    "sha256": "fb55abc8ece862ab1889d3d1e347bce1c3e9f1ba7b75d5959c8c15f1b0c18cfe"
+  },
+  "approved_parent": {
+    "path": "versions/v0.2a.2/index.html",
+    "sha256": "07cf946ba7be1e677fc2ce429f7e0f59676727458ee9845446cb4eef92919269"
+  },
+  "released_root": {
+    "path": "index.html",
+    "sha256": "fcfe7d8d934a856fe7842c2dc8d40a3b2cd79de45631302a8e5ab12cd2a5cf7a",
+    "byte_identical_to_main": true
+  },
+  "archives": [
+    {
+      "path": "versions/original-f537b61/index.html",
+      "sha256": "3a084e85540e187860b0cf6ee137faed33751ba3bae6a83a5a15bf859415b2eb",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "versions/v0.1b.1/index.html",
+      "sha256": "52e657d9c2bb453bbebb7c99c05f3ec3460ef718c4de7081c21255b9b7d2f3a2",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "versions/v0.1b.2/index.html",
+      "sha256": "a02d3475a342cf5624f13b60c438fc0c0bca446831e81537623a45bd1ef73a63",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "versions/v0.1b.3-c1/index.html",
+      "sha256": "9a4b708eeae1d119e48769290e6419dbfe1a9c834b1eac9f830962b7ad574417",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "versions/v0.1b.3/index.html",
+      "sha256": "26732a6e115d3e8af5d7997566f053a072e725e05c8d998c4ffbe5b6985c58b0",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "versions/v0.1b.4/index.html",
+      "sha256": "87cbbe1b0d7a510fedaf5ec4e2f9940cdec9afde7931ce675f85ad64f7abb00a",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "versions/v0.2a.1-d1/index.html",
+      "sha256": "de86643f7f94157c5eeb70f23ca482250028605a1ed55fb40ebb8e1fed3050ba",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "versions/v0.2a.1/index.html",
+      "sha256": "8e40156b6ffbaa386bc9f1350138b78f41701ab3c4dfb10fe77126de15d664a0",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "versions/v0.2a.2/index.html",
+      "sha256": "07cf946ba7be1e677fc2ce429f7e0f59676727458ee9845446cb4eef92919269",
+      "byte_identical_to_main": true
+    }
+  ],
+  "historical_files": {
+    "selection": "All files tracked under docs/ and tests/ at approved_main_commit",
+    "count": 165,
+    "docs": 78,
+    "tests": 87,
+    "all_byte_identical_to_main": true,
+    "sorted_path_and_sha256_manifest_digest": "53b80486180d2fcf843afb8a5f6fb941b0c08080ccaa77dcd441d2e23ec420d5",
+    "manifest_encoding": "UTF-8; each sorted path followed by NUL, its SHA-256, and LF"
+  },
+  "delta": {
+    "complete_delta_verified": true,
+    "method": "Remove the explicitly bounded new CSS, replace guideStep3 with the approved parent block, restore title and first version badge, normalize version labels and storage prefix; resulting complete HTML is byte-identical to parent.",
+    "allowed_regions": [
+      "Document title",
+      "First version badge",
+      "V0.2a.3 labels and storage prefix",
+      "New school-explanation CSS block before unchanged D1 sizing block",
+      "guideStep3 markup"
+    ],
+    "new_css_sha256": "07ff56a63e4b2f18d9727d0d7324a9e18121be603bf507d715faf3a5a93b117b",
+    "guide_step3_sha256": "338db7a51de1b4597d1bb292d9f9af365d4aa82ed4f04c1305aecc760a76eb02"
+  },
+  "scripts": {
+    "count": 2,
+    "external_script_identical": true,
+    "all_scripts_identical_after_normalization": true,
+    "changed_lines_only": [
+      "STORAGE_PREFIX v02a2 to v02a3",
+      "Version in learning-navigation comment",
+      "Version in learning-note report heading"
+    ],
+    "new_evaluation_camera_or_event_logic": false
+  },
+  "root_reported_markup_validation": {
+    "candidate_sha256": "fb55abc8ece862ab1889d3d1e347bce1c3e9f1ba7b75d5959c8c15f1b0c18cfe",
+    "unique_ids": 151,
+    "unresolved_dom_references": 0,
+    "xml_valid_svg_count": 2,
+    "attribution": "Root structural validation of this candidate; no additional CPU suite executed for this scope report"
+  },
+  "limits": [
+    "This report proves file identity and the declared source delta. It does not assert browser pixels, GPU rendering, PNG contents or author acceptance.",
+    "V0.2a.3 author acceptance remains open. The previously approved V0.2a.2 remains the published root."
+  ]
+}

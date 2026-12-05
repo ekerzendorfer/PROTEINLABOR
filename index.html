@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PROTEINLABOR V0.2a.2</title>
+  <title>PROTEINLABOR V0.2a.3</title>
 
   <!-- 3Dmol.js -->
   <script async src="https://cdn.jsdelivr.net/npm/3dmol@3.0.0/build/3Dmol-min.js" integrity="sha256-qIbiSUQxDOqBEZFSCe+ywSRuMnhYqJitVqyQ/MwxQFM=" crossorigin="anonymous"></script>
@@ -112,6 +112,38 @@
     .ca2Guide details { margin-top:10px; }
     .ca2Guide summary { cursor:pointer; }
     @media (max-width: 700px) { .ca2GuideStep { grid-template-columns:1fr; gap:8px; } .ca2GuideTop button { width:100%; } }
+    /* V0.2a.3: self-contained school explanation; no viewer or state changes. */
+    #guideScience { grid-column:1 / -1; min-width:0; margin-top:0; border:1px solid #bdd1d9; border-radius:12px; background:white; }
+    #guideScience > summary { padding:13px 15px; font-weight:650; color:#204e5e; }
+    .ca2ScienceTeaser { display:block; margin:4px 0 0 18px; font-size:13px; font-weight:400; color:#45616d; line-height:1.45; }
+    .ca2ScienceContent { max-width:980px; margin:0 auto; padding:0 18px 18px; color:#20333e; }
+    .ca2ScienceContent h5 { margin:20px 0 7px; font-size:16px; line-height:1.4; }
+    .ca2ScienceContent p { font-size:15px; line-height:1.6; }
+    .ca2ScienceLead { border-left:3px solid #207c91; padding-left:12px; }
+    .ca2ScienceEquation { margin:14px 0; padding:12px; border-radius:8px; background:#edf6f8; text-align:center; }
+    .ca2ScienceEquation p { margin:4px 0; font-size:clamp(15px,2.1vw,20px); font-weight:650; }
+    .ca2ScienceEquation span { font-size:12px; color:#45616d; }
+    .ca2ScienceFigures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:16px 0 8px; }
+    .ca2ScienceFigures figure { min-width:0; margin:0; padding:12px; border:1px solid #cad9df; border-radius:10px; background:#fcfdfe; }
+    .ca2ScienceFigures h6 { font-size:15px; line-height:1.4; margin:0; }
+    .ca2ScienceFigures h6 span { display:block; margin-top:3px; color:#526772; font-weight:400; font-size:13px; }
+    .ca2ScienceFigures svg { display:block; width:100%; max-width:370px; height:auto; margin:10px auto 0; overflow:visible; }
+    .ca2ScienceFigures figcaption, .ca2ScienceCaption { font-size:13px !important; line-height:1.5; color:#435d69; }
+    .ca2ScienceFigures svg text { font-family:system-ui,-apple-system,Segoe UI,sans-serif; text-anchor:middle; }
+    .ca2ScienceFigures .znBond { stroke:#7c3aed; stroke-width:3; stroke-linecap:round; }
+    .ca2ScienceFigures .hisBox { fill:#edf2f5; stroke:#9aafb9; }
+    .ca2ScienceFigures .hisSelected { fill:#e7f2ce; stroke:#65a30d; }
+    .ca2ScienceFigures .hisText { fill:#20333e; font-size:17px; }
+    .ca2ScienceSource { font-size:12px; white-space:nowrap; }
+    .ca2ScienceContent a { color:#075d75; text-underline-offset:2px; }
+    #guideResearch { border-top:1px solid #d5e4eb; border-bottom:1px solid #d5e4eb; padding:11px 0; margin:18px 0; }
+    #guideResearch > summary { font-weight:650; color:#204e5e; }
+    .ca2ScienceLimit { padding:12px 14px; background:#f4f7f9; border-radius:8px; }
+    .ca2ScienceSources { margin-top:16px; padding-top:12px; border-top:1px solid #d5e4eb; }
+    .ca2ScienceSources p, .ca2ScienceSources li { font-size:12px; line-height:1.6; }
+    .ca2ScienceSources ol { padding-left:20px; margin:8px 0 0; }
+    .ca2ScienceSources li { margin:5px 0; scroll-margin-top:15px; overflow-wrap:anywhere; }
+    @media (max-width:760px) { .ca2ScienceFigures { grid-template-columns:1fr; } .ca2ScienceContent { padding:0 12px 14px; } }
     /* Let the reference view use the control column's height on wide screens.
        Absolute children keep canvas pixel sizes out of intrinsic grid sizing. */
     @media (min-width: 901px) {
@@ -144,7 +176,7 @@
 <body>
   <h1>PROTEINLABOR – CHEMIE mit KI</h1>
   <div class="sub">
-    <span class="pill">V0.2a.2 · Vom Autor freigegeben</span>
+    <span class="pill">V0.2a.3 · Vom Autor freigegeben</span>
     <span class="pill">Sequenz, Struktur und Funktion untersuchen</span><br/>
     Wähle den Bereich für deine Frage. Du kannst jederzeit wechseln; dein Arbeitsstand bleibt dabei erhalten.
   </div>
@@ -445,13 +477,67 @@
           <div id="guideStep3" class="ca2GuideStep" hidden>
             <div>
               <p>Vergleiche deine Vermutung mit deiner Beobachtung. Begründe, wie AZM die Enzymfunktion beeinflussen kann, und nenne eine Aussage, die dieses Bild allein nicht erlaubt.</p>
-              <details id="guideScience"><summary>Fachwissen zum Gegenprüfen</summary>
-                <p>In dieser Referenz koordinieren His94, His96, His119 und der Sulfonamid-Stickstoff von AZM das Zn. Die Literatur erklärt die Hemmung damit, dass AZM das für die Katalyse benötigte Zn-gebundene Wasser/Hydroxid verdrängt. Der Ablauf dieser Verdrängung ist in der statischen Ansicht nicht zu sehen.</p>
-                <p>Die Ansicht misst weder Hemmstärke noch Enzymaktivität und berechnet keine Wirkung einer Mutation. Geometrische O/N-Nähe allein weist keine Wasserstoffbrücke nach.</p>
-                <p class="hint">Zusätzliches Fachwissen aus <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2765883/" target="_blank" rel="noopener noreferrer">Sippel et al. (2009)</a>; Referenzsequenz: <a href="https://www.uniprot.org/uniprotkb/P00918/entry" target="_blank" rel="noopener noreferrer">UniProt P00918</a>. Welche Messung bräuchtest du, um die Hemmstärke zu bestimmen?</p>
-              </details>
+              <p class="hint">Die Fachbegleitung unter deinem Notizfeld erklärt die Zusammenhänge direkt hier – mit einer Skizze und einem freiwilligen Forscherblick.</p>
             </div>
             <div><label for="guideExplanation">Meine Begründung und ihre Grenze</label><textarea id="guideExplanation" maxlength="2000" placeholder="Meine Beobachtung stützt …; aus dem Bild allein folgt jedoch nicht …"></textarea><p class="hint">Die App bewertet deine Texte nicht als richtig oder falsch. Besprich deine Begründung und die Aussagegrenze im Unterricht.</p></div>
+            <details id="guideScience"><summary>Fachwissen zum Gegenprüfen<span class="ca2ScienceTeaser">Wie ein kleines Molekül ein Enzym bremsen kann · kurz erklärt, mit Skizze · etwa 3 Minuten</span></summary>
+              <article class="ca2ScienceContent" aria-label="CA2 und Acetazolamid verständlich erklärt">
+                <h5>Was hat das mit deiner Atmung zu tun?</h5>
+                <p class="ca2ScienceLead">In deinen Zellen entsteht CO₂. Das Blut bringt es zur Lunge; dabei wird es zu einem großen Teil als <b>Hydrogencarbonat</b> transportiert. Carbonanhydrasen in roten Blutkörperchen beschleunigen die Umwandlung. Eine davon ist die menschliche <b>Carbonanhydrase II – CA2</b>. <a class="ca2ScienceSource" href="#ca2Source1" aria-label="Quelle 1: CO2-Umwandlung in roten Blutkörperchen">[1]</a></p>
+                <div class="ca2ScienceEquation"><span>Die Gesamtreaktion von CA2</span><p>CO₂ + H₂O ⇌ HCO₃⁻ + H⁺</p></div>
+                <p>HCO₃⁻ heißt Hydrogencarbonat. H⁺ steht hier für ein Proton in wässriger Lösung. Der Doppelpfeil bedeutet: Beide Richtungen sind möglich. CA2 beschleunigt die Reaktion, wird dabei nicht verbraucht und verschiebt das Gleichgewicht nicht.</p>
+                <h5>Zink macht Wasser reaktionsbereit</h5>
+                <p>Im <b>aktiven Zentrum</b>, der Reaktionsstelle des Enzyms, binden drei Histidinreste ein <b>Zn²⁺-Ion</b>: His94, His96 und His119. Ein „Rest“ ist hier ein eingebauter Aminosäurebaustein. Jeder bindet über ein Stickstoffatom an das Metallion; das nennt man <b>Koordination</b>.</p>
+                <p>Ohne Hemmstoff bindet außerdem Wasser an Zn. Dadurch kann es leichter ein Proton abgeben. Das gebundene OH⁻ reagiert mit CO₂ in einer benachbarten Tasche zu Hydrogencarbonat. CO₂ bindet dabei nicht direkt an Zn. <a class="ca2ScienceSource" href="#ca2Source2" aria-label="Quelle 2: Reaktionsstelle und CO2-Lage">[2]</a></p>
+                <div class="ca2ScienceFigures">
+                  <figure><h6>Ohne Hemmstoff<span>Mechanismusschema</span></h6>
+                    <svg viewBox="0 0 330 230" role="img" aria-labelledby="science-water-title science-water-desc" xmlns="http://www.w3.org/2000/svg">
+                    <title id="science-water-title">Ohne Hemmstoff: schematische Bindungspartner des Zinks</title><desc id="science-water-desc">Drei Histidinreste binden über Stickstoff an Zink. Als weiterer Partner bindet ein Sauerstoffatom von Wasser beziehungsweise Hydroxid. Dies ist Mechanismuswissen, kein zweiter Zustand aus 3HS4. Flache Skizze ohne maßstäbliche räumliche Geometrie.</desc>
+                    <g class="znBond"><line x1="132" y1="105" x2="94" y2="67"/><line x1="132" y1="139" x2="95" y2="175"/><line x1="158" y1="99" x2="179" y2="43"/><line x1="174" y1="122" x2="254" y2="122"/></g>
+                    <rect class="hisSelected" x="25" y="33" width="94" height="34" rx="8"/><text class="hisText" x="72" y="56">His94</text>
+                    <rect class="hisBox" x="25" y="175" width="94" height="34" rx="8"/><text class="hisText" x="72" y="198">His96</text>
+                    <rect class="hisBox" x="143" y="9" width="94" height="34" rx="8"/><text class="hisText" x="190" y="32">His119</text>
+                    <circle cx="272" cy="122" r="18" fill="#c73636"/><text x="272" y="128" font-size="19" fill="white">O</text><text x="272" y="164" font-size="16" fill="#20333e">H₂O / OH⁻</text>
+                    <circle cx="150" cy="122" r="24" fill="#7c3aed"/><text x="150" y="129" font-size="21" font-weight="650" fill="white">Zn²⁺</text>
+                  </svg>
+                    <figcaption>Wasser beziehungsweise Hydroxid bindet über <b>O</b>. Die beiden Formeln bezeichnen unterschiedliche Protonierungszustände an demselben Platz.</figcaption>
+                  </figure>
+                  <figure><h6>Mit AZM<span>Referenz 3HS4</span></h6>
+                    <svg viewBox="0 0 330 230" role="img" aria-labelledby="science-azm-title science-azm-desc" xmlns="http://www.w3.org/2000/svg">
+                    <title id="science-azm-title">AZM am Zink: Zuordnung der Bindungspartner wie in 3HS4</title><desc id="science-azm-desc">Drei Histidinreste binden über Stickstoff an Zink. Als weiterer Partner bindet das Stickstoffatom der Sulfonamidgruppe von AZM; an diesem Platz ist kein Wasser gezeichnet. Flache Skizze ohne maßstäbliche räumliche Geometrie.</desc>
+                    <rect x="233" y="76" width="78" height="98" rx="13" fill="#e6f4f5" stroke="#42808c"/><g class="znBond"><line x1="132" y1="105" x2="94" y2="67"/><line x1="132" y1="139" x2="95" y2="175"/><line x1="158" y1="99" x2="179" y2="43"/><line x1="174" y1="122" x2="254" y2="122"/></g>
+                    <rect class="hisSelected" x="25" y="33" width="94" height="34" rx="8"/><text class="hisText" x="72" y="56">His94</text>
+                    <rect class="hisBox" x="25" y="175" width="94" height="34" rx="8"/><text class="hisText" x="72" y="198">His96</text>
+                    <rect class="hisBox" x="143" y="9" width="94" height="34" rx="8"/><text class="hisText" x="190" y="32">His119</text>
+                    <text x="272" y="97" font-size="16" fill="#204e5e">AZM</text><circle cx="272" cy="122" r="18" fill="#2455c7"/><text x="272" y="128" font-size="19" fill="white">N</text>
+                    <circle cx="150" cy="122" r="24" fill="#7c3aed"/><text x="150" y="129" font-size="21" font-weight="650" fill="white">Zn²⁺</text>
+                  </svg>
+                    <figcaption>Der Hemmstoff bindet über das <b>N seiner Sulfonamidgruppe</b>. AZM ist nur als beschrifteter Molekülteil vereinfacht dargestellt.</figcaption>
+                  </figure>
+                </div>
+                <p class="ca2ScienceCaption"><b>Bindungspartner schematisch.</b> Das reale Zentrum ist räumlich; Winkel und Größen sind hier nicht maßstabsgetreu. Links: zusätzliches Mechanismuswissen. Rechts: Zuordnung wie im 3HS4-Komplex. Keine zeitliche Aufnahme des Bindungsvorgangs. His94 ist wie in der App grün hervorgehoben.</p>
+                <h5>Was verändert Acetazolamid?</h5>
+                <p><b>Acetazolamid (AZM)</b> bindet mit seinem Sulfonamid-Stickstoff an Zn und verdrängt das dort benötigte Wasser/Hydroxid. So beeinträchtigt es die Reaktionsstelle, ohne dafür das ganze Protein entfalten zu müssen. Diese Erklärung stammt aus der Literatur. In unserer Struktur siehst du den bereits gebundenen Zustand. <a class="ca2ScienceSource" href="#ca2Source3" aria-label="Quelle 3: Acetazolamid und die Originaluntersuchung">[3]</a></p>
+                <h5>Was wurde bei 3HS4 tatsächlich gemessen?</h5>
+                <p>Sippel und Mitarbeitende bestimmten 2009 die CA2–AZM-Struktur durch <b>Röntgenbeugung</b> mit 1,1 Å Auflösung. 1 Å entspricht 0,1 nm. Die Ansicht zeigt ein aus Messdaten abgeleitetes Atommodell, keine Filmaufnahme arbeitender Moleküle. Unsere Auswahl enthält Protein A, AZM A701 und Zn A301. <a class="ca2ScienceSource" href="#ca2Source4" aria-label="Quelle 4: Strukturdatensatz 3HS4">[4]</a></p>
+                <details id="guideResearch"><summary>Forscherblick: Was die Studie zusätzlich zeigte</summary>
+                  <p>Neben dem AZM im aktiven Zentrum fanden die Forschenden <b>Glycerol</b> in dessen Nachbarschaft und zwei weitere AZM-Moleküle an der Proteinoberfläche. Diese zusätzlichen Moleküle gehören nicht zur vereinfachten Lernansicht. Die Bindungsweise von AZM am Zink war bereits bekannt; die hochaufgelöste Struktur lieferte zusätzliche räumliche Einzelheiten. <a class="ca2ScienceSource" href="#ca2Source3" aria-label="Quelle 3: Zusätzliche Befunde der Studie">[3]</a></p>
+                  <p>Die Nachbarschaft von AZM und Glycerol brachte die Autoren auf eine Forschungsidee: Könnten veränderte Hemmstoffe diesen Platz nutzen und bestimmte Mitglieder der Carbonanhydrase-Familie gezielter ansprechen? Das ist ein Ansatz für weitere Untersuchungen. Ein neues, klinisch geprüftes Medikament wurde damit nicht nachgewiesen.</p>
+                </details>
+                <div class="ca2ScienceLimit"><p><b>Was bleibt offen?</b> Violette Linien zeigen dokumentierte Koordination. Optionale petrolfarbene O/N-Linien zeigen kurze Abstände, allein keinen Wasserstoffbrückennachweis. Das Bild liefert keine Hemmstärke, keine gemessene Enzymaktivität und keine berechnete Mutationswirkung.</p>
+                  <p>Welche deiner Beobachtungen stützt die Erklärung – und welche zusätzliche Messung wäre für eine weitergehende Aussage nötig?</p>
+                  <p><a href="#guideExplanation">Meine Begründung ergänzen</a></p>
+                </div>
+                <div class="ca2ScienceSources"><p><b>Quellen zum freiwilligen Weiterlesen</b> · Die Erklärung oben ist ohne diese englischen Originaltexte verständlich.</p>
+                  <ol>
+                    <li id="ca2Source1"><a href="https://pubmed.ncbi.nlm.nih.gov/6814190/" target="_blank" rel="noopener noreferrer">Wistrand (1981)</a>: CO₂-Umwandlung in menschlichen roten Blutkörperchen.</li>
+                    <li id="ca2Source2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2576554/" target="_blank" rel="noopener noreferrer">Domsic et al. (2008)</a>: CO₂ in der Reaktionsstelle.</li>
+                    <li id="ca2Source3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2765883/" target="_blank" rel="noopener noreferrer">Sippel et al. (2009)</a>: Originaluntersuchung von CA2 mit AZM.</li>
+                    <li id="ca2Source4"><a href="https://www.rcsb.org/structure/3HS4" target="_blank" rel="noopener noreferrer">RCSB PDB 3HS4</a>: experimenteller Strukturdatensatz. <a href="https://www.uniprot.org/uniprotkb/P00918/entry" target="_blank" rel="noopener noreferrer">UniProt P00918</a>: Referenzsequenz.</li>
+                  </ol>
+                </div>
+              </article>
+            </details>
           </div>
           <div class="ca2GuideNavigation"><button id="btnGuidePrev" disabled>Zurück</button><span id="guidePosition" class="small">Schritt 1 von 4 · Orientieren → Vermuten → Untersuchen → Begründen</span><button id="btnGuideNext">Weiter</button></div>
           <div id="guideViewStatus" class="feedback" role="status" aria-live="polite"></div>
@@ -572,7 +658,7 @@ const DEFAULTS = {
 /** =========================
  *  localStorage helpers
  *  ========================= */
-const STORAGE_PREFIX = "chemki.proteinlab.v02a2.";
+const STORAGE_PREFIX = "chemki.proteinlab.v02a3.";
 const STORAGE_KEYS = Object.freeze(["workspace", "dna", "protein", "fastaWT", "fastaMut", "pdbWT", "pdbMut", "learning"]);
 const memoryStore = new Map();
 function storageUnavailable() {
@@ -1959,7 +2045,7 @@ function wireComplexUI() {
 }
 
 
-/* V0.2a.2: learning navigation and notes never load or redraw a molecule. */
+/* V0.2a.3: learning navigation and notes never load or redraw a molecule. */
 const CA2_GUIDE_FIELDS = {hypothesis:'guideHypothesis',observation:'guideObservation',explanation:'guideExplanation'};
 const CA2_GUIDE_TITLES = ['Orientieren','Vermuten','Untersuchen','Begründen'];
 const ca2GuideState = {active:false,step:0,hypothesis:'',observation:'',explanation:''};
@@ -1987,7 +2073,7 @@ function resetCA2Guide(active=false) {
 }
 function ca2GuideReport() {
   const note=key=>ca2GuideState[key].trim() || '(noch keine eigene Notiz)';
-  return ['PROTEINLABOR V0.2a.2 – CA2-Lernnotizen',
+  return ['PROTEINLABOR V0.2a.3 – CA2-Lernnotizen',
     'Referenzbeispiel: experimentelle Röntgenstruktur 3HS4, Proteinkette A, AZM A701, Zn A301.',
     'Eigene Einträge; keine automatische fachliche Bewertung.',
     '', 'MEINE VERMUTUNG',note('hypothesis'),'', 'MEINE BEOBACHTUNG',note('observation'),'',
