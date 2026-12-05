@@ -1,0 +1,222 @@
+{
+  "status": "PASS",
+  "node": "v24.22.3",
+  "exitCode": 0,
+  "error": null,
+  "testFiles": [
+    "tests/v0.2b.1/pair-risk.test.cjs",
+    "tests/v0.2b.2/lifecycle.test.cjs",
+    "tests/v0.2b.2/math.test.cjs"
+  ],
+  "sources": [
+    {
+      "path": "data/ca2-h94n-v1/2H4N.pdb",
+      "sha256": "7ed9d71f2028945818e2cea210d3da2713859c8fd2924ba3f46885e32bba6067"
+    },
+    {
+      "path": "data/ca2-h94n-v1/3HS4.pdb",
+      "sha256": "318c38f8cac9a06b3a42f9f9b1017421668f895621300b8d20abb3cdb254b6bb"
+    },
+    {
+      "path": "data/ca2-h94n-v1/manifest.json",
+      "sha256": "cc11edacab452001979e63669ef7c204302b0706bf1ff522b587f3660ce37c86"
+    },
+    {
+      "path": "docs/v0.2b.2/science/ca2_h94n_fit.py",
+      "sha256": "794eb423fd1a8a9c0aad8618357644d4dad4e61adadf7d968401f16ec8339442"
+    },
+    {
+      "path": "docs/v0.2b.2/science/numeric-oracle.json",
+      "sha256": "9a123043121fe3a499888502af64ae6ac56520706002befe4d4937e00815e8f0"
+    },
+    {
+      "path": "tests/v0.1b.2/fixtures.cjs",
+      "sha256": "2125e1ff7c28e5f851e2c5c28767316da3e1d98c15e5e2eb46718a61dcfde42b"
+    },
+    {
+      "path": "tests/v0.1b.2/harness.cjs",
+      "sha256": "313964f5143fe4b1dba3e9f2df57780c932d89c45a4ff8e809dcf621da54a237"
+    },
+    {
+      "path": "tests/v0.1b.2/support.cjs",
+      "sha256": "e212d683a55a37a45e0bc09afe33d7996b60ecc2127c8b23c152cc04185cacca"
+    },
+    {
+      "path": "tests/v0.1b.3-c1/geometry-support.cjs",
+      "sha256": "05362d16f66f6385cea5c1d87ce7bdc9307390f537c85f7d4e142e33412b695c"
+    },
+    {
+      "path": "tests/v0.1b.3-c1/support.cjs",
+      "sha256": "3178ebaee6ce8ce2be01ba5b25502270e0d1d87cb6b3c436521da8e71b837bc4"
+    },
+    {
+      "path": "tests/v0.1b.3/support.cjs",
+      "sha256": "a950d08f2f97994d72c9646433300a7d8da3a25dbb16df2ca64be701d636f8d0"
+    },
+    {
+      "path": "tests/v0.1b.4/support.cjs",
+      "sha256": "10e6b5f3c3c935ea46d2a86c6712ec4901958ba3072256bcb505cecdbe47757f"
+    },
+    {
+      "path": "tests/v0.2a.1-d1/support.cjs",
+      "sha256": "2ba5f713fbd656f78680cc4649425b84d440c9def72fcd6a518a17607788fa34"
+    },
+    {
+      "path": "tests/v0.2a.1/support.cjs",
+      "sha256": "61fe80030312ad94ab1f9c13a04ca349ce0da0047331eb28d5364addcbcf06d8"
+    },
+    {
+      "path": "tests/v0.2a.2/support.cjs",
+      "sha256": "8b584961200b9e7693385165a0dde76c02b0e9c85d4060186e68edf4c9b6cfe1"
+    },
+    {
+      "path": "tests/v0.2b.1/pair-risk.test.cjs",
+      "sha256": "324ab9cff3c3b18a123d74abc58e937e120bf7c7664bc37873d036625032b4ac"
+    },
+    {
+      "path": "tests/v0.2b.1/support.cjs",
+      "sha256": "248a2077179182c4ea854495cb7d626c8cfb5857b65cec3945f6f7d82200ac93"
+    },
+    {
+      "path": "tests/v0.2b.2/lifecycle.test.cjs",
+      "sha256": "a13a5adfa017358fceb2bc5792449662163e4580a1488434742defcf34f71768"
+    },
+    {
+      "path": "tests/v0.2b.2/math.test.cjs",
+      "sha256": "d6ccb16d596f4ec2eea95e9fc70999b1e8f79db330d37ff8fb8c72640955e71d"
+    },
+    {
+      "path": "tests/v0.2b.2/run.cjs",
+      "sha256": "f63a869ebae779ea59b009455e0403219678c5acaabcaf7125efcd0271e6ef1f"
+    },
+    {
+      "path": "tests/v0.2b.2/support.cjs",
+      "sha256": "7f470501496ce5e9e91fcc312d2fe924c85af3b9c3699e6e88fce87333108dc0"
+    },
+    {
+      "path": "versions/v0.2b.2/index.html",
+      "sha256": "f445e8a64187f14db0a5636dff865f5e80786022fb4a5210e7bb53a650402095"
+    },
+    {
+      "path": "../protein-audit/3Dmol-3.0.0-pinned.js",
+      "sha256": "a886e24944310cea8111915209efb2c1246e327858a898ad56ac90fccc314053"
+    }
+  ],
+  "sourcesUnchanged": true,
+  "historicalReports": [
+    {
+      "path": "tests/v0.2b.1/results.json",
+      "sha256": "1764e3c8e4a70e05092e3d014c5021f8de54884f35abd3fced0de873c553baf8"
+    },
+    {
+      "path": "tests/v0.2b.1/results.tap",
+      "sha256": "0b48b1970a495814ea8f419fffb86020d5554551196c32caf0d268614e36667e"
+    }
+  ],
+  "historicalReportsUnchanged": true,
+  "counts": {
+    "tests": 30,
+    "suites": 0,
+    "pass": 30,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "groups": [
+    {
+      "status": "PASS",
+      "name": "the immutable prepared pair commits together and preserves independent sequence work and learning notes"
+    },
+    {
+      "status": "PASS",
+      "name": "failed source downloads, changed bytes and unavailable integrity checking preserve a previous complex scene"
+    },
+    {
+      "status": "PASS",
+      "name": "the pure curator verifies the true H94N sequence and the skipped author number without weakening generic sequence assignment"
+    },
+    {
+      "status": "PASS",
+      "name": "actual geometry excludes extra components; reviewed residue 94 and local cameras survive style and color changes"
+    },
+    {
+      "status": "PASS",
+      "name": "camera coupling uses the curated fit, navigation preserves it, and overlay, swap and chain changes are guarded"
+    },
+    {
+      "status": "PASS",
+      "name": "late pair responses cannot override a reset, new input, manual import or independent complex load"
+    },
+    {
+      "status": "PASS",
+      "name": "the newest request wins in both directions, including when a newer pair request fails"
+    },
+    {
+      "status": "PASS",
+      "name": "hidden completion preserves navigation and defers both viewers; one unavailable viewer never becomes a fully visible pair"
+    },
+    {
+      "status": "PASS",
+      "name": "fitting opens only on request in its own viewer and preserves original records, models, cameras, clipping and coupling"
+    },
+    {
+      "status": "PASS",
+      "name": "both display models are independent rigid copies with unchanged chemistry and only curated atoms in real CPU geometry"
+    },
+    {
+      "status": "PASS",
+      "name": "navigation preserves the fitted view; PNG uses its annotated canvas; close destroys it and reopening starts from original coordinates"
+    },
+    {
+      "status": "PASS",
+      "name": "source commits and resets close obsolete fitted viewers, while a failed pair download preserves a valid overlay"
+    },
+    {
+      "status": "PASS",
+      "name": "overlay creation, coordinate transfer and rendering failures retain the numerical result and all original work"
+    },
+    {
+      "status": "PASS",
+      "name": "all 257 pairs, proper rotation, translation and every residual agree with independent NumPy-SVD oracle"
+    },
+    {
+      "status": "PASS",
+      "name": "known rotation and translation, identity, 180-degree rotation and inverse use original coordinates"
+    },
+    {
+      "status": "PASS",
+      "name": "a noncollinear three-point plane permits a unique rigid rotation"
+    },
+    {
+      "status": "PASS",
+      "name": "reflection remains a proper rotation with positive residual, and scaling is not fitted away"
+    },
+    {
+      "status": "PASS",
+      "name": "invalid, degenerate and nonunique pairings are rejected instead of displaying a false zero"
+    }
+  ],
+  "independentOracle": {
+    "method": "NumPy-SVD; moving 2H4N to reference 3HS4; proper rigid rotation plus translation.",
+    "selection": "All 257 corresponding C-alpha atoms at P00918 positions 4–260, including position 94; blank/A altlocs; unweighted; no scaling or trimming.",
+    "pairCount": 257,
+    "rmsdAngstrom": 0.2934184945251847,
+    "toleranceAngstrom": 1e-8,
+    "checks": "The application fit, every C-alpha residual and every transformed moving display atom agree with the independent oracle."
+  },
+  "scope": {
+    "mathematics": "Five tests compare the independent SVD result and synthetic identity, rotations, inverse, plane, mirror, scaling, invalid and degenerate cases.",
+    "lifecycle": "Twelve tests, including seven nested cases, cover explicit opening, separate views, navigation, PNG source, close/reopen, invalidation and recoverable display failures.",
+    "display": "Real 3Dmol parsing and coordinate transfer preserve atom identities, bonds and secondary structure; generated CPU sphere geometry confirms selected residues, AZM, zinc and role colors.",
+    "preservation": "Original source records, atom coordinates, models, geometry, cameras, clipping, coupling, sequence work and notes survive overlay operations unchanged.",
+    "regression": "Thirteen unmodified B1 tests recheck curated source integrity, atomic pair commits, stale requests, selections, mappings and the existing interaction controls on this B2 candidate."
+  },
+  "limits": [
+    "DOM, focus, network responses, localStorage and viewport/GPU output are simulated; hashing uses actual Node Web Crypto.",
+    "The pinned 3Dmol parser, public setCoordinates method, camera methods, render traversal and generated CPU geometry are exercised.",
+    "The harness observes destroy calls and releases its model objects; actual browser event-listener/GPU disposal, CORS, physical layout, gestures and PNG pixels require separate browser or author checks.",
+    "A rigid C-alpha coordinate comparison does not measure enzyme activity, ligand affinity or the isolated causal effect of the mutation.",
+    "Only the focused B1 regression and the new B2 tests run here; historical source files and their reports remain unchanged."
+  ]
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Offene Autorenabnahme für PROTEINLABOR V0.2b.2: vier geführte Prüfgruppen zur separaten CA2/H94N-Überlagerung, zum RMSD, zum PNG-Export und zur Rückkehr zu unveränderten Originalansichten. Vollständig im Browser lesbar.">
+<meta name="source-sha256" content="4628cc8c2ae335d1048b112f43be45ae65971df02ad16069993d9ede56fa406e"><title>PROTEINLABOR V0.2b.2 – CA2 und H94N überlagern · Autorenabnahme offen</title>
+<style>
+:root{font:17px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20333e;background:#edf2f5;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}.page{max-width:980px;margin:32px auto;padding:0 24px}
+header,main{background:white;border:1px solid #d6e0e6;border-radius:12px;padding:26px 32px}
+header{border-top:5px solid #17677f;margin-bottom:24px}.kicker{color:#17677f;font-size:.82rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.actions a,.actions button{font:inherit;font-weight:650;display:inline-block;padding:10px 16px;border:1px solid #17677f;border-radius:7px;text-decoration:none;background:white;color:#175d75;cursor:pointer}.actions .primary{background:#17677f;color:white}
+a{color:#125f7b;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #c78000;outline-offset:3px}
+.link-pending{color:#425b68;background:#eff4f7;border:1px solid #c2d4de;border-radius:5px;padding:4px 8px}.group-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.92rem}.group-nav a{min-width:32px;text-align:center;padding:3px 8px;border:1px solid #c2d4de;border-radius:5px;text-decoration:none}
+h1{font-size:1.8rem;line-height:1.25;letter-spacing:-.02em}h2{font-size:1.35rem;line-height:1.35;margin-top:38px;padding-top:12px;border-top:1px solid #dce5eb;scroll-margin-top:20px}h3{font-size:1.1rem}
+p,ul,ol{margin:14px 0}li{margin:7px 0}code{font: .92em ui-monospace,monospace;background:#eff4f7;border-radius:3px;padding:.1em .3em;overflow-wrap:anywhere}pre{padding:16px;background:#eff4f7;white-space:pre-wrap;overflow-wrap:anywhere}
+.table-scroll{width:100%;overflow:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:11px 13px;border:1px solid #d5e0e7}th{background:#e8f1f5}
+blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #17677f;background:#eef7fa}.small,footer{font-size:.87rem;color:#425b68}footer{margin:20px 6px;overflow-wrap:anywhere}
+@media(max-width:600px){:root{font-size:16px}.page{margin:12px auto;padding:0 10px}header,main{padding:20px 17px;border-radius:8px}.actions{display:grid;grid-template-columns:1fr}.actions a{text-align:center}h1{font-size:1.5rem}th,td{padding:9px}}
+@page{size:auto;margin:17mm}@media print{:root{background:white;color:black;font-size:10.5pt;line-height:1.4}.page{max-width:none;margin:0;padding:0}header,footer{display:none}main{border:0;padding:0}h1{font-size:20pt}h2{font-size:15pt;break-after:avoid;margin-top:22pt}table{font-size:9.5pt}th,td{padding:7pt}.table-scroll{overflow:visible}pre,blockquote,tr{break-inside:avoid}a{color:black}}
+</style></head><body><div class="page">
+<header><p class="kicker">PROTEINLABOR · V0.2b.2 · Starre Überlagerung und RMSD · Prüffassung</p>
+<p><strong>Autorenabnahme offen.</strong> Vier Gruppen mit genauer Bedienfolge und erwarteten Ergebnissen.</p>
+<p>Geprüft werden die neue separate Überlagerung, der Vergleich von Gerüst und Position 94, der PNG-Export, die RMSD-Erklärung und der Erhalt der Originalansichten. Ein berechneter Wert ersetzt keine tatsächlich sichtbare 3D-Prüfung.</p>
+<div class="actions"><a class="primary" href="https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ce22ac707fb4a3300c346ab1219e79901047e3ce/versions/v0.2b.2/index.html" target="_blank" rel="noopener noreferrer">V0.2b.2-Prüffassung öffnen</a><button type="button" onclick="window.print()">Drucken / als PDF speichern</button></div>
+<p class="small">Vollständig im Browser lesbar. App und Anleitung in zwei Tabs öffnen; etwa 8–10 Minuten. Der veröffentlichte Stand bleibt bis zur Freigabe V0.2b.1. Der PNG-Export gehört ausdrücklich zu dieser Abnahme.</p>
+<nav class="group-nav" aria-label="Zu einer Prüfgruppe springen"><span>Prüfgruppen:</span><a href="#pruefung-1" title="1. Originalansichten vorbereiten und die Überlagerung öffnen">1</a><a href="#pruefung-2" title="2. Gerüst und Position 94 vergleichen und ein PNG erstellen">2</a><a href="#pruefung-3" title="3. RMSD und Aussagegrenzen verstehen">3</a><a href="#pruefung-4" title="4. Zu den Originalen zurückkehren und erneut ausrichten">4</a></nav></header>
+<main><h1 id="proteinlabor-v02b2--ca2-und-h94n-überlagern-autorenabnahme">PROTEINLABOR V0.2b.2 – CA2 und H94N überlagern: Autorenabnahme</h1>
+<p><strong>Stand: 05.12.2026. Separate Prüffassung – Autorenabnahme offen.</strong></p>
+<ul>
+<li><strong><a href="https://raw.githack.com/ekerzendorfer/PROTEINLABOR/ce22ac707fb4a3300c346ab1219e79901047e3ce/versions/v0.2b.2/index.html" target="_blank" rel="noopener noreferrer">V0.2b.2 im Browser öffnen</a></strong></li>
+<li><strong><a href="https://raw.githack.com/ekerzendorfer/PROTEINLABOR/review/proteinlabor-v0.2b.2/docs/downloads/V0.2b.2_ABNAHME.html" target="_blank" rel="noopener noreferrer">Vollständige Anleitung im Browser öffnen</a></strong></li>
+</ul>
+<p>Die vier Gruppen prüfen die neue <strong>separate Überlagerung</strong> von 3HS4 und 2H4N. Die bereits abgenommenen Einzelansichten bleiben als Ausgangspunkt erhalten. Plane etwa <strong>8–10 Minuten</strong> ein und öffne App und Anleitung in zwei Tabs. Ein kurzer PNG-Export ist diesmal ausdrücklich Teil der Abnahme.</p>
+<p>Der veröffentlichte Stand bleibt bis zur Freigabe <strong>V0.2b.1</strong>. Diese Anleitung bestätigt noch keine bestandene Prüfung. Für die Abnahme müssen beide Originalansichten und die neue Überlagerung tatsächlich sichtbar sein. Ein berechneter RMSD bei einer 3D-Fehlermeldung genügt dafür nicht; notiere in diesem Fall den angezeigten Status und den betroffenen Schritt.</p>
+<p>Durchlaufe die Gruppen im selben App-Tab, ohne die Seite neu zu laden oder den Arbeitsstand zurückzusetzen. Eigene vorhandene Sequenzen und Notizen können stehen bleiben.</p>
+<h2 id="pruefung-1">1. Originalansichten vorbereiten und die Überlagerung öffnen</h2>
+<ol type="1">
+<li>Öffne den Versionslink und prüfe die Kennzeichnung <strong>V0.2b.2</strong>. Wähle <strong>Struktur &amp; Funktion</strong>, öffne <strong>CA2-Lernweg starten</strong> beziehungsweise <strong>CA2-Lernweg fortsetzen</strong> und gehe zu <strong>2. Vermuten</strong>. Ergänze bei <strong>Meine Vermutung</strong> eine kurze Prüfnotiz, etwa: „Meine Notiz bleibt beim Überlagern erhalten.“ Bestehenden Text stehen lassen; ein Komplex muss dafür nicht geladen werden.</li>
+<li>Wähle <strong>Strukturvergleich</strong> und klicke <strong>Geprüftes CA2/H94N-Paar laden</strong>. Warte auf beide sichtbaren Originalansichten: links <strong>3HS4</strong>, rechts <strong>2H4N</strong>. Klicke anschließend <strong>Position 94 in beiden Strukturen zeigen</strong>.</li>
+<li>Stelle die bisherige <strong>Ansichten koppeln (Kamera)</strong> auf <strong>Links steuert rechts</strong>. Dabei dürfen die Originalansichten wie bisher neu eingepasst werden. Drehe links etwas und merke dir die Blickrichtung beider Ansichten sowie die gewählte Kopplung.</li>
+<li>Klicke <strong>CA2 und H94N ausrichten</strong>. Oberhalb der bisherigen Einzelansichten soll eine zusätzliche Fläche erscheinen. Prüfe die Legende: <strong>3HS4 ist blau</strong>, <strong>2H4N kupferorange</strong>. Die beiden Originalansichten müssen weiterhin erreichbar sein.</li>
+</ol>
+<p><strong>Soll:</strong> Die Ausrichtung öffnet eine eigene Darstellung. Sie dreht und verschiebt eine Kopie der Variante samt ihrem AZM und Zink. Quellen, Geometrien, Markierungen, Kameras und Kopplung der Originalansichten werden hierdurch nicht geändert. Eine neue Proteinstruktur wird nicht berechnet.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Gruppe 1 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-2">2. Gerüst und Position 94 vergleichen und ein PNG erstellen</h2>
+<ol type="1">
+<li>Klicke in der neuen Fläche <strong>Gesamtüberlagerung</strong> und wähle bei <strong>Angezeigte Strukturen</strong> die Option <strong>Beide Strukturen</strong>. Drehe und zoome ausschließlich die neue Überlagerung. Vergleiche zunächst, wo die beiden Proteinrückgrate gut übereinanderliegen und wo Abweichungen sichtbar sind.</li>
+<li>Klicke <strong>Position 94 im Vergleich</strong>. Wähle nacheinander <strong>Nur 3HS4 · CA2</strong>, <strong>Nur 2H4N · H94N</strong> und wieder <strong>Beide Strukturen</strong>. Suche die Ringseitenkette von Histidin beziehungsweise die Amidgruppe von Asparagin sowie das zugehörige AZM und das violette Zink. Das gezielte Ein-/Ausblenden soll die Zuordnung auch bei überlappenden Atomen erleichtern.</li>
+<li>Prüfe die Farben: Die Kohlenstoffatome von Rest 94 und AZM tragen die jeweilige Rollenfarbe <strong>blau</strong> beziehungsweise <strong>kupferorange</strong>. Stickstoff, Sauerstoff und Schwefel behalten ihre Elementfarben; <strong>Zink bleibt violett</strong>. Die beiden Molekülquellen sollen sich über die Auswahl und die Legende eindeutig zuordnen lassen.</li>
+<li>Lass <strong>Beide Strukturen</strong> eingestellt und wähle einen gut erkennbaren Ausschnitt. Klicke <strong>Überlagerung als PNG</strong> und öffne die erzeugte Bilddatei. Prüfe, ob die aktuelle Überlagerung mit beiden Rollenfarben und dem gewählten Bildausschnitt wiedergegeben wird. Die Quellen- und RMSD-Beschriftung soll im Bild enthalten sein. Das Bild darf weder leer sein noch anstelle der Überlagerung eine der Originaleinzelansichten zeigen. Kehre anschließend zum unverändert offenen App-Tab zurück.</li>
+</ol>
+<p><strong>Soll:</strong> Die gemeinsame Darstellung macht ein ähnliches Proteinrückgrat und die unterschiedlichen Seitenketten an Position 94 vergleichbar. AZM und Zink der Variante werden zusammen mit deren Protein ausgerichtet. Die Strukturauswahl funktioniert, und der PNG-Knopf exportiert die tatsächlich gewählte Überlagerungsansicht. Aus dem Bild wird keine Aktivität abgeleitet.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Gruppe 2 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-3">3. RMSD und Aussagegrenzen verstehen</h2>
+<ol type="1">
+<li><p>Lies den angezeigten Wert. Erwartet werden <strong>0,293 Å</strong> und <strong>257 Atompaare</strong>. Dies ist ein gerundeter Rechenwert und keine Angabe zur Messgenauigkeit. Der technische Referenzwert beträgt <code>0,2934184945 Å</code>. Das Umschalten zwischen Gesamt- und Detailansicht oder zwischen den angezeigten Strukturen darf den berechneten Wert nicht ändern.</p></li>
+<li><p>Öffne <strong>Wie wird ausgerichtet – und was bedeutet der RMSD?</strong>. Prüfe, ob die Erläuterung auch für AHS-SchülerInnen nachvollziehbar ist:</p>
+<ul>
+<li><strong>Cα</strong> bezeichnet die Kohlenstoffatome des Proteinrückgrats, an denen die Seitenketten sitzen. Verglichen werden die 257 zugeordneten Cα-Paare von <strong>P00918, Positionen 4–260, einschließlich Position 94</strong>.</li>
+<li>Alle Paare sind gleich gewichtet. Keines dieser Paare wird nachträglich als Ausreißer entfernt. Für alternative Atomlagen gilt die feste Auswahl <strong>gemeinsame Atome und Lage A</strong>.</li>
+<li>Die Ausrichtung dreht und verschiebt die Variante starr. Seitenketten, AZM und Zn werden mitbewegt, gehen jedoch nicht als zusätzliche Paare in die Cα-Ausrichtung oder den RMSD-Wert ein.</li>
+<li>Der RMSD beschreibt die verbleibenden geometrischen Abstände nach der Ausrichtung. Er ist <strong>kein Messwert für Enzymaktivität oder Bindungsaffinität</strong>. Ein ähnliches Rückgrat schließt lokale chemische Unterschiede nicht aus.</li>
+</ul></li>
+</ol>
+<p><strong>Soll:</strong> Die Methodenangaben erklären den berechneten Vergleich und seine Grenzen. Die zuerst betrachteten Strukturmerkmale bleiben der Bezugspunkt; der Zahlenwert wird weder als Aktivitätsvergleich noch als Bewertung einer „guten“ oder „schlechten“ Mutation dargestellt.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Gruppe 3 bestanden.</strong></label></li>
+</ul>
+<h2 id="pruefung-4">4. Zu den Originalen zurückkehren und erneut ausrichten</h2>
+<ol type="1">
+<li>Klicke <strong>Überlagerung schließen</strong>. Die zusätzliche Fläche soll verschwinden. Kontrolliere die beiden ursprünglichen Ansichten: Quellen, Restmarkierungen und zuvor gewählte Blickrichtungen sollen erhalten sein. Die Kopplung muss weiterhin <strong>Links steuert rechts</strong> sein. Drehe links leicht und prüfe, ob die rechte Originalansicht wie zuvor mitgeführt wird.</li>
+<li>Klicke erneut <strong>CA2 und H94N ausrichten</strong>. Es soll wieder eine korrekt zentrierte Überlagerung mit <strong>0,293 Å und 257 Atompaaren</strong> erscheinen. Prüfe nochmals <strong>Position 94 im Vergleich</strong>. Die Variante darf beim erneuten Öffnen nicht weiter verschoben oder verdreht werden, als wäre die Transformation mehrfach hintereinander angewendet worden.</li>
+<li>Wähle nun in der bisherigen, unterhalb der neuen Fläche liegenden Werkzeugleiste <strong>Darstellung der Einzelansichten → Stick</strong> und danach wieder <strong>Cartoon (Ribbon)</strong>. Wechsle dort außerdem kurz zu <strong>Färbung → Spectrum</strong> und zurück zu <strong>Hellgrau (Übersicht)</strong>. Diese Bedienelemente sollen ausschließlich die Originaleinzelansichten ändern. Die neue Überlagerung behält ihre eigene Cartoon-/Rest-94-Darstellung und die Rollenfarben.</li>
+<li>Verkleinere das Fenster kurz. Legende, Auswahl, Methodenhinweis, PNG-Knopf und <strong>Überlagerung schließen</strong> müssen erreichbar bleiben. Vergrößere das Fenster wieder und schließe die Überlagerung.</li>
+<li>Wechsle zu <strong>Struktur &amp; Funktion → 2. Vermuten</strong>. Deine Prüfnotiz aus Gruppe 1 muss unverändert sein. Bereits vorhandene eigene Sequenzinhalte unter <strong>Sequenz &amp; Mutation</strong> dürfen ebenfalls nicht ersetzt worden sein.</li>
+</ol>
+<p><strong>Soll:</strong> Die Überlagerung lässt sich schließen und aus denselben unveränderten Originaldaten erneut aufbauen. Die Bedienung der Überlagerung verändert keine ursprüngliche Kamera oder Kopplung und überschreibt keine Lernarbeit. Die Werkzeugleiste für die Einzelansichten ist klar von der neuen Überlagerungsbedienung getrennt.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Gruppe 4 bestanden.</strong></label></li>
+</ul>
+<h2 id="rückmeldung-und-freigabe">Rückmeldung und Freigabe</h2>
+<p>Wenn alle vier Gruppen mit tatsächlich sichtbaren Molekülen und dem geprüften PNG passen, genügt:</p>
+<blockquote>
+<p><strong>1–4 bestanden, V0.2b.2 freigegeben.</strong></p>
+</blockquote>
+<p>Bei einer Abweichung nenne die Gruppe, den letzten Bedienschritt und den angezeigten Status. Für ein Darstellungsproblem hilft ein Screenshot; bei einem Exportproblem zusätzlich das erzeugte PNG. Die Freigabe betrifft die starre Überlagerung, ihren RMSD-Wert und die zugehörige Bedienung. Sie bestätigt keine gemessene Mutationswirkung, Enzymaktivität oder Affinität.</p>
+</main><footer>Quelle: <a href="https://github.com/ekerzendorfer/PROTEINLABOR/blob/review/proteinlabor-v0.2b.2/docs/V0.2b.2_ABNAHME.md" target="_blank" rel="noopener noreferrer">V0.2b.2_ABNAHME.md im Reviewbranch</a>. Alle vier Prüfgruppen sind wortgleich aus der Markdown-Anleitung übernommen.</footer>
+</div></body></html>

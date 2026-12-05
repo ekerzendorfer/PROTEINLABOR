@@ -1,5 +1,37 @@
 # Änderungsprotokoll
 
+## V0.2b.2 – starre CA2/H94N-Überlagerung, Prüffassung vom 05.12.2026
+
+**Autorenabnahme offen.** Öffentlicher Einstieg weiterhin V0.2b.1; eigener Reviewzweig.
+
+- Bewusst aufrufbare separate gemeinsame Ansicht mit blauem 3HS4 und
+  kupferorangem 2H4N. Unveränderte Originalansichten behalten ihre Kameras,
+  Kopplung, Markierungen und Quellendaten.
+- Starre Ausrichtung an allen 257 Cα-Paaren (P00918 4–260, einschließlich 94),
+  gleiche Gewichte und feste Auswahl gemeinsamer Atome/Lage A; keine
+  Spiegelung, Skalierung oder Ausreißerentfernung. Anzeige **0,293 Å** mit
+  verständlicher RMSD-Erklärung und Grenzen für Aktivitäts-/Affinitätsaussagen.
+- Frische 2H4N-Kopie erhält eine gemeinsame Transformation für Protein,
+  ausgewähltes AZM und Zn. Öffentliche 3Dmol-Koordinatenschnittstelle,
+  vollständige Kontrolle der Modellkopie und unveränderte Chemie.
+- Gesamt- und Position-94-Ansicht, Ein-/Ausblenden einzelner Quellen, eigener
+  beschrifteter PNG-Export, Schließen und wiederholtes Öffnen aus Originaldaten.
+  Quellenwechsel/Reset schließen veraltete Überlagerungen; Bereichswechsel erhalten sie.
+- **30/30 Tests bestanden:** 5 mathematische, 12 Ansichts-/Zustandsprüfungen und
+  13 unveränderte B1-Regressionsprüfungen gegen B2. Unabhängiger NumPy-SVD-Oracle
+  und vollständige Residuenliste; echte 3Dmol-Parser-/Kamera-/CPU-Geometriefunktionen.
+- **232 bestehende Dateien geschützt**, darunter zwölf Versionsarchive,
+  öffentliche B1-Startdatei, Originaldaten und sämtliche historischen Prüfdateien.
+  Bisheriger kuratierter Paarcode und Bereich Struktur & Funktion unverändert.
+- Browser bestätigt Quellenprüfung, 0,293 Å / 257 Paare, Erklärung und Schließen.
+  Layout bei 390, 560, 900 und 1348 px Rahmenbreite ohne horizontalen Überlauf.
+  Bekannte Cloud-WebGL-Grenze bleibt: keine sichtbare 3D-/PNG-Abnahme behauptet.
+- Vollständige Browseranleitung mit vier offenen Gruppen und festen Links;
+  PNG ist diesmal ausdrücklich ein Autorenprüfschritt.
+
+Details: [Prüfbericht](docs/V0.2b.2_PRUEFUNG.md),
+[Browseranleitung](https://raw.githack.com/ekerzendorfer/PROTEINLABOR/e87ca3a605d329c21eed3afa35839e4d234dd54b/docs/downloads/V0.2b.2_ABNAHME.html).
+
 ## V0.2b.1 – geprüftes CA2/H94N-Strukturpaar, freigegeben am 05.12.2026
 
 **Autorenfreigabe: „1–4 bestanden, V0.2b.1 freigegeben.“**
