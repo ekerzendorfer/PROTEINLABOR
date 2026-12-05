@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-05",
+  "candidate_code_commit": "663962a827e0a287e51bbfbcd320c956f8dcf25c",
+  "candidate_sha256": "fb55abc8ece862ab1889d3d1e347bce1c3e9f1ba7b75d5959c8c15f1b0c18cfe",
+  "method": "Direct browser UI interactions and read-only DOM measurements through CUA in Chrome; real app and same-origin iframe layout harness",
+  "app_url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/663962a827e0a287e51bbfbcd320c956f8dcf25c/versions/v0.2a.3/index.html",
+  "layout_url": "https://raw.githack.com/ekerzendorfer/PROTEINLABOR/663962a827e0a287e51bbfbcd320c956f8dcf25c/tests/v0.2a.3/layout.html",
+  "observed_passes": {
+    "candidate_title_and_pending_badge": true,
+    "step4_science_and_research_expand": true,
+    "svg_labels_and_captions_readable_desktop": true,
+    "svg_labels_and_captions_readable_390": true,
+    "backlink_scrolls_to_and_focuses_explanation": true,
+    "own_note_preserved_on_outer_and_inner_details_toggle": true,
+    "own_note_preserved_on_previous_next": true,
+    "own_note_preserved_on_sequence_function_round_trip": true,
+    "report_contains_own_note_without_copying_new_lesson": true,
+    "test_note_removed_after_check": true,
+    "science_readable_without_webgl": true
+  },
+  "backlink_observation": {
+    "focused_element_id": "guideExplanation",
+    "textarea_top_px": -0.484375,
+    "textarea_bottom_px": 83.515625,
+    "note_unchanged": true
+  },
+  "layout_measurements": [
+    {"frame_width_px": 1348, "document_client_width_px": 1333, "document_scroll_width_px": 1333, "science_width_px": 1237, "diagram_card_widths_px": [483,483], "arrangement": "side_by_side", "scene_controls_bottom_difference_px": 0},
+    {"frame_width_px": 390, "document_client_width_px": 375, "document_scroll_width_px": 375, "science_width_px": 301, "diagram_card_widths_px": [275,275], "arrangement": "stacked"},
+    {"frame_width_px": 760, "document_client_width_px": 745, "document_scroll_width_px": 745, "science_width_px": 649, "diagram_card_widths_px": [623,623], "arrangement": "stacked"},
+    {"frame_width_px": 761, "document_client_width_px": 746, "document_scroll_width_px": 746, "science_width_px": 650, "diagram_card_widths_px": [299,299], "arrangement": "side_by_side"}
+  ],
+  "unchanged_workspace_dimensions_at_frame_width_1348": {
+    "versions_compared": ["v0.2a.2", "v0.2a.3"],
+    "reference_not_loaded": true,
+    "scene_width_px": 777.671875,
+    "scene_height_px": 1300.5,
+    "controls_width_px": 471.3125,
+    "controls_height_px": 1300.5,
+    "host_width_px": 751.671875,
+    "host_height_px": 1185.71875,
+    "scene_controls_bottom_difference_px": 0,
+    "all_listed_dimensions_identical": true
+  },
+  "public_release": {
+    "url": "https://ekerzendorfer.github.io/PROTEINLABOR/",
+    "observed_title": "PROTEINLABOR V0.2a.2",
+    "observed_badge": "V0.2a.2 · Vom Autor freigegeben"
+  },
+  "webgl_limit": {
+    "reference_load_attempted": true,
+    "app_reported_structure_data_checked": true,
+    "visible_message": "3D ist für die linke Ansicht derzeit nicht verfügbar. Bitte Netzwerk und WebGL-Unterstützung des Browsers prüfen.",
+    "console_evidence": "TypeError: Cannot read properties of null (reading 'getParameter') at Renderer.initGL in 3Dmol 3.0.0",
+    "molecule_pixels_camera_pixels_and_png_not_retested": true,
+    "explanation_notes_and_svg_remained_available": true,
+    "prior_author_approved_behavior_and_script_identity_are_separate_evidence": true
+  },
+  "author_acceptance": "OPEN: three groups in docs/V0.2a.3_ABNAHME.md"
+}
